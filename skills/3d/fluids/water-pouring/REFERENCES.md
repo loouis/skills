@@ -1,0 +1,7 @@
+- [Bertola, Wang and Chanson · Air bubble entrainment, breakup and interplay in vertical plunging jets](https://staff.civil.uq.edu.au/h.chanson/reprints/Bertola_et_al_jfe_2018.pdf)
+- [Staverosky · High-speed glass and water jet study](https://www.flowvis.org/media/2015/2015TeamThird/Reports/Vincent%20Staverosky.pdf)
+- [Poulain, Villermaux and Bourouiba · Ageing and burst of surface bubbles](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/a/1194/files/2014/10/2018-JFM-ageing_and_burst_of_surface_bubbles.pdf)
+- [Miguet, Rouyer and Rio · The life of a surface bubble](https://www.mdpi.com/1420-3049/26/5/1317)
+- [Ghabache et al. · On the physics of fizzing](https://arxiv.org/abs/1407.0560)
+- [Blender manual · Glass BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/glass.html)
+- [Blender manual · Fluid simulation](https://docs.blender.org/manual/en/latest/physics/fluid/index.html)

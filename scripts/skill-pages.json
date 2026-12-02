@@ -275,6 +275,17 @@
       "seamless loop"
     ]
   },
+  "water-pouring": {
+    "title": "Water Pouring · Animate a glass filling with water in Blender",
+    "tags": [
+      "Blender",
+      "Cycles",
+      "water pouring",
+      "bubble animation",
+      "waterline",
+      "product rendering"
+    ]
+  },
   "water-product-splash": {
     "title": "Water · Product Splash: product water splash renders in Blender",
     "tags": [

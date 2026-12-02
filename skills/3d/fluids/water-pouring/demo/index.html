@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Pouring · Blender fluid study</title>
+<style>
+:root{color-scheme:light;--ink:#122f35;--sea:#166461;--muted:#426066}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;align-items:center;background:#edf2f1;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;width:min(90%,1180px);padding:42px 0;display:grid;align-content:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8%;grid-template-areas:"title fill" "pop fill"}
+header{grid-area:title;align-self:start}
+.category,figcaption,.speed{font-size:13px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
+.category{display:flex;align-items:center;gap:14px;color:var(--sea)}
+.category svg{width:29px;height:36px}
+h1{font:normal clamp(50px,6.3vw,88px)/1.04 Georgia,serif;letter-spacing:-.06em;margin:28px 0 18px}
+p{font-size:clamp(16px,1.56vw,21px);color:var(--muted);line-height:1.5;margin:0;max-width:26em}
+figure{margin:0;min-width:0}
+#fill{grid-area:fill;align-self:center}
+#pop{grid-area:pop;align-self:end;margin-top:32px}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;padding:0 0 11px}
+.speed{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.06em}
+.player{background:#12262b;color:white;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px -21px #263c41}
+video{display:block;width:100%;object-fit:cover;cursor:pointer}
+#fill video{aspect-ratio:1/1.03;object-position:center 60%}
+#pop video{aspect-ratio:1/.39}
+.controls{display:flex;align-items:center;gap:16px;padding:4px 16px 4px 10px}
+.controls[hidden]{display:none}
+button{display:grid;place-items:center;flex-shrink:0;cursor:pointer;background:transparent;color:inherit;border:0;width:40px;height:40px}
+button svg{width:17px;fill:currentColor}
+button:hover{color:#96e6d2}
+input{margin:0;min-width:0;width:100%;accent-color:#94dacb;cursor:pointer}
+output{font:12px ui-monospace,monospace;white-space:nowrap}
+.failure{color:white;padding:12px;display:block}
+@media(max-width:850px){main{width:min(90%,540px);grid-template-columns:1fr;grid-template-areas:"title" "fill" "pop";gap:34px;padding:34px 0}#pop{margin:0}h1{margin-top:20px}.controls{gap:8px}}
+@media(max-width:480px){.category{font-size:10px;letter-spacing:.08em;gap:8px}.category svg{width:21px}h1{font-size:clamp(44px,12.8vw,54px)}figcaption,.speed{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="category">
+    <svg viewBox="0 0 32 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M16 2C13 10 3 16 3 25a13 13 0 0 0 26 0C29 16 19 10 16 2Z"/>
+      <path d="M3 25c9-9 17 9 26 0M4 29c8-8 16 9 24 0"/>
+    </svg> Blender Cycles &nbsp;/&nbsp; Procedural water
+  </div>
+  <h1>Water pouring</h1>
+  <p>Follow the air carried down by the jet. The close-up takes you inside the glass as the last bubbles burst and a tiny drop falls back.</p>
+</header>
+<figure id="fill">
+  <figcaption>01 &nbsp; The pour <span class="speed">1× &nbsp; Real time</span></figcaption>
+  <div class="player"><video controls muted playsinline preload="metadata" src="pour.mp4" poster="pour.jpg" aria-label="Procedural pour from an empty glass to rest"></video></div>
+</figure>
+<figure id="pop">
+  <figcaption>02 &nbsp; At the waterline <span class="speed">¼× &nbsp; Slow motion</span></figcaption>
+  <div class="player"><video controls muted playsinline preload="metadata" src="surface.mp4" poster="surface.jpg" aria-label="Surface bubbles popping after the pour, seen from inside the glass"></video></div>
+</figure>
+</main>
+<template>
+  <div class="controls">
+    <button type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg></button>
+    <input type="range" min="0" value="0" step="any" disabled>
+    <output aria-label="Playback time">0.00 s</output>
+  </div>
+</template>
+<script>
+const movies = [...document.querySelectorAll('video')];
+for (const v of movies) {
+  const label = v.parentNode.parentNode.id === 'fill' ? 'pour' : 'waterline';
+  const bar = document.querySelector('template').content.firstElementChild.cloneNode(true);
+  const [button,seek,clock] = bar.children;
+  function sync() {
+    const active = !v.paused && !v.ended;
+    button.setAttribute('aria-label',(active ? 'Pause ' : 'Play ') + label);
+    button.querySelector('path').setAttribute('d', active ? 'M3 2h5v16H3zM12 2h5v16h-5z' : 'M4 1L18 10L4 19z');
+    if (Number.isFinite(v.duration)) {
+      seek.disabled = false;
+      seek.max = v.duration;
+      seek.value = v.currentTime;
+      clock.textContent = v.currentTime.toFixed(2) + ' s';
+    }
+  }
+  function fail() {
+    bar.hidden = true;
+    if (v.parentNode.querySelector('a')) return;
+    const link = document.createElement('a');
+    link.className = 'failure';
+    link.href = v.src;
+    link.textContent = 'Open the ' + label + ' MP4';
+    v.parentNode.append(link);
+  }
+  function toggle() {
+    if (!v.paused) return v.pause();
+    movies.filter(m => m !== v).forEach(m => m.pause());
+    v.play().catch(e => { if (e.name !== 'AbortError') fail(); });
+  }
+  button.onclick = v.onclick = toggle;
+  seek.setAttribute('aria-label','Scrub ' + label);
+  seek.oninput = () => { v.currentTime = Number(seek.value); sync(); };
+  seek.onkeydown = e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    v.pause();
+    const fps = label === 'pour' ? 24 : 48;
+    const frame = Math.floor(v.currentTime*fps+1e-5) + (e.key === 'ArrowRight' ? 1 : -1);
+    v.currentTime = Math.max(0,Math.min(v.duration,(frame+.1)/fps));
+    sync();
+  };
+  v.controls = false;
+  v.after(bar);
+  v.addEventListener('error',fail);
+  for (const event of ['loadedmetadata','timeupdate','seeked','play','pause','ended'])
+    v.addEventListener(event,sync);
+  sync();
+  if (v.error) fail();
+}
+</script>
+</body>
+</html>

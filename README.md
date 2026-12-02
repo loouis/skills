@@ -113,15 +113,16 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **24 skills** across 8 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **25 skills** across 8 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
-### 3D Fluids (4)
+### 3D Fluids (5)
 
 [Category guide](skills/3d/fluids/README.md)
 
 - [`blender-screen-water`](skills/3d/fluids/blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [`water-optics-clear-studio`](skills/3d/fluids/water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [`water-pool-sunlight`](skills/3d/fluids/water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
+- [`water-pouring`](skills/3d/fluids/water-pouring) - Animate a clear pour, rising bubbles and surface pops
 - [`water-product-splash`](skills/3d/fluids/water-product-splash) - Folded water sheets, torn rims and product splashes
 
 ### 3D Interiors (1)

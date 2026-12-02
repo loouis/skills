@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-10-17._
+_Updated 2026-12-02._
 
 ## Completed
+
+- Added [Water Pouring](skills/3d/fluids/water-pouring/). Its original generic Cycles example follows a dry glass through a controlled fill, gas return and film rupture. Five model tests passed. Inspected CPU renders in Blender 5.3, a cylindrical adaptation, all 613 decoded demo frames and desktop/mobile playback. All 25 skills validate. Flow, film timing and drop motion are illustrative. GPU rendering remains unverified for the portable example.
 
 - Added `motion-director-film` under the new `skills/motion/film/` category, adapted from @minchoi's public motion director prompt (credited in `REFERENCES.md`). It turns the prompt into a procedural skill: brief template with defaults for blank lines, four modes, asset and craft rules, audio-first `timing.json`, frame-based build, gated workflow, independent critic loop and a measured quality bar with ffprobe/ffmpeg checks. Text-only skill with no `demo/`; no film has been rendered with it yet. All 22 library skills validate. Committed locally; no push requested.
 

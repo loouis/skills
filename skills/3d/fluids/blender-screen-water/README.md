@@ -24,6 +24,7 @@ Build and render a top-fed Blender FLIP water sheet for tall displays, with clea
 
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
+- [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops
 - [Water · Product Splash](../water-product-splash) - Folded water sheets, torn rims and product splashes
 
 Part of [loouis/skills](../../../../README.md): agent skills for web designers and 3D builders. Browse them all with live demos at [loouis.github.io/skills](https://loouis.github.io/skills/).

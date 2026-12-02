@@ -24,6 +24,7 @@ Reproduce and refine clear studio water in Blender with droplet, immersed air-ca
 
 - [Blender Screen Water](../blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
+- [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops
 - [Water · Product Splash](../water-product-splash) - Folded water sheets, torn rims and product splashes
 
 Part of [loouis/skills](../../../../README.md): agent skills for web designers and 3D builders. Browse them all with live demos at [loouis.github.io/skills](https://loouis.github.io/skills/).

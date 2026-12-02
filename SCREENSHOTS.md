@@ -2,10 +2,10 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 23
+- Captured demos: 24
 - Format: JPEG
 
-## 3d/fluids (4)
+## 3d/fluids (5)
 
 ### blender-screen-water
 
@@ -30,6 +30,14 @@ Make sunlit swimming-pool water in Blender Cycles with the net of sunlight on th
 [Open the live demo](https://loouis.github.io/skills/water-pool-sunlight/demo/) · [Skill](skills/3d/fluids/water-pool-sunlight) · [Prompt](skills/3d/fluids/water-pool-sunlight/demo/PROMPT.md)
 
 ![Water Pool · Sunlight: Floor sunlight and sun rays for pool water, from one light map](skills/3d/fluids/water-pool-sunlight/demo/preview.jpg)
+
+### water-pouring
+
+Build and refine Blender Cycles stills and motion of a clear stream pouring from an outlet into a glass. Use for a filling vessel, a plunging jet, wall wash, an underwater bubble plume, lingering surface domes, pops and falling drops, including shutoff and settling. Includes a portable procedural example and guidance for adapting simulated liquid.
+
+[Open the live demo](https://loouis.github.io/skills/water-pouring/demo/) · [Skill](skills/3d/fluids/water-pouring) · [Prompt](skills/3d/fluids/water-pouring/demo/PROMPT.md)
+
+![Water Pouring: Animate a clear pour, rising bubbles and surface pops](skills/3d/fluids/water-pouring/demo/preview.jpg)
 
 ### water-product-splash
 

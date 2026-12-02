@@ -1,0 +1,4 @@
+interface:
+  display_name: "Water Pouring"
+  short_description: "Animate a clear pour, rising bubbles and surface pops"
+  default_prompt: "Use $water-pouring to render a continuous Blender pour into a glass from empty through the last bubble pop."
