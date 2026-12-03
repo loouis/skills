@@ -1,6 +1,6 @@
 ---
 name: bmx-trick-analysis
-description: Use for BMX trick clips, timestamps, pose critiques and rider style studies. Track foot lead, head, back, shoulders, hips, bike tilt and steering together over time. Compare trick styles, hand and foot contacts, rotation and landing timing, and translate selected references into testable BMX game animation when requested.
+description: Use for BMX riding style, ordinary airs, trick clips, timestamps, pose critiques and rider style studies. Track foot lead, head, back, shoulders, hips, bike tilt and steering together over time. Compare trick styles, hand and foot contacts, rotation and landing timing, and translate selected references into testable BMX game animation when requested.
 ---
 
 # BMX trick analysis
@@ -10,7 +10,7 @@ Accept short requests such as a link, a time range and “watch the rear foot”
 ## Read the movement
 
 1. Watch the whole action including the setup and ride-away. For a public link use normal playback, then pause and step the player. If inaccessible, say so and ask for the excerpt. For local video, [frame sampling](references/frames.md) makes timestamped contact sheets. Inspect the actual frames. A still supports a pose, never the direction of travel or the order of events on its own.
-2. Label each cut, speed change and camera viewpoint. Keep separate attempts separate. Match landmarks before combining angles. Use rider-relative left and right. Verify foot lead, body spin and fork direction independently. Keep the source orientation unless there is evidence of mirroring.
+2. Label each cut, speed change and camera viewpoint. Keep separate attempts separate. Match landmarks before combining angles. Use rider-relative left and right. Verify foot lead, body spin and fork direction independently. Keep the source orientation unless there is evidence of mirroring. For a moving camera or unscored style, use [the ordinary-air study](references/ordinary-air.md).
 3. Build a shared timeline using [the whole-rider pass](references/whole-rider.md) on every study. Track feet, pelvis, back, head, shoulders, hands, frame and fork through the same events. Identify what moves first, overlaps, holds, reverses and settles last. Use [movement checks](references/movement.md) to resolve trick-specific contacts, direction and smoothness.
 4. Lead with the distinctive motion in plain riding language. Give the most revealing timestamps and the reference link. Separate what is visible, the rider's description, interpretation and animation choices. A single moving camera seldom resolves exact 3D angles, forces or hidden contact times. State the uncertainty where it affects the conclusion.
 

@@ -8,7 +8,7 @@ Study rider footage and refine BMX game animation. An agent skill for Claude Cod
 
 ## What it does
 
-Use for BMX trick clips, timestamps, pose critiques and rider style studies. Track foot lead, head, back, shoulders, hips, bike tilt and steering together over time. Compare trick styles, hand and foot contacts, rotation and landing timing, and translate selected references into testable BMX game animation when requested.
+Use for BMX riding style, ordinary airs, trick clips, timestamps, pose critiques and rider style studies. Track foot lead, head, back, shoulders, hips, bike tilt and steering together over time. Compare trick styles, hand and foot contacts, rotation and landing timing, and translate selected references into testable BMX game animation when requested.
 
 ## Use it
 
