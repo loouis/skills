@@ -15,9 +15,9 @@
 | View | What to look for |
 | --- | --- |
 | Side to rear, 0:18.3–0:19.1 | A compact approach opens into a front-high rise. A tree and the top crop interrupt the view of the body. |
-| Rear, 0:19.2–0:19.8 | The bike banks beneath the hips. The front moves down while the rear wheel stays out to the rider's right. The legs follow the bike. |
+| Rear, 0:19.2–0:19.8 | The bike banks beneath the hips. The front moves down while the rear wheel stays out to the rider's right. The trailing knee folds as the rear tyre rises toward the hips. |
 | Front, 0:20.1–0:20.7 | The right elbow folds toward the ribs while the left arm reaches low. Both wheels move to the rider's right beneath a much steadier head and shoulder line. |
-| Front, 0:20.7–0:21.3 | The grips return toward level. The chest folds forward and the front wheel points down the landing as the rear comes back under the rider. The crest hides first contact. |
+| Front, 0:20.7–0:21.3 | The grips return toward level. The chest stays low and both elbows open as the front wheel points down the landing. A slight backward shift of the hips is plausible. The crest hides first contact. |
 
 Do not deduce a spin, release, exact steering angle, spinal curvature or foot pressure from these views. A known lead foot is an independent input. The key timing is that the bank peaks before the rear wheel finishes its sweep.
 
@@ -25,4 +25,4 @@ Do not deduce a spin, release, exact steering angle, spinal curvature or foot pr
 
 Use a visual layer when the request is for ordinary riding. Scale it with the available airtime or jump strength. Taper it when deliberate trick input arrives. Keep heading, velocity, collision, landing forecast and points in the underlying simulation. Keep the head and torso partially independent of the frame.
 
-Run identical input sequences with the layer on and off. Compare the landing, exit speed, rewards, trick name and score. Test a small air, a full pop and late overrides in both directions. Check grip and pedal contact, limb stretch, relative lean and timing of the peaks. Inspect frame-to-frame changes through touchdown and replay at full speed. Report the observations you matched and the details you estimated.
+Run identical input sequences with the layer on and off. Compare the landing, exit speed, rewards, trick name and score. Test a small air, a full pop and late overrides in both directions. Check grip and pedal contact, limb stretch, relative lean and timing of the peaks. Use the [landing checks](landing.md) through roll-out and replay at full speed. Report the observations you matched and the details you estimated.
