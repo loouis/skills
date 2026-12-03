@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-12-02._
+_Updated 2026-12-03._
 
 ## Completed
+
+- Added [BMX Trick Analysis](skills/motion/sports/bmx-trick-analysis/) under Motion / Sports. The method follows the body, frame and steering across a shared timeline. Checked the local sampler against variable frame timestamps and compared an earlier and revised 360 X-up. All 26 skills validate. Future rider-specific notes stay in the receiving project.
 
 - Added [Water Pouring](skills/3d/fluids/water-pouring/). Its original generic Cycles example follows a dry glass through a controlled fill, gas return and film rupture. Five model tests passed. Inspected CPU renders in Blender 5.3, a cylindrical adaptation, all 613 decoded demo frames and desktop/mobile playback. All 25 skills validate. Flow, film timing and drop motion are illustrative. GPU rendering remains unverified for the portable example.
 

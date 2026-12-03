@@ -1,4 +1,8 @@
 {
+  "bmx-trick-analysis": {
+    "title": "BMX Trick Analysis · Study rider style and animate BMX tricks",
+    "tags": ["BMX", "rider style", "trick analysis", "character animation", "video analysis", "Three.js", "Blender"]
+  },
   "blender-polished-chrome": {
     "title": "Blender Polished Chrome: realistic chrome and mirror-polished metal",
     "tags": [

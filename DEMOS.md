@@ -34,13 +34,14 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 ## Library coverage
 
-- Total: 25
+- Total: 26
 - With demos: 24
 - 3d/fluids: 5
 - 3d/interiors: 1
 - 3d/materials: 1
 - motion/film: 1
 - motion/logo: 1
+- motion/sports: 1
 - ui/masking: 1
 - ui/page-transitions: 6
 - ui/sections: 9

@@ -1,0 +1,4 @@
+interface:
+  display_name: "BMX Trick Analysis"
+  short_description: "Study rider footage and refine BMX game animation"
+  default_prompt: "Use $bmx-trick-analysis to study the trick in this clip and compare it with our rider’s animation."

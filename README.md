@@ -2,7 +2,7 @@
 
 Agent skills for web designers and 3D builders using [Claude Code](https://claude.com/claude-code), Codex and other AI coding agents.
 
-**Browse every skill with its live demo at [loouis.github.io/skills](https://loouis.github.io/skills/).**
+**Browse the skills and live demos at [loouis.github.io/skills](https://loouis.github.io/skills/).**
 
 ![Gooey section edges: nine liquid scroll effects between page sections](assets/skills-preview.jpg)
 
@@ -113,7 +113,7 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **25 skills** across 8 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **26 skills** across 9 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
 ### 3D Fluids (5)
 
@@ -148,6 +148,12 @@ This snapshot contains **25 skills** across 8 categories. `find skills -name SKI
 [Category guide](skills/motion/logo/README.md)
 
 - [`logo-mask-motion`](skills/motion/logo/logo-mask-motion) - Move the pieces of a line-drawn mark with masks and land on the artwork
+
+### Sports Motion Skills (1)
+
+[Category guide](skills/motion/sports/README.md)
+
+- [`bmx-trick-analysis`](skills/motion/sports/bmx-trick-analysis) - Study rider footage and refine BMX game animation
 
 ### Masking Skills (1)
 

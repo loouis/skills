@@ -102,7 +102,7 @@ ${footer('../')}
 }
 
 // ---------- home ----------
-const homeDesc = 'Agent skills for web designers and 3D builders using Claude Code, Codex and other AI coding agents, each with a live demo: gooey scroll effects, GSAP page transitions, logo motion and Blender water, interiors and chrome.';
+const homeDesc = 'Agent skills for web designers and 3D builders using Claude Code, Codex and other AI coding agents, including sports motion analysis, gooey scroll effects, GSAP page transitions, logo motion and Blender water, interiors and chrome.';
 write('index.html', head({ title: `${TAGLINE} | loouis/skills`, desc: clip(homeDesc, 160), url: `${SITE}/`, image: `${SITE}/assets/skills-preview.jpg`, root: '' }) +
 `${ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'loouis/skills', url: `${SITE}/`, description: homeDesc })}
 </head>
@@ -110,7 +110,7 @@ write('index.html', head({ title: `${TAGLINE} | loouis/skills`, desc: clip(homeD
 ${header('')}
 <main>
 <h1>${esc(TAGLINE)}</h1>
-<p class="lead">${skills.length} skills for Claude Code, Codex and other AI coding agents: gooey scroll effects, hand-drawn GSAP page transitions, vector masking and logo motion, films made in code, and Blender rendering for water, interiors and polished metal. Open any skill to see its live demo.</p>
+<p class="lead">${skills.length} skills for Claude Code, Codex and other AI coding agents: gooey scroll effects, hand-drawn GSAP page transitions, vector masking and logo motion, films made in code, and Blender rendering for water, interiors and polished metal. Explore the live demos and the BMX rider analysis guide.</p>
 <p class="actions"><a class="button primary" href="${REPO}">Get them on GitHub</a></p>
 <nav class="toc" aria-label="Categories">${cats.map(c => `<a href="#${c.id.replace(/\//g, '-')}">${esc(c.title)}</a>`).join('')}</nav>
 ${cats.map(c => `<section id="${c.id.replace(/\//g, '-')}">

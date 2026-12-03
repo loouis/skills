@@ -1,0 +1,4 @@
+- [Whole-rider timeline and worked example](references/whole-rider.md)
+- [Movement checks and rider record](references/movement.md)
+- [Frame sampling for local footage](references/frames.md)
+- [Fitbikeco. Mike Aitken in Anthem II at 0:29](https://www.youtube.com/watch?v=z7Fzx1yRQpk&t=29s)
