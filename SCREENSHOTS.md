@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 24
+- Captured demos: 25
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -66,6 +66,16 @@ Create realistic chrome and mirror-polished metal renders in Blender Cycles. Use
 [Open the live demo](https://loouis.github.io/skills/blender-polished-chrome/demo/) · [Skill](skills/3d/materials/blender-polished-chrome) · [Prompt](skills/3d/materials/blender-polished-chrome/demo/PROMPT.md)
 
 ![Blender Polished Chrome: Mirror-polished metal materials and studio reflections](skills/3d/materials/blender-polished-chrome/demo/preview.jpg)
+
+## 3d/organic-forms (1)
+
+### branching-rosette
+
+Reconstruct and animate coral-like rosettes and other branching organic forms in Blender Cycles from a reference. Use for centre-line scaffolds, fused forks, distinct glowing tips, clean openings and shot-matched lighting.
+
+[Open the live demo](https://loouis.github.io/skills/branching-rosette/demo/) · [Skill](skills/3d/organic-forms/branching-rosette) · [Prompt](skills/3d/organic-forms/branching-rosette/demo/PROMPT.md)
+
+![Branching Rosette: Model and light coral-like branching forms in Blender](skills/3d/organic-forms/branching-rosette/demo/preview.jpg)
 
 ## motion/film (0)
 

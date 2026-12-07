@@ -67,3 +67,7 @@ See README.md → "Repo structure". In short: `skills/<group>/<category>/<skill-
 
 - `coastal-interior-render` lives under `skills/3d/interiors/`. Read its routed references before scene work; preserve observed/published/proposed distinctions and keep technical gates separate from visual scores. Public demos are original procedural material fixtures, not exported production apartments or licensed furniture.
 - Validate helpers with `python3 -B scripts/test_tools.py` from the skill folder. Build the fresh Blender fixture with `scripts/render_demo.py`, render both cameras through `scripts/render_views.py`, and inspect native outputs plus separate review boards. Use `node scripts/verify_demo.cjs <fresh-output-directory>` with Playwright for desktop/mobile evidence. Its CPU fixture checks do not validate GPU backends, production cloth or a complete apartment.
+
+## Branching rosette
+
+The reference-led Blender workflow lives in `skills/3d/organic-forms/branching-rosette`. Run its `scripts/render_study.py` with background Blender for the original construction demo. For a suspected one-pixel halo, use the native mode of `scripts/compare_pose.py` and inspect the lossless crops at 100%.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Branching Rosette"
+  short_description: "Model and light coral-like branching forms in Blender"
+  default_prompt: "Use $branching-rosette to reconstruct this organic form in Blender and compare its forks and highlights across the turn."

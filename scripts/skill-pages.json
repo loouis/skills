@@ -27,6 +27,10 @@
       "seamless loop"
     ]
   },
+  "branching-rosette": {
+    "title": "Branching Rosette · Model and light coral-like forms in Blender",
+    "tags": ["Blender", "Cycles", "organic modelling", "branching forms", "coral-like", "reference matching", "macro lighting"]
+  },
   "coastal-interior-render": {
     "title": "Coastal Interior Render: photoreal Blender interiors in natural daylight",
     "tags": [

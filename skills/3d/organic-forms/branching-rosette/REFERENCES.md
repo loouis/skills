@@ -1,0 +1,4 @@
+- [Florian Baumann on building the creature machine in ComfyUI](https://x.com/i/status/2128806626711027799)
+- [Blender Manual on metaball structure](https://docs.blender.org/manual/en/latest/modeling/metas/structure.html)
+- [Blender Manual on the Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html)
+- [Blender Manual on colour management](https://docs.blender.org/manual/en/latest/render/color_management.html)

@@ -113,7 +113,7 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **26 skills** across 9 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **27 skills** across 10 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
 ### 3D Fluids (5)
 
@@ -136,6 +136,12 @@ This snapshot contains **26 skills** across 9 categories. `find skills -name SKI
 [Category guide](skills/3d/materials/README.md)
 
 - [`blender-polished-chrome`](skills/3d/materials/blender-polished-chrome) - Mirror-polished metal materials and studio reflections
+
+### 3D Organic Forms (1)
+
+[Category guide](skills/3d/organic-forms/README.md)
+
+- [`branching-rosette`](skills/3d/organic-forms/branching-rosette) - Model and light coral-like branching forms in Blender
 
 ### Film Skills (1)
 
