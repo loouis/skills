@@ -34,8 +34,8 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 ## Library coverage
 
-- Total: 28
-- With demos: 26
+- Total: 29
+- With demos: 27
 - 3d/fluids: 5
 - 3d/interiors: 1
 - 3d/materials: 1
@@ -45,6 +45,7 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 - motion/scroll: 1
 - motion/sports: 1
 - ui/masking: 1
+- ui/navigation: 1
 - ui/page-transitions: 6
 - ui/sections: 9
 
@@ -63,6 +64,7 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 | logo-mask-motion | motion/logo | [Open](https://loouis.github.io/skills/logo-mask-motion/demo/) | [HTML](skills/motion/logo/logo-mask-motion/demo/index.html) | [Preview](skills/motion/logo/logo-mask-motion/demo/preview.jpg) | [Prompt](skills/motion/logo/logo-mask-motion/demo/PROMPT.md) |
 | scroll-card-stack | motion/scroll | [Open](https://loouis.github.io/skills/scroll-card-stack/demo/) | [HTML](skills/motion/scroll/scroll-card-stack/demo/index.html) | [Preview](skills/motion/scroll/scroll-card-stack/demo/preview.jpg) | [Prompt](skills/motion/scroll/scroll-card-stack/demo/PROMPT.md) |
 | vector-masking | ui/masking | [Open](https://loouis.github.io/skills/vector-masking/demo/) | [HTML](skills/ui/masking/vector-masking/demo/index.html) | [Preview](skills/ui/masking/vector-masking/demo/preview.jpg) | [Prompt](skills/ui/masking/vector-masking/demo/PROMPT.md) |
+| ice-shard-menu | ui/navigation | [Open](https://loouis.github.io/skills/ice-shard-menu/demo/) | [HTML](skills/ui/navigation/ice-shard-menu/demo/index.html) | [Preview](skills/ui/navigation/ice-shard-menu/demo/preview.jpg) | [Prompt](skills/ui/navigation/ice-shard-menu/demo/PROMPT.md) |
 | gsap-transition-diagonal-tide | ui/page-transitions | [Open](https://loouis.github.io/skills/gsap-transition-diagonal-tide/demo/) | [HTML](skills/ui/page-transitions/gsap-transition-diagonal-tide/demo/index.html) | [Preview](skills/ui/page-transitions/gsap-transition-diagonal-tide/demo/preview.jpg) | [Prompt](skills/ui/page-transitions/gsap-transition-diagonal-tide/demo/PROMPT.md) |
 | gsap-transition-double-swell | ui/page-transitions | [Open](https://loouis.github.io/skills/gsap-transition-double-swell/demo/) | [HTML](skills/ui/page-transitions/gsap-transition-double-swell/demo/index.html) | [Preview](skills/ui/page-transitions/gsap-transition-double-swell/demo/preview.jpg) | [Prompt](skills/ui/page-transitions/gsap-transition-double-swell/demo/PROMPT.md) |
 | gsap-transition-figure-eight | ui/page-transitions | [Open](https://loouis.github.io/skills/gsap-transition-figure-eight/demo/) | [HTML](skills/ui/page-transitions/gsap-transition-figure-eight/demo/index.html) | [Preview](skills/ui/page-transitions/gsap-transition-figure-eight/demo/preview.jpg) | [Prompt](skills/ui/page-transitions/gsap-transition-figure-eight/demo/PROMPT.md) |

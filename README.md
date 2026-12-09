@@ -114,7 +114,7 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **28 skills** across 11 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **29 skills** across 12 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
 ### 3D Fluids (5)
 
@@ -173,6 +173,12 @@ This snapshot contains **28 skills** across 11 categories. `find skills -name SK
 [Category guide](skills/ui/masking/README.md)
 
 - [`vector-masking`](skills/ui/masking/vector-masking) - Accurate vector masks, clean joins and controlled gaps
+
+### Navigation Skills (1)
+
+[Category guide](skills/ui/navigation/README.md)
+
+- [`ice-shard-menu`](skills/ui/navigation/ice-shard-menu) - Faceted ice buttons and blue-lit glass dropdowns
 
 ### Page Transition Skills (6)
 

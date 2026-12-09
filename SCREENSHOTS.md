@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 26
+- Captured demos: 27
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -112,6 +112,16 @@ Construct accurate masks for overlapping outlined vector logos, icons and illust
 [Open the live demo](https://loouis.github.io/skills/vector-masking/demo/) · [Skill](skills/ui/masking/vector-masking) · [Prompt](skills/ui/masking/vector-masking/demo/PROMPT.md)
 
 ![Vector Masking: Accurate vector masks, clean joins and controlled gaps](skills/ui/masking/vector-masking/demo/preview.jpg)
+
+## ui/navigation (1)
+
+### ice-shard-menu
+
+Build a photographic, blue-lit ice shard as a native button, link or navigation dropdown. Use when a site needs the chipped glass tablet, a transparent stepped-ice menu, or the blue rising-seam close.
+
+[Open the live demo](https://loouis.github.io/skills/ice-shard-menu/demo/) · [Skill](skills/ui/navigation/ice-shard-menu) · [Prompt](skills/ui/navigation/ice-shard-menu/demo/PROMPT.md)
+
+![Ice Shard Menu: Faceted ice buttons and blue-lit glass dropdowns](skills/ui/navigation/ice-shard-menu/demo/preview.jpg)
 
 ## ui/page-transitions (6)
 

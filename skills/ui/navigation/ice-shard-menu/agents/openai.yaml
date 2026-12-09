@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ice Shard Menu"
+  short_description: "Faceted ice buttons and blue-lit glass dropdowns"
+  default_prompt: "Use $ice-shard-menu to add the ice button and rising-seam dropdown to my site."

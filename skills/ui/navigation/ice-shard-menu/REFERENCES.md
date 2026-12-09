@@ -1,0 +1,2 @@
+- [Native disclosure element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details)
+- [IM FELL English font and licence](https://github.com/google/fonts/tree/main/ofl/imfellenglish)

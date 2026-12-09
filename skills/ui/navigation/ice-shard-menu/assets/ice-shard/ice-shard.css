@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "Ice Shard Fell";
+  src: url("./fell-italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+ice-shard { display: inline-block; max-width: 100%; vertical-align: middle; }
+ice-shard[data-ice-ready] {
+  position: relative; width: var(--ice-width, clamp(144px, 18vw, 224px));
+  font: italic var(--ice-type-size, clamp(16px, 1.8vw, 25px))/1.25 var(--ice-font, "Ice Shard Fell", Georgia, serif);
+  color: #f3f6f4; text-align: left; letter-spacing: .005em;
+}
+ice-shard[data-ice-ready], ice-shard[data-ice-ready] * { box-sizing: border-box; }
+ice-shard[data-ice-ready] > details { position: relative; margin: 0; padding: 0; border: 0; background: transparent; width: 100%; }
+ice-shard[data-ice-ready] :is(summary, .cut, .inscription) { font: inherit; color: inherit; }
+ice-shard[data-ice-ready] summary,
+ice-shard[data-ice-ready] > :is(a,button) {
+  appearance: none; display: block; position: relative; z-index: 1; width: 100%; margin: 0;
+  padding: 0; border: 0; background: transparent; box-shadow: none; list-style: none;
+  font: inherit; color: inherit; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+ice-shard[data-ice-ready] summary::-webkit-details-marker { display: none; }
+ice-shard[data-ice-ready] :is(summary,button,a):focus { outline: none; }
+ice-shard[data-ice-ready] :is(summary,button,a):focus-visible .cut {
+  filter: drop-shadow(0 0 1px #d5f7ff) drop-shadow(0 0 4px #73cbe4);
+}
+ice-shard[data-ice-ready] .cut { display: block; position: relative; aspect-ratio: 320 / 132; min-height: 44px; filter: drop-shadow(0 5px 5px #020b1766); }
+ice-shard[data-ice-ready] .cut :is(img,canvas,.ice-tint) { position: absolute; display: block; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+ice-shard[data-ice-ready] .ice-tint {
+  background: url("./ice-lit.webp") center / 100% 100% no-repeat; opacity: .62;
+  mask-image: linear-gradient(transparent 56%, black 82%), radial-gradient(ellipse 42% 32% at 50% 49%, transparent 16%, #0005 64%, #000d);
+}
+ice-shard[data-ice-ready] .inscription {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: max-content; max-width: 78%;
+  text-align: center; line-height: 1.05; text-shadow: 0 1px 2px #07151f, 0 0 1px #152b39;
+}
+ice-shard[data-ice-ready] > button:disabled { opacity: .55; cursor: default; }
+ice-shard[data-ice-ready] details::details-content { content-visibility: visible; }
+ice-shard[data-ice-ready] details:not([open]):not([data-glass-open]) .ice-leaf { display: none; }
+ice-shard[data-ice-ready] details:not([open]) .ice-leaf { pointer-events: none; }
+ice-shard[data-ice-ready] .ice-leaf {
+  position: absolute; top: 79%; left: 0; width: min(var(--ice-panel-width, 120%), calc(100vw - 8px));
+  filter: drop-shadow(0 5px 6px #02081234);
+}
+ice-shard[data-ice-ready]:has(details[open], details[data-glass-open]) { z-index: var(--ice-z, 5); }
+ice-shard[data-ice-ready] .stepped-glass { position: absolute; inset: 0 auto 0 1.75%; width: 96.3%; height: 100%; display: block; pointer-events: none; }
+ice-shard[data-ice-ready] .glass-rim-light { opacity: 0; transition: opacity 190ms ease-out; }
+ice-shard[data-ice-ready] .ice-leaf:is(:hover,:focus-within) .glass-rim-light { opacity: 1; }
+ice-shard[data-ice-ready] .glass-contact { opacity: 0; transition: opacity 175ms ease-out; }
+ice-shard[data-ice-ready] .glass-contact.is-lit { opacity: 1; }
+ice-shard[data-ice-ready] .ice-leaf ul {
+  position: relative; display: grid; width: 100%; padding: 22px 0 28px; margin: 0; list-style: none;
+  overflow: auto; max-height: var(--ice-list-height, min(65svh, 32rem)); overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #7394a3 #132735;
+}
+ice-shard[data-ice-ready] .ice-leaf li { margin: 0; padding: 0; list-style: none; }
+ice-shard[data-ice-ready] .ice-leaf a {
+  position: relative; display: block; min-height: 44px; margin: 0 8px;
+  padding: 9px 5% 9px max(4px, calc(var(--ice-inset, 24%) - 8px));
+  font: inherit; color: #f3f6f4; text-decoration: none; overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px #030b13, 0 0 3px #0b1922;
+}
+ice-shard[data-ice-ready] .ice-leaf a:is(:hover,:focus-visible) { color: #e3f9ff; }
+ice-shard[data-ice-ready] .ice-leaf a:focus-visible { outline: 2px solid #ccf9ff; outline-offset: -4px; }
+@media (prefers-reduced-motion: no-preference) {
+  ice-shard[data-ice-ready] details[open]:not([data-glass-open]) .ice-leaf { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ice-shard[data-ice-ready] :is(.glass-contact,.glass-rim-light) { transition: none; }
+}
+@media (forced-colors: active) {
+  ice-shard[data-ice-ready] .stepped-glass { display: none; }
+  ice-shard[data-ice-ready] .inscription, ice-shard[data-ice-ready] .ice-leaf li { background: Canvas; color: CanvasText; }
+  ice-shard[data-ice-ready] .ice-leaf a { color: LinkText; text-shadow: none; }
+  ice-shard[data-ice-ready] :focus-visible .inscription { text-decoration: underline; }
+}

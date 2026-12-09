@@ -1,0 +1,1 @@
+Build a small ocean atlas. Use a cracked ice tablet for the chapter menu and a separate ice link for the field notes. Let the depth contours show through the menu. Give each chapter a real destination. Open the chapter menu on first view so readers can see the material.
