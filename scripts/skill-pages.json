@@ -247,6 +247,18 @@
       "ffmpeg"
     ]
   },
+  "scroll-card-stack": {
+    "title": "Scroll Card Stack: sticky stacking cards with text that follows the scroll",
+    "tags": [
+      "scroll animation",
+      "sticky section",
+      "stacking cards",
+      "scroll-driven",
+      "CSS position sticky",
+      "vanilla JavaScript",
+      "Lenis"
+    ]
+  },
   "vector-masking": {
     "title": "Vector Masking: clean masks for overlapping vector logos and illustrations",
     "tags": [

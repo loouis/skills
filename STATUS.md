@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-12-03._
+_Updated 2026-12-09._
 
 ## Completed
+
+- Added [Scroll Card Stack](skills/motion/scroll/scroll-card-stack/) under the new Motion / Scroll category: a pinned section of stacking cards where each card's place, size and shade and each item's name, line, button and key colour are worked out from the scroll position every frame (after Eduard Bodak's slider-label post, credited in `REFERENCES.md`). Generic framework-free starter in `assets/` (HTML, CSS, JS) and a demo with a live readout of `p`. Checked in a browser at desktop and 375px widths: values at p = 0, 1, 1.5, 2.25 and 4, the plain list without `[data-on]`, no console errors, no sideways scroll on phones. A real reduced-motion setting change and Lenis were not exercised in the starter. All library skills validate.
 
 - Added [BMX Trick Analysis](skills/motion/sports/bmx-trick-analysis/) under Motion / Sports. The method follows the body, frame and steering across a shared timeline. Checked the local sampler against variable frame timestamps and compared an earlier and revised 360 X-up. Added an ordinary-air example and checks for independent wheel alignment, turn timing through contact, rear-axle motion and elbow recovery across jump strengths. Compared full-speed and slow playback, with identical game scores and landings with the style on and off. All 26 skills validate. Future rider-specific notes stay in the receiving project.
 

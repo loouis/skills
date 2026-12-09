@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll card stack starter</title>
+<link rel="stylesheet" href="scroll-card-stack.css">
+<style>
+  /* The page around the section: replace with your own. */
+  * { box-sizing: border-box; }
+  html { background: #f4f1ea; color: #1c1b1a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; padding-inline: clamp(0px, 1.5vw, 16px); }
+  .before, .after { display: grid; place-content: center; gap: 10px; min-block-size: 70svh; padding: 48px 24px; text-align: center; }
+  .before b, .after b { font: 800 clamp(2rem, 5vw, 4rem)/1 system-ui, sans-serif; letter-spacing: -0.03em; }
+  .before span { max-inline-size: 34em; color: #5d5955; line-height: 1.45; }
+  .after { position: relative; z-index: 2; margin-top: 16px; border-radius: clamp(28px, 4.5vw, 64px); background: #e7dcf5; min-block-size: 110svh; place-content: start center; padding-top: 96px; }
+</style>
+</head>
+<body>
+
+<div class="before"><b>Scroll card stack</b><span>Scroll down. The cards stick while you scroll through the five items. The names, lines, buttons and the coloured keys move with the scroll too: scroll fast, stop halfway or go back, and they stay with the cards.</span></div>
+
+<!-- The key shapes, used by the keys and the cards. Replace with your own illustrations. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shape-0" viewBox="0 0 40 40"><path d="M20 4a16 16 0 1 1 0 32a16 16 0 1 1 0-32Z"/></symbol>
+  <symbol id="shape-1" viewBox="0 0 40 40"><path d="M9 6h22a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z"/></symbol>
+  <symbol id="shape-2" viewBox="0 0 40 40"><path d="M20 4 37 34H3Z"/></symbol>
+  <symbol id="shape-3" viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z"/></symbol>
+  <symbol id="shape-4" viewBox="0 0 40 40"><path d="M15 4h10v11h11v10H25v11H15V25H4V15h11Z"/></symbol>
+</svg>
+
+<section class="stack" data-stack aria-labelledby="stack-title" style="--n:5">
+  <!-- Set [data-on] before the first paint, so the page does not jump from the plain list to the stack. -->
+  <script>document.currentScript.parentElement.toggleAttribute('data-on', !matchMedia('(prefers-reduced-motion: reduce)').matches);</script>
+  <header class="stack__head">
+    <h2 class="stack__title" id="stack-title">Workshops</h2>
+    <p class="stack__lead">Five ways to make something with your hands.</p>
+  </header>
+  <div class="stack__track" data-track>
+    <div class="stack__pin" data-pin>
+      <nav class="stack__keys" aria-label="Workshops">
+        <button class="stack__key" type="button" data-key aria-label="Painting" style="--c:#e4572e;--tilt:-4deg"><svg viewBox="0 0 40 40"><use class="key-rim" href="#shape-0"/><use class="key-fill" href="#shape-0"/><use class="key-line" href="#shape-0"/></svg></button>
+        <button class="stack__key" type="button" data-key aria-label="Pottery" style="--c:#f2a541;--tilt:6deg"><svg viewBox="0 0 40 40"><use class="key-rim" href="#shape-1"/><use class="key-fill" href="#shape-1"/><use class="key-line" href="#shape-1"/></svg></button>
+        <button class="stack__key" type="button" data-key aria-label="Weaving" style="--c:#3aa17e;--tilt:-2deg"><svg viewBox="0 0 40 40"><use class="key-rim" href="#shape-2"/><use class="key-fill" href="#shape-2"/><use class="key-line" href="#shape-2"/></svg></button>
+        <button class="stack__key" type="button" data-key aria-label="Printmaking" style="--c:#4f7cff;--tilt:8deg"><svg viewBox="0 0 40 40"><use class="key-rim" href="#shape-3"/><use class="key-fill" href="#shape-3"/><use class="key-line" href="#shape-3"/></svg></button>
+        <button class="stack__key" type="button" data-key aria-label="Woodwork" style="--c:#b56cf0;--tilt:-7deg"><svg viewBox="0 0 40 40"><use class="key-rim" href="#shape-4"/><use class="key-fill" href="#shape-4"/><use class="key-line" href="#shape-4"/></svg></button>
+      </nav>
+      <ol class="stack__list" role="list">
+        <li class="stack__item" data-item style="--k:0;--c:#e4572e">
+          <div class="stack__card" data-card><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#shape-0"/></svg><span class="stack__num">01</span><div class="stack__veil" data-veil></div></div>
+          <h3 class="stack__name" data-part="name">Painting</h3>
+          <div class="stack__words">
+            <p class="stack__line" data-part="line">Colour, brushes and big sheets of paper, one layer at a time.</p>
+            <a class="stack__more" data-part="more" href="#painting" aria-label="Learn more about Painting">Learn more</a>
+          </div>
+        </li>
+        <li class="stack__item" data-item style="--k:1;--c:#f2a541">
+          <div class="stack__card" data-card><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#shape-1"/></svg><span class="stack__num">02</span><div class="stack__veil" data-veil></div></div>
+          <h3 class="stack__name" data-part="name">Pottery</h3>
+          <div class="stack__words">
+            <p class="stack__line" data-part="line">Clay on the wheel and by hand, from first pinch pot to glaze.</p>
+            <a class="stack__more" data-part="more" href="#pottery" aria-label="Learn more about Pottery">Learn more</a>
+          </div>
+        </li>
+        <li class="stack__item" data-item style="--k:2;--c:#3aa17e">
+          <div class="stack__card" data-card><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#shape-2"/></svg><span class="stack__num">03</span><div class="stack__veil" data-veil></div></div>
+          <h3 class="stack__name" data-part="name">Weaving</h3>
+          <div class="stack__words">
+            <p class="stack__line" data-part="line">Threads over and under on a small loom, at your own pace.</p>
+            <a class="stack__more" data-part="more" href="#weaving" aria-label="Learn more about Weaving">Learn more</a>
+          </div>
+        </li>
+        <li class="stack__item" data-item style="--k:3;--c:#4f7cff">
+          <div class="stack__card" data-card><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#shape-3"/></svg><span class="stack__num">04</span><div class="stack__veil" data-veil></div></div>
+          <h3 class="stack__name" data-part="name">Printmaking</h3>
+          <div class="stack__words">
+            <p class="stack__line" data-part="line">Carve a block, roll the ink and press as many copies as you like.</p>
+            <a class="stack__more" data-part="more" href="#printmaking" aria-label="Learn more about Printmaking">Learn more</a>
+          </div>
+        </li>
+        <li class="stack__item" data-item style="--k:4;--c:#b56cf0">
+          <div class="stack__card" data-card><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#shape-4"/></svg><span class="stack__num">05</span><div class="stack__veil" data-veil></div></div>
+          <h3 class="stack__name" data-part="name">Woodwork</h3>
+          <div class="stack__words">
+            <p class="stack__line" data-part="line">Saw, sand and join simple pieces you can take home.</p>
+            <a class="stack__more" data-part="more" href="#woodwork" aria-label="Learn more about Woodwork">Learn more</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="after"><b>The next section</b></div>
+
+<script src="scroll-card-stack.js"></script>
+</body>
+</html>

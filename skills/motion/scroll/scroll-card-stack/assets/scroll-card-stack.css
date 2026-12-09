@@ -1,0 +1,98 @@
+/* Scroll card stack. Pairs with scroll-card-stack.js; markup in starter.html.
+   [data-on] (set before the first paint unless less motion is asked for): a tall track with a stage stuck inside it.
+   Without it: a plain list, one row per item. Change the colours and type here; the motion numbers live in the JS. */
+
+.stack {
+  --bg: #1f2b46;
+  --ink: #f6f2ea;
+  --ink-soft: color-mix(in srgb, var(--ink) 78%, transparent);
+  --key-ink: #1c1b1a;
+  --radius: clamp(28px, 4.5vw, 64px);
+  --side: clamp(20px, 4vw, 56px);
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+}
+.stack h2, .stack h3, .stack p { margin: 0; }
+
+.stack__head { position: relative; z-index: 1; padding: clamp(56px, 8vw, 104px) var(--side) clamp(40px, 5vw, 72px); text-align: center; }
+.stack__title { font: 800 clamp(2.75rem, 7.5vw, 7rem)/0.95 var(--stack-display, system-ui, sans-serif); letter-spacing: -0.03em; }
+.stack__lead { max-inline-size: 30ch; margin: 14px auto 0 !important; color: var(--ink-soft); font: 500 clamp(1.125rem, 2vw, 1.75rem)/1.25 var(--stack-body, system-ui, sans-serif); text-wrap: balance; }
+
+.stack__list { margin: 0; padding: 0; list-style: none; }
+.stack__card { position: relative; overflow: hidden; aspect-ratio: 2 / 3; border-radius: clamp(18px, 2vw, 28px); background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 50%, #000)); box-shadow: 0 22px 44px -26px rgb(0 0 0 / 0.6); }
+.stack__card > svg { position: absolute; inset: 18% 14% auto; inline-size: 72%; fill: rgb(255 255 255 / 0.28); }
+.stack__num { position: absolute; left: 8%; bottom: 6%; color: rgb(255 255 255 / 0.85); font: 800 clamp(2rem, 4vw, 3.5rem)/1 var(--stack-display, system-ui, sans-serif); }
+.stack__veil { position: absolute; inset: 0; background: #050b18; opacity: 0; pointer-events: none; }
+
+.stack__name { font: 800 clamp(2rem, 4.2vw, 4.5rem)/0.92 var(--stack-display, system-ui, sans-serif); letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
+.stack__words { display: grid; justify-items: center; gap: clamp(18px, 2.6vw, 36px); text-align: center; }
+.stack__line { max-inline-size: 17em; font: 500 clamp(1rem, 1.5vw, 1.375rem)/1.4 var(--stack-body, system-ui, sans-serif); text-wrap: balance; }
+.stack__more { display: inline-flex; align-items: center; gap: 10px; padding: 12px 14px 12px 22px; border-radius: 16px; background: #fff; color: var(--key-ink); font: 600 1.0625rem/1 var(--stack-body, system-ui, sans-serif); text-decoration: none; white-space: nowrap; }
+.stack__more::after { content: "→"; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 11px; background: color-mix(in srgb, var(--c) 35%, #fff); }
+.stack__more:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* The keys: one per item. The one in front is filled in, with a white rim and dark lines; the others are their outline
+   in their own colour. --on (0 to 1, from the script) crosses between the two, so the colour follows the scroll too. */
+.stack__keys { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.stack__key { display: grid; place-items: center; padding: 4px; border: 0; border-radius: 12px; background: none; cursor: pointer; }
+.stack__key svg { display: block; inline-size: clamp(36px, 3.4vw, 48px); block-size: auto; rotate: var(--tilt, 0deg); overflow: visible; }
+.stack__key .key-rim { fill: none; stroke: #fff; stroke-width: 7; stroke-linejoin: round; opacity: var(--on, 0); }
+.stack__key .key-fill { fill: var(--c); opacity: var(--on, 0); }
+.stack__key .key-line { fill: none; stroke: color-mix(in srgb, var(--key-ink) calc(var(--on, 0) * 100%), var(--c)); stroke-width: 2.5; stroke-linejoin: round; }
+.stack__key:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.stack:not([data-on]) .stack__key { --on: 1; }
+
+/* ----- Moving with the scroll */
+.stack[data-on] {
+  --h: min(520px, 40vw, calc(100svh - 240px));   /* card height */
+  --w: calc(var(--h) * 2 / 3);
+  --top: calc((100svh - var(--h)) / 2);          /* card top while stuck: the middle of the window */
+  --gap: clamp(40px, 6vw, 96px);                  /* title to card on the way in */
+  --end: clamp(48px, 6vw, 96px);                  /* space under the last card as the section lets go */
+  overflow: clip;                                  /* clip, not hidden: hidden makes a scrolling box and stops sticky */
+}
+.stack[data-on] .stack__head { padding-bottom: 0; }
+/* The track is a window tall plus 85% of a window for every item after the first. It is pulled up under the title by
+   (--top - --gap), so on the way in the first card sits --gap under the title, and the title scrolls away above it. */
+.stack[data-on] .stack__track { position: relative; z-index: 1; margin-top: calc(var(--gap) - var(--top)); block-size: calc(100svh + (var(--n) - 1) * 85svh); }
+/* No dead scrolling at the end: the track ends (--top - --end) early, so what comes after rises while the last card lands. */
+@media (min-width: 761px) { .stack[data-on] .stack__track { margin-bottom: calc(var(--end) - var(--top)); } }
+.stack[data-on] .stack__pin { position: sticky; top: 0; block-size: 100svh; overflow: clip; }
+/* The card waiting below fades out near the foot of the window (a mask on the cards' wrapper, which never moves). */
+.stack[data-on] .stack__list { position: absolute; inset: 0; --fade-from: max(calc(100% - 14svh), calc(var(--top) + var(--h) + 44px)); -webkit-mask-image: linear-gradient(#000 var(--fade-from), transparent calc(100% - 2svh)); mask-image: linear-gradient(#000 var(--fade-from), transparent calc(100% - 2svh)); }
+.stack[data-on] .stack__card { position: absolute; z-index: calc(var(--k) + 1); left: calc(50% - var(--w) / 2); top: var(--top); inline-size: var(--w); block-size: var(--h); transform-origin: 50% 0; will-change: transform; }
+/* The words: the script sets translate and opacity on every frame. transition: none !important, because any older,
+   more specific rule with a transition would otherwise ease every value the script writes, and the words would lag. */
+.stack[data-on] [data-part] { opacity: 0; transition: none !important; will-change: translate, opacity; }
+.stack[data-on] :is(.stack__name, .stack__words) { position: absolute; z-index: 50; }
+.stack[data-on] .stack__item:not([data-front]) :is(.stack__name, .stack__words) { pointer-events: none; }
+.stack[data-on] .stack__name { left: var(--side); inline-size: calc(50% - var(--w) / 2 - 2 * var(--side)); top: calc(var(--top) + var(--h) / 2); transform: translateY(-100%); }
+.stack[data-on] .stack__words { left: calc(50% + var(--w) / 2 + 40px); right: var(--side); top: calc(var(--top) + var(--h) / 2); transform: translateY(-50%); }
+.stack[data-on] .stack__keys { position: absolute; z-index: 60; left: 0; inline-size: calc(50% - var(--w) / 2); top: calc(var(--top) + var(--h) / 2 + 28px); }
+
+/* Phones: the keys at the top, the name above the card, the words under it. */
+@media (max-width: 760px) {
+  /* --top leaves room above the card for the keys, the name, and the cards behind leaning up (about 32px at most). */
+  .stack[data-on] { --h: min(calc(100svh - 400px), 112vw); --top: 190px; --gap: 120px; }
+  .stack[data-on] .stack__keys { top: 52px; left: 0; right: 0; inline-size: auto; }
+  .stack[data-on] .stack__name { top: calc(var(--top) - 42px); left: var(--side); right: var(--side); inline-size: auto; font-size: clamp(1.75rem, 8vw, 2.5rem); text-wrap: nowrap; }
+  .stack[data-on] .stack__words { top: calc(var(--top) + var(--h) + 14px); left: var(--side); right: var(--side); transform: none; gap: 10px; }
+  .stack[data-on] .stack__line { font-size: 1rem; }
+  .stack[data-on] .stack__list { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ----- The plain list (less motion, or no script) */
+.stack:not([data-on]) { padding-bottom: clamp(48px, 6vw, 88px); }
+.stack:not([data-on]) .stack__keys { margin-bottom: clamp(32px, 4vw, 56px); }
+.stack:not([data-on]) .stack__list { display: grid; gap: clamp(40px, 5vw, 72px); max-inline-size: 1200px; margin: 0 auto; padding-inline: var(--side); }
+.stack:not([data-on]) .stack__item { display: grid; grid-template-columns: 1fr minmax(0, 280px) 1fr; align-items: center; gap: clamp(24px, 3vw, 48px); }
+.stack:not([data-on]) .stack__card { grid-column: 2; grid-row: 1; }
+.stack:not([data-on]) .stack__name { grid-column: 1; grid-row: 1; }
+.stack:not([data-on]) .stack__words { grid-column: 3; grid-row: 1; }
+@media (max-width: 760px) {
+  .stack:not([data-on]) .stack__item { grid-template-columns: minmax(0, 260px); justify-content: center; gap: 14px; }
+  .stack:not([data-on]) :is(.stack__card, .stack__name, .stack__words) { grid-column: 1; grid-row: auto; }
+}

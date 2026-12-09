@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 25
+- Captured demos: 26
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -89,6 +89,16 @@ Animates a line-drawn logo or illustration by moving its pieces (petals fanning 
 [Open the live demo](https://loouis.github.io/skills/logo-mask-motion/demo/) · [Skill](skills/motion/logo/logo-mask-motion) · [Prompt](skills/motion/logo/logo-mask-motion/demo/PROMPT.md)
 
 ![Logo Mask Motion: Move the pieces of a line-drawn mark with masks and land on the artwork](skills/motion/logo/logo-mask-motion/demo/preview.jpg)
+
+## motion/scroll (1)
+
+### scroll-card-stack
+
+Builds a scroll-driven card stack section. A tall section's middle sticks to the window while you scroll through it; one card per item rises into place and stacks on the ones before, which move back smaller and darker, and each item's name, line, button and coloured key move and fade with the same scroll position on every frame instead of on a timer. Plain HTML, CSS and JavaScript, with a starter to drop in. Use it when the user wants a list of services, classes, products, features or steps presented one at a time while scrolling, a "sticky stack" or "stacking cards" section, a pinned carousel driven by scroll, or labels and text that follow a scroll or slider position; also when scroll-linked words lag, pop, keep fading after scrolling stops, or end up out of step with their cards.
+
+[Open the live demo](https://loouis.github.io/skills/scroll-card-stack/demo/) · [Skill](skills/motion/scroll/scroll-card-stack) · [Prompt](skills/motion/scroll/scroll-card-stack/demo/PROMPT.md)
+
+![Scroll Card Stack: Pinned stack of cards with words that move and fade with the scroll](skills/motion/scroll/scroll-card-stack/demo/preview.jpg)
 
 ## motion/sports (0)
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scroll Card Stack"
+  short_description: "Pinned stack of cards with words that move and fade with the scroll"
+  default_prompt: "Use $scroll-card-stack to build a section where the cards stack up as you scroll and each item's name, line and button move with the scroll position."

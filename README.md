@@ -23,7 +23,7 @@ For logos and illustrations, explore [Masking](skills/ui/masking/README.md), sta
 
 For page transitions, [Page Transitions](skills/ui/page-transitions/README.md) has six hand-drawn GSAP transitions that swell to cover a route change and reveal the next page, such as [Wide Tide](skills/ui/page-transitions/gsap-transition-wide-tide).
 
-For motion, [Logo Mask Motion](skills/motion/logo/logo-mask-motion) animates a line-drawn logo piece by piece and lands on the exact artwork, and [Motion Director Film](skills/motion/film/motion-director-film) makes finished product films and showreels in code with Remotion or GSAP.
+For motion, [Logo Mask Motion](skills/motion/logo/logo-mask-motion) animates a line-drawn logo piece by piece and lands on the exact artwork, and [Motion Director Film](skills/motion/film/motion-director-film) makes finished product films and showreels in code with Remotion or GSAP. [Scroll Card Stack](skills/motion/scroll/scroll-card-stack) builds a pinned section of stacking cards whose words move and fade with the scroll.
 
 For rendering, explore [3D](skills/3d/README.md), starting with [Blender polished chrome](skills/3d/materials/blender-polished-chrome): mirror-polished metals, reflection control and preservation checks.
 
@@ -75,6 +75,7 @@ skills/
     README.md
     logo/               # logo mask motion
     film/               # short films made in code
+    scroll/             # scroll card stack
   3d/
     README.md
     fluids/             # Blender water: screen water, clear studio, splash, pool sunlight
@@ -113,7 +114,7 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **27 skills** across 10 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **28 skills** across 11 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
 ### 3D Fluids (5)
 
@@ -154,6 +155,12 @@ This snapshot contains **27 skills** across 10 categories. `find skills -name SK
 [Category guide](skills/motion/logo/README.md)
 
 - [`logo-mask-motion`](skills/motion/logo/logo-mask-motion) - Move the pieces of a line-drawn mark with masks and land on the artwork
+
+### Scroll Skills (1)
+
+[Category guide](skills/motion/scroll/README.md)
+
+- [`scroll-card-stack`](skills/motion/scroll/scroll-card-stack) - Pinned stack of cards with words that move and fade with the scroll
 
 ### Sports Motion Skills (1)
 
