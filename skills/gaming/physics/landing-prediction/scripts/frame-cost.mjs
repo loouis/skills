@@ -40,3 +40,26 @@ export function frameCost(rows, { targetHz } = {}) {
     overBudget, overDuringUpdate
   }
 }
+
+// One integer microsecond timestamp per confirmed update, null if unmatched.
+// Sorting a new list handles unordered trace feedback without touching the input.
+export function presentationStats(timesUs) {
+  if (!Array.isArray(timesUs) || !timesUs.length) throw new TypeError('Expected one run')
+  const unique = new Set()
+  let missing = 0
+  for (const time of timesUs) {
+    if (time === null) { missing++; continue }
+    if (!Number.isSafeInteger(time) || time < 0) {
+      throw new RangeError('Supply nonnegative integer microseconds or null')
+    }
+    unique.add(time)
+  }
+  const sorted = [...unique].sort((a, b) => a - b)
+  const intervals = Math.max(0, sorted.length - 1)
+  const spanUs = intervals ? sorted.at(-1) - sorted[0] : 0
+  const confirmed = timesUs.length - missing
+  return {
+    confirmed, missing, distinct: sorted.length, repeats: confirmed - sorted.length,
+    intervals, spanUs, confirmedFps: intervals ? 1e6 * intervals / spanUs : null
+  }
+}

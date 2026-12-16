@@ -4,6 +4,8 @@ _Updated 2026-12-16._
 
 ## Completed
 
+- [Landing Prediction](skills/gaming/physics/landing-prediction/) now counts distinct confirmed presentation times offline and reports missing matches. Added identical-build and draw-order controls for previews that feed only text. The runtime remains unchanged. Seventeen tests pass. Check trace coverage and same-tick warning output on the target device before adopting any rendering change.
+
 - [Landing Prediction](skills/gaming/physics/landing-prediction/) now includes an offline timing helper and guidance for investigating slower frame delivery after a faster prediction. It separates measured preview time, other update work and the gap to the next update. Missing preview timings stay unknown. All 14 tests pass. The game runtime is unchanged. Confirm delivered frames and labels separately in each host.
 
 - [Landing Prediction](skills/gaming/physics/landing-prediction/) now separates contact location from landing grade, checks touchdown inside multi-tick updates and measures repeated solver calls and key construction. Twelve tests pass, including rolling after contact and different outcomes at the same spot. The runtime is unchanged. Measure whole-game costs in each new host.

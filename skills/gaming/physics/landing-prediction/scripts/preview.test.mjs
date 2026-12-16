@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createLandingPreview, previewBudget } from '../assets/landing-prediction.mjs'
-import { frameCost } from './frame-cost.mjs'
+import { frameCost, presentationStats } from './frame-cost.mjs'
 import { dt, launch, physics, step } from './jump.mjs'
 
 const setup = {
@@ -284,4 +284,29 @@ test('missing preview timings stay unknown and overlapping measurements are reje
   assert.throws(() => read([{ ...item, previewMs: 10 }]), RangeError)
   assert.throws(() => read([{ ...item, intervalMs: 8 }]), RangeError)
   assert.throws(() => read([{ ...item, previewMs: -1 }]), RangeError)
+})
+
+test('shared presentations count once and missing evidence stays visible', () => {
+  const times = Object.freeze([8333, 0, null, 8333, 25000])
+  assert.deepEqual(presentationStats(times), {
+    confirmed: 4, missing: 1, distinct: 3, repeats: 1,
+    intervals: 2, spanUs: 25000, confirmedFps: 80
+  })
+})
+
+test('one or zero confirmed times cannot establish a rate', () => {
+  for (const times of [[null], [0, 0, null], [17]]) {
+    const stats = presentationStats(times)
+    assert.equal(stats.confirmedFps, null)
+    assert.equal(stats.intervals, 0)
+    assert.equal(stats.spanUs, 0)
+  }
+  assert.equal(presentationStats([0, 1000000, 1000001]).spanUs, 1000001)
+})
+
+test('ambiguous values and imprecise timestamps fail closed', () => {
+  assert.throws(() => presentationStats([]))
+  for (const bad of [NaN, Infinity, undefined, -1, 0.5, '2', 2 ** 53]) {
+    assert.throws(() => presentationStats([0, bad]), RangeError)
+  }
 })

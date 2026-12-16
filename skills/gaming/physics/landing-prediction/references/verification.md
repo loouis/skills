@@ -49,3 +49,20 @@ Here the second update spends 1 ms predicting, 7 ms on other update work and 6 m
 - If time grew outside the update, check long gaps individually. Inspect layout, paint and presentation, including grounded periods and an unchanged repeat. Compare a run without tracing. Avoid adding durations from overlapping parts of the pipeline.
 - If a warning label is a plain, unobserved text leaf, compare its current text with the desired string before writing. Keep every real change immediate, including clearing a stale warning. Preserve native behaviour for live regions, structured content, mutation listeners or intentional animation restarts. Verify the actual interface separately from the rendered game canvas. Keep interface changes in the host and benchmark them individually.
 - Alternate the original, predictor and predictor with the host optimisation. Compare matched runs in both orders. Keep slow runs, record the spread and check whether one stall explains the apparent gain or loss. Report mixed evidence as inconclusive.
+
+### Check how many pictures reached the display pipeline
+
+A renderer can accept two game updates that share one presentation time. Match each update to a confirmed presentation of the game surface. Keep repeated timestamps, and use `null` for a missing match. If the host only provides callbacks, report update rate and leave presented FPS unknown.
+
+```js
+import { presentationStats } from './scripts/frame-cost.mjs'
+
+// Four matched updates and one unknown, with three distinct timestamps.
+const seen = presentationStats([0, 8333, 8333, null, 25000])
+```
+
+Use integer microseconds from a single trace clock, one uninterrupted run at a time. The example gives two known intervals in 25 ms, or 80 confirmed presentations per second over that span. It cannot tell whether a missing match hides another presentation. Check the confirmed fraction and span against the recording duration. For several runs, add interval counts and divide by the sum of their spans. Never count the pause between runs. Do not infer physical scanout from browser feedback.
+
+Repeat an identical build back to back and vary which build runs first. Compare grounded stretches with zero preview requests against the jumps. If a deficit also occurs before prediction starts, investigate startup, scheduling and graphics load. System-wide GPU use includes other apps. A difference smaller than the swings between identical runs needs more evidence.
+
+When only a text warning reads the result, the host can try queuing an already finalised 3D view before computing that warning, within the same update. Keep the usual order if a camera, visible marker, physics step or trick can read it. Check both the warning and the picture on the same tick. Compare the change with switching identical code paths under the same timing hooks. Keep the original order when uncertain.
