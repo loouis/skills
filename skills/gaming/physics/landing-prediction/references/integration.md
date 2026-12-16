@@ -56,4 +56,14 @@ Without a `key`, every call starts fresh. Prefer this for cheap work. An unfinis
 
 For a deterministic simulation, `key(state)` must produce a nonempty string representing **every** value that affects future contact, identically for the live actor and the simulation copy. Include controls, collision revisions, moving surfaces, physics tuning and time-dependent forces. Store revisions with the copied state. An in-place edit must change the live revision. Rounded coordinates, object identity and a tick number alone are unsafe. If you cannot prove equivalence, leave reuse off.
 
-Each simulated tick stores one key until the hit or search limit. A matching tick can resume unfinished work or reuse a hit with the remaining time adjusted. A mismatch discards the prediction. Check memory and key creation cost against simply stepping again. Clear on rollback, teleports, level changes and replacement of a physics adapter.
+Each simulated tick stores one key until the hit or search limit. A matching tick can resume unfinished work or reuse a hit with the remaining time adjusted. A mismatch discards the prediction. Benchmark a complete pass including key creation and comparison. Serialising every field at every simulated step can take longer than the steps saved. Compare with reuse disabled, and try sharing a smaller repeated calculation first. Never drop a required field to improve the hit rate. Clear on rollback, teleports, level changes and replacement of a physics adapter.
+
+## Look inside the simulation step
+
+Before adding a cache, count calls at three levels. Track how often the game requests a warning, how many simulated steps each request advances, and how many times each simulated step calls another solver. A camera, a balance controller and a pitch indicator might each ask for an approximate arc. Running the full physics step on a copy can repeat that same arc calculation many more times. Disable recursive requests for the full preview on the copy. Keep any calculations the physics actually uses.
+
+Try sharing a repeated, read-only calculation at its existing call sites. For example, a short arc estimate can still use its original coarse interval while a landing warning keeps the exact simulation interval.
+
+- Use a tick to choose a cache slot. Before accepting a hit, compare every value that the specific calculation reads and the revision of the relevant world data. Preserve its coordinate system, precision, time convention and collision order. A live actor and its simulated copy can reach the same tick with different velocities or controls.
+- Cache only deterministic results that callers treat as immutable. Bypass on a changed course, unsupported input or missing dependencies. A cached miss is valid only under the same checks as a cached hit.
+- In a separate audit, recompute each accepted hit with the original function. Check the entire result, including missing hits and times. Remove that extra computation from timed runs. A whole-flight key and an inner calculation cache have different costs. Measure each before combining them.

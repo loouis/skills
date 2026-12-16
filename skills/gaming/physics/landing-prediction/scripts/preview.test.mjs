@@ -185,3 +185,68 @@ test('a moving platform and a mid-flight steer invalidate the right actor only',
   near(other.seconds, 0.3)
   assert.equal(other.contact.id, 'right')
 })
+
+test('a four-tick frame can show the rider 10 cm past the correct first impact', () => {
+  const flight = { x: 0, height: 2, speed: 6 }
+  function advance(s, dt) {
+    s.x += s.speed * dt
+    if (s.height > 0 && --s.height === 0) return { id: 'deck', x: s.x }
+    return null
+  }
+  const preview = createLandingPreview({
+    dt, maxSteps: 8, fork: s => ({ ...s }), step: advance,
+    key: s => [s.x, s.height, s.speed].join('|')
+  })
+  const prediction = preview.sample(flight, { tick: 0 })
+  function replay(ticksPerPicture) {
+    const live = { ...flight }
+    let tick = 0, first
+    while (!first && tick < 8) {
+      for (let i = 0; i < ticksPerPicture; i++) {
+        const hit = advance(live, dt)
+        tick++
+        if (hit && !first) first = { ...hit, seconds: tick * dt }
+      }
+    }
+    return { first, renderedX: live.x }
+  }
+  const single = replay(1), grouped = replay(4)
+  assert.deepEqual(single.first, grouped.first)
+  assert.equal(prediction.contact.id, grouped.first.id)
+  near(prediction.contact.x, grouped.first.x)
+  near(prediction.seconds, grouped.first.seconds)
+  near(grouped.renderedX - prediction.contact.x, 0.10)
+  advance(flight, dt)
+  const reused = preview.sample(flight, { tick: 1 })
+  assert.equal(reused.work, 0)
+  near(dt + reused.seconds, grouped.first.seconds)
+})
+
+test('the same predicted point can give different outcomes after a midair rotation', () => {
+  // The host owns the outcome. Translation and rotation evolve independently here.
+  function advance(s) {
+    s.x++
+    s.height--
+    s.angle += s.turn
+    if (s.height > 0) return null
+    return { id: 'ramp', x: s.x, y: 0, grade: Math.abs(s.angle) < 15 ? 'clean' : 'fall' }
+  }
+  const preview = createLandingPreview({
+    dt, maxSteps: 4, step: advance, fork: s => ({ ...s }),
+    key: s => [s.height, s.x, s.angle, s.turn].join('|')
+  })
+  const held = { height: 3, x: 2, angle: 0, turn: 0 }
+  const turning = { ...held, turn: 20 }
+  const a = preview.sample(held, { tick: 12 })
+  const b = preview.sample(turning, { tick: 12 })
+  assert.equal(b.reused, false)
+  assert.deepEqual(a.contact, b.contact)
+  assert.equal(a.seconds, b.seconds)
+  assert.equal(Object.hasOwn(b.contact, 'grade'), false)
+  for (const [actor, grade] of [[held, 'clean'], [turning, 'fall']]) {
+    let result
+    for (let i = 0; i < 3; i++) result = advance(actor)
+    assert.equal(result.x, a.contact.x)
+    assert.equal(result.grade, grade)
+  }
+})
