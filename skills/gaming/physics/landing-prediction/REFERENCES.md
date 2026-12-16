@@ -4,3 +4,4 @@
 - [Runnable jump example](scripts/example.mjs)
 - [Fixed-step course and contact sweep](scripts/jump.mjs)
 - [Behaviour tests](scripts/preview.test.mjs)
+- [Offline update timing](scripts/frame-cost.mjs)

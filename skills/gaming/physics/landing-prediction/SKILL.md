@@ -24,4 +24,6 @@ Answer one question. **If the player keeps these inputs, what will they land on,
 
 Run [the replay checks](references/verification.md) on the same inputs with prediction off and on. Capture the first contact inside the physics loop. One rendered update can advance several ticks beyond touchdown. Compare predicted ID, position and time against that event. Check that the live actor, event stream, tricks and score remain unchanged. Report unknowns, mismatches, lead time and CPU cost alongside any measured frame rates. Keep the original path if the preview changes gameplay or its cost outweighs its benefit.
 
+When a faster forecast coincides with lower frame rates, [separate update time from frame delivery](references/verification.md#when-a-cheaper-forecast-still-feels-slower). Use the [offline timing helper](scripts/frame-cost.mjs) on recorded intervals. Check the cost of consumers such as a warning label. Keep host-specific rendering and interface changes outside the predictor.
+
 To exercise the included example from this skill folder, run `node scripts/example.mjs` and `node --test scripts/preview.test.mjs`. The example uses a point on an arcade course. It is a way to test the interface before connecting a game's own colliders.

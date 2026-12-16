@@ -4,6 +4,8 @@ _Updated 2026-12-16._
 
 ## Completed
 
+- [Landing Prediction](skills/gaming/physics/landing-prediction/) now includes an offline timing helper and guidance for investigating slower frame delivery after a faster prediction. It separates measured preview time, other update work and the gap to the next update. Missing preview timings stay unknown. All 14 tests pass. The game runtime is unchanged. Confirm delivered frames and labels separately in each host.
+
 - [Landing Prediction](skills/gaming/physics/landing-prediction/) now separates contact location from landing grade, checks touchdown inside multi-tick updates and measures repeated solver calls and key construction. Twelve tests pass, including rolling after contact and different outcomes at the same spot. The runtime is unchanged. Measure whole-game costs in each new host.
 
 - Added [Ice Shard Menu](skills/ui/navigation/ice-shard-menu/) under UI / Navigation. The dependency-free component enhances native buttons, links and disclosures with local ice artwork, a transparent panel, a pointer glint and a 310 ms blue rising seam. The ocean atlas demo passed desktop and touch navigation, keyboard, reduced motion, native links with JavaScript disabled, two SVG instances, and disconnect/reconnect checks. All 29 skills validate.

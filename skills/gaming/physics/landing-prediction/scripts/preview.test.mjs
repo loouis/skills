@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createLandingPreview, previewBudget } from '../assets/landing-prediction.mjs'
+import { frameCost } from './frame-cost.mjs'
 import { dt, launch, physics, step } from './jump.mjs'
 
 const setup = {
@@ -249,4 +250,38 @@ test('the same predicted point can give different outcomes after a midair rotati
     assert.equal(result.x, a.contact.x)
     assert.equal(result.grade, grade)
   }
+})
+
+test('a shorter preview can coincide with longer update intervals', () => {
+  const run = (intervalMs, updateMs, previewMs) => frameCost([
+    { intervalMs: 8, updateMs: 6, previewMs: 0 },
+    { intervalMs, updateMs, previewMs }
+  ], { targetHz: 100 })
+  const old = run(10, 9, 2)
+  const next = run(14, 8, 1)
+  assert.equal(next.meanPreviewMs, old.meanPreviewMs / 2)
+  assert.equal(next.meanOtherUpdateMs, old.meanOtherUpdateMs)
+  assert.equal(next.meanOutsideUpdateMs, 4)
+  assert.equal(next.meanIntervalMs, 11)
+  assert.equal(next.p95IntervalMs, 14)
+  assert.ok(next.updatesPerSecond < old.updatesPerSecond)
+  assert.equal(next.overBudget, 1)
+  assert.equal(next.overDuringUpdate, 0)
+  near(next.updatesPerSecond, 2000 / 22)
+})
+
+test('missing preview timings stay unknown and overlapping measurements are rejected', () => {
+  const read = rows => frameCost(rows, { targetHz: 120 })
+  const item = { intervalMs: 12, updateMs: 9 }
+  const out = read([item])
+  assert.equal(out.meanPreviewMs, null)
+  assert.equal(out.meanOtherUpdateMs, null)
+  assert.equal(out.meanOutsideUpdateMs, 3)
+  assert.equal(out.overDuringUpdate, 1)
+  assert.throws(() => read([]), TypeError)
+  assert.throws(() => frameCost([item], { targetHz: 0 }), RangeError)
+  assert.throws(() => read([item, { ...item, previewMs: 0 }]), RangeError)
+  assert.throws(() => read([{ ...item, previewMs: 10 }]), RangeError)
+  assert.throws(() => read([{ ...item, intervalMs: 8 }]), RangeError)
+  assert.throws(() => read([{ ...item, previewMs: -1 }]), RangeError)
 })

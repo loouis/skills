@@ -26,3 +26,26 @@ A game can advance four physics ticks before drawing one picture. If the player 
 - Group forecasts by flight. Hundreds of forecasts from one jump still represent one outcome. Report both counts and the earliest useful lead time for each flight.
 
 The [regression tests](../scripts/preview.test.mjs) include an example that rolls after touchdown before the screen updates.
+
+## When a cheaper forecast still feels slower
+
+Time one complete update from entry to return. Time the interval from that entry to the next entry using the same monotonic clock. Include every update, including grounded stretches where a forecast is never requested. Count the calls. A saving per prediction applies only when that calculation runs.
+
+Use the [offline timing helper](../scripts/frame-cost.mjs) after a run. Keep each uninterrupted recording separate. Supply milliseconds for complete intervals only. Exclude a final update if there is no next start. If you timed the preview, sum its non-overlapping synchronous calls inside that update, including copies, checks and cache misses. Use zero when no call ran. Omit the field throughout if that timer was off. A worker or GPU timer can overlap the update and belongs in a separate analysis.
+
+```js
+import { frameCost } from './scripts/frame-cost.mjs'
+
+// Illustrative samples. Real recordings need repeated full runs.
+const costs = frameCost([
+  { intervalMs: 8, updateMs: 6, previewMs: 0 },
+  { intervalMs: 14, updateMs: 8, previewMs: 1 }
+], { targetHz: 120 })
+```
+
+Here the second update spends 1 ms predicting, 7 ms on other update work and 6 ms between returning and the next start. Those 6 ms can include normal refresh pacing, browser work, scheduling or waiting for graphics. They cannot identify a GPU bottleneck. The helper counts game updates. Confirm presented frames separately with a browser trace, deduplicate presentation timestamps and disclose missing matches.
+
+- If the solver is cheaper but the rest of the update grew, inspect the cost of publishing the result and every consumer. Compare like-for-like calls at the same throttle setting. Never scale a normal-speed result by the throttle factor to claim measured savings.
+- If time grew outside the update, check long gaps individually. Inspect layout, paint and presentation, including grounded periods and an unchanged repeat. Compare a run without tracing. Avoid adding durations from overlapping parts of the pipeline.
+- If a warning label is a plain, unobserved text leaf, compare its current text with the desired string before writing. Keep every real change immediate, including clearing a stale warning. Preserve native behaviour for live regions, structured content, mutation listeners or intentional animation restarts. Verify the actual interface separately from the rendered game canvas. Keep interface changes in the host and benchmark them individually.
+- Alternate the original, predictor and predictor with the host optimisation. Compare matched runs in both orders. Keep slow runs, record the spread and check whether one stall explains the apparent gain or loss. Report mixed evidence as inconclusive.
