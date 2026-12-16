@@ -25,6 +25,8 @@ For page transitions, [Page Transitions](skills/ui/page-transitions/README.md) h
 
 For motion, [Logo Mask Motion](skills/motion/logo/logo-mask-motion) animates a line-drawn logo piece by piece and lands on the exact artwork, and [Motion Director Film](skills/motion/film/motion-director-film) makes finished product films and showreels in code with Remotion or GSAP. [Scroll Card Stack](skills/motion/scroll/scroll-card-stack) builds a pinned section of stacking cards whose words move and fade with the scroll.
 
+For games, [Landing Prediction](skills/gaming/physics/landing-prediction) uses a copy of the game's physics to predict the first surface, position and time of a jump landing. [Gaming](skills/gaming/README.md) has the category guide.
+
 For rendering, explore [3D](skills/3d/README.md), starting with [Blender polished chrome](skills/3d/materials/blender-polished-chrome): mirror-polished metals, reflection control and preservation checks.
 
 For interiors, [Coastal Interior Render](skills/3d/interiors/coastal-interior-render) builds photoreal Blender kitchens and living rooms in natural daylight, with annotated realism reviews.
@@ -76,6 +78,9 @@ skills/
     logo/               # logo mask motion
     film/               # short films made in code
     scroll/             # scroll card stack
+  gaming/
+    README.md
+    physics/            # jump landing prediction
   3d/
     README.md
     fluids/             # Blender water: screen water, clear studio, splash, pool sunlight
@@ -114,7 +119,7 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **29 skills** across 12 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **30 skills** across 13 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
 ### 3D Fluids (5)
 
@@ -143,6 +148,12 @@ This snapshot contains **29 skills** across 12 categories. `find skills -name SK
 [Category guide](skills/3d/organic-forms/README.md)
 
 - [`branching-rosette`](skills/3d/organic-forms/branching-rosette) - Model and light coral-like branching forms in Blender
+
+### Game Physics Skills (1)
+
+[Category guide](skills/gaming/physics/README.md)
+
+- [`landing-prediction`](skills/gaming/physics/landing-prediction) - Predict where and when a jump will land in a game
 
 ### Film Skills (1)
 

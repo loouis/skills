@@ -1,4 +1,8 @@
 {
+  "landing-prediction": {
+    "title": "Landing Prediction · Predict jump distance, time and surface in games",
+    "tags": ["game physics", "landing prediction", "jump trajectory", "collision detection", "fixed timestep", "JavaScript"]
+  },
   "ice-shard-menu": {
     "title": "Ice Shard Menu · Interactive ice buttons and glass dropdown navigation",
     "tags": ["ice button", "dropdown menu", "SVG", "glass refraction", "web animation", "accessible navigation"]

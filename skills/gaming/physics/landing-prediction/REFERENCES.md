@@ -1,0 +1,6 @@
+- [Connect a game and set a CPU budget](references/integration.md)
+- [Check accuracy, independence and performance](references/verification.md)
+- [Standalone prediction module](assets/landing-prediction.mjs)
+- [Runnable jump example](scripts/example.mjs)
+- [Fixed-step course and contact sweep](scripts/jump.mjs)
+- [Behaviour tests](scripts/preview.test.mjs)

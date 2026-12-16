@@ -1,0 +1,4 @@
+interface:
+  display_name: "Landing Prediction"
+  short_description: "Predict where and when a jump will land in a game"
+  default_prompt: "Use $landing-prediction to show where I will land using my game’s physics. Keep the controls unchanged and measure the cost on this setup."

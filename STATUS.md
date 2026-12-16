@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-12-09._
+_Updated 2026-12-16._
 
 ## Completed
+
+- Added [Landing Prediction](skills/gaming/physics/landing-prediction/) under Gaming / Physics. The optional module uses a game's fixed step to predict first contact and can spread work across updates. It never applies steering, scoring or speed changes. Ten tests pass, including 136 launches on a synthetic course, input changes and a moving platform. Measure accuracy and frame cost again in each receiving game. No deployment or live game performance claim.
 
 - Added [Ice Shard Menu](skills/ui/navigation/ice-shard-menu/) under UI / Navigation. The dependency-free component enhances native buttons, links and disclosures with local ice artwork, a transparent panel, a pointer glint and a 310 ms blue rising seam. The ocean atlas demo passed desktop and touch navigation, keyboard, reduced motion, native links with JavaScript disabled, two SVG instances, and disconnect/reconnect checks. All 29 skills validate.
 
