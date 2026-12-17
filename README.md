@@ -114,7 +114,7 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **29 skills** across 12 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **30 skills** across 13 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
 ### 3D Fluids (5)
 
@@ -167,6 +167,12 @@ This snapshot contains **29 skills** across 12 categories. `find skills -name SK
 [Category guide](skills/motion/sports/README.md)
 
 - [`bmx-trick-analysis`](skills/motion/sports/bmx-trick-analysis) - Study rider footage and refine BMX game animation
+
+### Layout Skills (1)
+
+[Category guide](skills/ui/layout/README.md)
+
+- [`editorial-web-design`](skills/ui/layout/editorial-web-design) - Compare page layouts, typography, spacing and motion
 
 ### Masking Skills (1)
 

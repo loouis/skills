@@ -1,0 +1,5 @@
+- [Spacing and type scale](references/scale.md)
+- [Scoped CSS](assets/scale.css)
+- [Review guide](references/review.md)
+- [Interactive comparison](demo/index.html)
+- [Study prompt](demo/PROMPT.md)

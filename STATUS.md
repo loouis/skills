@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-12-09._
+_Updated 2026-12-17._
 
 ## Completed
+
+- Added [Editorial Web Design](skills/ui/layout/editorial-web-design/) with a responsive type and spacing scale, scoped CSS and review guidance. The original offline study compares three layouts and two line heights. The package uses relative links only. All 30 skills validate. The demo passed 72 layout checks, keyboard navigation and enlarged text checks at five widths.
 
 - Added [Ice Shard Menu](skills/ui/navigation/ice-shard-menu/) under UI / Navigation. The dependency-free component enhances native buttons, links and disclosures with local ice artwork, a transparent panel, a pointer glint and a 310 ms blue rising seam. The ocean atlas demo passed desktop and touch navigation, keyboard, reduced motion, native links with JavaScript disabled, two SVG instances, and disconnect/reconnect checks. All 29 skills validate.
 

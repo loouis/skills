@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare three editorial layouts and two line heights using one illustrated scene.">
+<title>Editorial layout study</title>
+<link rel="stylesheet" href="../assets/scale.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ef;color:#28251f;font:400 1rem/1.4 system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0 .65rem;min-height:44px}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.4em}
+button:hover{background:#3323140a}
+:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.tools,.tools div{display:flex;align-items:center;flex-wrap:wrap}
+.tools{justify-content:space-between;gap:.25rem 1rem;padding:.45rem 1.55%;font-size:.855rem}
+.tools b{font-weight:550;font-size:1rem}
+.tools div{gap:.12rem}
+.tools span{color:#60574d}
+.tools #guides{margin-left:.55rem;border-left:1px solid #aaa298;padding-left:1.15rem}
+.symbols{display:block;width:0;height:0;position:absolute}
+.ed-scale{position:relative}
+.hero{min-height:40cqi;display:grid;grid-template:'surface' 1fr / minmax(0,1fr);isolation:isolate}
+.art{grid-area:surface;isolation:isolate;position:relative;overflow:hidden;background:#673326}
+.art svg{width:100%;height:100%;inset:0;position:absolute}
+.art:after{position:absolute;content:"";inset:0;background:var(--grain,none);opacity:.23;mix-blend-mode:overlay}
+.hero h1{font-family:serif;align-self:center;grid-area:surface;z-index:1;padding:0 var(--ed-hero-edge);color:#fff6e4}
+.hero h1 span{display:block}
+.hero h1 span+span{font-style:italic}
+[data-layout=masthead] .hero{grid-template:'title' auto 'surface' clamp(14rem,30cqi,42rem) / minmax(0,1fr)}
+[data-layout=masthead] h1{grid-area:title;color:inherit;margin-block:var(--ed-intro-top);display:flex;flex-direction:column;justify-content:center;min-height:2em}
+[data-layout=masthead] h1 span+span{text-align:right}
+[data-layout=inset] .hero{grid-template:'title surface' 1fr / 46fr 54fr;padding-inline:var(--ed-edge)}
+[data-layout=inset] h1{grid-area:title;color:inherit;padding:0}
+[data-layout=inset] .art svg{width:145%;left:auto}
+.statement{display:grid;grid-template-columns:1fr auto;gap:var(--ed-gutter);align-items:start;border-bottom:1px solid #38251042;padding:var(--ed-intro-top) var(--ed-edge) var(--ed-heading-gap)}
+.statement .ed-intro{max-width:32ch;font-weight:400}
+.statement summary{list-style:none}
+.statement summary::-webkit-details-marker{display:none}
+.statement details{max-width:15rem;text-align:right}
+.statement details p{margin:.75rem 0 0;text-align:left;font-size:var(--ed-body);line-height:1.45}
+.guide{position:absolute;inset:0 var(--ed-edge);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--ed-gutter);pointer-events:none;z-index:2}
+.guide i{background:#f5b87028;border-inline:1px solid #951d105c}
+.guide[hidden]{display:none}
+.note{padding:1.1rem var(--ed-edge) 2rem;font-size:.84rem;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:space-between;color:#60574d}
+output{font-variant-numeric:tabular-nums}
+@media(max-width:56rem){
+ .tools{padding:.3rem .8rem}
+ .tools b{display:none}
+ .hero{min-height:58cqi}
+ [data-layout=inset] .hero{grid-template-columns:50fr 50fr}
+ [data-layout=inset] .art svg{width:160%}
+ .statement{grid-template-columns:1fr}
+ .statement details{text-align:left;max-width:34rem}
+}
+@media(max-width:44rem){
+ .tools{gap:0;font-size:.81rem}
+ .tools div{width:100%;justify-content:space-between}
+ .tools div:first-of-type{border-bottom:1px solid #38251030}
+ .tools #guides{margin:0;padding-left:.8rem}
+ .tools button{padding-inline:.4rem}
+}
+@container(max-width:44rem){
+ .hero{min-height:95cqi}
+ .hero .ed-display{font-size:min(var(--ed-display),18cqi)}
+ [data-layout=overlay] .hero .ed-display{font-size:min(var(--ed-display),14.62cqi)}
+ [data-layout=overlay] .art svg{width:150%;left:-23%}
+ [data-layout=overlay] .art:before{position:absolute;inset:0;content:"";z-index:1;background:linear-gradient(90deg,#3d160940 0%,#36180755 57%,transparent 75%)}
+ [data-layout=inset] h1{min-height:2em;display:flex;flex-direction:column;justify-content:center}
+ [data-layout=masthead] .art svg{width:145%;left:auto}
+ [data-layout=inset] .hero{grid-template:'title' auto 'surface' 72cqi / minmax(0,1fr);gap:var(--ed-intro-top);padding-top:var(--ed-intro-top)}
+ [data-layout=inset] .art{width:85%;justify-self:end}
+ [data-layout=inset] .art svg{width:164%}
+ .statement{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+ .statement details{text-align:left;max-width:34rem}
+ .guide{grid-template-columns:repeat(4,1fr)}
+ .guide i:nth-child(n+5){display:none}
+}
+</style>
+</head>
+<body>
+<header class="tools">
+ <b>Layout study</b>
+ <div role="group" aria-label="Composition">
+   <button data-mode="overlay" aria-pressed="true">Overlay</button>
+   <button data-mode="masthead" aria-pressed="false">Masthead</button>
+   <button data-mode="inset" aria-pressed="false">Inset</button>
+ </div>
+ <div role="group" aria-label="Headline controls">
+   <span>Line height</span>
+   <button data-lead="1" aria-pressed="false">1.00</button>
+   <button data-lead=".87" aria-pressed="true">0.87</button>
+   <button id="guides" aria-pressed="false">Grid</button>
+ </div>
+</header>
+
+<svg class="symbols" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#618d95"/><stop offset=".52" stop-color="#f4d5ac"/><stop offset="1" stop-color="#ffcc8a"/>
+  </linearGradient>
+  <linearGradient id="clay" x1="0" y1=".7" x2="1" y2=".12">
+   <stop stop-color="#51281d"/><stop offset=".6" stop-color="#93462c"/><stop offset="1" stop-color="#bf693b"/>
+  </linearGradient>
+  <linearGradient id="gold" x2=".95" y2=".45">
+   <stop stop-color="#a8502c"/><stop offset=".45" stop-color="#dc8448"/><stop offset="1" stop-color="#f7b66f"/>
+  </linearGradient>
+  <linearGradient id="stone" x2=".12" y2="1">
+   <stop stop-color="#ffe3ab"/><stop offset=".65" stop-color="#df9559"/><stop offset="1" stop-color="#aa5536"/>
+  </linearGradient>
+  <linearGradient id="shade" x1=".1" y1=".9" x2=".93" y2=".2">
+   <stop stop-color="#211d19"/><stop offset=".5" stop-color="#51251c"/><stop offset="1" stop-color="#88381f"/>
+  </linearGradient>
+  <symbol id="view" viewBox="0 0 1440 610" preserveAspectRatio="xMidYMid slice">
+   <path fill="url(#sky)" d="M0 0H1440V610H0z"/>
+   <circle fill="#fff4ca" cx="1015" cy="224" r="69"/>
+   <path fill="#cc8a57" d="M470 434Q620 380 747 330T916 308T1032 322Q1086 300 1133 307T1250 278L1440 250V530H470Z"/>
+   <path fill="#a75839" d="M520 419Q655 389 777 344T1006 371Q1102 400 1276 324L1440 390V557H520Z"/>
+   <path fill="#6e4435" d="M586 441Q711 395 825 407T1040 378Q1100 348 1238 344L1440 400V584H586Z"/>
+   <path fill="#343e33" d="M680 397Q847 367 992 431T1287 396V538H680Z"/>
+   <path fill="#192f28" d="M772 486Q860 447 965 450T1110 420Q1220 378 1284 421V544H772Z"/>
+   <g fill="#1f332b">
+    <path d="M824 482Q801 421 826 330Q850 419 830 482Z"/>
+    <path d="M862 485Q840 429 864 365Q881 449 868 485Z"/>
+    <path d="M1133 485Q1117 444 1134 370Q1153 440 1139 485Z"/>
+   </g>
+   <path fill="url(#clay)" fill-rule="evenodd" d="M0 0H1440V610H0Z M680 510V281a272 272 0 0 1 544 0V510Z"/>
+   <path fill="url(#gold)" d="M680 510V281a272 272 0 0 1 544 0V510H1170V278a205 205 0 0 0-410 0V510Z"/>
+   <path fill="url(#shade)" d="M680 510V281a272 272 0 0 1 540-48Q980-57 760 236V510Z"/>
+   <path fill="#ac5131" d="M760 510V280Q760 158 868 97Q787 152 783 297V510Z"/>
+   <path fill="url(#stone)" d="M0 515L680 493H1440V610H0Z"/>
+   <path fill="url(#clay)" d="M0 0H714L680 84V510L0 558Z"/>
+   <path fill="#361c19" opacity=".48" d="M0 0H706L0 441Z"/>
+   <path fill="#49251d" d="M0 558L680 510L1170 493L436 610H0Z"/>
+   <path fill="#f3b677" d="M681 510L783 485H1195L1170 493Z"/>
+   <path fill="url(#gold)" d="M1224 0H1440V574L1224 505Z"/>
+   <path fill="#80371f" d="M1224 0H1440V138L1224 505Z"/>
+   <path fill="#662c20" d="M1170 493L1224 505L1440 574V610H703Z"/>
+   <path fill="#f1b474" d="M1440 610H856L1224 505Z"/>
+   <g fill="#76341f">
+    <path d="M1171 495L1223 507L1164 518L1116 506Z"/>
+    <path d="M1100 509L1152 521L1090 535L1035 522Z"/>
+    <path d="M1016 526L1076 539L1009 555L941 541Z"/>
+    <path d="M917 546L993 560L909 581L825 564Z"/>
+    <path d="M794 570L889 587L799 610H720L668 594Z"/>
+   </g>
+  </symbol>
+ </defs>
+</svg>
+<div class="ed-frame">
+<main class="ed-scale" data-layout="overlay" style="--ed-leading:.87">
+ <div class="hero">
+   <div class="art" role="img" aria-label="Sunset behind layered hills, framed by a terracotta arch">
+     <svg aria-hidden="true"><use href="#view" width="100%" height="100%"/></svg>
+   </div>
+   <h1 class="ed-display"><span>Stone and</span> <span>shadow.</span></h1>
+ </div>
+ <div class="statement">
+   <p class="ed-intro">At dusk the courtyard holds the heat. A last strip of sun crosses the floor.</p>
+   <details>
+    <summary class="ed-action"><span>Study notes</span></summary>
+    <p>Switch the line height and watch the space between the two lines. The image and paragraph hold their positions.</p>
+    <p>Change the composition to test how the same words share space with the arch. Turn on the grid to check the edges.</p>
+   </details>
+ </div>
+ <div class="guide" hidden aria-hidden="true"></div>
+ <div class="note"><span>Headline size &nbsp; / &nbsp; Baseline distance</span><output aria-live="polite"></output></div>
+</main>
+</div>
+<script>
+const root = document.querySelector('main')
+const guides = document.querySelector('.guide')
+const controls = document.querySelector('.tools')
+const title = document.querySelector('h1')
+for(let i=0; i<12; i++) guides.append(document.createElement('i'))
+function report(){
+ const style=getComputedStyle(title)
+ const px=value=>Number.parseFloat(value).toFixed(1)+' px'
+ document.querySelector('output').value=px(style.fontSize)+' / '+px(style.lineHeight)
+}
+controls.addEventListener('click',event=>{
+ const button=event.target.closest('button')
+ if(!button)return
+ const {mode,lead}=button.dataset
+ if(mode)root.dataset.layout=mode
+ if(lead)root.style.setProperty('--ed-leading',lead)
+ if(button.id==='guides')guides.hidden=!guides.hidden
+ for(const el of controls.querySelectorAll('button')){
+  const pressed=el.dataset.mode ? root.dataset.layout===el.dataset.mode :
+    el.dataset.lead ? root.style.getPropertyValue('--ed-leading').trim()===el.dataset.lead :
+    !guides.hidden
+  el.setAttribute('aria-pressed',String(pressed))
+ }
+ report()
+})
+new ResizeObserver(report).observe(title)
+report()
+// Repeatable grain for the illustration. It uses no image files or network requests.
+const tile=document.createElement('canvas')
+tile.width=tile.height=180
+const ctx=tile.getContext('2d')
+const pixels=ctx.createImageData(180,180)
+let seed=7129
+for(let i=0;i<pixels.data.length;i+=4){
+ seed=(1664525*seed+1013904223)>>>0
+ pixels.data.fill(seed>>>24,i,i+3)
+ pixels.data[i+3]=255
+}
+ctx.putImageData(pixels,0,0)
+root.style.setProperty('--grain','url('+tile.toDataURL()+')')
+</script>
+</body>
+</html>

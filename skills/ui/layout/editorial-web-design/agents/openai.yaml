@@ -1,0 +1,4 @@
+interface:
+  display_name: "Editorial Web Design"
+  short_description: "Compare page layouts, typography, spacing and motion"
+  default_prompt: "Use $editorial-web-design to compare original page compositions with the same copy and imagery, then test the chosen layout at desktop and phone widths."

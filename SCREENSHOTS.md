@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 27
+- Captured demos: 28
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -102,6 +102,16 @@ Builds a scroll-driven card stack section. A tall section's middle sticks to the
 
 ## motion/sports (0)
 
+
+## ui/layout (1)
+
+### editorial-web-design
+
+Design and review image-led web pages with a clear reading order, deliberate spacing and expressive type. Use for reference analysis, UX and section planning, original hero concepts, side-by-side font trials, responsive grids, scroll reveals, or precise spacing and interaction fixes in an editorial layout.
+
+[Local demo source](skills/ui/layout/editorial-web-design/demo/index.html) · [Skill](skills/ui/layout/editorial-web-design) · [Prompt](skills/ui/layout/editorial-web-design/demo/PROMPT.md)
+
+![Editorial Web Design: Compare page layouts, typography, spacing and motion](skills/ui/layout/editorial-web-design/demo/preview.jpg)
 
 ## ui/masking (1)
 

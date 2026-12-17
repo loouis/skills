@@ -1,4 +1,9 @@
 {
+  "editorial-web-design": {
+    "title": "Editorial Web Design · Responsive layouts, typography and spacing",
+    "tags": ["editorial design", "layout", "typography", "responsive grids", "art direction", "motion"],
+    "localLinksOnly": true
+  },
   "ice-shard-menu": {
     "title": "Ice Shard Menu · Interactive ice buttons and glass dropdown navigation",
     "tags": ["ice button", "dropdown menu", "SVG", "glass refraction", "web animation", "accessible navigation"]

@@ -1,0 +1,116 @@
+/* Apply .ed-frame to the available space and .ed-scale to its direct child.
+   The values interpolate between 390 and 1440 CSS pixels at a 16px root. */
+.ed-frame {
+  container-type: inline-size;
+}
+
+.ed-frame > .ed-scale {
+  --ed-edge: clamp(0.875rem, 0.68929rem + 0.7619cqi, 1.375rem);
+  --ed-hero-edge: clamp(0.875rem, 0.64286rem + 0.95238cqi, 1.5rem);
+  --ed-gutter: clamp(0.875rem, 0.75893rem + 0.47619cqi, 1.1875rem);
+  --ed-section: clamp(3.75rem, 2.58929rem + 4.7619cqi, 6.875rem);
+  --ed-intro-top: clamp(1.125rem, 0.93929rem + 0.7619cqi, 1.625rem);
+  --ed-intro-gap: clamp(2.875rem, 0.39107rem + 10.19048cqi, 9.5625rem);
+  --ed-heading-gap: clamp(2.875rem, 2.17857rem + 2.85714cqi, 4.75rem);
+  --ed-filter-gap: clamp(1.75rem, 1.05357rem + 2.85714cqi, 3.625rem);
+  --ed-action-gap: clamp(0.875rem, 0.57321rem + 1.2381cqi, 1.6875rem);
+  --ed-display: clamp(3.5625rem, 2.07679rem + 6.09524cqi, 7.5625rem);
+  --ed-heading: clamp(1.875rem, 1.225rem + 2.66667cqi, 3.625rem);
+  --ed-intro: clamp(1.6875rem, 1.2rem + 2cqi, 3rem);
+  --ed-subheading: clamp(1.375rem, 1.11964rem + 1.04762cqi, 2.0625rem);
+  --ed-body: clamp(1rem, 0.96286rem + 0.15238cqi, 1.1rem);
+  --ed-action: clamp(1rem, 0.97679rem + 0.09524cqi, 1.0625rem);
+  --ed-label: clamp(0.875rem, 0.83554rem + 0.1619cqi, 0.98125rem);
+  --ed-leading: 1;
+}
+
+.ed-scale .ed-display {
+  font-size: var(--ed-display);
+  line-height: var(--ed-leading);
+  letter-spacing: normal;
+  font-weight: 400;
+  margin: 0;
+}
+
+.ed-scale .ed-intro {
+  font-size: var(--ed-intro);
+  line-height: 1.13;
+  letter-spacing: normal;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.ed-scale .ed-section {
+  padding: var(--ed-section) var(--ed-edge);
+}
+
+.ed-scale .ed-heading {
+  font-size: var(--ed-heading);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 var(--ed-heading-gap);
+}
+
+.ed-scale .ed-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--ed-gutter);
+  align-items: start;
+}
+
+.ed-row > .ed-caption {
+  grid-column: 1 / 3;
+  font-size: var(--ed-label);
+  line-height: 1.25;
+}
+
+.ed-row > .ed-copy {
+  grid-column: 4 / 7;
+  font-size: var(--ed-body);
+  line-height: 1.45;
+  max-inline-size: 36ch;
+}
+
+.ed-row > .ed-media {
+  grid-column: 7 / -1;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.ed-media > :is(img, video) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.ed-scale .ed-action {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  font-size: var(--ed-action);
+  line-height: 1.2;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ed-action > span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .13em;
+}
+
+.ed-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@container (max-width: 65rem) {
+  .ed-row > .ed-copy { grid-column: 3 / 7; }
+}
+
+@container (max-width: 47.5rem) {
+  .ed-scale .ed-row { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .ed-row > :is(.ed-caption, .ed-copy, .ed-media) { grid-column: 1; }
+}
