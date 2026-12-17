@@ -1,4 +1,8 @@
 {
+  "button-underline": {
+    "title": "Button Underline · Animated CSS underlines for links and buttons",
+    "tags": ["CSS", "hover animation", "text link", "button", "optional icon", "keyboard focus", "React"]
+  },
   "editorial-web-design": {
     "title": "Editorial Web Design · Responsive layouts, typography and spacing",
     "tags": ["editorial design", "layout", "typography", "responsive grids", "art direction", "motion"],

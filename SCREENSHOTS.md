@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 28
+- Captured demos: 29
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -123,7 +123,15 @@ Construct accurate masks for overlapping outlined vector logos, icons and illust
 
 ![Vector Masking: Accurate vector masks, clean joins and controlled gaps](skills/ui/masking/vector-masking/demo/preview.jpg)
 
-## ui/navigation (1)
+## ui/navigation (2)
+
+### button-underline
+
+Add an eased left-to-right underline to text links and buttons. Use for a resting line that sweeps away and redraws, or a line that appears on hover and keyboard focus, with or without an icon.
+
+[Open the live demo](https://loouis.github.io/skills/button-underline/demo/) · [Skill](skills/ui/navigation/button-underline) · [Prompt](skills/ui/navigation/button-underline/demo/PROMPT.md)
+
+![Button Underline: Animate link and button underlines with optional icons](skills/ui/navigation/button-underline/demo/preview.jpg)
 
 ### ice-shard-menu
 

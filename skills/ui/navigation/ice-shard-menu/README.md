@@ -20,4 +20,8 @@ Build a photographic, blue-lit ice shard as a native button, link or navigation 
 
 **Tags:** ice button · dropdown menu · SVG · glass refraction · web animation · accessible navigation
 
+## More Navigation Skills skills
+
+- [Button Underline](../button-underline) - Animate link and button underlines with optional icons
+
 Part of [loouis/skills](../../../../README.md): agent skills for web designers and 3D builders. Browse them all with live demos at [loouis.github.io/skills](https://loouis.github.io/skills/).

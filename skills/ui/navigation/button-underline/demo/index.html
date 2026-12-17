@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button Underline</title>
+  <link rel="stylesheet" href="../assets/button-underline.css">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      color-scheme: dark;
+      --paper: #101110;
+      --ink: #f7f7f3;
+      --soft: #b1b2ae;
+      --line: #393a38;
+      --accent: #cdff69;
+      --bu-hover: #aaa;
+    }
+    :root.light {
+      color-scheme: light;
+      --paper: #f7f7f3;
+      --ink: #161814;
+      --soft: #565a52;
+      --line: #c9ccc3;
+      --accent: #466812;
+      --bu-hover: #565a52;
+    }
+    body {
+      margin: auto;
+      width: min(90%, 1480px);
+      min-height: 100svh;
+      padding-block: clamp(24px, 5vh, 72px);
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      letter-spacing: -.02em;
+      display: flex;
+      flex-direction: column;
+    }
+    button, a { color: inherit; font: inherit; letter-spacing: inherit; }
+    button { background: none; border: none; cursor: pointer; padding: 0; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1,h2,p { margin: 0; font-weight: 400; }
+    header, nav, footer, .tool, h1, .dialog-head { display: flex; align-items: center; gap: 1em; }
+    header, footer, .dialog-head { justify-content: space-between; flex-wrap: wrap; }
+    h1 { font-size: clamp(25px, 3.2vw, 58px); letter-spacing: -.055em; gap: .38em; }
+    h1 svg { width: .86em; color: var(--accent); }
+    nav { gap: 1.6em; }
+    .tool { min-height: 44px; gap: .45em; }
+    .tool svg { width: 1.25em; height: 1.25em; }
+    .tool:hover, a:hover { color: var(--accent); }
+    main { flex: 1; margin: clamp(32px, 7vh, 96px) 0 clamp(28px, 5vh, 64px); display: flex; flex-direction: column; }
+    .key, .row { display: grid; grid-template-columns: 26% 37% 37%; }
+    .key { padding-bottom: 1em; color: var(--soft); text-align: center; }
+    .key > :first-child { text-align: left; }
+    .row { border-top: 1px solid var(--line); flex: 1; align-items: center; min-height: 10em; }
+    .row:last-child { border-bottom: 1px solid var(--line); }
+    .caption h2 { font-size: clamp(22px, 2.25vw, 40px); letter-spacing: -.04em; }
+    .caption p { color: var(--soft); margin-top: .28em; }
+    .example { text-align: center; font-size: clamp(22px, 3.9vw, 64px); line-height: 1.1; letter-spacing: -.05em; }
+    .example .button-underline { --bu-weight: max(1px, .042em); }
+    footer { color: var(--soft); }
+    footer a { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
+    dialog { width: min(90vw, 650px); background: var(--paper); color: var(--ink); border: 1px solid var(--line); padding: clamp(18px, 3vw, 40px); }
+    dialog::backdrop { background: rgb(0 0 0 / 65%); }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 ui-monospace, monospace; padding-block: 1.5em; border-block: 1px solid var(--line); }
+    dialog p { color: var(--soft); }
+    @media (max-width: 760px) {
+      .key, .row { grid-template-columns: 1fr 1fr; }
+      .key > :first-child { display: none; }
+      .caption { grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+      .row { padding-block: 1.2em; gap: 18px 0; min-height: 9.5em; }
+      .example { font-size: clamp(20px, 6vw, 36px); }
+      body { font-size: 14px; }
+      nav { gap: 1.2em; }
+    }
+    @media (max-width: 560px) {
+      header { gap: .4em; }
+      header nav { width: 100%; justify-content: space-between; }
+      main { margin-block: 18px; }
+      footer { gap: .4em; }
+      footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 3v10a8 8 0 0 0 16 0V3M0 28h32"/></svg>Button Underline</h1>
+    <nav aria-label="Preview">
+      <button type="button" class="tool" id="replay">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M4 4v6h6M4 10a8.2 8.2 0 1 1 .5 6"/></svg>
+        Replay all
+      </button>
+      <button type="button" class="tool" id="theme" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/><path fill="currentColor" d="M12 3v18a9 9 0 0 0 0-18"/></svg>
+        Light background
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div class="key" aria-hidden="true"><span>Behaviour</span><span>With arrow</span><span>Text only</span></div>
+      <section aria-label="Sweep" class="row">
+        <div class="caption">
+          <h2>Sweep</h2>
+          <p>Line visible at rest</p>
+        </div>
+        <div class="example">
+          <button type="button" class="button-underline" data-underline="sweep" aria-haspopup="dialog" aria-label="View code for sweep with arrow">
+            <span>View code<svg data-icon aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+          </button>
+        </div>
+        <div class="example">
+          <button type="button" class="button-underline" data-underline="sweep" aria-haspopup="dialog" aria-label="View code for sweep without arrow">
+            <span>View code</span>
+          </button>
+        </div>
+      </section>
+      <section aria-label="Reveal" class="row">
+        <div class="caption">
+          <h2>Reveal</h2>
+          <p>Line appears on hover</p>
+        </div>
+        <div class="example">
+          <button type="button" class="button-underline" data-underline="reveal" aria-haspopup="dialog" aria-label="View code for reveal with arrow">
+            <span>View code<svg data-icon aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+          </button>
+        </div>
+        <div class="example">
+          <button type="button" class="button-underline" data-underline="reveal" aria-haspopup="dialog" aria-label="View code for reveal without arrow">
+            <span>View code</span>
+          </button>
+        </div>
+      </section>
+  </main>
+  <footer>
+    <p>Hover or tab to animate. Select a button for its HTML.</p>
+    <nav aria-label="Source files"><a href="../assets/button-underline.css" download>Download CSS</a><a href="../assets/ButtonUnderline.tsx" download>React component</a></nav>
+  </footer>
+  <dialog aria-labelledby="variant">
+    <div class="dialog-head"><h2 id="variant"></h2><form method="dialog"><button class="tool">Close ×</button></form></div>
+    <pre><code></code></pre>
+    <p>Include <a href="../assets/button-underline.css" download>button-underline.css</a> and connect the button to your action. For navigation, use an anchor with an href.</p>
+  </dialog>
+  <script>
+    const controls = document.querySelectorAll(".button-underline");
+    const dialog = document.querySelector("dialog");
+    for (const control of controls) {
+      control.addEventListener("click", () => {
+        const copy = control.cloneNode(true);
+        for (const name of ["aria-haspopup", "aria-label", "data-active"]) copy.removeAttribute(name);
+        copy.innerHTML = "\n  " + copy.innerHTML.trim() + "\n";
+        dialog.querySelector("code").textContent = copy.outerHTML;
+        document.querySelector("#variant").textContent = control.getAttribute("aria-label").replace("View code for ", "");
+        dialog.showModal();
+      });
+    }
+    let reset;
+    document.querySelector("#replay").addEventListener("click", () => {
+      clearTimeout(reset);
+      for (const c of controls) c.dataset.active = "true";
+      reset = setTimeout(() => {
+        for (const c of controls) delete c.dataset.active;
+      }, 1350);
+    });
+    document.querySelector("#theme").addEventListener("click", event => {
+      const light = document.documentElement.classList.toggle("light");
+      event.currentTarget.setAttribute("aria-pressed", String(light));
+    });
+  </script>
+</body>
+</html>

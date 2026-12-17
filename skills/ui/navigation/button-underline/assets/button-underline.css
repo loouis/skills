@@ -1,0 +1,132 @@
+/* .button-underline > span > optional [data-icon]. The label owns the ink. */
+.button-underline {
+  --bu-on: 0;
+  --bu-delay: 280ms;
+  --bu-wipe: 280ms cubic-bezier(.55, 0, .3, 1);
+  --bu-draw: 500ms cubic-bezier(.25, .8, .25, 1) var(--bu-delay);
+  --bu-return: 360ms cubic-bezier(.23, 1, .32, 1);
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-underline > span {
+  position: relative;
+  display: inline-flex;
+  gap: .22em;
+  align-items: center;
+  padding-block: .16em;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+.button-underline > span::before,
+.button-underline > span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bu-weight, 1px);
+  background: currentColor;
+  pointer-events: none;
+}
+
+/* The resting line clears toward the right. The new line starts on the left.
+   On exit the two strokes overlap so the full line stays visible. */
+.button-underline > span::before {
+  transform-origin: right;
+  transform: scaleX(calc(1 - var(--bu-on)));
+  transition: transform var(--bu-first, var(--bu-return));
+}
+
+.button-underline > span::after {
+  transform-origin: left;
+  transform: scaleX(var(--bu-on));
+  transition: transform var(--bu-second, var(--bu-return) 60ms);
+}
+
+.button-underline[data-underline="reveal"] {
+  --bu-delay: 0ms;
+  --bu-second: var(--bu-return);
+}
+
+.button-underline[data-underline="reveal"] > span::before {
+  content: none;
+}
+
+.button-underline [data-icon] {
+  display: inline-flex;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  transform: translate(calc(var(--bu-on) * .09em), calc(var(--bu-on) * -.09em));
+  transition: transform 280ms cubic-bezier(.23, 1, .32, 1);
+}
+
+.button-underline [data-icon] > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.button-underline:focus-visible {
+  outline: none;
+}
+
+.button-underline:focus-visible > span {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+  border-radius: .2em;
+}
+
+.button-underline:is(:focus-visible, [data-active="true"]):not(:disabled) {
+  --bu-on: 1;
+  --bu-first: var(--bu-wipe);
+  --bu-second: var(--bu-draw);
+}
+
+@media (hover: hover) {
+  .button-underline:hover:not(:disabled) {
+    --bu-on: 1;
+    --bu-first: var(--bu-wipe);
+    --bu-second: var(--bu-draw);
+  }
+
+  .button-underline:hover:not(:disabled) > span {
+    color: var(--bu-hover, currentColor);
+  }
+}
+
+.button-underline:disabled {
+  cursor: default;
+  opacity: .5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-underline > span,
+  .button-underline > span::before,
+  .button-underline > span::after,
+  .button-underline [data-icon] {
+    transition: none;
+  }
+
+  .button-underline [data-icon] {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .button-underline > span::before,
+  .button-underline > span::after {
+    forced-color-adjust: none;
+  }
+}

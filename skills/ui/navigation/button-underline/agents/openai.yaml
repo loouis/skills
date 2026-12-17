@@ -1,0 +1,4 @@
+interface:
+  display_name: "Button Underline"
+  short_description: "Animate link and button underlines with optional icons"
+  default_prompt: "Use $button-underline to add an eased underline to a text link, with an optional arrow and a choice of resting or hover-only lines."
