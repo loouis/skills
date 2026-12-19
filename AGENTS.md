@@ -71,3 +71,7 @@ See README.md → "Repo structure". In short: `skills/<group>/<category>/<skill-
 ## Branching rosette
 
 The reference-led Blender workflow lives in `skills/3d/organic-forms/branching-rosette`. Run its `scripts/render_study.py` with background Blender for the original construction demo. For a suspected one-pixel halo, use the native mode of `scripts/compare_pose.py` and inspect the lossless crops at 100%.
+
+## Blender face rigging
+
+For `skills/3d/rigging/blender-face-rigging`, run Blender in a fresh background process with `--disable-autoexec --python-exit-code 1 -P scripts/test_rig.py` from the skill directory. Follow `demo/PROMPT.md` to rebuild the original study and test its saved rig and browser playback. Keep production files private. Add demonstrated rigging lessons, limits and repeatable tests to the relevant reference and helper.

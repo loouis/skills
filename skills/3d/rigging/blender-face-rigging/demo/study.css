@@ -1,0 +1,107 @@
+* { box-sizing:border-box }
+:root {
+  --paper:#fbf8ef;
+  --ink:#123e36;
+  --muted:#49645b;
+  --green:#076956;
+  --rust:#b44825;
+  --rule:#c9cec1;
+  --mono:ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+body { margin:0; background:var(--paper); font:16px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:var(--ink) }
+main { min-height:100vh; min-height:100svh; display:grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items:stretch; max-width:1660px; margin:auto }
+.stage { position:relative; overflow:hidden; background:#f2d8cc; isolation:isolate }
+.stage::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 73%,#0a2f2512 77%,#092418ab 100%); z-index:1; pointer-events:none }
+canvas { position:absolute; width:100%; height:100%; object-fit:cover; object-position:50% 44% }
+.stamp, header, #count, #speed, .axis, .legend strong { font-family:var(--mono); font-variant-numeric:tabular-nums }
+.stamp, header { font-size:12px; font-weight:550; text-transform:uppercase; display:flex; align-items:center; letter-spacing:.1em }
+.stamp { position:absolute; top:30px; left:32px; gap:12px; color:#583828; font-size:11px }
+.stamp span+span { padding-left:12px; border-left:1px solid #5d413862 }
+#loading { position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:18px }
+#loading[hidden] { display:none }
+.transport { position:absolute; bottom:28px; left:5.7%; width:88.6%; color:#fffef8; z-index:2 }
+button, input { -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:pointer; color:inherit }
+button { padding:0; font:inherit; border:0; background:none; appearance:none; display:inline-grid; place-items:center; line-height:1.15 }
+button:focus-visible, input:focus-visible, .chart:focus-within { outline:3px solid currentColor; outline-offset:5px }
+.buttons { display:flex; align-items:center; gap:4px }
+.buttons svg { fill:currentColor; width:20px; height:20px }
+.round { height:46px; width:46px; background:#fffff2; border-radius:50%; color:var(--ink); margin-right:8px }
+.round:hover { background:#ffe39d }
+.step { width:38px; height:42px }
+.step:hover, #speed:hover { background:#10352e45; border-radius:9px }
+#count { font-size:13px; letter-spacing:.07em; margin-left:12px; text-shadow:0 1px 3px #132a2099 }
+#speed { margin-left:auto; font-size:15px; padding:9px 10px; font-weight:700; min-width:45px }
+.scrub { height:38px; display:flex; align-items:center; margin-bottom:7px }
+input { margin:0; padding:0; width:100%; appearance:none; height:34px; border-radius:10px; background:none; display:block }
+#scrub { --x:57%; background:linear-gradient(90deg,#fff9e6 var(--x), #fff9e679 var(--x)) no-repeat center / 100% 3px }
+#scrub::-webkit-slider-thumb { appearance:none; width:14px; height:14px; background:#fffff3; border-radius:50%; box-shadow:0 0 0 2px #183c291a }
+#scrub::-moz-range-thumb { border:0; width:14px; height:14px; background:#fffff3; border-radius:50% }
+article { width:min(100%,660px); margin:auto; padding:48px clamp(34px,5.1vw,84px); align-self:center }
+header { gap:13px }
+header svg { width:34px; flex:none; display:block }
+h1 { font:normal clamp(62px,6.35vw,96px)/.96 'Iowan Old Style',Baskerville,'Times New Roman',serif; letter-spacing:-.059em; margin:34px 0 19px }
+em { font-weight:400; letter-spacing:-.069em }
+p { margin:0; color:var(--muted); font-size:clamp(16px,1.32vw,19px); text-wrap:pretty; line-height:1.5 }
+.intro { max-width:28em }
+.switch { border-bottom:1px solid var(--rule); display:flex; gap:clamp(24px,3vw,42px); margin-top:26px }
+.switch button { padding:11px 0 14px; font-weight:550; font-size:16px; color:var(--muted); position:relative; min-width:44px }
+.switch button[aria-pressed=true],.switch button:hover { color:var(--ink) }
+.switch button[aria-pressed=true]::after { content:''; background:var(--ink); height:3px; position:absolute; inset:auto 0 -1px }
+.legend { display:flex; align-items:center; justify-content:space-between; margin:20px 0 12px; font-size:14px; font-weight:550 }
+.legend div { display:flex; align-items:center; gap:8px }
+.legend strong { font-weight:450; letter-spacing:-.025em; min-width:4ch; margin-left:3px; text-align:right }
+.legend i { width:10px; height:10px; border-radius:50%; background:var(--green) }
+.legend div+div i { background:var(--rust); border-radius:1px; transform:rotate(45deg); width:9px; height:9px }
+.chart { margin:0 5px; position:relative; height:clamp(96px,14vh,133px) }
+.chart svg { display:block; height:100%; width:100%; overflow:visible }
+.chart path { fill:none; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke }
+#grid { stroke:#173f3131; stroke-dasharray:2 5 }
+.line { stroke-width:2.6px; stroke:var(--green) }
+#line1 { stroke:var(--rust) }
+#cursor { stroke:var(--ink); stroke-width:1.2px; opacity:.65 }
+.dot { position:absolute; width:12px; height:12px; transform:translate(-50%,-50%); border:2px solid var(--paper); background:var(--green); border-radius:50%; top:0; left:0 }
+#dot1 { border-radius:2px; background:var(--rust); transform:translate(-50%,-50%) rotate(45deg) }
+#graph { position:absolute; inset:0 -8px; width:calc(100% + 16px); height:100%; opacity:0; cursor:ew-resize; touch-action:pan-y }
+.axis { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:6px }
+#lesson { border-top:1px solid var(--rule); margin-top:20px; padding-top:16px; font-size:15px; min-height:84px }
+#lesson strong { color:var(--ink); font-weight:650 }
+@media(min-width:901px) and (min-height:950px) { main { min-height: min(100svh, 980px) } }
+@media(max-width:1040px) {
+  article { padding:38px 32px }
+  h1 { font-size:62px; margin:26px 0 17px }
+  .legend { font-size:13px }
+  .legend div { gap:6px }
+}
+@media(max-width:900px), (max-aspect-ratio:6/5) {
+  main { display:block; max-width:710px }
+  .stage { aspect-ratio:1/1; width:100% }
+  article { padding:32px clamp(22px,6vw,50px) 26px }
+  .stamp { top:19px; left:23px; font-size:10px }
+  .transport { bottom:15px }
+  .scrub { height:32px; margin-bottom:1px }
+  h1 { margin:22px 0 14px; font-size:clamp(48px,11.9vw,68px); line-height:.98 }
+  h1 br { display:none }
+
+  .switch { margin-top:16px }
+  .chart { height:104px }
+  .round { width:39px; height:39px; margin-right:4px }
+  .step { width:34px; height:38px }
+  #count { margin-left:4px; font-size:12px }
+}
+@media(max-width:385px) {
+  .legend div { font-size:12px; gap:5px }
+  .legend strong { margin-left:0 }
+  .switch { gap:21px }
+  .stage .buttons { gap:2px }
+}
+@media(min-width:901px) and (max-height:670px) {
+  article { padding-top:28px; padding-bottom:26px }
+  h1 { font-size:60px; margin:20px 0 14px }
+  .switch { margin-top:15px }
+  #lesson { min-height:69px }
+}
+@media(max-width:580px) {
+  h1 br { display:inline }
+  h1 { font-size:clamp(48px,13vw,64px) }
+  .switch button { padding:13px 0 }
+}

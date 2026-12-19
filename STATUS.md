@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-12-17._
+_Updated 2026-12-19._
 
 ## Completed
+
+- Added [Blender Face Rigging](skills/3d/rigging/blender-face-rigging/) under 3D / Rigging. The original Cycles dragon study has 48 frames, paired control curves and an editable scene generator. Blender 5.3 tests cover driver conflicts, a constant expression, rigid drift, changing rest coordinates, eyelid contact and a duplicate loop endpoint. Checked 97 poses and 98 whole-frame eye windows in the saved example. Verified all 48 demo tiles and four browser widths. Artist review remains necessary for other rigs and cameras.
 
 - Added [Button Underline](skills/ui/navigation/button-underline/) with a CSS sweep or hover reveal, optional arrow, React component and four live examples. Verified motion timing, keyboard focus, reduced motion, touch, both themes, the markup dialogs and 320–1280px layouts. React strict type checks and all 31 skill checks passed.
 

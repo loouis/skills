@@ -1,4 +1,8 @@
 {
+  "blender-face-rigging": {
+    "title": "Blender Face Rigging · Facial animation with shape keys and drivers",
+    "tags": ["Blender", "facial rigging", "shape keys", "eyelid controls", "jaw animation", "corrective shapes", "Python"]
+  },
   "button-underline": {
     "title": "Button Underline · Animated CSS underlines for links and buttons",
     "tags": ["CSS", "hover animation", "text link", "button", "optional icon", "keyboard focus", "React"]

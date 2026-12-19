@@ -25,6 +25,8 @@ For page transitions, [Page Transitions](skills/ui/page-transitions/README.md) h
 
 For motion, [Logo Mask Motion](skills/motion/logo/logo-mask-motion) animates a line-drawn logo piece by piece and lands on the exact artwork, and [Motion Director Film](skills/motion/film/motion-director-film) makes finished product films and showreels in code with Remotion or GSAP. [Scroll Card Stack](skills/motion/scroll/scroll-card-stack) builds a pinned section of stacking cards whose words move and fade with the scroll.
 
+For character animation, [Blender Face Rigging](skills/3d/rigging/blender-face-rigging) shows how the eyes lead a turn, how a lid follows the eyeball and how a smile moves around fixed teeth. [Scrub the dragon study](https://loouis.github.io/skills/blender-face-rigging/demo/) to compare the controls.
+
 For rendering, explore [3D](skills/3d/README.md), starting with [Blender polished chrome](skills/3d/materials/blender-polished-chrome): mirror-polished metals, reflection control and preservation checks.
 
 For interiors, [Coastal Interior Render](skills/3d/interiors/coastal-interior-render) builds photoreal Blender kitchens and living rooms in natural daylight, with annotated realism reviews.
@@ -81,6 +83,7 @@ skills/
     fluids/             # Blender water: screen water, clear studio, splash, pool sunlight
     interiors/          # coastal interior render
     materials/          # polished chrome
+    rigging/            # facial controls, expression shapes and rig tests
 scripts/                # landing pages, previews, gallery, validation
 install.py              # link skills into Claude Code
 ```
@@ -114,7 +117,7 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **31 skills** across 13 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **32 skills** across 14 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
 ### 3D Fluids (5)
 
@@ -143,6 +146,12 @@ This snapshot contains **31 skills** across 13 categories. `find skills -name SK
 [Category guide](skills/3d/organic-forms/README.md)
 
 - [`branching-rosette`](skills/3d/organic-forms/branching-rosette) - Model and light coral-like branching forms in Blender
+
+### 3D Rigging (1)
+
+[Category guide](skills/3d/rigging/README.md)
+
+- [`blender-face-rigging`](skills/3d/rigging/blender-face-rigging) - Rig expressive faces and test eyelids, lips and teeth
 
 ### Film Skills (1)
 

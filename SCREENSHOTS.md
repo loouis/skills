@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 29
+- Captured demos: 30
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -76,6 +76,16 @@ Reconstruct and animate coral-like rosettes and other branching organic forms in
 [Open the live demo](https://loouis.github.io/skills/branching-rosette/demo/) · [Skill](skills/3d/organic-forms/branching-rosette) · [Prompt](skills/3d/organic-forms/branching-rosette/demo/PROMPT.md)
 
 ![Branching Rosette: Model and light coral-like branching forms in Blender](skills/3d/organic-forms/branching-rosette/demo/preview.jpg)
+
+## 3d/rigging (1)
+
+### blender-face-rigging
+
+Build, animate and repair expressive character faces in Blender. Use for shape keys, jaw and eye controls, lip seals, cheek and brow correctives, eyelid contact, rigid teeth, surface-bound materials and frame-by-frame checks of a saved rig.
+
+[Open the live demo](https://loouis.github.io/skills/blender-face-rigging/demo/) · [Skill](skills/3d/rigging/blender-face-rigging) · [Prompt](skills/3d/rigging/blender-face-rigging/demo/PROMPT.md)
+
+![Blender Face Rigging: Rig expressive faces and test eyelids, lips and teeth](skills/3d/rigging/blender-face-rigging/demo/preview.jpg)
 
 ## motion/film (0)
 

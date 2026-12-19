@@ -1,0 +1,5 @@
+- [Blender Studio on designing a face with shape keys](https://studio.blender.org/blog/proposal-facial-rigging-with-shape-keys/)
+- [Blender Studio on a shapes approach to character expressions](https://studio.blender.org/training/realistic-human-research/the-shapes-approach/)
+- [Blender Studio on pose shape keys and the posed sculpt workflow](https://studio.blender.org/tools/addons/pose_shape_keys)
+- [Blender Studio on mouth corner controls](https://studio.blender.org/training/facial-rigging/mouthcorners-concept/)
+- [Blender Studio on the eyelid ribbon mesh](https://studio.blender.org/training/facial-rigging/eyelids-ribbon-mesh/)

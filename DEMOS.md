@@ -34,12 +34,13 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 ## Library coverage
 
-- Total: 31
-- With demos: 29
+- Total: 32
+- With demos: 30
 - 3d/fluids: 5
 - 3d/interiors: 1
 - 3d/materials: 1
 - 3d/organic-forms: 1
+- 3d/rigging: 1
 - motion/film: 1
 - motion/logo: 1
 - motion/scroll: 1
@@ -62,6 +63,7 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 | coastal-interior-render | 3d/interiors | [Open](https://loouis.github.io/skills/coastal-interior-render/demo/) | [HTML](skills/3d/interiors/coastal-interior-render/demo/index.html) | [Preview](skills/3d/interiors/coastal-interior-render/demo/preview.jpg) | [Prompt](skills/3d/interiors/coastal-interior-render/demo/PROMPT.md) |
 | blender-polished-chrome | 3d/materials | [Open](https://loouis.github.io/skills/blender-polished-chrome/demo/) | [HTML](skills/3d/materials/blender-polished-chrome/demo/index.html) | [Preview](skills/3d/materials/blender-polished-chrome/demo/preview.jpg) | [Prompt](skills/3d/materials/blender-polished-chrome/demo/PROMPT.md) |
 | branching-rosette | 3d/organic-forms | [Open](https://loouis.github.io/skills/branching-rosette/demo/) | [HTML](skills/3d/organic-forms/branching-rosette/demo/index.html) | [Preview](skills/3d/organic-forms/branching-rosette/demo/preview.jpg) | [Prompt](skills/3d/organic-forms/branching-rosette/demo/PROMPT.md) |
+| blender-face-rigging | 3d/rigging | [Open](https://loouis.github.io/skills/blender-face-rigging/demo/) | [HTML](skills/3d/rigging/blender-face-rigging/demo/index.html) | [Preview](skills/3d/rigging/blender-face-rigging/demo/preview.jpg) | [Prompt](skills/3d/rigging/blender-face-rigging/demo/PROMPT.md) |
 | logo-mask-motion | motion/logo | [Open](https://loouis.github.io/skills/logo-mask-motion/demo/) | [HTML](skills/motion/logo/logo-mask-motion/demo/index.html) | [Preview](skills/motion/logo/logo-mask-motion/demo/preview.jpg) | [Prompt](skills/motion/logo/logo-mask-motion/demo/PROMPT.md) |
 | scroll-card-stack | motion/scroll | [Open](https://loouis.github.io/skills/scroll-card-stack/demo/) | [HTML](skills/motion/scroll/scroll-card-stack/demo/index.html) | [Preview](skills/motion/scroll/scroll-card-stack/demo/preview.jpg) | [Prompt](skills/motion/scroll/scroll-card-stack/demo/PROMPT.md) |
 | editorial-web-design | ui/layout | Run locally | [HTML](skills/ui/layout/editorial-web-design/demo/index.html) | [Preview](skills/ui/layout/editorial-web-design/demo/preview.jpg) | [Prompt](skills/ui/layout/editorial-web-design/demo/PROMPT.md) |

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8ee">
+  <title>Blender face rigging · A glance, then a grin</title>
+  <link rel="stylesheet" href="study.css">
+  <script defer src="frames/poses.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Dragon performance">
+    <canvas width="720" height="720" id="dragon" role="img" aria-label="A little green sea dragon looks to the side, blinks, grins and settles"></canvas>
+    <div id="loading" role="status">Loading the study…</div>
+    <div class="stamp"><span>Cycles</span><span>24 fps</span></div>
+    <div class="transport">
+      <div class="scrub"><input type="range" min="0" max="47" step="1" value="27" aria-label="Animation frame" id="scrub"></div>
+      <div class="buttons">
+        <button id="play" class="round" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M6 3L21 12L6 21Z"/></svg>
+        </button>
+        <button class="step" id="prev" aria-label="Previous frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h2v16H4zm15 0L7 12l12 8z"/></svg></button>
+        <button class="step" id="next" aria-label="Next frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4h2v16h-2zM5 4l12 8-12 8z"/></svg></button>
+        <output id="count" for="scrub" aria-live="off">F 27 / 47</output>
+        <button id="speed" aria-label="Playback speed, 1 times">1×</button>
+      </div>
+    </div>
+  </section>
+  <article>
+    <header>
+      <svg viewBox="0 0 46 26" aria-hidden="true"><path d="M1 13Q23 -10 45 13Q23 36 1 13Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="13" r="9" fill="currentColor"/><circle cx="26" cy="10" r="2.7" fill="var(--paper)"/></svg>
+      Blender face rigging
+    </header>
+    <h1>A glance, <br>then a <em>grin.</em></h1>
+    <p class="intro">Scrub a two-second performance. Follow the curves to see how each pair of controls works together.</p>
+    <div class="switch" role="group" aria-label="Inspect a movement">
+      <button data-view="0" aria-pressed="true">Gaze</button>
+      <button data-view="1" aria-pressed="false">Blink</button>
+      <button data-view="2" aria-pressed="false">Smile</button>
+    </div>
+    <div class="legend" aria-live="off">
+      <div><i></i><span id="name0">Eye aim</span><strong id="v0"></strong></div>
+      <div><i></i><span id="name1">Head turn</span><strong id="v1"></strong></div>
+    </div>
+    <div class="chart">
+      <svg viewBox="0 0 470 120" preserveAspectRatio="none" aria-hidden="true">
+        <path id="grid" d="M0 6H470M0 60H470M0 114H470"/>
+        <path class="line" id="line0"/><path class="line" id="line1"/>
+        <path id="cursor" d="M0 0V120"/>
+      </svg>
+      <div class="dot" id="dot0"></div><div class="dot" id="dot1"></div>
+      <input type="range" min="0" max="47" value="27" step="1" id="graph" aria-label="Inspect curves at frame">
+    </div>
+    <div class="axis" aria-hidden="true"><span>00</span><span>12</span><span>24</span><span>36</span><span>47</span></div>
+    <p id="lesson" aria-live="polite"></p>
+    <noscript>This interactive study needs JavaScript. The rig and build steps are in the accompanying skill.</noscript>
+  </article>
+</main>
+</body>
+</html>
