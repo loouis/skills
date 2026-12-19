@@ -4,6 +4,8 @@ _Updated 2026-12-20._
 
 ## Completed
 
+- Added [visible colour checks](skills/3d/rigging/blender-face-rigging/references/visible-colour.md) to Blender Face Rigging. The helper distinguishes hidden and edge-only views from a dark interior or an isolated mark. Seven synthetic checks, sixteen existing Python tests, the reopened Blender rig and the library validator passed. Inspect the excluded border separately and calibrate thresholds on the receiving shot.
+
 - Added [Fabric Hover](skills/ui/interactions/fabric-hover/) with five materials, optional tilt, a reversible gallery pull and a four-print demo. Sixteen numerical tests and 29 independent portfolio checks passed. Tested Chrome, macOS WebKit and iPhone and iPad simulators. See the [performance guide](skills/ui/interactions/fabric-hover/references/performance.md) for the benchmark and the limits of short traces. Confirm sustained frame rates on target hardware.
 
 - Added [live proximity checks](skills/3d/rigging/blender-face-rigging/references/motion.md#check-the-surface-that-receives-the-shadow) to Blender Face Rigging. Verify distance and signed height on the mesh that receives the shadow. The fixture catches stale contact, a reversed sign and invalid fields. Both choices of equidistant surface passed under nonuniform scale. All sixteen Python tests and the Blender rig test passed. Check the rendered transition when the nearest point changes.
