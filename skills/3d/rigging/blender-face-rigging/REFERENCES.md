@@ -3,3 +3,6 @@
 - [Blender Studio on pose shape keys and the posed sculpt workflow](https://studio.blender.org/tools/addons/pose_shape_keys)
 - [Blender Studio on mouth corner controls](https://studio.blender.org/training/facial-rigging/mouthcorners-concept/)
 - [Blender Studio on the eyelid ribbon mesh](https://studio.blender.org/training/facial-rigging/eyelids-ribbon-mesh/)
+- [Neutral head survey and fitting procedure](references/fitting.md)
+- [Regional controls and movement recipes](references/movements.md)
+- [Checking temporal stability](references/diagnosis.md#temporal-stability)

@@ -1,4 +1,4 @@
 interface:
   display_name: "Blender Face Rigging"
-  short_description: "Rig expressive faces and test eyelids, lips and teeth"
-  default_prompt: "Use $blender-face-rigging to build or refine this facial performance, then verify the saved rig, expressions and transitions."
+  short_description: "Fit facial controls and animate coordinated expressions"
+  default_prompt: "Use $blender-face-rigging to inspect this character, fit or refine the controls, animate coordinated expressions and verify the saved rig."

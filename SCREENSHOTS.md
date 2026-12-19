@@ -81,11 +81,11 @@ Reconstruct and animate coral-like rosettes and other branching organic forms in
 
 ### blender-face-rigging
 
-Build, animate and repair expressive character faces in Blender. Use for shape keys, jaw and eye controls, lip seals, cheek and brow correctives, eyelid contact, rigid teeth, surface-bound materials and frame-by-frame checks of a saved rig.
+Build, animate and repair expressive character faces in Blender. Use for AI-assisted landmark placement on a new character, transferring a movement library between faces, shape keys, jaw and eye controls, lip seals, cheek and brow correctives, eyelid contact, rigid teeth, surface-bound materials and frame-by-frame checks of a saved rig.
 
 [Open the live demo](https://loouis.github.io/skills/blender-face-rigging/demo/) · [Skill](skills/3d/rigging/blender-face-rigging) · [Prompt](skills/3d/rigging/blender-face-rigging/demo/PROMPT.md)
 
-![Blender Face Rigging: Rig expressive faces and test eyelids, lips and teeth](skills/3d/rigging/blender-face-rigging/demo/preview.jpg)
+![Blender Face Rigging: Fit facial controls and animate coordinated expressions](skills/3d/rigging/blender-face-rigging/demo/preview.jpg)
 
 ## motion/film (0)
 

@@ -6,6 +6,7 @@
 - [Eyes and brows](#eyes-and-brows)
 - [Lips, tongue and teeth](#lips-tongue-and-teeth)
 - [Skin and light](#skin-and-light)
+- [Temporal stability](#temporal-stability)
 - [Motion and export](#motion-and-export)
 - [Record a lesson](#record-a-lesson)
 
@@ -47,6 +48,23 @@ Use the same view transform and sampling for A/B tests. Check highlights on both
 Track a few vertices in material space. For sliding noise, check coordinate mapping, actual shader connections and modifier order. If denoising removes desirable detail, compare higher-sample crops, an albedo pass and the original procedural relief. Random path-tracing noise can look like convincing pores on one still and shimmer in motion. Review contiguous frames.
 
 If a shader exceeds the renderer's stack limit, simplify it. Reuse a shared rest field or combine disjoint masks. Even two multipliers with identical controller names can respond differently. Check expressions, variable targets, blend types and ordering. For animated weight `w`, two interpolated multipliers produce `(1+w(a-1))*(1+w(b-1))`. A single `1+w(ab-1)` generally agrees only at the endpoints. Check the middle, texture interpolation and the full rendered path after consolidation.
+
+## Temporal stability
+
+Use the same camera, shutter, exposure, colour transform and scale on every test. Start with three individual poses and the intervals between them. Track local samples with triangle IDs and barycentric weights. Reject any sample that slips behind a different surface. Include the frame that crosses the loop seam. A screen rectangle can switch between skin, a passing strap and a dark cavity even when each material is steady.
+
+- **Flashing forehead or cheek.** Check the material inputs and drivers, including animated mixes of pose-specific colour. Freeze the base clay in rest coordinates, then vary just the lighting or shape. Preserve real fold shading where skin moves. Keep distant forehead colour independent of eyelid and mouth contact masks. Fixed render seeds can help isolate noise but do not correct changing pigment.
+- **A moving black speck or bright crescent.** Inspect the first visible triangle and a flat material pass. Toggle pigment, bump, specular response and indirect fill separately. Where the problem is paint, regularise along adjacent surface triangles. A blur in camera space can spread dark pigment onto the other side of a crease.
+- **Pupil seems to jump.** Compare the full pupil trajectory, the visible part after occlusion, and the catchlight. A lid uncovering a continuous pupil changes the visible centroid. Check for disconnected pixels and exposed eye sidewalls at subframes, then inspect velocity even if the geometry passes. Use one globe with inlays that share its aim, or a single material with a common eye coordinate. Keep painted reflections separate from real optical highlights when diagnosing.
+- **A grey band under a lid.** Check which surface a proximity node actually samples. The rolled back of a lid can be nearer than its moving rim. Test distance to the leading edge in the correct head space. Keep the falloff continuous. For a projected approximation, test a second camera and document the viewing limits.
+- **Odd colour under a jaw or prop.** Measure the material above, on and below the contact separately. Check silhouette and overlap before changing colour. Preserve a narrow recess and a soft bounce on exposed skin. Avoid lighting the throat and the prop with one screen mask.
+
+- **A flash just as the eyes meet.** Take a thin vertical strip through the crease. Follow the darkest row in a small neighbourhood of the moving contact. A spike in the minimum light level can mean the seam briefly vanishes. Inspect neighbouring columns and the actual occluding surfaces. Probe closing and opening separately between frames. Preserve a natural change of width and colour.
+- **A hidden fold between two clean poses.** Freeze the triangle indices before sampling. Inspect the oriented area of corresponding cells relative to a known-good pose and relative to the previous sample. Include hidden returns near both corners. Compare in the moving part’s local frame and allow its intended rotation. A near-zero area, opposed normals, or an unexpected ownership change warrants visual inspection. Correct the smallest region that needs it and retest in combination with cheek lift.
+- **A motion curve works but the material stays still.** Verify the final named attribute on the evaluated mesh after saving and reopening. Exercise neutral, rising, peak and falling values separately. Compare against an independent geometric prediction at each step. If an input stays at its initial value, check the data path and dependencies on each input. One responsive channel can conceal a frozen second channel.
+- **A prop reshapes a shadow.** For moving contact, compare the measured distance field with an independent nearest-triangle query on the evaluated prop. Convert both into the same space. Keep the base field constant. Drive a bounded soft falloff with the gap. Include quiet frames and the loop join in the colour check.
+
+For each sequence log visible sample count, frame number, largest adjacent brightness change, colour drift, strongest isolated reversal and difference after encoding. Inspect the worst transition in real time and at half speed. A genuine change in the angle of a surface can have a high reading. Compare the original render, the decoded file and actual player presentation before retiming the rig.
 
 ## Motion and export
 

@@ -1,6 +1,6 @@
 ---
 name: blender-face-rigging
-description: Build, animate and repair expressive character faces in Blender. Use for shape keys, jaw and eye controls, lip seals, cheek and brow correctives, eyelid contact, rigid teeth, surface-bound materials and frame-by-frame checks of a saved rig.
+description: Build, animate and repair expressive character faces in Blender. Use for AI-assisted landmark placement on a new character, transferring a movement library between faces, shape keys, jaw and eye controls, lip seals, cheek and brow correctives, eyelid contact, rigid teeth, surface-bound materials and frame-by-frame checks of a saved rig.
 ---
 
 # Blender face rigging
@@ -12,6 +12,12 @@ Start with the performance. Pick one facial action the viewer has to read, its m
 1. Keep the source intact. Work from a versioned scene with the same camera, timing, view transform, lights and scale. Record which targets are stills and which have motion. With stills, identify the timing and hidden surfaces you are authoring. Reserve other poses or an oblique view to catch overfitting.
 2. Read the actual hierarchy, modifier order, relative keys, drivers, constraints and shader inputs. Sample an evaluated pose before changing anything. Identify the head and jaw spaces and the owner of each moving part. A skin modifier on a parented piece can apply the same motion twice.
 3. Register the face using stable landmarks such as the skull, ear roots and bridge. Mark the lids, gaze, lip seam, teeth and cheek silhouette separately. Compare at native sampling and at the intended viewing size. A camera mismatch often moves every landmark together.
+
+## Fit a neutral character
+
+For an unrigged head, read [Fitting a new face](references/fitting.md). Run the survey in an isolated Blender process and inspect the front and oblique views yourself. Identify which parts actually move. Check the proposed points against the geometry in both views. Use the vision guide for uncertain features, then inspect the new projection. Keep a missing hinge or occluded surface visibly uncertain.
+
+Fit and animate a fresh copy only after reviewing the placement. Use [the movement library](references/movements.md) to combine independent left and right actions with timing offsets and intensity limits. Test the same recipe on different proportions. Preserve the input file and any pre-existing rig. The survey applies geometric tests. The agent supplies visual interpretation and corrections.
 
 ## Build and refine
 

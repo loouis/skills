@@ -74,4 +74,4 @@ The reference-led Blender workflow lives in `skills/3d/organic-forms/branching-r
 
 ## Blender face rigging
 
-For `skills/3d/rigging/blender-face-rigging`, run Blender in a fresh background process with `--disable-autoexec --python-exit-code 1 -P scripts/test_rig.py` from the skill directory. Follow `demo/PROMPT.md` to rebuild the original study and test its saved rig and browser playback. Keep production files private. Add demonstrated rigging lessons, limits and repeatable tests to the relevant reference and helper.
+For `skills/3d/rigging/blender-face-rigging`, run Blender in a fresh background process with `--disable-autoexec --python-exit-code 1 -P scripts/test_rig.py` from the skill directory. Run `scripts/test_fit.py` with the same settings after changes to fitting or movement transfer. See `references/fitting.md` for the two practice heads and saved-scene checks. Follow `demo/PROMPT.md` to rebuild the original study and test its saved rig and browser playback. Keep production files private. Add demonstrated rigging lessons, limits and repeatable tests to the relevant reference and helper.

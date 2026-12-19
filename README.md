@@ -151,7 +151,7 @@ This snapshot contains **32 skills** across 14 categories. `find skills -name SK
 
 [Category guide](skills/3d/rigging/README.md)
 
-- [`blender-face-rigging`](skills/3d/rigging/blender-face-rigging) - Rig expressive faces and test eyelids, lips and teeth
+- [`blender-face-rigging`](skills/3d/rigging/blender-face-rigging) - Fit facial controls and animate coordinated expressions
 
 ### Film Skills (1)
 

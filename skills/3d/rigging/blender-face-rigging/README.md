@@ -2,7 +2,7 @@
 
 # Blender Face Rigging · Facial animation with shape keys and drivers
 
-Rig expressive faces and test eyelids, lips and teeth. An agent skill for Claude Code, Codex and other AI coding agents.
+Fit facial controls and animate coordinated expressions. An agent skill for Claude Code, Codex and other AI coding agents.
 
 [![Blender Face Rigging · Facial animation with shape keys and drivers](demo/preview.jpg)](https://loouis.github.io/skills/blender-face-rigging/demo/)
 
@@ -10,12 +10,12 @@ Rig expressive faces and test eyelids, lips and teeth. An agent skill for Claude
 
 ## What it does
 
-Build, animate and repair expressive character faces in Blender. Use for shape keys, jaw and eye controls, lip seals, cheek and brow correctives, eyelid contact, rigid teeth, surface-bound materials and frame-by-frame checks of a saved rig.
+Build, animate and repair expressive character faces in Blender. Use for AI-assisted landmark placement on a new character, transferring a movement library between faces, shape keys, jaw and eye controls, lip seals, cheek and brow correctives, eyelid contact, rigid teeth, surface-bound materials and frame-by-frame checks of a saved rig.
 
 ## Use it
 
 - **Claude Code**: copy this folder to `~/.claude/skills/blender-face-rigging/` (or run `python3 install.py` from the repository root), then ask in your own words or call `/blender-face-rigging`.
-- **Codex**: copy this folder into your Codex skills directory and ask: "Use $blender-face-rigging to build or refine this facial performance, then verify the saved rig, expressions and transitions."
+- **Codex**: copy this folder into your Codex skills directory and ask: "Use $blender-face-rigging to inspect this character, fit or refine the controls, animate coordinated expressions and verify the saved rig."
 - **Other agents**: point the agent at [SKILL.md](SKILL.md) and let it follow the steps.
 
 **Tags:** Blender · facial rigging · shape keys · eyelid controls · jaw animation · corrective shapes · Python
