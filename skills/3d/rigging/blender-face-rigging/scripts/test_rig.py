@@ -37,6 +37,60 @@ def slab(name, center, size):
     return obj
 
 
+def contact_test():
+    # A deliberately anisotropic scale and two equidistant patches exercise
+    # receiver-space measurement, opposite signs and ambiguous projections.
+    from contact_field import check_contact
+    scene = bpy.context.scene
+    def mesh(name, points, faces):
+        data = bpy.data.meshes.new(name)
+        data.from_pydata(points, [], faces)
+        obj = bpy.data.objects.new(name, data)
+        scene.collection.objects.link(obj)
+        return obj
+    a = mesh("Probe", [(0., 0., 0.), (0., .1, .1), (.1, 0., -.1)], [])
+    a.location = (1., 0., 0.)
+    a.scale = (.75, 2., 2.)
+    vertices = [(x, y, z) for z in (-1., 1.) for x, y in
+                ((0., -1.), (2., -1.), (2., 1.), (0., 1.))]
+    b = mesh("Shelves", vertices, [(0, 1, 2, 3), (4, 5, 6, 7)])
+    for field in ("gap", "rise"):
+        a.data.attributes.new(field, 'FLOAT', 'POINT')
+    def fields(gap, rise):
+        for label, values in zip(("gap", "rise"), (gap, rise)):
+            data = a.data.attributes[label].data
+            for elem, value in zip(data, values):
+                elem.value = value
+        a.data.update()
+    def test(**custom):
+        bpy.context.view_layer.update()
+        args = dict(tolerance=1e-5, height='rise')
+        args.update(custom)
+        return check_contact(a, b, bpy.context.evaluated_depsgraph_get(), 'gap', **args)
+    fields((.5, .4, .4), (.5, .4, -.4))
+    positive = test()
+    assert positive["passed"] and positive["tested"] == 3
+    fields((.5, .4, .4), (-.5, .4, -.4))
+    negative = test()
+    assert negative["passed"] and {0} == set(positive["other_nearest"] + negative["other_nearest"])
+    fields((.5, .4, .4), (-.5, -.4, -.4))
+    assert test()["failed"] == [1]
+    assert test(height=None)["passed"] and test(indices=[0, 2])["passed"]
+    fields((.5, .4, .4), (-.5, .4, -.4))
+    b.location.z = .2
+    assert test()["failed"] == [0, 1, 2]
+    fields((.4, .5, .3), (-.4, .5, -.3))
+    assert test()["passed"]
+    reject(test, indices=[0, 0])
+    reject(test, indices=[])
+    reject(test, axis=3)
+    reject(test, tolerance=-1)
+    reject(test, height="missing")
+    a.scale.z = 0.
+    reject(test)
+    print("PASS  Live distance and height, ties, nonuniform scale, stale contact and invalid fields")
+
+
 def check():
     if not bpy.app.background or bpy.data.filepath:
         raise RuntimeError("Run in a fresh background process, no input file")
@@ -229,6 +283,7 @@ def check():
         old = topology(copy)
         copy.edges[0].vertices[0] = (copy.edges[0].vertices[0]+1) % len(copy.vertices)
         assert old != topology(copy)
+    contact_test()
     diag = components(np.eye(3, dtype=bool))
     assert diag == [{"pixels": 3, "box": [0, 0, 3, 3]}]
     print("PASS  Drivers, deltas, rest drift, reopened controls, visibility, reveal timing, SVG maps, topology, rigid spaces and seam")

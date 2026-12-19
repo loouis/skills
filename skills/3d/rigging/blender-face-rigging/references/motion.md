@@ -133,3 +133,35 @@ Protect the rig's measuring points. A small rim correction may reach a nearby ve
 When an offset spikes on a narrow edge, taper it over a wider neighbourhood, protect the outer boundary and constrain the change across the shortest altitude. Recheck the contact line and the moving silhouette. In a blink, also measure how much eye white is exposed beside the iris. A pupil can stay connected and still appear to pop if the sides remain covered until the centre is almost fully revealed.
 
 This test cannot detect self-intersections between distant faces, a change of vertex identity, moving pigment or a problem between untested times. Run `python3 scripts/test_patch.py` for examples of a reversal between matching end poses, a softened correction and invalid inputs.
+
+## Check the surface that receives the shadow
+
+For a forehead, lid or collar that samples another moving mesh, test the distance passed to the shader. A rest pose can hide a missing transform, reversed sign or stale target. Measure a hold, a fast change and an intermediate pose on each side. Include the point where the nearest feature changes.
+
+1. Keep both objects evaluated in the same dependency graph. Use the point positions that the proximity calculation saw. If another modifier moves them later, sample at the appropriate modifier boundary on a disposable copy.
+2. For a mesh proximity node in face mode, bring the driving triangles into the local space of the mesh receiving the shadow. Store its distance on a named float point attribute. If the shader uses direction, also store the signed component of the vector from the receiver to the nearest point.
+3. Run [the contact check](../scripts/contact_field.py) in Blender. Choose an error tolerance in that local space after measuring precision and the narrowest intended contact. Include the moving perimeter. Use all points for a small patch.
+
+```python
+from contact_field import check_contact
+
+scene.frame_set(frame, subframe=part)
+result = check_contact(
+    cheek, brow, bpy.context.evaluated_depsgraph_get(), "gap",
+    height="rise", axis=2, tolerance=epsilon,
+)
+if result["failed"]:
+    print(frame, part, result["failed"][:10])
+```
+
+The helper compares unsigned distances and optionally a signed component. It expects realized mesh faces, a separate target and a field measured in receiver units. Zero distance alone cannot diagnose penetration. A nearly symmetric crease can have more than one nearest point. Review the indices in `other_nearest` where a different triangle explained the signed height. A change of side can still flash if the shader uses that height. Inspect the raw input and the rendered highlight across the switch.
+
+### Separate a sharp fold from a pigment jump
+
+Take a short cross section perpendicular to the crease. Follow the same skin triangles and barycentric coordinates as the expression changes. Record surface slope, raw diffuse input and rendered colour on both sides. Check a neutral clay copy under the original lighting and a second copy with the pigment isolated. Keep the camera fixed. An abrupt shift that survives the pigment test deserves a material inspection even if the sculpt has a tight bend. Preserve fine grain. Fit one bounded response to a measured span and check the two holds plus the return. Look for a reversal of the light and dark bands between poses.
+
+### Reconstruct several correctives
+
+With a fixed topology and a linear modifier stack at a fixed pose, compare the combined result to a muted baseline plus the weighted displacements. Read evaluated weights and verify them against the control rules. A driven value can remain at an endpoint near a hold. Sample neighbouring subframes in both directions and record the actual change before treating this as a discontinuity.
+
+Repeatedly subtracting the same rounded baseline from many nearly coincident shapes can accumulate numerical error. On a disposable copy of a linear stack, measure a symmetric perturbation of each isolated delta around the same basis. Divide the difference by twice the probe amplitude. First compare that displacement with the actual unit response. Restore and recheck the original coordinates. Keep the original error limits on the combined poses and projected outline. For nonlinear modifiers, collisions, a changing cage or constrained keys, compare direct evaluations at each tested weight instead.

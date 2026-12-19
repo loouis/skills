@@ -31,6 +31,8 @@ Reopen the saved scene and use [Rig checks](references/checks.md) to test the ev
 
 Check the amount of pupil revealed between poses, even when every eye ray hits the right surface. On a moving cheek or brow, compare the same visible skin points across versions. Keep the changing silhouette and the highlights in separate checks. For a local corrective, inspect the smallest triangles at partial weights. A tiny offset can turn over the narrow edge of a lid. Measure narrow contacts at several grid densities. When a fold changes tone, check a raw shader probe against the evaluated surface. See [Measuring motion](references/motion.md) for the tests and worked examples.
 
+If a highlight flashes at a seam, isolate geometry and reflected colour separately. A smooth bend can still carry a jump in pigment. For contact shading, [check the live distance field](references/motion.md#check-the-surface-that-receives-the-shadow) against the evaluated neighbour in the measuring mesh's space. For stacked shape keys, compare the driven surface with the sum of its isolated changes at partial weights. Verify actual values at both ends of a hold.
+
 Deliver a clean render and a synchronized reference, previous and revised comparison when those sources exist. Keep still references visibly labelled. Draw numbered callouts on separate proof images, including the feature perimeter and the worst transition. Give each note a frame, observed difference, change and remaining uncertainty. Report measured errors with units. Keep the artist's approval separate.
 
 For an original, self-contained example see the [Blender study](demo/PROMPT.md). For background see the [Blender Studio reading list](REFERENCES.md).
