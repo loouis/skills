@@ -171,3 +171,28 @@ Repeatedly subtracting the same rounded baseline from many nearly coincident sha
 A sample grid can split a sliver of visible eye white from the main eye. Save the original flag. Probe the same exposure with several grid offsets and densities. Test a segment from the reported sample centre to a known connected point on the visible eye. Intersect the segment with the projected triangles, split at triangle boundaries and depth crossings, and check the frontmost surface over every interval. Use camera depth for an orthographic camera and reciprocal depth for perspective. Handle clipping, ties and occlusion explicitly.
 
 A continuous visible path establishes a connection for that camera and pose. An obstructed straight line is inconclusive because a curved route may still exist. Check the corner in the actual render, including other approved camera angles. Keep any unresolved samples on the review list. A higher sampling rate alone cannot clear a flag.
+
+## Trace both edges of the upper lid
+
+A pupil can stay seated while the top of the eye turns square in a glance. Register the images to the head using stable points away from the lid. Keep the same camera and scale. Compare the crease under the brow and the edge against the eye separately. Trace both on clean renders and decoded frames. Stop a trace where the edge disappears. Never infer a hidden curve through a blink.
+
+1. Mark the corners, the highest part of the fold and both places where the slope changes. Compare the rise above the chord between the endpoints, the width of the lid and the direction of the turn. Check the skin beyond the crease as well as the lid.
+2. If the rim fits and the fold flattens, inspect the lid and the adjacent socket together in plain clay. Let the socket travel with the upper roll, preserve contact at the rim and taper the correction before the corners. Follow the reference's asymmetry. Forcing a circle can erase the expression.
+3. If a point of light or shadow remains, identify the surface nearest the camera on each side at the failing pose. Check a plain material, a wider lamp and the original material separately. Test any change to local bounce throughout the movement. Check that the surface stays opaque and the pupils remain seated.
+4. Keep any vertices used to measure compression outside the correction, or recalibrate those measurements. Check the triangles touching changed vertices on both sides of the blink, including subframes. Compare the whole portrait again.
+
+From the skill folder, use [lid_contour.py](../scripts/lid_contour.py) on traces you have checked by eye. This example keeps the rim fixed while flattening the crease.
+
+```python
+from scripts.lid_contour import compare_lid
+
+x = [0, 1, 2, 3, 4]
+reference = [4, 2, 1, 2, 4]
+flattened = [4, 2, 2, 2, 4]
+rim = [6, 4, 3, 4, 6]
+report = compare_lid(x, reference, rim, flattened, rim)
+assert report["crease"]["largest_rise_change"] == {"x": 2, "signed": -1}
+assert report["rim"]["mean_absolute_offset"] == 0
+```
+
+Use matching horizontal coordinates with image y increasing down. A positive offset means lower on screen. Rise is relative to each curve's own endpoint chord. A tilted camera changes turning angles. A close pair of noisy samples can do the same. Inspect peaks in the render. The reported contacts are at supplied samples only. A deliberate crease ending at the rim can be correct. The helper cannot certify the gaps between samples, contact in depth or the quality of an expression. Run `python3 -B scripts/test_lid_contour.py` to check the helper.
