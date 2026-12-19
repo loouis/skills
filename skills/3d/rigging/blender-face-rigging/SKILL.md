@@ -29,7 +29,7 @@ Fit and animate a fresh copy only after reviewing the placement. Use [the moveme
 
 Reopen the saved scene and use [Rig checks](references/checks.md) to test the evaluated geometry, driver response, dental spaces, eye visibility and texture coordinates. Inspect actual renders too. A passing script cannot judge the performance.
 
-Check the amount of pupil revealed between poses, even when every eye ray hits the right surface. On a moving cheek or brow, compare the same visible skin points across versions. Keep the changing silhouette and the highlights in separate checks. See [Measuring motion](references/motion.md) for a visibility test and a small render comparison.
+Check the amount of pupil revealed between poses, even when every eye ray hits the right surface. On a moving cheek or brow, compare the same visible skin points across versions. Keep the changing silhouette and the highlights in separate checks. For a local corrective, inspect the smallest triangles at partial weights. A tiny offset can turn over the narrow edge of a lid. Use [Measuring motion](references/motion.md) for the visibility, skin and surface checks.
 
 Deliver a clean render and a synchronized reference, previous and revised comparison when those sources exist. Keep still references visibly labelled. Draw numbered callouts on separate proof images, including the feature perimeter and the worst transition. Give each note a frame, observed difference, change and remaining uncertainty. Report measured errors with units. Keep the artist's approval separate.
 

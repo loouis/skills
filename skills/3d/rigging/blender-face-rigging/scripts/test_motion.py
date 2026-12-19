@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.dont_write_bytecode = True
-from motion_checks import compare_skin, reveal, unique, window_motion
+from motion_checks import aperture, compare_skin, reveal, unique, window_motion
 from plan_checks import frame_list
 
 
@@ -24,6 +24,22 @@ def tracks():
 
 
 class Motion(unittest.TestCase):
+    def test_same_pupil_different_exposure(self):
+        times = [0, .5, 1]
+        dark = aperture(times, [0, .2, .6], [0, .2, .3], [0, .1, .2])
+        balanced = aperture(times, [0, .3, .6], [0, .2, .3], [0, .1, .2])
+        self.assertEqual(dark["pupil"], balanced["pupil"])
+        self.assertIsNone(dark["samples"][0]["white_share"])
+        self.assertEqual(dark["samples"][1]["white"], 0.)
+        self.assertAlmostEqual(balanced["samples"][1]["white_share"], 1/3)
+        self.assertLess(balanced["white"]["max_step"]["magnitude"],
+                        dark["white"]["max_step"]["magnitude"])
+
+    def test_reject_inconsistent_masks(self):
+        for white, iris, pupil in ((.3, .5, .1), (.4, .2, .3)):
+            with self.assertRaises(ValueError):
+                aperture([0, .5, 1], [white]*3, [iris]*3, [pupil]*3)
+
     def test_constant_rate_unequal_spacing(self):
         result = reveal([1, 1.125, 1.5, 2], [0, .0625, .25, .5])
         self.assertEqual(result["max_acceleration"]["magnitude"], 0.)

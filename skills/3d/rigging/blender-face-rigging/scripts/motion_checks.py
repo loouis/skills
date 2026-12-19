@@ -35,6 +35,20 @@ def reveal(times, area):
                 max_acceleration=peak(accel, times, 3))
 
 
+def aperture(times, globe, iris, pupil):
+    """Use nested areas measured on the same visible samples, in fractions of a fixed box."""
+    totals = {"globe": globe, "iris": iris, "pupil": pupil}
+    out = {k: reveal(times, v) for k, v in totals.items()}
+    if any(not p <= i <= g for p, i, g in zip(pupil, iris, globe)):
+        raise ValueError("Pupil must be inside the iris and iris inside the visible eye")
+    white = [g-i for g, i in zip(globe, iris)]
+    out["white"] = reveal(times, white)
+    out["samples"] = [dict(frame=t, globe=g, iris=i, pupil=p, white=w,
+                           white_share=w/g if g else None)
+                      for t, g, i, p, w in zip(times, globe, iris, pupil, white)]
+    return out
+
+
 def window_motion(specs, samples, failures):
     """Add evidence without relaxing or replacing the individual visibility checks."""
     entries = {}

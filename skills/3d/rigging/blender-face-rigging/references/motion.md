@@ -23,6 +23,14 @@ For an opaque pupil mesh, the target can be the pupil. A painted pupil and its e
 
 If the globe moves steadily but its visible area jumps, inspect the spacing of the rolled lid as it leaves contact. Adjust the path of the lid around the eye, preserving a sealed blink. If two eyes have different seats, test small local corrections under one blink control. Check both sides throughout the range. Moving the pupil to compensate for occlusion can make the glance slide.
 
+### Measure the eye white too
+
+If a connected pupil seems to jump out, inspect the two corners of the opening. Compare the amount of visible white on either side of the iris. Measure the white exposed in the same instant as the dark centre. A small change to how the side walls of the socket clear the eye can expose more white without appreciably changing the pupil.
+
+Use `motion_checks.aperture(times, globe, iris, pupil)` for a single eye. Divide each count by the same total number of rays in the fixed window. Include the iris and pupil in the globe, and the pupil in the iris. Assign a catchlight to the underlying surface. Do not estimate visible white by thresholding the brightest pixels. A highlight inside the pupil would bias the result.
+
+The report includes the separate area curves and the white share of the visible eye. A shut lid has no share. When only a few samples are visible, the ratio is sensitive to small errors. Inspect the counts, the shapes at both corners, their separation and the contact shadow. A visible strip on one side can mask a missing strip on the other. Some designs intentionally show very little white.
+
 ## Compare skin and highlights
 
 Run from the skill directory using Python 3.9 or later. Keep the input and output private.
@@ -58,3 +66,33 @@ A small synthetic input follows. Real comparisons should include both takes and 
 Only point `a` is visible throughout. In this example its red channel jumps by 22 at the middle sample. The edge reaches the chosen threshold once. The report shows mean RGB, the largest individual point change, a weighted display luma step, the largest red minus blue step and the strongest luma deviation from the straight line between neighbouring samples. These are review cues. Moving shadows and intentional motion can produce real changes. Examine the signed change, location and neighbouring frames before deciding what to correct.
 
 For a seamless loop include the repeated starting pose at the next time after the last sample. For a centred check across the seam, include the preceding and following samples with increasing times. Compare newly exposed skin under brows and props separately because a continuously visible set necessarily excludes it.
+
+## Check a narrow corrective
+
+A rim can flash for a single frame while both end poses look clean. A small displacement across a very thin triangle can turn its normal through 90 degrees. Inspect the **change in displacement across the surface** as well as the largest vertex movement.
+
+1. At every time sample, capture the same posed mesh twice, once with just that correction disabled and once with it active at the animated weight. Use two isolated copies or restore the exact mute state in a `finally` block. Evaluate after each change. Keep the camera, lights and all other influences identical.
+2. Use the same coordinate system and vertex IDs for both. Include every triangle touching a moved vertex, including faces crossing the patch boundary. Check identical connectivity before passing arrays. Keep a fixed triangulation for the comparison. If the renderer changes diagonals, inspect those faces in both triangulations.
+3. Check combinations of controls. Sample fractional times near contact and either side of the active interval. A short trigger can peak between frames. Use the same test on closing and opening.
+
+From a Blender script with this skill's scripts folder on the import path, pass matching XYZ arrays and integer triangle indices. `samples` can be a generator of triples of frame number, points with the correction muted and points with it active. NumPy ships with Blender.
+
+```python
+from patch_checks import motion
+
+report = motion(samples, triangles)
+for key in ("min_cosine", "min_area_ratio", "max_area_ratio", "max_gradient"):
+    print(key, report[key])
+if report["collapsed"] or report["turned"]:
+    raise ValueError("Inspect the affected triangles before accepting this corrective")
+```
+
+Each extreme includes a time, triangle index and vertex IDs. The counters count triangle observations, so a single triangle may contribute at multiple times. A collapse means the corrected area is at most one trillionth of its original area. The helper rejects numerically unresolved baseline faces. A nonpositive normal cosine on a surviving face flags a turn of at least 90 degrees. It can also come from a large intended rotation. Isolate the correction in a common local frame before attributing it to a fold.
+
+The gradient is the Frobenius norm of the change in position per unit of distance along two orthogonal tangents of the uncorrected triangle. A shared translation has zero gradient. A value below one bounds the change in length of every unit tangent to less than its starting length during a straight interpolation of that correction on that triangle. Higher values call for inspection. They do not establish an inversion.
+
+Protect the rig's measuring points. A small rim correction may reach a nearby vertex that controls an unrelated wrinkle or material response. Check `patch_checks.fixed_probes(before, after, indices, tolerance)` on paired full surfaces using the exact vertex indices read by the measurement. Review any entries in `moved`. Taper the correction away from those points, or measure the intended motion on an upstream surface. Read back the final driven value too. A genuinely coupled control may need to move.
+
+When an offset spikes on a narrow edge, taper it over a wider neighbourhood, protect the outer boundary and constrain the change across the shortest altitude. Recheck the contact line and the moving silhouette. In a blink, also measure how much eye white is exposed beside the iris. A pupil can stay connected and still appear to pop if the sides remain covered until the centre is almost fully revealed.
+
+This test cannot detect self-intersections between distant faces, a change of vertex identity, moving pigment or a problem between untested times. Run `python3 scripts/test_patch.py` for examples of a reversal between matching end poses, a softened correction and invalid inputs.
