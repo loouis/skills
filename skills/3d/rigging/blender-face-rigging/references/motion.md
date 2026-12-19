@@ -31,6 +31,43 @@ Use `motion_checks.aperture(times, globe, iris, pupil)` for a single eye. Divide
 
 The report includes the separate area curves and the white share of the visible eye. A shut lid has no share. When only a few samples are visible, the ratio is sensitive to small errors. Inspect the counts, the shapes at both corners, their separation and the contact shadow. A visible strip on one side can mask a missing strip on the other. Some designs intentionally show very little white.
 
+### Inspect the same contact at several sampling densities
+
+A thin corner of eye white can be missed by a coarse grid. A coarse grid can also skip a narrow bridge to the main opening. Trace from the same camera through the same window, change only the sampling density, and record the grid origin and connectivity rule. Use the nearest visible surface. For a painted pupil, apply its material coordinates to each visible hit.
+
+Call `motion_checks.sampling_grids(densities, samples, exposures)` once per eye and feature. Supply positive integer samples per output pixel **along each axis**. Each measurement is a tuple of frame time, density, visible cell count and the number of cells outside the largest connected region. Include closed poses with zero counts. List the actual exposure times under review, in increasing order. Extra samples between exposures belong in the measurements too. With motion blur, include the times the shutter samples and note their contribution.
+
+```python
+from motion_checks import sampling_grids
+
+grids = sampling_grids(
+    [2, 4],
+    [(0, 2, 0, 0), (0, 4, 0, 0),
+     (0.25, 2, 2, 1), (0.25, 4, 9, 0),
+     (0.5, 2, 12, 1), (0.5, 4, 48, 4)],
+    [0, 0.5],
+)
+assert grids["intermediate_flags"] == [0.25]
+assert grids["exposure_flags"] == [0.5]
+```
+
+One cell at density two covers a quarter of a pixel in area. Four cells at density four cover the same area. A flag on every grid means each grid found a detached region. Compare their positions before treating them as the same defect. A clean finer grid does not erase a coarse flag. Inspect the actual rendered contribution, including a small shift of sampling phase where the result changes. Keep exposure findings and intervening geometry findings separate. Test any correction against the full path, especially narrow triangles and stationary measuring points.
+
+### Verify a changing shader input
+
+A node can have a valid link and still deliver a constant. On a disposable copy of the saved scene, expose one input as emission, disable display transforms, dither and denoising, and read a high-precision linear pass. Preserve the mapping from the scalar to the stored channel. Keep the pass separate from the beauty render.
+
+For a depth-driven fold, evaluate the mesh after modifiers. Transform the visible hit into the intended local space using the inverse evaluated head matrix. Check the same units, sign and endpoints used by the material. Test a fully extended pose, a middle value and the compressed pose. Keep probes clear of feature boundaries and verify which object owns each hit. Repeat after moving the head without changing the expression. If the result changes with the camera or head, inspect the coordinate source. One option is a UV-independent coordinate origin parented to the head. Check its evaluated world matrix and relative offset after reopening the file.
+
+```python
+from motion_checks import field_response
+
+report = field_response([(0, 0, 0), (0.5, 0.4, 0.41), (1, 1, 1)])
+assert report["frame"] == 0.5
+```
+
+Each row gives time, independently predicted scalar and observed scalar. Check the signed error at the worst pose and compare the two spans. A zero observed span with a changing prediction merits investigation. Check for clipping, a missing attribute, a constant factor or a coordinate in the wrong space. Pick a tolerance from quantisation, projection and subpixel coverage. Restore the normal shader, recheck the packed file and watch the result at delivery speed.
+
 ## Compare skin and highlights
 
 Run from the skill directory using Python 3.9 or later. Keep the input and output private.

@@ -5,7 +5,8 @@ import sys
 import unittest
 
 sys.dont_write_bytecode = True
-from motion_checks import aperture, compare_skin, reveal, unique, window_motion
+from motion_checks import (aperture, compare_skin, field_response, reveal, sampling_grids,
+                           unique, window_motion)
 from plan_checks import frame_list
 
 
@@ -24,6 +25,40 @@ def tracks():
 
 
 class Motion(unittest.TestCase):
+    def test_detached_cells_at_different_densities(self):
+        samples = [(0, 2, 0, 0), (0, 4, 0, 0), (.125, 2, 2, 1), (.125, 4, 9, 0),
+                   (.5, 2, 12, 1), (.5, 4, 48, 4)]
+        result = sampling_grids([4, 2], reversed(samples), [0, .5])
+        self.assertEqual(result["exposure_flags"], [.5])
+        self.assertEqual(result["intermediate_flags"], [.125])
+        closed, probe, end = result["samples"]
+        self.assertFalse(closed["flagged"])
+        self.assertFalse(probe["persists"])
+        self.assertEqual(probe["visible_spread_px2"], 1/16)
+        self.assertTrue(end["persists"])
+        self.assertEqual([g["detached_px2"] for g in end["grids"]], [.25, .25])
+
+    def test_incomplete_or_invalid_grid(self):
+        single = [(0, 2, 4, 1), (0, 4, 16, 0)]
+        for bad in [single[:1], single + single, [(0, 2, 1, 1), (0, 4, 8, 0)],
+                    [(0, 2, 0, 0), (0, 4, True, 0)], [(0, 2, 1, 0), (0, 3, 3, 0)]]:
+            with self.assertRaises(ValueError):
+                sampling_grids([2, 4], bad, [0])
+        with self.assertRaises(ValueError):
+            sampling_grids([2, 4], single, [0, .5])
+
+    def test_frozen_field(self):
+        out = field_response([(0, .125, 1), (.25, .5, 1), (.5, 1, 1)])
+        self.assertEqual(out["observed_span"], 0)
+        self.assertEqual(out["max_abs_error"], .875)
+        self.assertEqual(out["frame"], 0)
+        good = field_response([(0, 0, 0), (1, .75, .75)])
+        self.assertEqual(good["max_abs_error"], 0)
+        for bad in [[(0, 0, 0), (.5, 0, 1)], [(0, 0, 0), (1, 1, math.nan)],
+                    [(0, 0, 0), (1, 1, .9, .5)]]:
+            with self.assertRaises(ValueError):
+                field_response(bad)
+
     def test_same_pupil_different_exposure(self):
         times = [0, .5, 1]
         dark = aperture(times, [0, .2, .6], [0, .2, .3], [0, .1, .2])

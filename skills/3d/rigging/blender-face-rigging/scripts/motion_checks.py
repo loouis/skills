@@ -49,6 +49,58 @@ def aperture(times, globe, iris, pupil):
     return out
 
 
+def sampling_grids(densities, samples, exposures):
+    """Measure a fixed window at more than one grid spacing for a single feature."""
+    d = list(densities)
+    times = list(exposures)
+    if (len(d) < 2 or any(type(x) is not int or x < 1 for x in d)
+            or len(set(d)) != len(d)):
+        raise ValueError("Provide distinct positive integer samples per pixel axis")
+    if (not times or not all(map(finite, times))
+            or any(a >= b for a, b in zip(times, times[1:]))):
+        raise ValueError("List actual output exposures once, in order")
+    rows = {}
+    for frame, scale, visible, separated in samples:
+        if not finite(frame) or type(scale) is not int or scale not in d:
+            raise ValueError("Unknown grid or invalid time")
+        if not (type(visible) is int and type(separated) is int and visible >= 0
+                and (separated == 0 or 0 < separated < visible)):
+            raise ValueError("Use integer cell counts including every detached component")
+        group = rows.setdefault(frame, {})
+        if scale in group:
+            raise ValueError("Duplicate measurement at one density and time")
+        group[scale] = dict(density=scale, visible_px2=visible / (scale*scale),
+                            detached_px2=separated / (scale*scale))
+    if any(t not in rows for t in times) or any(set(row) != set(d) for row in rows.values()):
+        raise ValueError("Measure every requested grid at every time, including closed poses")
+    out = []
+    rendered = set(times)
+    for t, row in sorted(rows.items()):
+        grids = [row[k] for k in sorted(row)]
+        gaps = [r["detached_px2"] for r in grids]
+        visible = [r["visible_px2"] for r in grids]
+        out.append(dict(frame=t, exposure=t in rendered, grids=grids,
+                        flagged=any(gaps), persists=all(gaps),
+                        visible_spread_px2=max(visible)-min(visible)))
+    return dict(samples=out, exposure_flags=[r["frame"] for r in out if r["flagged"] and r["exposure"]],
+                intermediate_flags=[r["frame"] for r in out if r["flagged"] and not r["exposure"]])
+
+
+def field_response(samples):
+    """Compare an expected scalar with a raw linear shader probe on the same surface."""
+    rows = list(samples)
+    if len(rows) < 2 or any(not isinstance(row, (list, tuple)) or len(row) != 3
+                            or not all(map(finite, row)) for row in rows):
+        raise ValueError("Use finite triples for two or more different poses")
+    times, expected, actual = zip(*rows)
+    if any(a >= b for a, b in zip(times, times[1:])) or min(expected) == max(expected):
+        raise ValueError("Use increasing times and distinct expected outputs")
+    error = [a-b for a, b in zip(actual, expected)]
+    index = max(range(len(error)), key=lambda i: abs(error[i]))
+    return dict(frame=times[index], max_abs_error=abs(error[index]), signed_error=error[index],
+                expected_span=max(expected)-min(expected), observed_span=max(actual)-min(actual))
+
+
 def window_motion(specs, samples, failures):
     """Add evidence without relaxing or replacing the individual visibility checks."""
     entries = {}
