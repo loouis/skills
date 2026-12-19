@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-12-19._
+_Updated 2026-12-20._
 
 ## Completed
+
+- Added [Fabric Hover](skills/ui/interactions/fabric-hover/) with five materials, optional tilt, a reversible gallery pull and a four-print demo. Sixteen numerical tests and 29 independent portfolio checks passed. Tested Chrome, macOS WebKit and iPhone and iPad simulators. See the [performance guide](skills/ui/interactions/fabric-hover/references/performance.md) for the benchmark and the limits of short traces. Confirm sustained frame rates on target hardware.
 
 - Added [live proximity checks](skills/3d/rigging/blender-face-rigging/references/motion.md#check-the-surface-that-receives-the-shadow) to Blender Face Rigging. Verify distance and signed height on the mesh that receives the shadow. The fixture catches stale contact, a reversed sign and invalid fields. Both choices of equidistant surface passed under nonuniform scale. All sixteen Python tests and the Blender rig test passed. Check the rendered transition when the nearest point changes.
 

@@ -1,0 +1,17 @@
+/* Put the marker on a dedicated media wrapper inside a stable link or button. */
+:where([data-fabric-row]) { position: relative; isolation: isolate; }
+[data-fabric-tile] {
+  display: block;
+  transform: var(--fabric-pose, none);
+  transform-origin: center;
+  pointer-events: none;
+}
+[data-fabric-tile][data-draped], [data-fabric-covered] { opacity: 0; }
+canvas.fabric-mesh {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  max-width: none;
+  max-height: none;
+}

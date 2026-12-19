@@ -12,6 +12,10 @@
     "tags": ["editorial design", "layout", "typography", "responsive grids", "art direction", "motion"],
     "localLinksOnly": true
   },
+  "fabric-hover": {
+    "title": "Fabric Hover · WebGL cloth animation for image and video grids",
+    "tags": ["WebGL 2", "cloth simulation", "hover animation", "image gallery", "video", "pointer interaction", "JavaScript"]
+  },
   "ice-shard-menu": {
     "title": "Ice Shard Menu · Interactive ice buttons and glass dropdown navigation",
     "tags": ["ice button", "dropdown menu", "SVG", "glass refraction", "web animation", "accessible navigation"]

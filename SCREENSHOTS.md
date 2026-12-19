@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 30
+- Captured demos: 31
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -112,6 +112,16 @@ Builds a scroll-driven card stack section. A tall section's middle sticks to the
 
 ## motion/sports (0)
 
+
+## ui/interactions (1)
+
+### fabric-hover
+
+Make a whole row of images and videos ripple like one piece of cloth as the pointer moves. Use for a fabric hover effect, linked gallery distortion, directional card tilt, a cloth pull into a project and back, or diagnosing blurry or slow WebGL portfolio interactions. Includes five materials, a dependency-free WebGL 2 renderer, a live demo and performance checks.
+
+[Open the live demo](https://loouis.github.io/skills/fabric-hover/demo/) · [Skill](skills/ui/interactions/fabric-hover) · [Prompt](skills/ui/interactions/fabric-hover/demo/PROMPT.md)
+
+![Fabric Hover: Ripple images and video together across a WebGL gallery](skills/ui/interactions/fabric-hover/demo/preview.jpg)
 
 ## ui/layout (1)
 

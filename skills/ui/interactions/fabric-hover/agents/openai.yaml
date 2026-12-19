@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Hover"
+  short_description: "Ripple images and video together across a WebGL gallery"
+  default_prompt: "Use $fabric-hover to make this image and video grid ripple like one piece of cloth, preserve the gutters and test that the renderer sleeps at rest."

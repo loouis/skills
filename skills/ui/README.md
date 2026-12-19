@@ -1,8 +1,9 @@
 # UI Skills
 
-Techniques and interface pieces for websites and apps: section edges, page transitions, and vector masking for logos and illustrations. Each category below has its own guide.
+These skills cover pointer interactions, section edges, page transitions and vector masking for websites and apps. Each category below has its own guide.
 
 <!-- categories:start -->
+- [Interaction Skills](interactions/README.md) - 1 skill
 - [Layout Skills](layout/README.md) - 1 skill
 - [Masking Skills](masking/README.md) - 1 skill
 - [Navigation Skills](navigation/README.md) - 2 skills

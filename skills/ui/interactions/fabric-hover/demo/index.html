@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabric Hover · Interactive print study</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/fabric-hover.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../assets/fabric-hover.js" defer></script>
+<script src="prints.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Fabric Hover</h1>
+    <p id="guide">Move across the prints to send a fold through the row. Open a print to see the gallery.</p>
+  </header>
+  <div class="toolbar">
+    <div id="weaves" role="group" aria-label="Fabric">
+      <button aria-pressed="true" data-kind="original">Original</button>
+      <button aria-pressed="false" data-kind="silk">Silk</button>
+      <button aria-pressed="false" data-kind="canvas">Canvas</button>
+      <button aria-pressed="false" data-kind="pleats">Pleats</button>
+      <button aria-pressed="false" data-kind="flag">Flag</button>
+    </div>
+    <div class="tools">
+      <button id="follow" role="switch" aria-checked="false">Follow<span></span></button>
+      <button id="sweep"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3v6h6"/><path d="M3.3 9a7 7 0 1 1 .8 5"/></svg>Sweep</button>
+    </div>
+  </div>
+  <div id="grid"><div data-fabric-row></div></div>
+  <footer>
+    <button id="film" aria-pressed="false">Play film</button>
+    <span id="reading" aria-live="off">Ready</span>
+  </footer>
+  <noscript>Enable JavaScript for the interactive study.</noscript>
+</main>
+<dialog aria-labelledby="title">
+  <div class="sheet">
+    <aside>
+      <button id="close" autofocus>Close <span aria-hidden="true">×</span></button>
+      <div><h2 id="title"></h2><p id="kind"></p></div>
+    </aside>
+    <div id="gallery"></div>
+  </div>
+</dialog>
+</body>
+</html>
