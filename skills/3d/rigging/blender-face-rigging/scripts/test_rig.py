@@ -200,6 +200,25 @@ def check():
             assert audit(scene, test)["passed"]
             cover.scale.x = .5
             del window["closed"]
+        # A single connected opening can still reveal a pupil too quickly.
+        # Keep contact checks on and put a sudden change between two holds.
+        cover.scale.x = 2.5
+        # Sample after the independent head movement has settled at frame 2.
+        for f, x in ((3, 0.), (4, 0.), (5, 4.), (6, 4.)):
+            cover.location.x = x
+            cover.keyframe_insert(data_path="location", index=0, frame=f)
+        motion_win = dict(window, frames=[3, 4, 5, 6], closed=[3, 4], motion={})
+        transition = dict(test, frames=motion_win["frames"], windows=[motion_win])
+        measured = audit(scene, transition)
+        assert measured["passed"], measured["failures"]
+        velocity = measured["motion"]["lid"]["max_rate"]
+        assert velocity["frames"] == [4, 5] and velocity["signed"] > 0
+        motion_win["motion"]["max_rate"] = .5 * velocity["magnitude"]
+        failed = audit(scene, transition)
+        assert len(failed["failures"]) == 1 and "lid max_rate" in failed["failures"][0]
+        cover.animation_data_clear()
+        cover.scale.x = .5
+        cover.location.x = 0.
         reject(frame_list, dict(test, windows=[dict(window, targets=["Cover"])]))
         reject(frame_list, dict(test, windows=[dict(window, box=[0., .1, 1.1, .5])]))
         reject(frame_list, dict(test, windows=[dict(window, closed=[1])]))
@@ -212,7 +231,7 @@ def check():
         assert old != topology(copy)
     diag = components(np.eye(3, dtype=bool))
     assert diag == [{"pixels": 3, "box": [0, 0, 3, 3]}]
-    print("PASS  Drivers, deltas, rest drift, reopened controls, visibility, SVG maps, topology, rigid spaces and seam")
+    print("PASS  Drivers, deltas, rest drift, reopened controls, visibility, reveal timing, SVG maps, topology, rigid spaces and seam")
 
 
 if __name__ == '__main__':

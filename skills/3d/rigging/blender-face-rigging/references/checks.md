@@ -64,6 +64,8 @@ Check the aperture with a native render first. Include the first and last frames
 
 The test assumes the evaluated viewport mesh matches the rendered geometry. It ignores transparency, texture displacement, motion blur, instances, excluded or omitted occluders, depth of field and compositor effects. It cannot establish a watertight mesh, detect every intersection or validate a hidden side. A glint separated by design can be its own island. Test it independently when that is intentional.
 
+To measure how fast a visible area changes, add `"motion": {}` to a window with at least three times. See [Measuring motion](motion.md) for units, optional limits, painted pupils and a separate check for skin and highlight changes. Run `python3 -B scripts/test_motion.py` from the skill directory after modifying the measurements.
+
 ## Read the evidence
 
 1. Verify the report belongs to this scene revision and plan. Save both hashes with the private review.

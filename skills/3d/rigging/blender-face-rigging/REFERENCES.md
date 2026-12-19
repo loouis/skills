@@ -6,3 +6,4 @@
 - [Neutral head survey and fitting procedure](references/fitting.md)
 - [Regional controls and movement recipes](references/movements.md)
 - [Checking temporal stability](references/diagnosis.md#temporal-stability)
+- [Measuring pupil reveal and skin colour across poses](references/motion.md)

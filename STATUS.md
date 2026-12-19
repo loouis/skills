@@ -4,6 +4,8 @@ _Updated 2026-12-19._
 
 ## Completed
 
+- Added [blink timing and skin checks](skills/3d/rigging/blender-face-rigging/references/motion.md) to Blender Face Rigging. Measure how quickly a connected eye opens, compare exposed skin across takes and inspect highlight channels separately. The checker caught a deliberately abrupt reveal. Blender rig and fitting tests, five motion regressions, the sample skin report and a reopened 97-pose study passed. Thresholds are shot-specific. Review the rendered motion too.
+
 - Extended [Blender Face Rigging](skills/3d/rigging/blender-face-rigging/) with 24 suggested landmarks, visual corrections, a reviewed binding step and 26 regional controls plus an optional tongue. Tested three performances and a custom sequence on two original practice heads, including OBJ and GLB round trips for one head. Ten saved studies passed 4,618 samples at eight steps per frame. The fit requires separate round eyeballs and a suitable mouth opening. Recheck each new model. Blender 5.3 regression tests, the skill validator, gallery and site build passed.
 
 - Added [Blender Face Rigging](skills/3d/rigging/blender-face-rigging/) under 3D / Rigging. The original Cycles dragon study has 48 frames, paired control curves and an editable scene generator. Blender 5.3 tests cover driver conflicts, a constant expression, rigid drift, changing rest coordinates, eyelid contact and a duplicate loop endpoint. Checked 97 poses and 98 whole-frame eye windows in the saved example. Verified all 48 demo tiles and four browser widths. Artist review remains necessary for other rigs and cameras.

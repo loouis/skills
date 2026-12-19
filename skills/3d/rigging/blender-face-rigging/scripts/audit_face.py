@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eye_visibility import sample
 from plan_checks import frame_list
+from motion_checks import window_motion
 
 
 def coords(obj):
@@ -165,7 +166,8 @@ def audit(scene, plan):
             if result["detached"] > win.get("max_detached", 0):
                 failures.append(f"{f}: detached target pixels in {name}")
         rows.append(dict(frame=f, values=samples, windows=windows))
-    return dict(passed=not failures, failures=failures, max_errors=errors,
+    motion = window_motion(plan.get("windows", []), rows, failures)
+    return dict(passed=not failures, failures=failures, motion=motion, max_errors=errors,
                 rest_hashes=stamps, topology_hashes=layouts, samples=rows)
 
 

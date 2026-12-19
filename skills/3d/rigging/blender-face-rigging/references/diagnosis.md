@@ -66,6 +66,13 @@ Use the same camera, shutter, exposure, colour transform and scale on every test
 
 For each sequence log visible sample count, frame number, largest adjacent brightness change, colour drift, strongest isolated reversal and difference after encoding. Inspect the worst transition in real time and at half speed. A genuine change in the angle of a surface can have a high reading. Compare the original render, the decoded file and actual player presentation before retiming the rig.
 
+### When a direct check passes but the render still looks wrong
+
+- **The eye stays connected and still pops.** Plot the amount of pupil uncovered on either side of contact. A sudden jump can occur between correct integer poses. Verify the rate and direction of change at shorter intervals, then retest both the closing and opening arcs. See [Measuring motion](motion.md).
+- **A brow appears to flicker.** Test whether skin briefly covers a small section of the brow. Trace the first visible surface along the brow's edge. Compare it with an isolated projection of the brow at the same pose. A few lost edge samples may split the tip during a pinch. Adjust local depth or the underside's curve and check both contact and clearance at a second angle.
+- **The face looks steady on average.** Inspect the strongest individual changes on a common set of visible points. Opposing changes cancel in a mean. Separately test the channel peaks at moving edges, particularly where strong warm light reaches the lid. A high-channel count alone cannot diagnose clipping in the scene's linear values.
+- **A moving seam looks like a colour error.** Compare the prop, skin, exposed lining and knot separately. Measure narrow strips on both sides perpendicular to the contact. Inspect the corner as the jaw moves. Make a small local corrective follow the existing jaw and head controls when fabric actually gives. Test the folded surface for reversals, the rest pose for drift and the pigment for stability.
+
 ## Motion and export
 
 Test the authored extremes, the fastest change, contact onset, contact release, the halfway pose and a quiet hold. Compare forward, backward and at speed. Check head-relative travel to distinguish facial movement from camera animation. A seam test checks positional closure. Compare incoming and outgoing velocities too, especially on a moving loop. Exclude a duplicate endpoint from the encoded loop.

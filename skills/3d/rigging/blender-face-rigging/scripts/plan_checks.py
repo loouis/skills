@@ -86,7 +86,13 @@ def frame_list(plan):
     for spec in plan.get("windows", []):
         limits = ["closed_allowance", "max_detached", "min_visible"]
         _fields(spec, ["name", "targets", "cover", "box", "grid", "frames"],
-                ["closed", *limits])
+                ["closed", "motion", *limits])
+        if "motion" in spec:
+            _fields(spec["motion"], [], ["max_step", "max_rate", "max_acceleration"])
+            if len(_times(spec["frames"])) < 3:
+                raise ValueError("Measure window motion at three or more times")
+            if any(not _number(x) or x < 0 for x in spec["motion"].values()):
+                raise ValueError("Use finite non-negative motion limits")
         for label in ("targets", "cover"):
             _strings(spec[label])
         if set(spec["targets"]) & set(spec["cover"]):
