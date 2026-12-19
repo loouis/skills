@@ -31,3 +31,22 @@ Calibrate both thresholds on known good and visibly bad samples in the same disp
 - Inspect both directions through contact, every sampled transition and the actual deliverable. Record the worst frame, location, rendering conditions and remaining uncertainty. A clean count only covers the measured region.
 
 Run `python3 -B scripts/test_visible_colour.py` from the skill directory for the synthetic regressions. They check coverage, thin openings, holes, dark areas and isolated marks. They do not validate a character or renderer.
+
+## Check for a second shadow
+
+A closing lid or lip can show a second dark line even with a single opaque material. Check the contact itself and the material that has rolled into view. Start at the primary seam. Trace a short strip perpendicular to it, sampling display luma outwards on the same visible surface. Stop at the first evenly lit plane, a change of material or a missing sample. Repeat on both sides of the contact and retain the coordinates. A strip that starts on a tooth or crosses a nostril cannot answer this question.
+
+```python
+from visible_colour import contact_profile
+
+# Synthetic seam, ridge, trough and recovery in display values.
+result = contact_profile([18, 72, 32, 61], threshold=10)
+assert result["flagged"] and result["contrast"] == 29
+```
+
+Use the scripts folder on the Python path. Run `python3 -B scripts/test_contact_profile.py` from the skill directory. The helper searches for an ordered rise, fall and recovery. It reports the strongest candidate by its weakest step. Indices count from zero at the seam. A short strip is unmeasured. Calibrate the contrast threshold on the actual shot. Report missing strips separately, keep each exposure independent and inspect the marked troughs at delivery size. Check a held pose, the approach to contact and the release in both the native frames and the decoded movie.
+
+1. Compare the suspect pose in neutral clay under the same lights. Trace which triangles are visible from the camera. A line that persists may be a turned-in rim, a second fold or a gap. Check contact from an oblique view before changing the rig.
+2. If the line clears in plain clay, inspect pigment, roughness, normals and any occlusion baked into the inner surface. Compare neighbouring samples in the same patch of the rest mesh. Preserve the natural seam.
+3. For a late seal, move the inner roll towards contact with a corrective driven by the compression control. Test with the corrective muted and enabled at subframes. Check for triangle inversion, stretching, unintended interior exposure and movement of rigid teeth. Inspect the lit result even after the geometric gap has closed.
+4. If a strip remains dark without a recovery, the double-line check alone is insufficient. Inspect the original colour and coverage separately.

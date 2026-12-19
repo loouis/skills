@@ -67,3 +67,41 @@ def visible_colour(rgb, mask, *, ceiling, drop, guard=1):
     if difference[peak] > 0:
         out["peak_xy"] = [int(x[peak]), int(y[peak])]
     return out
+
+
+def contact_profile(samples, *, threshold):
+    """Find a second shadow along a single visible strip, from seam outwards.
+
+    Supply display luma in 0 to 255 units. The first sample is the seam.
+    Stop at the first outer plane, material boundary or missing sample.
+    The result indexes the supplied profile, with zero at the seam.
+    """
+    x = np.asarray(samples)
+    level = np.asarray(threshold)
+    if (level.ndim or level.dtype.kind not in "iuf" or
+            not np.isfinite(level) or not 0 < float(level) <= 255):
+        raise ValueError("Use a positive contrast threshold at most 255")
+    if (x.ndim != 1 or x.dtype.kind not in "iuf" or
+            not np.isfinite(x).all() or np.any(x < 0) or np.any(x > 255)):
+        raise ValueError("Use one finite display luma profile in 0 to 255 units")
+    result = dict(state="short", count=int(x.size), contrast=None,
+                  ridge=None, trough=None, recovery=None, flagged=None)
+    if x.size < 4:
+        return result
+
+    # A dark edge alone cannot qualify. Require a rise from contact, a
+    # drop from the intervening ridge and a recovery on the outer side.
+    x = x.astype(np.float64, copy=False)
+    high = np.maximum.accumulate(x)
+    outer = np.maximum.accumulate(x[::-1])[::-1]
+    strength = np.maximum(0, np.minimum(
+        high - x[0], np.minimum(high - x, outer - x),
+    ))
+    j = int(np.argmax(strength))
+    contrast = float(strength[j])
+    result.update(state="measured", contrast=contrast,
+                  flagged=contrast >= float(level))
+    if contrast > 0:
+        result.update(ridge=int(np.argmax(x[:j])), trough=j,
+                      recovery=j+1+int(np.argmax(x[j+1:])))
+    return result
