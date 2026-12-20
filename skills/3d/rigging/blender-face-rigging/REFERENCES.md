@@ -8,3 +8,6 @@
 - [Checking temporal stability](references/diagnosis.md#temporal-stability)
 - [Measuring pupil reveal, skin colour and local corrective strain](references/motion.md)
 - [Checking live contact distances and stacked correctives](references/motion.md#check-the-surface-that-receives-the-shadow)
+- [Continuous visibility between two samples](scripts/sight_line.py)
+- [Tracing the two lid curves](references/motion.md#trace-both-edges-of-the-upper-lid)
+- [Testing a moving highlight against the rig](references/motion.md#separate-opening-from-orientation)

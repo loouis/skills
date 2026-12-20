@@ -4,6 +4,8 @@ _Updated 2026-12-20._
 
 ## Completed
 
+- Added a [continuous visibility check](skills/3d/rigging/blender-face-rigging/scripts/sight_line.py) and [guidance for eyelid highlights](skills/3d/rigging/blender-face-rigging/references/motion.md). All 50 Python tests, the reopened Blender rig test and the library validator passed. A visible segment confirms a connection for that pose. Check obstructions, ambiguous depths and the final rendered edges separately.
+
 - Added [paired eyelid traces](skills/3d/rigging/blender-face-rigging/references/motion.md#trace-both-edges-of-the-upper-lid) and [a numerical check](skills/3d/rigging/blender-face-rigging/scripts/lid_contour.py) for curves that flatten while the pupil stays seated. All 39 Python tests, the Blender rig test and repository validation passed. The helper compares supplied traces and leaves occluded sections to the reviewer.
 
 - Added a [second-shadow check](skills/3d/rigging/blender-face-rigging/references/visible-colour.md#check-for-a-second-shadow) and thin-corner checks to Blender Face Rigging. The profile test requires ordered contrast on one visible surface. All 30 Python checks, the saved Blender fixture and the library validator passed. Inspect the original contact and calibrate the threshold for each shot.

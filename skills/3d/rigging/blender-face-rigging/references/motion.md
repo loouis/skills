@@ -172,6 +172,23 @@ A sample grid can split a sliver of visible eye white from the main eye. Save th
 
 A continuous visible path establishes a connection for that camera and pose. An obstructed straight line is inconclusive because a curved route may still exist. Check the corner in the actual render, including other approved camera angles. Keep any unresolved samples on the review list. A higher sampling rate alone cannot clear a flag.
 
+From the skill folder, run [sight_line.py](../scripts/sight_line.py) on the evaluated, opaque surfaces from a single exposure. A narrow obstacle can cover the middle of a line even when both ends look clear.
+
+```python
+from scripts.sight_line import sight_line
+
+eye = [[[0, 0, 2], [2, 0, 2], [0, 2, 2]]]
+lid = [[[.48, 0, 1], [.52, 0, 1], [.5, 1, 1]]]
+result = sight_line((.1, .2), (.9, .2), eye, lid,
+                    projection="perspective", near=.1)
+assert result["first_issue"]["state"] == "covered"
+```
+
+- Project a triangulated copy using the render camera. Give each vertex image x, image y and positive axial depth in common units. In Blender camera space use the negative of camera-local z. Keep pixel centres consistent. Supply the actual near and far limits. Clip faces that cross the camera origin **before** projection.
+- Include the eyeball patch as the target and every opaque surface that can hide it as an occluder. For large meshes, preselect faces whose projected bounds intersect the path. Checking only vertices inside the strip can miss a large covering triangle. Keep a map back to the original face indices.
+- The helper starts from binary64 coordinates, then uses rational arithmetic to split the segment and compare depth. It checks every boundary and the interior of each interval. It counts zero-area candidates separately and treats tied depth as uncertain. Increase the relative tolerance to reflect projection uncertainty if needed. Always preserve the original flag.
+- A clear segment proves a path only under the supplied assumptions. A missing target, occlusion or tie needs inspection. Camera distortion, transparency, motion blur, shader displacement absent from the mesh and filter footprints need separate render checks. Run `python3 -B scripts/test_sight_line.py` for synthetic examples.
+
 ## Trace both edges of the upper lid
 
 A pupil can stay seated while the top of the eye turns square in a glance. Register the images to the head using stable points away from the lid. Keep the same camera and scale. Compare the crease under the brow and the edge against the eye separately. Trace both on clean renders and decoded frames. Stop a trace where the edge disappears. Never infer a hidden curve through a blink.
@@ -196,3 +213,13 @@ assert report["rim"]["mean_absolute_offset"] == 0
 ```
 
 Use matching horizontal coordinates with image y increasing down. A positive offset means lower on screen. Rise is relative to each curve's own endpoint chord. A tilted camera changes turning angles. A close pair of noisy samples can do the same. Inspect peaks in the render. The reported contacts are at supplied samples only. A deliberate crease ending at the rim can be correct. The helper cannot certify the gaps between samples, contact in depth or the quality of an expression. Run `python3 -B scripts/test_lid_contour.py` to check the helper.
+
+## Separate opening from orientation
+
+Two poses can reveal the same amount of eye while one lid is tucked under the brow and the other is turning toward the light. Before changing pigment, inspect the same surface point as the lid descends, rises, turns and rests.
+
+1. Compare the clean render and the decoded movie at both ends of the turn and between frames. Trace the geometry and measure the brightest part of the exposed lid independently. Exclude mixed boundary pixels from the brightness sample, then review the boundary by eye. Keep frames with no exposed lid unmeasured.
+2. On a copy, isolate the key light, contact shadow and material. If the shape holds but one reflection spikes, record the actual shader inputs before changing the rig. Try physical light placement or roughness first. A faster brightness change can come from a narrow range on a driver even if the underlying mesh moves smoothly.
+3. If an art-directed response needs more information, read two independent measurements such as local rise and forward travel relative to a resting point. Choose stable landmarks and evaluate after deformation. Verify axis signs by moving one component at a time. Subtract the rest position before projecting onto a direction. A reversed offset can pin a clamped control at one end of its range and still give the right value in the opening pose.
+4. Use continuous bounded responses and keep pigment attached to the surface. Preserve material opacity, eye aim and timing. Reopen the file and read back the actual evaluated values. Independently calculate the expected response from the moving points. Check the peak change between samples, both end values, the quiet hold and the return.
+5. Verify the complete face in playback. A narrower highlight that follows the roll can still leave a stripe when the lid shuts. Retest the other eye and combined expressions. Store directions and limits on the receiving character and recalibrate after changing scale or topology.
