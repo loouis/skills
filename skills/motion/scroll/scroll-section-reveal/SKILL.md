@@ -50,6 +50,7 @@ Translate the inner layer by `offsetY` pixels on the Y axis. The negative sign h
 
 - **Depth.** Start at 0.35. Lower `data-depth` to 0.18–0.25 for small type or tight mobile layouts. The helper caps depth at 0.55 to keep the contents moving upwards.
 - **Shade.** The incoming surface starts slightly darker and clears as it settles. Set `data-veil="0"` for flat colour. Leave text opaque.
+- **White on white.** When the user wants two white sections, give both outer boxes a pure white background and keep the text black. Leave the incoming veil at 0.06 for a pale grey entry that clears to white. A thin edge helps separate the sheets. Use `box-shadow: inset 0 1px rgb(0 0 0 / calc(2 * var(--reveal-shade)))` on the incoming box so the line also clears at rest. Compare [the white demo](demo/index.html#white) with [the colour demo](demo/index.html#colour) at the same scroll position.
 - **Framing.** Put a substantial line or image near the entering edge. If all the content is vertically centred, the edge can pass through empty space. Keep this a natural section boundary. Avoid pinning, extra scroll distance, CSS transitions on the offset, scroll snapping and wheel interception.
 - **Interaction.** Keep fixed controls outside the clipped box. Preserve native scrolling and readable content with scripts disabled. The CSS removes displacement for keyboard focus, and reduced motion removes both displacement and shade.
 

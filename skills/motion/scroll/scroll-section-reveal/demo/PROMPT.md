@@ -10,6 +10,10 @@ Build a type-only programme for a fictional morning station called Daybreak FM. 
 
 Use the adjacent CSS and JavaScript assets for both boundaries. Keep the example free of images, decorative objects, global navigation and external requests. Scroll should advance one panel. Replay should travel back to the start. Manual input interrupts playback. Provide a reduced-motion path and a deterministic preview via window.__demoPose() about 29% into the first reveal.
 
+## White on white
+
+Offer Colour and White on each panel. Keep the original layout, text and timing in both. The White option uses black text on three white surfaces. As the next section enters, its pale grey shade and fine upper edge both fade out with the scroll so it settles to pure white. Switching palettes should leave the page at the same scroll position. Use #white and #colour for direct links.
+
 ## Adapt it
 
 Apply $scroll-section-reveal to the change from a project photo to its credits. Keep my colours and type. Leave the shade off and use a shallower movement for the credits.

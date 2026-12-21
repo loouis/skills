@@ -4,7 +4,7 @@ _Updated 2026-12-21._
 
 ## Completed
 
-- Added [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) with a reusable clipping layer, scroll controller and type-only radio programme demo. Verified 12 forward and reverse positions, interruption, replay, reduced motion, teardown, a short section, seven viewport sizes and the generated site in Chrome. The skill validator and all 34 library checks passed. The demo uses local Matter when available and includes no font files. Test the receiving project's type, layout and focus order when adapting it.
+- [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) has Colour and White demos in a single file. Open `demo/index.html#white` for white sections with a light grey veil and fine edge that both clear at rest. The original timing and type layouts are shared. Chrome checks covered palette changes at the same position, reduced motion, replay, browser history and widths from 320 to 1711 px. The skill and all 34 library entries passed validation. The generated site also passed the direct-link check. The demo uses local Matter when available and includes no font files.
 
 - Added a [continuous visibility check](skills/3d/rigging/blender-face-rigging/scripts/sight_line.py) and [guidance for eyelid highlights](skills/3d/rigging/blender-face-rigging/references/motion.md). All 50 Python tests, the reopened Blender rig test and the library validator passed. A visible segment confirms a connection for that pose. Check obstructions, ambiguous depths and the final rendered edges separately.
 
