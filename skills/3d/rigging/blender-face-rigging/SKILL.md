@@ -23,7 +23,7 @@ Fit and animate a fresh copy only after reviewing the placement. Use [the moveme
 
 - For a new rig or an existing shape library, read [Controls and correctives](references/controls.md). Put head motion, jaw opening and eye aim in explicit local spaces. Give lips, lids and cheeks enough surface to roll. Start with a few readable controls. Sculpt paired correctives only after testing combinations. The [Blender helpers](scripts/face_controls.py) add relative deltas and simple drivers without replacing an existing binding.
 - For holes over an eye, a sliding tooth, a flat blink or a bright arc under a brow, follow [Diagnosis by feature](references/diagnosis.md). Separate motion, visibility, material and delivery defects with one-variable tests. A warm shadow cannot close a physical hole.
-- For motion, key the intention, the action and its release. Break artificial synchrony with motivated leads and settles. Scrub the full path forward and backward. Check the quickest lid closure, cheek release and lip contact at subframes. Keep only the changes that improve those moments without spoiling the holds.
+- For motion, key the intention, the action and its release. Break artificial synchrony with motivated leads and settles. Scrub the full path forward and backward. Check the quickest lid closure, cheek release and lip contact at subframes. If the eye opens too quickly even with smooth keys, [measure and retime the visible opening](references/motion.md#retime-a-blink-from-the-visible-opening). Keep only the changes that improve those moments without spoiling the holds.
 
 ## Verify the result
 

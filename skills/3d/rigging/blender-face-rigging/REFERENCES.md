@@ -7,6 +7,7 @@
 - [Regional controls and movement recipes](references/movements.md)
 - [Checking temporal stability](references/diagnosis.md#temporal-stability)
 - [Measuring pupil reveal, skin colour and local corrective strain](references/motion.md)
+- [Retiming a blink from measured eye coverage](references/motion.md#retime-a-blink-from-the-visible-opening)
 - [Checking live contact distances and stacked correctives](references/motion.md#check-the-surface-that-receives-the-shadow)
 - [Continuous visibility between two samples](scripts/sight_line.py)
 - [Checking a suspected detached fleck](references/motion.md#check-whether-a-speck-is-separate)

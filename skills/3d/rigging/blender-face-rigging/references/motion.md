@@ -31,6 +31,37 @@ Use `motion_checks.aperture(times, globe, iris, pupil)` for a single eye. Divide
 
 The report includes the separate area curves and the white share of the visible eye. A shut lid has no share. When only a few samples are visible, the ratio is sensitive to small errors. Inspect the counts, the shapes at both corners, their separation and the contact shadow. A visible strip on one side can mask a missing strip on the other. Some designs intentionally show very little white.
 
+### Retime a blink from the visible opening
+
+A curved lid may travel for several frames behind the other lid, then expose most of the pupil in one interval. Measure the visible globe, iris and pupil separately. If the path is sound and contact is sealed, changing the timing of the blink may solve the problem without moving the eyeball.
+
+1. Work in a copy of the action. Sample the existing control at playback exposures, between exposures and just outside each interval you intend to change. Record the adjacent handles and the times of full closure, hold and release. Preserve the artist's asymmetry.
+2. At a troublesome instant, freeze every other control at that pose. Sweep the opening control in increasing order and measure visible area with a fixed camera and sampling grid. Repeat at a denser grid. A crease catching light and an actual opening can look alike. Confirm the nearest surface under each ray.
+3. Choose the intended reveal at that instant from the performance. The helper below estimates a control value between samples. A flat response gives a range of choices. It suggests the closest point in that range. Inspect the exact contact before accepting a value. Check reversals for a collision or a sampling error before fitting a shorter monotone section.
+4. Put the new key on the opening control only. Adjust tangent lengths on the inside of the interval. Preserve the neighbouring handles on the outside. Check both eyes and the cheek at playback speed. Repeat the sweep at other times if the head, gaze or smile changes. The response measured at one pose may fail at another.
+
+```python
+from motion_checks import opening_control, outside_edits, reveal
+
+# Four samples in a single frozen pose. The current drive is 0.5.
+key = opening_control([0, .3, .7, 1], [0, .02, .1, .12], .04, .5)
+assert key["kind"] == "interpolated" and abs(key["value"] - .4) < 1e-8
+
+# Synthetic playback samples from one opening. Use the evaluated curve
+# after saving and reopening the action, including the neighbouring holds.
+times = [0, 1, 1.5, 2, 2.5, 3, 4]
+before = [0, 0, .25, .5, .75, 1, 1]
+after = [0, 0, .24, .4, .6, 1, 1]
+assert outside_edits(times, before, after, [(1, 3)]) == []
+old_area = [0, 0, .01, .06, .105, .12, .12]
+new_area = [0, 0, .01, .04, .08, .12, .12]
+def peak_rate(area):
+    return reveal(times, area)["max_rate"]["magnitude"]
+assert peak_rate(new_area) < peak_rate(old_area)
+```
+
+`outside_edits` reports changed sample times outside the intervals and at their ends. Pass each other control with an empty interval list to check it throughout. An unchanged key value can hide a changed handle. Sample between keys and inspect the neighbouring motion. A lower peak rate alone can mask a sluggish blink, a lost seal or a new problem on the other eye. Compare the native frames and the encoded clip.
+
 ### Inspect the same contact at several sampling densities
 
 A thin corner of eye white can be missed by a coarse grid. A coarse grid can also skip a narrow bridge to the main opening. Trace from the same camera through the same window, change only the sampling density, and record the grid origin and connectivity rule. Use the nearest visible surface. For a painted pupil, apply its material coordinates to each visible hit.

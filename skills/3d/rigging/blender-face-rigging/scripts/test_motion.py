@@ -6,7 +6,7 @@ import unittest
 
 sys.dont_write_bytecode = True
 from motion_checks import (aperture, compare_skin, field_response, reveal, sampling_grids,
-                           unique, window_motion)
+                           opening_control, outside_edits, unique, window_motion)
 from plan_checks import frame_list
 
 
@@ -25,6 +25,55 @@ def tracks():
 
 
 class Motion(unittest.TestCase):
+    def test_opening_between_samples(self):
+        key = opening_control([0, .3, .7, 1], [0, .02, .1, .12], .04, .5)
+        self.assertEqual(key["kind"], "interpolated")
+        self.assertAlmostEqual(key["value"], .4)
+        self.assertEqual(key["bracket"], [.3, .7])
+
+    def test_closure_control_runs_in_reverse(self):
+        key = opening_control([0, .4, 1], [.2, .08, 0], .02, .2)
+        self.assertAlmostEqual(key["value"], .85)
+        self.assertEqual(key["bracket"], [.4, 1])
+        found = opening_control([0, .4, 1], [.2, .08, 0], .08, .9)
+        self.assertEqual(found, dict(kind="measured", value=.4, bracket=[.4, .4]))
+
+    def test_keep_seal_on_plateau(self):
+        for current, keep in ((.8, .8), (.3, .7)):
+            key = opening_control([0, .7, 1], [.3, 0, 0], 0, current)
+            self.assertEqual(key, dict(kind="plateau", value=keep, bracket=[.7, 1]))
+        self.assertEqual(opening_control([0, 1], [0, 0], 0, .6)["value"], .6)
+
+    def test_reject_ambiguous_sweeps(self):
+        for args in (([0, .3, 1], [0, .2, .1], .08, .5),
+                     ([0, .2], [0, .2], .21, .1),
+                     ([0, 1], [0, .2], .1, -.2),
+                     ([0, 1], [0, math.nan], .1, .3),
+                     ([0, 1], [0, .3], True, .3),
+                     ([0, 0], [0, .2], .1, 0),
+                     ([0], [0], 0, 0), ([0, 1], [0], 0, 0)):
+            with self.assertRaises(ValueError):
+                opening_control(*args)
+
+    def test_outer_handles_and_shared_endpoint(self):
+        t = [-1, 0, .5, 1, 2, 3, 4, 4.5]
+        a = [1]*8
+        b = [.99, 1, .95, .5, .98, .3, 1, .999]
+        w = [(0, 2), (2, 4)]
+        self.assertEqual(outside_edits(t, a, b, w), [-1, 2, 4.5])
+        self.assertEqual(outside_edits(t, a, b, w, .002), [-1, 2])
+        self.assertEqual(outside_edits(t, a, a, []), [])
+
+    def test_incomplete_retime_proof(self):
+        t = [0, .5, 1, 1.5, 2]
+        for w in ([(0, 1.1)], [(0, .5)], [(0, 1.5), (1, 2)], [(0, math.inf)]):
+            with self.assertRaises(ValueError):
+                outside_edits(t, t, t, w)
+        with self.assertRaises(ValueError):
+            outside_edits(t, t, t[:-1], [])
+        with self.assertRaises(ValueError):
+            outside_edits(t, t, t, [], -1)
+
     def test_detached_cells_at_different_densities(self):
         samples = [(0, 2, 0, 0), (0, 4, 0, 0), (.125, 2, 2, 1), (.125, 4, 9, 0),
                    (.5, 2, 12, 1), (.5, 4, 48, 4)]

@@ -49,6 +49,60 @@ def aperture(times, globe, iris, pupil):
     return out
 
 
+def opening_control(controls, visible, target, current):
+    """Invert one monotone sweep with other controls held at a single pose.
+
+    Return a candidate value and its bracket. A plateau cannot identify a
+    unique control. The closest value in that interval preserves the pose.
+    """
+    u, a = list(controls), list(visible)
+    if (len(u) < 2 or len(a) != len(u) or not all(map(finite, u))
+            or any(x >= y for x, y in zip(u, u[1:]))):
+        raise ValueError("Supply increasing controls with one area per control")
+    if not finite(current) or not u[0] <= current <= u[-1]:
+        raise ValueError("The current value must lie within the measured sweep")
+    if not all(finite(v) and 0 <= v <= 1 for v in [target] + a):
+        raise ValueError("Visible areas must be finite fractions of the same box")
+    if a[-1] < a[0]:
+        a.reverse()
+        u.reverse()
+    if any(x > y for x, y in zip(a, a[1:])):
+        raise ValueError("Area reverses within the sweep. Inspect the fold or split the range")
+    if not a[0] <= target <= a[-1]:
+        raise ValueError("Target outside the measured area range")
+    hits = [v for v, amount in zip(u, a) if amount == target]
+    if hits:
+        lo, hi = min(hits), max(hits)
+        value = min(hi, max(lo, current))
+        kind = "plateau" if lo != hi else "measured"
+    else:
+        j = next(i for i, amount in enumerate(a) if amount > target)
+        ratio = (target - a[j-1]) / (a[j] - a[j-1])
+        lo, hi = sorted(u[j-1:j+1])
+        value = (1 - ratio) * u[j-1] + ratio * u[j]
+        kind = "interpolated"
+    return dict(value=value, bracket=[lo, hi], kind=kind)
+
+
+def outside_edits(times, before, after, intervals, tolerance=0.0):
+    """Find changes outside intended open intervals, including the endpoints."""
+    t, a, b = list(times), list(before), list(after)
+    check_times(t)
+    if (len(t) != len(a) or len(t) != len(b) or not all(map(finite, a+b))
+            or not finite(tolerance) or tolerance < 0):
+        raise ValueError("Match the samples and supply a non-negative tolerance")
+    windows = list(intervals)
+    prev = None
+    for left, right in windows:
+        if (not finite(left) or not finite(right) or not left < right
+                or left not in t or right not in t or (prev is not None and left < prev)
+                or not any(left < x < right for x in t)):
+            raise ValueError("Use ordered disjoint intervals with sampled ends and interiors")
+        prev = right
+    return [x for x, u, v in zip(t, a, b) if abs(u-v) > tolerance
+            and not any(left < x < right for left, right in windows)]
+
+
 def sampling_grids(densities, samples, exposures):
     """Measure a fixed window at more than one grid spacing for a single feature."""
     d = list(densities)
