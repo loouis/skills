@@ -37,6 +37,8 @@ If a highlight flashes at a seam, isolate geometry and reflected colour separate
 
 When a tongue goes dark, a tooth has specks or a lip appears to leave a second edge, [identify the visible surface](references/visible-colour.md) before grading the colour. Test the inner rim, the exposed surface and the complete cycle, including subframes. Preserve the original motion during a material test. For a lingering line, [trace the contact profile](references/visible-colour.md#check-for-a-second-shadow) on both sides of the seam.
 
+If a blink pinches despite clean contact, [measure the width of the shadow](references/visible-colour.md#measure-a-pinched-crease). For a rigid tooth that looks too bright in one pose and dull in another, [compare the light across the crown](references/visible-colour.md#check-the-light-on-rigid-teeth) before reshaping it.
+
 Deliver a clean render and a synchronized reference, previous and revised comparison when those sources exist. Keep still references visibly labelled. Draw numbered callouts on separate proof images, including the feature perimeter and the worst transition. Give each note a frame, observed difference, change and remaining uncertainty. Report measured errors with units. Keep the artist's approval separate.
 
 For an original, self-contained example see the [Blender study](demo/PROMPT.md). For background see the [Blender Studio reading list](REFERENCES.md).

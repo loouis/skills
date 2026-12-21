@@ -12,3 +12,5 @@
 - [Preserving split edges during a blink](references/motion.md#preserve-a-split-in-the-lid-edge)
 - [Tracing the two lid curves](references/motion.md#trace-both-edges-of-the-upper-lid)
 - [Testing a moving highlight against the rig](references/motion.md#separate-opening-from-orientation)
+- [Measuring the visible weight of a crease](references/visible-colour.md#measure-a-pinched-crease)
+- [Checking a gradient on rigid teeth](references/visible-colour.md#check-the-light-on-rigid-teeth)

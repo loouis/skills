@@ -50,3 +50,51 @@ Use the scripts folder on the Python path. Run `python3 -B scripts/test_contact_
 2. If the line clears in plain clay, inspect pigment, roughness, normals and any occlusion baked into the inner surface. Compare neighbouring samples in the same patch of the rest mesh. Preserve the natural seam.
 3. For a late seal, move the inner roll towards contact with a corrective driven by the compression control. Test with the corrective muted and enabled at subframes. Check for triangle inversion, stretching, unintended interior exposure and movement of rigid teeth. Inspect the lit result even after the geometric gap has closed.
 4. If a strip remains dark without a recovery, the double-line check alone is insufficient. Inspect the original colour and coverage separately.
+
+## Measure a pinched crease
+
+A single connected eyelid can still look pinched when the thin line of shade narrows abruptly. Compare the **visible opening**, the **cast shadow** and the **reflection** separately.
+
+1. Trace the open globe, the mobile roll of the lid and the cheek in the evaluated camera. Derive the projection from that camera and render size, including pixel aspect and pixel centres. Check it against known points before interpreting a fraction of a pixel. Look at both sides of the instant of contact. Repeat at finer spatial and temporal sampling near a tangency.
+2. Inspect the rendered lid at the same times. Trace short strips perpendicular to the crease, equally spaced along it. Use a consistent direction, tap pitch and width. Include the whole line and a little clean skin on both sides. Exclude lash crossings, other folds and changes of material unless they are the feature under test. Keep partial strips separate.
+3. Choose fixed dark and light anchors in the same display transform. In [contact_light.py](../scripts/contact_light.py), `crease_weight` assigns one to the dark anchor, zero to the light anchor and proportional weight in between. It clips outside the range, sums across the line and multiplies by the tap spacing. A broad faint line can weigh as much as a narrow dark one. Check its centre, both edges and the original strip. Review a strip with a dark endpoint before trusting the result.
+
+```python
+from contact_light import crease_weight
+
+# Three stations along a lid. The centre stays still while the line pinches.
+wide = [180, 100, 20, 100, 180]
+thin = [180, 180, 20, 180, 180]
+p = crease_weight([wide, thin, wide], dark=20, light=180, pitch=1)
+assert p["width_px"] == [2, 1, 2]
+assert p["centre_px"] == [0, 0, 0]
+```
+
+Trace the same stations during approach and release. `largest_step` is between neighbouring strips **within one pose**. For motion, compare the same station across successive poses at their actual times. A missing line has zero weight and no estimated centre. An occluded station is unavailable. Split the run there instead of treating it as a thin line. These values locate a change. Inspect the render to decide whether it looks natural.
+
+If contact holds, isolate the pin of light, diffuse eye white, broad reflection and lid shadow. A catchlight can survive after the iris has slipped behind the lid. Check coverage first. For a custom highlight, use the measured lid position relative to the globe to control how much of the light source it can see. Calibrate the diffuse return independently. Keep eye aim and surface opacity intact. Check the last narrow opening in both directions, then an off-axis glance. Verify the encoded result, including the outer corner.
+
+## Check the light on rigid teeth
+
+A tooth can have the correct average colour while the area near the lip is too dark and the cutting edge too bright. Verify upper teeth in head space and lower teeth in jaw space first. Check the crown silhouette, lip edge and visibility of the intended underside independently.
+
+Register samples on each tooth using stable surface locations. Divide the visible face into bands from lip to cutting edge on the rest mesh. Keep those labels when the mouth moves. Use only the shared visible interior at each matched pose. For a still without geometry, trace the visible limits by hand and leave ambiguous edge pixels out. Mark an unavailable region as unmeasured.
+
+```python
+from contact_light import band_errors
+
+visible = [True, True, True]
+r = band_errors([[160] * 3] * 3, [[145] * 3, [160] * 3, [175] * 3],
+                [1, 2, 3], reference_visible=visible, candidate_visible=visible)
+assert r["total"]["bias_rgb"] == [0, 0, 0]
+assert r["total"]["mae_rgb"] == [10, 10, 10]
+assert r["bands"][1]["bias_rgb"] == [-15, -15, -15]
+```
+
+Use the same RGB encoding in both inputs. Labels are positive integers with zero for excluded locations. The total weights each shared location equally. Check coverage counts before comparing errors. A band with no shared samples reports `None` for both colour measures.
+
+If the sign reverses between bands, inspect the lighting gradient before adjusting the whole material. If it reverses between poses, isolate the contribution of cheek and lip contact. For a stylized rig, a useful control can be the distance between a stable point on the evaluated cheek and a stable point on the crown in one common space. Verify the distance changes consistently with the light you want across multiple expressions. Drive a bounded variation in reflected light over fixed surface coordinates. Avoid changing the tooth transform, alpha or exposure.
+
+Measure that distance independently after reopening the saved file. Compare the response at fractional poses, on release and after the loop returns. Check for pops where the driver saturates. Refit landmarks and ranges when proportions or topology change. For a brow or several overlapping locks, look for a baked shadow that duplicates the moving one. Check each occluder alone, then check where their shadows meet on the moving skin.
+
+Run `python3 -B scripts/test_contact_light.py` from the skill folder. For the examples above, put the scripts folder on the Python import path. The tests use synthetic samples and supply no universal pass score.
