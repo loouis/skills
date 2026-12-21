@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-12-20._
+_Updated 2026-12-21._
 
 ## Completed
+
+- Added a [split edge check for lid correctives](skills/3d/rigging/blender-face-rigging/references/motion.md#preserve-a-split-in-the-lid-edge) and a [moving cheek texture check](skills/3d/rigging/blender-face-rigging/references/motion.md#keep-the-grain-on-a-moving-cheek). All 53 Python tests, the nine surface tests in Blender, the reopened rig check and both validators passed. Review each proposed split before applying it and check neighbouring faces through the full blink.
 
 - Added a [continuous visibility check](skills/3d/rigging/blender-face-rigging/scripts/sight_line.py) and [guidance for eyelid highlights](skills/3d/rigging/blender-face-rigging/references/motion.md). All 50 Python tests, the reopened Blender rig test and the library validator passed. A visible segment confirms a connection for that pose. Check obstructions, ambiguous depths and the final rendered edges separately.
 

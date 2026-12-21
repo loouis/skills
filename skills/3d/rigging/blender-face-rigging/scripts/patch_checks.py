@@ -30,6 +30,44 @@ def fixed_probes(before, after, indices, tolerance=0.):
     return dict(moved=ids[shift>tolerance].tolist(), peak=float(shift.max()))
 
 
+def split_offsets(baseline, offsets, splits, *, max_aspect, protected=()):
+    """Propose new deltas for reviewed (left, middle, right) edge splits.
+
+    max_aspect limits altitude / base length in the supplied 3D metric.
+    Return a copy. Never write keys or project the mesh itself onto the edge.
+    """
+    p, d = _points(baseline), _points(offsets)
+    ids, locks = np.asarray(splits), np.asarray(protected)
+    if (p.shape != d.shape or ids.ndim != 2 or ids.shape[1] != 3 or not len(ids)
+            or ids.dtype.kind not in "iu" or ids.min() < 0 or ids.max() >= len(p)):
+        raise ValueError("Use matching XYZ arrays and valid split triples")
+    if (locks.ndim != 1 or (locks.size and
+            (locks.dtype.kind not in "iu" or locks.min() < 0 or locks.max() >= len(p)))):
+        raise ValueError("Check the protected indices")
+    if type(max_aspect) not in (float, int) or not 0 < max_aspect < 1:
+        raise ValueError("Choose an altitude/base limit between zero and one")
+    left, mid, right = ids.T
+    if (len(np.unique(mid)) != len(mid) or np.isin(mid, ids[:, [0, 2]]).any()
+            or (locks.size and np.isin(mid, locks).any())):
+        raise ValueError("Conflicting, chained or protected middle vertices")
+    with np.errstate(all="ignore"):
+        axis = p[right] - p[left]
+        arm = p[mid] - p[left]
+        squared = np.sum(axis*axis, axis=1)
+        fraction = np.sum(arm*axis, axis=1) / squared
+        aspect = _norm(np.cross(axis, arm)) / squared
+        valid = ((fraction > 0) & (fraction < 1) & (aspect > 1e-12)
+                 & (aspect <= max_aspect))
+        if not valid.all():
+            raise ValueError(f"Check the geometry of split {int(np.flatnonzero(~valid)[0])}")
+        t = fraction[:, None]
+        result = d.copy()
+        result[mid] = (1-t)*d[left] + t*d[right]
+    if not np.isfinite(result).all():
+        raise ValueError("Unresolved offset")
+    return result
+
+
 def patch(before, after, triangles):
     """Compare the same pose with a corrective off and on. Triangles are fixed."""
     a, b = _points(before), _points(after)

@@ -104,6 +104,14 @@ Only point `a` is visible throughout. In this example its red channel jumps by 2
 
 For a seamless loop include the repeated starting pose at the next time after the last sample. For a centred check across the seam, include the preceding and following samples with increasing times. Compare newly exposed skin under brows and props separately because a continuously visible set necessarily excludes it.
 
+### Keep the grain on a moving cheek
+
+If grain slides or disappears during a smile, separate coordinate drift from stretch and lighting. Inspect the pattern with a flat material under the same camera. Track the same patch from a relaxed cheek to a raised one and back. Inspect both the lit and shaded side. A denoiser or the final encode may erase fine relief that survives in the raw render.
+
+For a procedural pattern, try a fixed vector attribute on the undeformed points. When a rest pose packs the pattern too tightly on the raised cheek, calculate that field once from matching points on both poses in the same local space. Remove rigid head travel first. Verify point correspondence and compare the lengths of neighbouring edges before choosing the mixture. Drive pigment and shallow relief from the same fixed coordinates. Recheck the rounded silhouette in another view. Pose averaging can collapse a fold if the surfaces turn in opposite directions.
+
+For a texture comparison, work at matched scale with a patch clear of the mouth, lid and cast shadow. Subtract a gently smoothed luminance field and compare the variation of the remainder with the reference. Inspect the original colours as well. Noise can produce the right contrast while the surface still looks speckled. Use stable point tracks over time to tell a moving fleck of pigment from a changing reflection.
+
 ## Check a narrow corrective
 
 A rim can flash for a single frame while both end poses look clean. A small displacement across a very thin triangle can turn its normal through 90 degrees. Inspect the **change in displacement across the surface** as well as the largest vertex movement.
@@ -133,6 +141,23 @@ Protect the rig's measuring points. A small rim correction may reach a nearby ve
 When an offset spikes on a narrow edge, taper it over a wider neighbourhood, protect the outer boundary and constrain the change across the shortest altitude. Recheck the contact line and the moving silhouette. In a blink, also measure how much eye white is exposed beside the iris. A pupil can stay connected and still appear to pop if the sides remain covered until the centre is almost fully revealed.
 
 This test cannot detect self-intersections between distant faces, a change of vertex identity, moving pigment or a problem between untested times. Run `python3 scripts/test_patch.py` for examples of a reversal between matching end poses, a softened correction and invalid inputs.
+
+### Preserve a split in the lid edge
+
+Inspect the worst triangle in the actual 3D cage. A small triangle may have a middle point almost on a long edge. If the two ends and that point sample a curved corrective independently, the extra displacement can exceed the tiny altitude during a blink. Check the same pose with the edit muted. Keep an intentional fold, silhouette control or measurement point independent.
+
+For a confirmed split, preserve the middle vertex’s position across the edge by interpolating **only the new displacement**. For example, a point one quarter of the way along the edge takes three quarters of the first endpoint offset and one quarter of the other. Its existing distance above the edge stays in the original geometry.
+
+```python
+from patch_checks import split_offsets
+
+proposal = split_offsets(posed_xyz, new_delta, [(7, 11, 9)],
+                         max_aspect=.005, protected=[2, 7, 9])
+```
+
+Each triple gives the two ends with the middle vertex between them. Supply matching local XYZ arrays in a consistent metric and a reviewed list of splits. The example limit allows an altitude up to 0.5% of the edge length. Choose it from the patch. The helper rejects a protected middle, conflicting assignments, chains, degeneracy and projections outside the edge. It cannot infer adjacency or intended topology.
+
+Apply the proposed delta to a copy of the corrective once. Keep its relative key and the original driver. Rebuilding the offsets from each moving pose can introduce a new twitch. Use `motion` on all incident triangles with the edit muted and active, including the fastest part of closure and reopening. Verify the driven weight and visible contact after saving and reopening. Check the companion lid and the extreme gaze. If the motion still folds, revise the surrounding topology or control region.
 
 ## Check the surface that receives the shadow
 
