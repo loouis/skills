@@ -214,6 +214,28 @@ assert result["first_issue"]["state"] == "covered"
 - The helper starts from binary64 coordinates, then uses rational arithmetic to split the segment and compare depth. It checks every boundary and the interior of each interval. It counts zero-area candidates separately and treats tied depth as uncertain. Increase the relative tolerance to reflect projection uncertainty if needed. Always preserve the original flag.
 - A clear segment proves a path only under the supplied assumptions. A missing target, occlusion or tie needs inspection. Camera distortion, transparency, motion blur, shader displacement absent from the mesh and filter footprints need separate render checks. Run `python3 -B scripts/test_sight_line.py` for synthetic examples.
 
+## Check whether a speck is separate
+
+When a corner shows a lone fleck, record the original grid and repeat at finer spacings and shifted pixel centres. A denser grid may reveal a connection. It can also miss an even narrower break. Test the actual visible surface in the same pose.
+
+Choose a point inside the fleck and another inside the main opening. Supply the triangles as above, including every face that could cross the path or the boundary. Here a short obstruction blocks the straight line. A path above it stays on the same visible opening.
+
+```python
+from sight_line import trace_opening
+
+eye = [[[-1, -1, 2], [3, -1, 2], [-1, 3, 2]]]
+lid = [[[.45, -.2, 1], [.55, -.2, 1], [.5, .2, 1]]]
+test = dict(target=eye, occluders=lid, projection="perspective", near=.1)
+assert trace_opening([(0, 0), (1, 0)], **test)["status"] == "inconclusive"
+assert trace_opening([(0, 0), (.5, .4), (1, 0)], **test)["status"] == "connected"
+```
+
+- **Connected** means the whole proposed path is visible in projection, including corners. The surface can still have a distracting notch. Inspect the actual contrast and outline through closure and release.
+- **Separate** requires two visible endpoints and a complete barrier. Pass `box=(left, top, right, bottom)` with increasing image coordinates. Place the first point strictly inside and the last strictly outside. The test checks every side, including the vertices. If the target is absent or covered along the entire boundary, any path to the outside must leave the visible opening.
+- **Inconclusive** means no proof either way. Inspect `endpoints`, `segments` and `boundary` for tied depths, hidden samples or a different route. Move a witness only after checking which part of the mesh it hits.
+
+These tests describe the projected opening at one instant. They cannot establish connectivity of the 3D topology. Check the neighbouring poses, subframes and final encoded frames separately.
+
 ## Trace both edges of the upper lid
 
 A pupil can stay seated while the top of the eye turns square in a glance. Register the images to the head using stable points away from the lid. Keep the same camera and scale. Compare the crease under the brow and the edge against the eye separately. Trace both on clean renders and decoded frames. Stop a trace where the edge disappears. Never infer a hidden curve through a blink.

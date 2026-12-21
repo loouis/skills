@@ -137,6 +137,7 @@ def sight_line(start, end, target, occluders, *, projection, near,
     cuts = _breaks(eye + other, ratio)
     counts = dict(clear=0, missing=0, tie=0, covered=0)
     first = None
+    start_state = end_state = None
     # Check closed endpoints as well as one interior point in every interval.
     # None of the ordering or tolerance inequalities can change inside a span.
     for i, point in enumerate(cuts):
@@ -154,6 +155,10 @@ def sight_line(start, end, target, occluders, *, projection, near,
                     state = "covered"
                 elif zb <= ratio * za:
                     state = "tie"
+            if t == 0:
+                start_state = state
+            if t == 1:
+                end_state = state
             counts[state] += 1
             if state != "clear" and first is None:
                 first = dict(state=state, sample=kind, parameter=float(t),
@@ -161,4 +166,50 @@ def sight_line(start, end, target, occluders, *, projection, near,
                              target_face=a[1] if a else None,
                              occluder_face=b[1] if b else None)
     return dict(clear=first is None, first_issue=first, samples=counts,
+                start_state=start_state, end_state=end_state,
                 intervals=len(cuts)-1, zero_area_candidates=ignored+extra)
+
+
+def trace_opening(path, target, occluders, *, projection, near, far=None,
+                  relative_tolerance=1e-7, box=None):
+    """Check a proposed path between two visible samples at one instant.
+
+    The path can bend. A failed segment alone is inconclusive. Optionally
+    enclose the first point in a rectangle (left, top, right, bottom) with
+    the last point outside. A completely invisible boundary separates the
+    two points if the target is visible at both. Ties prevent a conclusion
+    wherever the test relies on that location. See sight_line for inputs.
+    """
+    points = np.asarray(path)
+    if points.ndim != 2 or len(points) < 2:
+        raise ValueError("provide an ordered path of at least two locations")
+    points = _inputs(points, (len(points), 2), "path")
+    if np.array_equal(points[0], points[-1]):
+        raise ValueError("the two features must be at distinct locations")
+
+    def trace(a, b):
+        return sight_line(a, b, target, occluders, projection=projection,
+                          near=near, far=far, relative_tolerance=relative_tolerance)
+
+    boundary = []
+    if box is not None:
+        left, top, right, bottom = _inputs(box, (4,), "box")
+        x, y = points[0]
+        u, v = points[-1]
+        if not (left < x < right and top < y < bottom):
+            raise ValueError("first sample must be strictly inside the box")
+        if left <= u <= right and top <= v <= bottom:
+            raise ValueError("last sample must be strictly outside the box")
+        corners = [(left, top), (right, top), (right, bottom), (left, bottom)]
+        boundary = [trace(a, b) for a, b in zip(corners, corners[1:] + corners[:1])]
+
+    segments = [trace(a, b) for a, b in zip(points, points[1:])]
+    endpoints = [segments[0]["start_state"], segments[-1]["end_state"]]
+    blocked = bool(boundary) and all(
+        edge["samples"]["clear"] == edge["samples"]["tie"] == 0 for edge in boundary)
+    status = "inconclusive"
+    if all(part["clear"] for part in segments):
+        status = "connected"
+    elif endpoints == ["clear", "clear"] and blocked:
+        status = "separate"
+    return dict(status=status, endpoints=endpoints, segments=segments, boundary=boundary)

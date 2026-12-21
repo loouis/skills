@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from sight_line import sight_line
+from sight_line import sight_line, trace_opening
 
 
 def quad(x0, x1, z, y0=-1, y1=1):
@@ -105,6 +105,66 @@ class SightLineTests(unittest.TestCase):
             with self.subTest(args=args):
                 with self.assertRaises(ValueError):
                     check_line(**args)
+
+
+class OpeningTests(unittest.TestCase):
+    chord = [(0, 0), (2, 0)]
+    box = (-.25, -.25, .25, .25)
+
+    def trace(self, cover=(), path=None, target=None, **kw):
+        return trace_opening(self.chord if path is None else path,
+                             quad(-1, 3, 2) if target is None else target,
+                             cover, projection="perspective", near=.1, **kw)
+
+    def test_detour_around_partial_cover(self):
+        cover = quad(.5, .6, 1, -.2, .2)
+        self.assertEqual(self.trace(cover)["status"], "inconclusive")
+        result = self.trace(cover, [(0, 0), (.55, .5), (2, 0)], box=self.box)
+        self.assertEqual(result["status"], "connected")
+        self.assertEqual(len(result["segments"]), 2)
+        self.assertEqual(json.loads(json.dumps(result)), result)
+
+    def test_blocked_perimeter(self):
+        frame = (quad(-.375, -.125, 1) + quad(.125, .375, 1)
+                 + quad(-.125, .125, 1, -.375, -.125)
+                 + quad(-.125, .125, 1, .125, .375))
+        result = self.trace(frame, box=self.box)
+        self.assertEqual(result["endpoints"], ["clear", "clear"])
+        self.assertEqual(len(result["boundary"]), 4)
+        self.assertEqual(result["status"], "separate")
+
+    def test_missing_target_is_also_a_barrier(self):
+        islands = quad(-.1, .1, 2, -.1, .1) + quad(1, 3, 2)
+        self.assertEqual(self.trace(target=islands, box=self.box)["status"], "separate")
+
+    def test_tie_on_perimeter(self):
+        patches = quad(-.1, .1, 2, -.1, .1) + quad(.2, 3, 2)
+        result = self.trace(quad(.2, .3, 2), target=patches, box=self.box)
+        self.assertEqual(result["status"], "inconclusive")
+
+    def test_corner_and_thin_crossing(self):
+        patches = quad(-.1, .1, 2, -.1, .1) + quad(1, 3, 2)
+        for hole in (quad(.25, .32, 2, .25, .32),
+                     quad(.24, .26, 2, .017, .0170000001)):
+            result = self.trace(target=patches + hole, box=self.box)
+            self.assertEqual(result["status"], "inconclusive")
+
+    def test_hidden_or_tied_endpoint(self):
+        for cover in (quad(-1, 1, 1), quad(.125, 3, 1) + quad(-1, -.125, 1),
+                      quad(-1, .1, 2) + quad(.1, .5, 1)):
+            result = self.trace(cover, box=self.box)
+            self.assertEqual(result["status"], "inconclusive")
+            self.assertNotEqual(result["endpoints"], ["clear", "clear"])
+
+    def test_reject_bad_witness(self):
+        for path in ([], [(1, 0)], [(0, 0), (1, 1), (0, 0)],
+                     [(0, 0), (0, 0), (1, 1)], [(0, 0), (1, float("nan"))]):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.trace(path=path)
+        for box in ((0, -1, 1, 1), (-1, -1, 2, 1), (-1, -1, 3, 1),
+                    (1, -1, -1, 1), (-1, 0, 1)):
+            with self.subTest(box=box), self.assertRaises(ValueError):
+                self.trace(box=box)
 
 
 if __name__ == "__main__":
