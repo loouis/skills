@@ -9,6 +9,7 @@
 - [Measuring pupil reveal, skin colour and local corrective strain](references/motion.md)
 - [Retiming a blink from measured eye coverage](references/motion.md#retime-a-blink-from-the-visible-opening)
 - [Checking live contact distances and stacked correctives](references/motion.md#check-the-surface-that-receives-the-shadow)
+- [Checking the combined turn of several correctives](references/motion.md#check-the-combined-turn)
 - [Continuous visibility between two samples](scripts/sight_line.py)
 - [Checking a suspected detached fleck](references/motion.md#check-whether-a-speck-is-separate)
 - [Preserving split edges during a blink](references/motion.md#preserve-a-split-in-the-lid-edge)

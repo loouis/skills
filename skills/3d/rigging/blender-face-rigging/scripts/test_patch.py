@@ -6,7 +6,7 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patch_checks import motion, patch, fixed_probes, split_offsets, share_offsets
+from patch_checks import motion, stack_motion, patch, fixed_probes, split_offsets, share_offsets
 
 FACE = [[0, 1, 2]]
 A = np.array([[0., 0., 0.], [1., 0., 0.], [.5, .0001, 0.]])
@@ -24,6 +24,48 @@ class Surface(unittest.TestCase):
         self.assertAlmostEqual(out["min_area_ratio"]["value"], .5)
         self.assertAlmostEqual(out["max_gradient"]["value"], 1.5)
         self.assertEqual(out["max_gradient"]["vertices"], FACE[0])
+
+    def test_combined_turn(self):
+        def hinge(angle):
+            out = A.copy()
+            out[2, 1:] = A[2, 1]*np.array([np.cos(angle), np.sin(angle)])
+            return out
+        angle = np.deg2rad(55)
+        rows = [(0., A, A, A), (.375, A, hinge(angle), hinge(2*angle)), (1., A, A, A)]
+        report = stack_motion(iter(rows), FACE)
+        self.assertEqual([report[n]["turned"] for n in ("prior", "latest", "combined")],
+                         [0, 0, 1])
+        self.assertEqual(report["combined"]["min_cosine"]["frame"], .375)
+        self.assertAlmostEqual(report["combined"]["min_cosine"]["value"], np.cos(2*angle))
+        self.assertAlmostEqual(report["combined"]["min_area_ratio"]["value"], 1.)
+
+    def test_stack_matches_separate_checks(self):
+        rows = []
+        for frame in (0., .25, .75, 1.):
+            base = A + np.array([frame, frame*.01, -frame])
+            prior = base.copy()
+            prior[2, 1] -= (frame == .25)*.00016
+            final = base.copy()
+            if frame == .75:
+                final[2] = base[0]
+            rows.append((frame, base, prior, final))
+        result = stack_motion(iter(rows), FACE)
+        for name, i, j in [("prior", 1, 2), ("latest", 2, 3), ("combined", 1, 3)]:
+            check = motion(((s[0], s[i], s[j]) for s in rows), FACE)
+            self.assertEqual(result[name], check)
+        self.assertEqual(result["prior"]["turned"], 1)
+        self.assertEqual(result["latest"]["turned"], 1)
+        self.assertEqual(result["combined"]["turned"], 0)
+        self.assertEqual(result["combined"]["collapsed"], 1)
+
+    def test_stack_invalid_samples(self):
+        valid = [(f, A, A, A) for f in (0., .5, 1.)]
+        for mid in [(.5, A, A), (.5, A, A, A, A), (1., A, A, A),
+                    (.5, A, A*np.nan, A), (.5, A, A, A[:2]), (.5, A, A*0, A)]:
+            with self.assertRaises(ValueError):
+                stack_motion([valid[0], mid, valid[-1]], FACE)
+        with self.assertRaises(ValueError):
+            stack_motion(valid[:2], FACE)
 
     def test_conditioned_edge(self):
         # A shared offset moves both sides. The softened turn retains its area.

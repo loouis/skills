@@ -182,28 +182,50 @@ def patch(before, after, triangles):
                 max_gradient=extreme(slope, np.argmax))
 
 
-def motion(samples, triangles):
-    """Stream (frame, uncorrected, corrected) poses. Keep the worst samples for review."""
+def _record(report, frame, row):
+    report["samples"] += 1
+    for key in ("collapsed", "turned"):
+        report[key] += row[key]
+    for key in ("min_cosine", "min_area_ratio", "max_area_ratio", "max_gradient"):
+        sign = 1 if key.startswith("max_") else -1
+        if key not in report or sign*(row[key]["value"]-report[key]["value"]) > 0:
+            report[key] = dict(frame=frame, **row[key])
+
+
+def _compare(samples, triangles, pairs):
+    triangles = np.array(triangles, copy=True)
     previous = None
-    report = dict(samples=0, collapsed=0, turned=0)
-    for frame, before, after in samples:
+    size = 1 + max(max(pair) for pair in pairs.values())
+    reports = {name: dict(samples=0, collapsed=0, turned=0) for name in pairs}
+    for frame, *states in samples:
+        if len(states) != size:
+            raise ValueError(f"Expected {size} surfaces at each time")
         if (type(frame) not in (int, float) or not math.isfinite(frame)
                 or (previous is not None and frame <= previous)):
             raise ValueError("Use increasing frame times")
-        previous = frame
-        if not report["samples"]:
-            n = len(before)
-            triangles = np.array(triangles, copy=True)
-        if len(before) != n:
+        if previous is None:
+            n = len(states[0])
+        if len(states[0]) != n:
             raise ValueError("Vertex count changed between poses")
-        row = patch(before, after, triangles)
-        report["samples"] += 1
-        for key in ("collapsed", "turned"):
-            report[key] += row[key]
-        for key in ("min_cosine", "min_area_ratio", "max_area_ratio", "max_gradient"):
-            sign = 1 if key.startswith("max_") else -1
-            if key not in report or sign*(row[key]["value"]-report[key]["value"]) > 0:
-                report[key] = dict(frame=frame, **row[key])
-    if report["samples"] < 3:
+        previous = frame
+        for name, (a, b) in pairs.items():
+            _record(reports[name], frame, patch(states[a], states[b], triangles))
+    if any(item["samples"] < 3 for item in reports.values()):
         raise ValueError("Supply at least three poses, including a transition")
-    return report
+    return reports
+
+
+def motion(samples, triangles):
+    """Stream (frame, uncorrected, corrected) poses. Keep the worst samples for review."""
+    return _compare(samples, triangles, {"edit": (0, 1)})["edit"]
+
+
+def stack_motion(samples, triangles):
+    """Stream (time, group muted, newest muted, all active) in one moving space.
+
+    prior measures the earlier edits, latest the newest change relative to
+    those edits, and combined the whole group relative to the same posed mesh.
+    A large turn can be intentional. Inspect flagged triangles in context.
+    """
+    return _compare(samples, triangles,
+                    {"prior": (0, 1), "latest": (1, 2), "combined": (0, 2)})

@@ -1,8 +1,10 @@
 # STATUS
 
-_Updated 2026-12-21._
+_Updated 2026-12-22._
 
 ## Completed
+
+- Added [a combined corrective check](skills/3d/rigging/blender-face-rigging/references/motion.md#check-the-combined-turn). `stack_motion` measures the prior edits, the newest change and the total change at each sampled pose. A large turn warrants inspection because an intentional hinge can also turn through 90°. The example, 88 Python tests, 17 surface tests in Blender, both Blender rig and fitting checks and both validators passed.
 
 - Added [a colour check at a moving edge](skills/3d/rigging/blender-face-rigging/references/visible-colour.md#follow-one-colour-sample-through-contact). It keeps the sampling box fixed around a projected point and withholds colour when an occluder or crop reaches it. The example, 85 Python tests, 220 synthetic mask cases, Blender rig and fitting checks, and both validators passed. Inspect the visible edge separately. A missing value says nothing about the pigment underneath.
 

@@ -173,6 +173,33 @@ When an offset spikes on a narrow edge, taper it over a wider neighbourhood, pro
 
 This test cannot detect self-intersections between distant faces, a change of vertex identity, moving pigment or a problem between untested times. Run `python3 scripts/test_patch.py` for examples of a reversal between matching end poses, a softened correction and invalid inputs.
 
+### Check the combined turn
+
+A corner may look fine in a render even when a thin triangle turns too far. Measuring only the last edit can miss this. For example, two successive 55° changes in the same plane can leave the final normal 110° from its original direction.
+
+At each time, evaluate three copies of the **same moving pose** in one local space. Keep ordinary expression, head and gaze controls live. In the first copy mute the group of edits under review, in the second mute only the newest edit, and in the third use the final rig. Restore original mute states in a `finally` block. Copy coordinates before advancing the dependency graph. Include the union of the affected triangles and their boundary. Preserve vertex IDs and triangle order.
+
+```python
+import numpy as np
+from patch_checks import stack_motion
+
+def sheet(degrees):
+    a = np.deg2rad(degrees)
+    return np.array([[0., 0., 0.], [1., 0., 0.],
+                     [.5, .002*np.cos(a), .002*np.sin(a)]])
+
+def poses():
+    for frame, bend in [(0., 0.), (.375, 55.), (1., 0.)]:
+        yield frame, sheet(0), sheet(bend), sheet(2*bend)
+
+report = stack_motion(poses(), [[0, 1, 2]])
+assert report["prior"]["turned"] == report["latest"]["turned"] == 0
+assert report["combined"]["turned"] == 1
+assert report["combined"]["min_cosine"]["frame"] == .375
+```
+
+The helper streams the three comparisons together. Compare the worst normal angles, area ratios and gradients. A turn of 90° or more calls for a visual check. The example rotates a hinge without collapsing it. Inspect the neighbouring triangles and the intended bend before deciding whether to repair a fold. For an unwanted fold, distribute the smallest change across the thin direction, protect measurements and test the combined result again. Reopen the rig and sample both sides of contact at fractional times. The result covers only the poses you sampled.
+
 ### Preserve a split in the lid edge
 
 Inspect the worst triangle in the actual 3D cage. A small triangle may have a middle point almost on a long edge. If the two ends and that point sample a curved corrective independently, the extra displacement can exceed the tiny altitude during a blink. Check the same pose with the edit muted. Keep an intentional fold, silhouette control or measurement point independent.
