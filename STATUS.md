@@ -4,6 +4,8 @@ _Updated 2026-12-21._
 
 ## Completed
 
+- Added [a colour check at a moving edge](skills/3d/rigging/blender-face-rigging/references/visible-colour.md#follow-one-colour-sample-through-contact). It keeps the sampling box fixed around a projected point and withholds colour when an occluder or crop reaches it. The example, 85 Python tests, 220 synthetic mask cases, Blender rig and fitting checks, and both validators passed. Inspect the visible edge separately. A missing value says nothing about the pigment underneath.
+
 - Added [a blink timing check](skills/3d/rigging/blender-face-rigging/references/motion.md#retime-a-blink-from-the-visible-opening) to Blender Face Rigging. It estimates the control that exposes a chosen area at one pose, flags ambiguous plateaus and checks neighbouring holds. The four examples, 80 Python tests, 14 Blender surface tests, fitting, reopened rig checks and both validators passed. Test the new keys in the moving shot, especially at contact.
 
 - Added [a corrective for thin folds](skills/3d/rigging/blender-face-rigging/references/motion.md#share-a-correction-across-a-thin-fold) to Blender Face Rigging. It fits one set of offsets across measured poses while keeping anchors fixed. The three worked examples, 74 Python tests, 14 surface tests inside Blender, fitting, reopened rig checks and both validators passed. Check clearance and light on the evaluated mesh after fitting.

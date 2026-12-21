@@ -69,6 +69,44 @@ def visible_colour(rgb, mask, *, ceiling, drop, guard=1):
     return out
 
 
+def fixed_swatch(rgb, mask, centre, *, width, height, guard=1):
+    """Read a fixed footprint only when the entire patch belongs to one surface.
+
+    Pass a zero-based integer (x, y) in the registered exposure. Width and
+    height count pixels and are odd. The guard expands the required visible
+    area on every side but is excluded from the mean. Never snap to a
+    different piece of clay as a feature disappears behind its neighbour.
+    """
+    m = np.asarray(mask)
+    if m.ndim != 2 or m.dtype.kind != "b" or not m.size:
+        raise ValueError("Expected a nonempty rectangular boolean coverage map")
+    im = _colour(rgb, m.shape + (3,))
+    point = np.asarray(centre, dtype=object)
+    if (point.shape != (2,) or any(
+            isinstance(n, bool) or not isinstance(n, Integral)
+            for n in (*point, width, height, guard))):
+        raise ValueError("Use an integer pixel pair, dimensions and margin")
+    x, y = map(int, point)
+    w, h, g = map(int, (width, height, guard))
+    if w < 1 or h < 1 or w % 2 == 0 or h % 2 == 0 or g < 0:
+        raise ValueError("Use positive odd dimensions and a nonnegative margin")
+    left, top = x - w // 2, y - h // 2
+    right, bottom = left + w, top + h
+    out = dict(centre=[x, y], samples=w*h, visible=None, mean_rgb=None)
+    if left < 0 or top < 0 or right > m.shape[1] or bottom > m.shape[0]:
+        return dict(out, state="outside")
+    count = int(m[top:bottom, left:right].sum())
+    out["visible"] = count
+    if count != w*h:
+        return dict(out, state="partial" if count else "covered")
+    if (left < g or top < g or right+g > m.shape[1] or bottom+g > m.shape[0]
+            or not m[top-g:bottom+g, left-g:right+g].all()):
+        return dict(out, state="margin")
+    out["mean_rgb"] = im[top:bottom, left:right].mean(
+        axis=(0, 1), dtype=np.float64).tolist()
+    return dict(out, state="measured")
+
+
 def contact_profile(samples, *, threshold):
     """Find a second shadow along a single visible strip, from seam outwards.
 

@@ -32,6 +32,30 @@ Calibrate both thresholds on known good and visibly bad samples in the same disp
 
 Run `python3 -B scripts/test_visible_colour.py` from the skill directory for the synthetic regressions. They check coverage, thin openings, holes, dark areas and isolated marks. They do not validate a character or renderer.
 
+## Follow one colour sample through contact
+
+A lip can hide the edge of a tooth while the centre stays visible. A swatch centred on that point then picks up the lip or cavity. Averaging just the visible pixels changes the size of the sample as well. To check a suspected flash, track a point on the crown in material coordinates, project it into each exposure and test the **whole footprint** before comparing colours.
+
+Use `fixed_swatch` in [visible_colour.py](../scripts/visible_colour.py). Choose odd dimensions in output pixels. Pass the nearest integer pixel centre as (x, y), with (0, 0) in the top left. Supply a boolean mask of the intended surface after occlusion. The margin checks surrounding pixels for contamination. Only the inner patch contributes to the reported RGB mean.
+
+```python
+import numpy as np
+from visible_colour import fixed_swatch
+
+pixels = np.full((9, 9, 3), [156, 123, 96], dtype=np.uint8)
+front = np.ones((9, 9), dtype=bool)
+def read():
+    return fixed_swatch(pixels, front, (4, 4), width=5, height=3)
+
+assert read()["mean_rgb"] == [156, 123, 96]
+front[3, 2] = False
+assert read()["state"] == "partial" and read()["mean_rgb"] is None
+```
+
+- Keep a gap in the chart for every missing value. `partial` and `covered` describe visibility, `margin` means the requested surround failed and `outside` means the patch left the crop. Preserve the original centre and exposure.
+- Compare the same material point only where the sample passes in both takes. If the point disappears, leave it hidden. Sliding to a nearby highlight can manufacture a flicker.
+- This measures display colour near a point. The footprint can span different material as the skin stretches. Check the unrounded projection and the visible edge separately, especially with motion blur or a tiny feature. Run `python3 -B scripts/test_visible_colour.py` from the skill folder.
+
 ## Check for a second shadow
 
 A closing lid or lip can show a second dark line even with a single opaque material. Check the contact itself and the material that has rolled into view. Start at the primary seam. Trace a short strip perpendicular to it, sampling display luma outwards on the same visible surface. Stop at the first evenly lit plane, a change of material or a missing sample. Repeat on both sides of the contact and retain the coordinates. A strip that starts on a tooth or crosses a nostril cannot answer this question.

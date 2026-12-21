@@ -3,7 +3,54 @@ import json
 import unittest
 
 import numpy as np
-from visible_colour import visible_colour
+from visible_colour import visible_colour, fixed_swatch
+
+
+class Swatch(unittest.TestCase):
+    def setUp(self):
+        self.mask = np.ones((7, 11), dtype=bool)
+        self.rgb = np.zeros((7, 11, 3), dtype=np.uint8)
+        self.rgb[2:5, 4:9] = [10, 20, 30]
+
+    def read(self, **kw):
+        params = dict(centre=(6, 3), width=5, height=3)
+        params.update(kw)
+        return fixed_swatch(self.rgb, self.mask, **params)
+
+    def test_exclude_border_from_mean(self):
+        self.rgb[4, 8] = [10, 20, 45]
+        self.assertEqual(self.read(), dict(centre=[6, 3], samples=15,
+                         visible=15, mean_rgb=[10., 20., 31.], state="measured"))
+
+    def test_one_covered_pixel_suppresses_reading(self):
+        self.mask[2, 4] = False
+        result = self.read()
+        self.assertEqual(result["visible"], 14)
+        self.assertEqual(result["state"], "partial")
+        self.assertIsNone(result["mean_rgb"])
+
+    def test_no_snapping_to_neighbour(self):
+        self.mask[:, 4:] = False
+        result = self.read(width=3, height=1)
+        self.assertEqual(result["state"], "covered")
+        self.assertIsNone(result["mean_rgb"])
+
+    def test_guard_and_crop(self):
+        self.mask[1, 3] = False
+        self.assertEqual(self.read()["state"], "margin")
+        self.assertIsNone(self.read()["mean_rgb"])
+        self.assertEqual(self.read(guard=0)["state"], "measured")
+        self.assertEqual(self.read(centre=(8, 3))["state"], "margin")
+        outside = self.read(centre=(1, 3))
+        self.assertEqual(outside["state"], "outside")
+        self.assertIsNone(outside["visible"])
+
+    def test_reject_ambiguous_locations(self):
+        for args in (dict(width=2), dict(height=0), dict(guard=-1),
+                     dict(centre=(2.5, 3)), dict(centre=(1, True)),
+                     dict(centre=(3,)), dict(centre=3), dict(width=True)):
+            with self.subTest(**args), self.assertRaises(ValueError):
+                self.read(**args)
 
 
 class Visible(unittest.TestCase):
