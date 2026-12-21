@@ -68,6 +68,66 @@ def split_offsets(baseline, offsets, splits, *, max_aspect, protected=()):
     return result
 
 
+def share_offsets(poses, triangles, requested, free, *, distance):
+    """Fit one small XYZ corrective across (muted points, driver weight) pairs.
+
+    Only free IDs can change. Other offsets, including nonzero ones, are fixed.
+    Distance is in mesh units. Supply the complete neighbourhood of the free IDs.
+    """
+    d = _points(requested)
+    ids = np.asarray(free)
+    t = np.array(triangles)
+    if (ids.ndim != 1 or not 0 < ids.size <= 512 or ids.dtype.kind not in "iu"
+            or ids.min() < 0 or ids.max() >= len(d) or len(np.unique(ids)) != len(ids)):
+        raise ValueError("Use up to 512 distinct, valid free vertex IDs")
+    if (type(distance) not in (int, float) or not math.isfinite(distance)
+            or distance <= 0):
+        raise ValueError("Use a positive finite smoothing distance")
+    index = np.full(len(d), -1, dtype=int)
+    index[ids] = np.arange(len(ids))
+    system = np.eye(len(ids))
+    rhs = np.zeros((len(ids), 3))
+    active = False
+    for points, weight in poses:
+        p = _points(points)
+        if p.shape != d.shape or not np.isin(ids, t).all():
+            raise ValueError("Check point count and free vertex coverage")
+        if type(weight) not in (int, float) or not math.isfinite(weight):
+            raise ValueError("Use finite driver weights")
+        patch(p, p, t)  # Check indices and baseline altitudes even at zero weight.
+        if not weight:
+            continue
+        active = True
+        a, b, c = p[t].transpose(1, 0, 2)
+        u, v = b-a, c-a
+        normal = np.cross(u, v)
+        dual = normal / np.sum(normal*normal, axis=1, keepdims=True)
+        gu, gv = np.cross(v, dual), np.cross(dual, u)
+        # Rows give derivatives of barycentric coordinates in the tangent plane.
+        gradients = np.stack((-gu-gv, gu, gv), axis=1) * (distance * weight)
+        local = gradients @ gradients.transpose(0, 2, 1)
+        rows = index[t]
+        ii, jj = np.nonzero(rows >= 0)
+        row = rows[ii, jj]
+        # Solve for a change to d. Subtract a translation to avoid cancellation.
+        field = d[t] - d[t[:, :1]]
+        np.add.at(rhs, row, -(local @ field)[ii, jj])
+        for k in range(3):
+            col = rows[ii, k]
+            keep = col >= 0
+            np.add.at(system, (row[keep], col[keep]), local[ii[keep], jj[keep], k])
+    if not active:
+        raise ValueError("Supply at least one nonzero driver weight")
+    if (not np.isfinite(rhs).all() or not np.isfinite(system).all()
+            or np.linalg.cond(system) > 1e12):
+        raise ValueError("Ill-conditioned patch. Check the scale and anchors")
+    out = d.copy()
+    out[ids] += np.linalg.solve(system, rhs)
+    if not np.isfinite(out).all():
+        raise ValueError("Unresolved offset")
+    return out
+
+
 def patch(before, after, triangles):
     """Compare the same pose with a corrective off and on. Triangles are fixed."""
     a, b = _points(before), _points(after)

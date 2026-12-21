@@ -159,6 +159,31 @@ Each triple gives the two ends with the middle vertex between them. Supply match
 
 Apply the proposed delta to a copy of the corrective once. Keep its relative key and the original driver. Rebuilding the offsets from each moving pose can introduce a new twitch. Use `motion` on all incident triangles with the edit muted and active, including the fastest part of closure and reopening. Verify the driven weight and visible contact after saving and reopening. Check the companion lid and the extreme gaze. If the motion still folds, revise the surrounding topology or control region.
 
+### Share a correction across a thin fold
+
+A lid can keep its outline and still flash when several thin triangles carry most of the change. If moving one split transfers the kink to its neighbour, fit a **single** set of offsets across the affected patch. Drive it with the existing control. A fresh solve at each frame can make highlights swim.
+
+1. Record the local cage with just this corrective muted. Sample the largest influence, the fastest changes on either side and any unusually thin poses. Read the actual scalar weight for each sample. Keep the same triangulation. Include every triangle touching the free vertices and leave the outer ring, measurement points and deliberate hard edges anchored.
+2. In a shared metric space, minimise the squared change to the requested XYZ offsets plus a penalty for their variation along each triangle's two tangents. Each triangle contributes the squared gradient multiplied by the squared product of the driver weight and a length you choose. Thin triangles resist change across their short altitude. A common translation costs no gradient. Repeating a sample increases its influence.
+3. Start with a length near the troublesome altitude. Increase it only until the surface passes inspection. Preserve the original key, test the proposal on a copy, then save, reopen and check all contacts again.
+
+```python
+import numpy as np
+from patch_checks import share_offsets, patch
+
+p = np.array([[0., 0., 0.], [1., 0., 0.], [.5, .001, 0.], [.5, .6, .2]])
+faces = [[0, 1, 2], [0, 2, 3], [2, 1, 3]]
+delta = np.zeros_like(p)
+delta[2, 1] = -.0015
+fit = share_offsets([(p, .5), (p, 1.)], faces, delta, [2, 3], distance=.003)
+assert patch(p, p+delta, faces)["turned"] == 1
+assert patch(p, p+fit, faces)["turned"] == 0
+```
+
+The NumPy helper uses a dense solve for up to 512 free vertices. Other vertices keep the requested offsets unchanged. This model assumes the same additive XYZ offset reaches each pose at the stated weight. Bake measurements in the shape key's space before nonlinear modifiers, or account for the deformation in your own solver. Test the actual evaluated result downstream. It cannot guarantee clearance, continuity between samples or preservation of a crease.
+
+A blink may need separate controls for pressing shut and peeling open. Use another measured channel to distinguish the two paths when the opening alone is ambiguous. A compact weight like `max(0, 1-u*u)` multiplied by itself has zero slope at both ends of its support. Check the support limits, the first visible eye white, the crease width and the catchlight after reloading with automatic scripts disabled.
+
 ## Check the surface that receives the shadow
 
 For a forehead, lid or collar that samples another moving mesh, test the distance passed to the shader. A rest pose can hide a missing transform, reversed sign or stale target. Measure a hold, a fast change and an intermediate pose on each side. Include the point where the nearest feature changes.

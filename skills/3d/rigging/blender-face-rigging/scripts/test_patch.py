@@ -6,7 +6,7 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from patch_checks import motion, patch, fixed_probes, split_offsets
+from patch_checks import motion, patch, fixed_probes, split_offsets, share_offsets
 
 FACE = [[0, 1, 2]]
 A = np.array([[0., 0., 0.], [1., 0., 0.], [.5, .0001, 0.]])
@@ -36,6 +36,57 @@ class Surface(unittest.TestCase):
                 self.assertEqual(out["turned"], 0)
                 self.assertAlmostEqual(out["min_area_ratio"]["value"], .8)
                 self.assertAlmostEqual(out["max_gradient"]["value"], .2)
+
+    def test_sharing_at_contact(self):
+        # Both endpoints pass. A smooth-looking requested offset folds a thin face.
+        p = np.vstack((A, [.5, .5, .2]))
+        faces = [[0, 1, 2], [0, 2, 3], [2, 1, 3]]
+        want = np.tile([.1, .05, .2], (4, 1))
+        want[2] += [.0001, -.0002, .00003]
+        want[3] += [.02, 0., 0.]
+        original = want.copy()
+        self.assertEqual(patch(p, p+want, faces)["turned"], 1)
+        poses = [(p, 0.), (p, .6), (p, 1.), (p, .75)]
+        fit = share_offsets(poses, faces, want, [2, 3], distance=.001)
+        np.testing.assert_array_equal(want, original)
+        np.testing.assert_array_equal(fit[:2], want[:2])
+        self.assertGreater(fit[3, 0] - fit[0, 0], .019)
+        self.assertLess(np.linalg.norm(fit[2]-fit[0]), .000003)
+        audit = motion(((i, x, x+w*fit) for i, (x, w) in enumerate(poses)), faces)
+        self.assertEqual(audit["turned"] + audit["collapsed"], 0)
+        self.assertGreater(audit["min_area_ratio"]["value"], .98)
+
+    def test_sharing_similarity(self):
+        d = np.array([[.2, .1, 0.], [.4, .2, .01], [.3, .1498, .005]])
+        tilt = np.array([[0., .8, .6], [1., 0., 0.], [0., .6, -.8]])
+        base = share_offsets([(A, .5)], FACE, d, [1, 2], distance=.002)
+        for scale in (.01, 100.):
+            actual = share_offsets([(scale*A@tilt, -1.)], [[2, 1, 0]],
+                                   scale*d@tilt, [2, 1], distance=.001*scale)
+            np.testing.assert_allclose(actual/scale, base@tilt, atol=1e-12)
+
+    def test_sharing_translation(self):
+        shift = np.tile([.5, .8, .1], (3, 1))
+        fit = share_offsets([(A, 1.)], FACE, shift, [0, 1, 2], distance=.001)
+        np.testing.assert_array_equal(fit, shift)
+
+    def test_sharing_exact_solution(self):
+        d = np.zeros_like(A)
+        d[2] = [1., 2., 3.]
+        # One unknown with a penalty equal to the data term over two poses.
+        other = A.copy()
+        other[2] *= [1, 2, 1]
+        fit = share_offsets([(A, .6), (other, 1.6)], FACE, d, [2], distance=.0001)
+        np.testing.assert_allclose(fit, .5*d, atol=1e-12)
+
+    def test_sharing_rejects_bad_data(self):
+        for bad in ([], [1, 1], [True], [4], [-2], [1.1]):
+            with self.assertRaises(ValueError):
+                share_offsets([(A, 1.)], FACE, A, bad, distance=.01)
+        for p, w, dist in ((A, 0., 1.), (A, np.nan, 1.), (A, 1., -1.),
+                           (A, 1., np.inf), (np.zeros_like(A), 1., .2)):
+            with self.assertRaises(ValueError):
+                share_offsets([(p, w)], FACE, A, [2], distance=dist)
 
     def test_split_transition(self):
         # A blink-only correction dips across a narrow rim between two good poses.

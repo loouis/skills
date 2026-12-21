@@ -11,6 +11,7 @@
 - [Continuous visibility between two samples](scripts/sight_line.py)
 - [Checking a suspected detached fleck](references/motion.md#check-whether-a-speck-is-separate)
 - [Preserving split edges during a blink](references/motion.md#preserve-a-split-in-the-lid-edge)
+- [Fitting a corrective across a thin fold](references/motion.md#share-a-correction-across-a-thin-fold)
 - [Tracing the two lid curves](references/motion.md#trace-both-edges-of-the-upper-lid)
 - [Testing a moving highlight against the rig](references/motion.md#separate-opening-from-orientation)
 - [Measuring the visible weight of a crease](references/visible-colour.md#measure-a-pinched-crease)

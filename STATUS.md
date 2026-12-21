@@ -4,6 +4,8 @@ _Updated 2026-12-21._
 
 ## Completed
 
+- Added [a corrective for thin folds](skills/3d/rigging/blender-face-rigging/references/motion.md#share-a-correction-across-a-thin-fold) to Blender Face Rigging. It fits one set of offsets across measured poses while keeping anchors fixed. The three worked examples, 74 Python tests, 14 surface tests inside Blender, fitting, reopened rig checks and both validators passed. Check clearance and light on the evaluated mesh after fitting.
+
 - Added [a visibility test for tiny openings](skills/3d/rigging/blender-face-rigging/references/motion.md#check-whether-a-speck-is-separate) to Blender Face Rigging. It checks a bent path or a closed barrier and reports inconclusive cases separately. Both path examples, 69 Python tests, Blender fitting and reopened rig checks and both validators passed. It describes the projected geometry at the sampled pose. Inspect the rendered motion separately.
 - Added [crease weight and tooth lighting checks](skills/3d/rigging/blender-face-rigging/references/visible-colour.md#measure-a-pinched-crease) to Blender Face Rigging. The helper separates a moving line from a change in its visible weight. It reports signed colour differences and coverage by region. Both examples, 62 Python tests, nine surface checks in Blender, the reopened rig and both validators passed. Confirm the actual visible geometry and review the moving image before interpreting the numbers.
 
