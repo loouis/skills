@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scroll Section Reveal"
+  short_description: "Reveal the next section under a moving edge as you scroll"
+  default_prompt: "Use $scroll-section-reveal to reveal the next section beneath the previous one as I scroll. Keep my existing layout and typography."

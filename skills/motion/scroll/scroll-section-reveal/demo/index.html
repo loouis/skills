@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daybreak FM · Scroll Section Reveal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/scroll-section-reveal.css">
+<style>
+@font-face {
+  font-family: "Matter Local";
+  src: local("Matter Collection VF"), local("MatterCollectionVF"), local("MatterCollectionVFTRIAL"), local("Matter Collection VF-TRIAL");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* { margin: 0; box-sizing: border-box; }
+:root {
+  --inset: clamp(20px, 3vw, 68px);
+  --label: clamp(16px, 1.65vw, 36px);
+  font-family: "Matter Local", Matter, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  font-size: var(--label);
+  letter-spacing: -.025em;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  background: #efff74;
+  color: #1b170f;
+}
+button {
+  cursor: pointer;
+  padding: .65em 0 .65em .6em;
+  margin-block: -.65em;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+button:focus-visible { outline: 2px solid; outline-offset: 2px; }
+button:hover { text-decoration: underline; text-underline-offset: .18em; }
+.arrow { font-family: Arial, sans-serif; padding-left: .18em; }
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--inset);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+.pair { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+.pair > :last-child { text-align: right; }
+h1, h2 { font-weight: 520; line-height: .86; letter-spacing: -.043em; }
+h1 {
+  text-align: center;
+  font-size: min(20vw, 36svh);
+  white-space: nowrap;
+  margin: -.1em 0 0 -.06em;
+}
+h1 sup {
+  display: inline-block;
+  font-weight: 510;
+  font-size: .22em;
+  letter-spacing: -.045em;
+  margin-left: .14em;
+  vertical-align: top;
+  line-height: 1.4;
+}
+#shows { background: #2433d8; color: #f8f6eb; }
+.programme { display: grid; flex: 1; align-content: space-between; gap: 1.5rem; }
+.slot { display: grid; grid-template-columns: 55% 45%; align-items: center; }
+time { font-size: min(18.2vw, 26svh); font-weight: 450; letter-spacing: -.045em; line-height: .83; margin-left: -.045em; }
+h2 { font-size: min(5.85vw, 9.6svh); letter-spacing: -.037em; line-height: 1; }
+.slot p { margin-top: .55em; font-size: .92rem; line-height: 1.1; letter-spacing: -.025em; }
+#close { color: #531227; background: #ffb0c7; }
+.signoff { font-size: min(23vw, 40svh); line-height: .85; letter-spacing: -.042em; word-spacing: .035em; margin-left: -.04em; }
+.signoff span { display: block; text-align: right; }
+@media (max-aspect-ratio: 4/5) {
+  :root { --label: clamp(15px, 3.85vw, 24px); --inset: 5vw; }
+  h1 { text-align: left; font-size: 21.0vw; line-height: .8; margin-left: -.05em; }
+  h1 sup { display: block; font-size: .95em; margin: .05em 0 0; text-align: right; line-height: .82; }
+  .slot { display: block; }
+  time { font-size: min(31vw, 15svh); }
+  .slot h2 { font-size: min(8.5vw, 5svh); letter-spacing: -.05em; margin-top: .18em; }
+  .slot p { margin-top: .28em; }
+  .signoff { font-size: 32vw; }
+  .signoff span { text-align: right; }
+  .signoff { line-height: .94; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  :root { --inset: 3.4svh; --label: 15px; }
+  .page, .programme { gap: 1rem; }
+  time { font-size: 24svh; }
+  .slot p { margin-top: .23em; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section id="cover" class="page">
+    <div class="pair"><span>Monday to Friday</span><span>06:00 – 09:00</span></div>
+    <h1>Daybreak<sup>FM</sup></h1>
+    <div class="pair"><span>Melbourne, AU</span><button data-to="shows">Scroll <span class="arrow" aria-hidden="true">↓</span></button></div>
+  </section>
+  <section id="shows" data-scroll-reveal aria-label="Programme">
+    <div data-reveal-layer>
+      <div class="page">
+        <div class="programme">
+          <div class="slot">
+            <time>06:00</time>
+            <div><h2>Soft start</h2><p>Field recordings and ambient loops</p></div>
+          </div>
+          <div class="slot">
+            <time>07:00</time>
+            <div><h2>First train</h2><p>Jazz from the station archive</p></div>
+          </div>
+          <div class="slot">
+            <time>08:00</time>
+            <div><h2>Rush hour</h2><p>House and disco, mixed live</p></div>
+          </div>
+        </div>
+        <div class="pair"><span>Daybreak FM</span><button data-to="close">Scroll <span class="arrow" aria-hidden="true">↓</span></button></div>
+      </div>
+    </div>
+  </section>
+  <section id="close" data-scroll-reveal aria-label="Sign-off">
+    <div data-reveal-layer>
+      <div class="page">
+        <h2 class="signoff">See you<span>at six.</span></h2>
+        <div class="pair"><span>Daybreak FM</span><button data-to="cover">Replay <span class="arrow" aria-hidden="true">↑</span></button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../assets/scroll-section-reveal.js"></script>
+<script>
+const reveal = ScrollSectionReveal.mount();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let frame;
+function stop() { cancelAnimationFrame(frame); }
+function go(id) {
+  stop();
+  const from = scrollY;
+  const to = document.getElementById(id).getBoundingClientRect().top + from;
+  if (reduced.matches) return scrollTo(0, to);
+  const start = performance.now();
+  function play(now) {
+    const t = Math.min(1, Math.max(0, (now - start) / (id === 'cover' ? 2400 : 1850)));
+    scrollTo(0, from + (to - from) * (t*t*(3 - 2*t)));
+    reveal.refresh();
+    if (t < 1) frame = requestAnimationFrame(play);
+  }
+  frame = requestAnimationFrame(play);
+}
+document.querySelectorAll('[data-to]').forEach(button => {
+  button.addEventListener('click', () => go(button.dataset.to));
+});
+for (const event of ['wheel','pointerdown','touchstart','keydown']) addEventListener(event, stop, { passive:true });
+reduced.addEventListener('change', stop);
+window.__demoPose = () => {
+  stop();
+  scrollTo(0, Math.round(document.getElementById('cover').offsetHeight * .29));
+  reveal.refresh();
+};
+</script>
+</body>
+</html>

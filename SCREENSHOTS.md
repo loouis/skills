@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 31
+- Captured demos: 32
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -100,7 +100,7 @@ Animates a line-drawn logo or illustration by moving its pieces (petals fanning 
 
 ![Logo Mask Motion: Move the pieces of a line-drawn mark with masks and land on the artwork](skills/motion/logo/logo-mask-motion/demo/preview.jpg)
 
-## motion/scroll (1)
+## motion/scroll (2)
 
 ### scroll-card-stack
 
@@ -109,6 +109,14 @@ Builds a scroll-driven card stack section. A tall section's middle sticks to the
 [Open the live demo](https://loouis.github.io/skills/scroll-card-stack/demo/) · [Skill](skills/motion/scroll/scroll-card-stack) · [Prompt](skills/motion/scroll/scroll-card-stack/demo/PROMPT.md)
 
 ![Scroll Card Stack: Pinned stack of cards with words that move and fade with the scroll](skills/motion/scroll/scroll-card-stack/demo/preview.jpg)
+
+### scroll-section-reveal
+
+Use when the next web section should emerge from underneath the preceding section as you scroll, with a straight clipping edge that travels faster than its contents. Builds reversible, scroll-linked parallax for text, images or whole layouts. Includes dependency-free CSS and JavaScript. For an unpinned reveal within a page, distinct from a route transition, sticky card stack or individual word animation.
+
+[Open the live demo](https://loouis.github.io/skills/scroll-section-reveal/demo/) · [Skill](skills/motion/scroll/scroll-section-reveal) · [Prompt](skills/motion/scroll/scroll-section-reveal/demo/PROMPT.md)
+
+![Scroll Section Reveal: Reveal the next section under a moving edge as you scroll](skills/motion/scroll/scroll-section-reveal/demo/preview.jpg)
 
 ## motion/sports (0)
 

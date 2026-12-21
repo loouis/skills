@@ -280,6 +280,17 @@
       "Lenis"
     ]
   },
+  "scroll-section-reveal": {
+    "title": "Scroll Section Reveal: masked parallax between page sections",
+    "tags": [
+      "scroll animation",
+      "section reveal",
+      "parallax",
+      "scroll-driven",
+      "overflow clip",
+      "vanilla JavaScript"
+    ]
+  },
   "vector-masking": {
     "title": "Vector Masking: clean masks for overlapping vector logos and illustrations",
     "tags": [

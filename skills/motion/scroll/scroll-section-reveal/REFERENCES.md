@@ -1,0 +1,4 @@
+- [MDN — Overflow and clipping](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow)
+- [MDN — Independent translation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/translate)
+- [MDN — Measuring an element in the viewport](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect)
+- [MDN — Reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)

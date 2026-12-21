@@ -34,8 +34,8 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 ## Library coverage
 
-- Total: 33
-- With demos: 31
+- Total: 34
+- With demos: 32
 - 3d/fluids: 5
 - 3d/interiors: 1
 - 3d/materials: 1
@@ -43,7 +43,7 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 - 3d/rigging: 1
 - motion/film: 1
 - motion/logo: 1
-- motion/scroll: 1
+- motion/scroll: 2
 - motion/sports: 1
 - ui/interactions: 1
 - ui/layout: 1
@@ -67,6 +67,7 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 | blender-face-rigging | 3d/rigging | [Open](https://loouis.github.io/skills/blender-face-rigging/demo/) | [HTML](skills/3d/rigging/blender-face-rigging/demo/index.html) | [Preview](skills/3d/rigging/blender-face-rigging/demo/preview.jpg) | [Prompt](skills/3d/rigging/blender-face-rigging/demo/PROMPT.md) |
 | logo-mask-motion | motion/logo | [Open](https://loouis.github.io/skills/logo-mask-motion/demo/) | [HTML](skills/motion/logo/logo-mask-motion/demo/index.html) | [Preview](skills/motion/logo/logo-mask-motion/demo/preview.jpg) | [Prompt](skills/motion/logo/logo-mask-motion/demo/PROMPT.md) |
 | scroll-card-stack | motion/scroll | [Open](https://loouis.github.io/skills/scroll-card-stack/demo/) | [HTML](skills/motion/scroll/scroll-card-stack/demo/index.html) | [Preview](skills/motion/scroll/scroll-card-stack/demo/preview.jpg) | [Prompt](skills/motion/scroll/scroll-card-stack/demo/PROMPT.md) |
+| scroll-section-reveal | motion/scroll | [Open](https://loouis.github.io/skills/scroll-section-reveal/demo/) | [HTML](skills/motion/scroll/scroll-section-reveal/demo/index.html) | [Preview](skills/motion/scroll/scroll-section-reveal/demo/preview.jpg) | [Prompt](skills/motion/scroll/scroll-section-reveal/demo/PROMPT.md) |
 | fabric-hover | ui/interactions | [Open](https://loouis.github.io/skills/fabric-hover/demo/) | [HTML](skills/ui/interactions/fabric-hover/demo/index.html) | [Preview](skills/ui/interactions/fabric-hover/demo/preview.jpg) | [Prompt](skills/ui/interactions/fabric-hover/demo/PROMPT.md) |
 | editorial-web-design | ui/layout | Run locally | [HTML](skills/ui/layout/editorial-web-design/demo/index.html) | [Preview](skills/ui/layout/editorial-web-design/demo/preview.jpg) | [Prompt](skills/ui/layout/editorial-web-design/demo/PROMPT.md) |
 | vector-masking | ui/masking | [Open](https://loouis.github.io/skills/vector-masking/demo/) | [HTML](skills/ui/masking/vector-masking/demo/index.html) | [Preview](skills/ui/masking/vector-masking/demo/preview.jpg) | [Prompt](skills/ui/masking/vector-masking/demo/PROMPT.md) |

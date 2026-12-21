@@ -20,4 +20,8 @@ Builds a scroll-driven card stack section. A tall section's middle sticks to the
 
 **Tags:** scroll animation · sticky section · stacking cards · scroll-driven · CSS position sticky · vanilla JavaScript · Lenis
 
+## More Scroll Skills skills
+
+- [Scroll Section Reveal](../scroll-section-reveal) - Reveal the next section under a moving edge as you scroll
+
 Part of [loouis/skills](../../../../README.md): agent skills for web designers and 3D builders. Browse them all with live demos at [loouis.github.io/skills](https://loouis.github.io/skills/).

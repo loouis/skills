@@ -1,14 +1,21 @@
 # Scroll Skills
 
-Skills for sections that move with the scroll: a pinned stage you scroll through, with everything on it placed from the scroll position on every frame rather than on a timer.
+Use scroll position to reveal a section beneath the previous one or to stack cards on a pinned stage. Each effect retraces its motion when you scroll back.
 
 <!-- skills:start -->
 | Skill | Use it for |
 | --- | --- |
 | [Scroll Card Stack](scroll-card-stack) | Pinned stack of cards with words that move and fade with the scroll |
+| [Scroll Section Reveal](scroll-section-reveal) | Reveal the next section under a moving edge as you scroll |
 <!-- skills:end -->
 
 ## Use a skill
+
+For a reveal between sections, try this prompt.
+
+```text
+Use $scroll-section-reveal to uncover the credits below the photo as I scroll. Keep my existing typography.
+```
 
 Copy the complete skill folder into your agent's skills directory, or run `python3 install.py` from the repo root for Claude Code. Then describe the section and give the agent the items:
 

@@ -1,0 +1,28 @@
+/* Keep the coloured surface on the box. Move only its transparent contents. */
+[data-scroll-reveal] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+  --reveal-offset: 0px;
+  --reveal-shade: 0;
+}
+[data-scroll-reveal] > [data-reveal-layer] {
+  display: flow-root;
+  translate: 0 var(--reveal-offset);
+}
+[data-scroll-reveal]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: black;
+  opacity: var(--reveal-shade);
+  pointer-events: none;
+}
+/* Keep focused links reachable, including when jumping into a clipped panel. */
+[data-scroll-reveal]:has(:focus-visible) > [data-reveal-layer] { translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] > [data-reveal-layer] { translate: none; }
+  [data-scroll-reveal]::after { display: none; }
+}

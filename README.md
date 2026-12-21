@@ -77,7 +77,7 @@ skills/
     README.md
     logo/               # logo mask motion
     film/               # short films made in code
-    scroll/             # scroll card stack
+    scroll/             # section reveal and scroll card stack
   3d/
     README.md
     fluids/             # Blender water: screen water, clear studio, splash, pool sunlight
@@ -117,7 +117,7 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **33 skills** across 15 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **34 skills** across 15 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
 ### 3D Fluids (5)
 
@@ -165,11 +165,12 @@ This snapshot contains **33 skills** across 15 categories. `find skills -name SK
 
 - [`logo-mask-motion`](skills/motion/logo/logo-mask-motion) - Move the pieces of a line-drawn mark with masks and land on the artwork
 
-### Scroll Skills (1)
+### Scroll Skills (2)
 
 [Category guide](skills/motion/scroll/README.md)
 
 - [`scroll-card-stack`](skills/motion/scroll/scroll-card-stack) - Pinned stack of cards with words that move and fade with the scroll
+- [`scroll-section-reveal`](skills/motion/scroll/scroll-section-reveal) - Reveal the next section under a moving edge as you scroll
 
 ### Sports Motion Skills (1)
 
