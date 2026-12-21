@@ -1,4 +1,4 @@
-/* Keep the coloured surface on the box. Move only its transparent contents. */
+/* The section clips the layout. Only the transparent inner layer moves. */
 [data-scroll-reveal] {
   position: relative;
   isolation: isolate;
@@ -11,18 +11,69 @@
   display: flow-root;
   translate: 0 var(--reveal-offset);
 }
-[data-scroll-reveal]::after {
+[data-scroll-reveal]::after,
+[data-scroll-reveal][data-reveal-edge]::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background: black;
-  opacity: var(--reveal-shade);
   pointer-events: none;
+  --reveal-alpha: var(--reveal-shade);
+  opacity: var(--reveal-alpha);
 }
-/* Keep focused links reachable, including when jumping into a clipped panel. */
-[data-scroll-reveal]:has(:focus-visible) > [data-reveal-layer] { translate: none; }
+[data-scroll-reveal][data-reveal-edge]::before {
+  height: 1px;
+  inset-block-end: auto;
+  --reveal-alpha: calc(2 * var(--reveal-shade));
+}
+/* The solid rule stays above the changing shade and follows the outer box. */
+[data-scroll-reveal][data-reveal-edge="solid"]::before {
+  z-index: 2;
+  background: var(--reveal-line, #dedede);
+  opacity: 1;
+}
+
+/* These fixed start values only change on resize. 7/13 of the way through
+   the animation, 2/9 remains. Match remaining() in the script. */
+@keyframes reveal-section-move {
+  from { translate: 0 var(--reveal-offset); }
+  53.846154% {
+    translate: 0 calc(var(--reveal-offset) * 2 / 9);
+    animation-timing-function: cubic-bezier(.333333, 1, .666667, 1);
+  }
+  to { translate: 0 0; }
+}
+@keyframes reveal-section-fade {
+  from { opacity: var(--reveal-alpha); }
+  53.846154% {
+    opacity: calc(var(--reveal-alpha) * 2 / 9);
+    animation-timing-function: cubic-bezier(.333333, 1, .666667, 1);
+  }
+  to { opacity: 0; }
+}
+[data-reveal-native] {
+  view-timeline-name: --section-entry;
+  view-timeline-inset: 0;
+}
+[data-reveal-native] > [data-reveal-layer],
+[data-reveal-native]::after,
+[data-reveal-native][data-reveal-edge="fade"]::before {
+  animation: reveal-section-fade auto linear both;
+  animation-timeline: --section-entry;
+  animation-range: entry 0% entry 86.666667%;
+}
+[data-reveal-native] > [data-reveal-layer] {
+  animation-name: reveal-section-move;
+}
+
+/* Keep links reachable when jumping into a clipped panel. */
+[data-scroll-reveal]:has(:focus-visible) > [data-reveal-layer] {
+  animation: none;
+  translate: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  [data-scroll-reveal] > [data-reveal-layer] { translate: none; }
-  [data-scroll-reveal]::after { display: none; }
+  [data-scroll-reveal] > [data-reveal-layer] { animation: none; translate: none; }
+  [data-scroll-reveal]::after,
+  [data-scroll-reveal][data-reveal-edge="fade"]::before { display: none; }
 }

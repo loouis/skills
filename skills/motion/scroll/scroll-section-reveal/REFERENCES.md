@@ -2,3 +2,4 @@
 - [MDN — Independent translation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/translate)
 - [MDN — Measuring an element in the viewport](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect)
 - [MDN — Reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
+- [Chrome for Developers — Named view timelines and entry ranges](https://developer.chrome.com/docs/css-ui/scroll-driven-animations)

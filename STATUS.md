@@ -4,7 +4,7 @@ _Updated 2026-12-21._
 
 ## Completed
 
-- [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) has Colour and White demos in a single file. Open `demo/index.html#white` for white sections with a light grey veil and fine edge that both clear at rest. The original timing and type layouts are shared. Chrome checks covered palette changes at the same position, reduced motion, replay, browser history and widths from 320 to 1711 px. The skill and all 34 library entries passed validation. The generated site also passed the direct-link check. The demo uses local Matter when available and includes no font files.
+- [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) now offers Colour, White (fading divider) and Border (constant 1 px divider) in the same Matter demo. Open `demo/index.html#border`. CSS view timelines drive translation and opacity where supported. The JavaScript fallback matches the original curve. Checked both paths, reversal, keyboard, reduced motion, controls, short sections and 320–1711 px layouts. Two headless Chrome wheel traces per white variant at 1280 × 900 (720 px down and back) recorded no paint events or script callbacks during the gesture. Profile again in the receiving project. All 34 library checks and the local site build passed.
 
 - Added a [continuous visibility check](skills/3d/rigging/blender-face-rigging/scripts/sight_line.py) and [guidance for eyelid highlights](skills/3d/rigging/blender-face-rigging/references/motion.md). All 50 Python tests, the reopened Blender rig test and the library validator passed. A visible segment confirms a connection for that pose. Check obstructions, ambiguous depths and the final rendered edges separately.
 

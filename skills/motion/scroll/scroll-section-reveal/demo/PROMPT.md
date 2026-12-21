@@ -12,7 +12,7 @@ Use the adjacent CSS and JavaScript assets for both boundaries. Keep the example
 
 ## White on white
 
-Offer Colour and White on each panel. Keep the original layout, text and timing in both. The White option uses black text on three white surfaces. As the next section enters, its pale grey shade and fine upper edge both fade out with the scroll so it settles to pure white. Switching palettes should leave the page at the same scroll position. Use #white and #colour for direct links.
+Offer Colour, White and Border on each panel. Keep the original layout, text and timing across all three. The White option uses black text on three white surfaces. As the next section enters, its pale grey shade and fine upper edge both fade out with the scroll so it settles to pure white. The Border option keeps a 1 px grey line attached to the moving edge at full opacity even when the shade clears. Let it scroll naturally out of view with the section. Switching options should preserve scroll position. Use #white, #border and #colour for direct links.
 
 ## Adapt it
 

@@ -17,14 +17,21 @@
     return Number.isFinite(n) ? Math.min(max, Math.max(0, n)) : fallback;
   }
 
-  function mount(scope = document) {
+  function mount(scope = document, { native = true } = {}) {
+    const timeline = native &&
+      CSS.supports('view-timeline-name: --section-entry') &&
+      CSS.supports('animation-timeline: --section-entry') &&
+      CSS.supports('animation-range: entry 0% entry 86.666667%');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const panels = [...scope.querySelectorAll('[data-scroll-reveal]')];
     const boxes = panels.filter(el => el.querySelector(':scope > [data-reveal-layer]'));
+    const previous = new Map();
     let frame = 0;
     let stopped = false;
 
     function clear(box) {
+      previous.delete(box);
+      box.removeAttribute('data-reveal-native');
       box.style.removeProperty('--reveal-offset');
       box.style.removeProperty('--reveal-shade');
     }
@@ -39,7 +46,8 @@
       const poses = boxes.map(box => {
         const { top, height } = box.getBoundingClientRect();
         const unit = Math.min(height, h);
-        const left = unit > 0 ? remaining((h - top) / unit) : 0;
+        // Native timelines calculate progress directly from the untransformed box.
+        const left = timeline ? 1 : unit > 0 ? remaining((h - top) / unit) : 0;
         return {
           dy: -unit * fraction(box.dataset.depth, .35, .55) * left,
           shade: fraction(box.dataset.veil, .06, 1) * left
@@ -48,9 +56,12 @@
       // Measure every stable outer box before changing any inner layer.
       boxes.forEach((box, i) => {
         const { dy, shade } = poses[i];
-        if (!dy && !shade) return clear(box);
-        box.style.setProperty('--reveal-offset', dy.toFixed(3) + 'px');
-        box.style.setProperty('--reveal-shade', shade.toFixed(5));
+        const last = previous.get(box);
+        if (last && last.dy === dy && last.shade === shade) return;
+        previous.set(box, poses[i]);
+        if (timeline && !last) box.setAttribute('data-reveal-native', '');
+        if (!last || last.dy !== dy) box.style.setProperty('--reveal-offset', dy.toFixed(3) + 'px');
+        if (!last || last.shade !== shade) box.style.setProperty('--reveal-shade', shade.toFixed(5));
       });
     }
 
@@ -62,7 +73,7 @@
     resize.observe(document.documentElement);
     if (document.body) resize.observe(document.body);
     boxes.forEach(box => resize.observe(box));
-    window.addEventListener('scroll', queue, { passive: true });
+    if (!timeline) window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     window.addEventListener('pageshow', refresh);
     motion.addEventListener('change', refresh);
@@ -73,13 +84,13 @@
       stopped = true;
       cancelAnimationFrame(frame);
       resize.disconnect();
-      window.removeEventListener('scroll', queue);
+      if (!timeline) window.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
       window.removeEventListener('pageshow', refresh);
       motion.removeEventListener('change', refresh);
       boxes.forEach(clear);
     }
-    return { refresh, destroy };
+    return { refresh, destroy, native: timeline };
   }
 
   window.ScrollSectionReveal = { mount, remaining };
