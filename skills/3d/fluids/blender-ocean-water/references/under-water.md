@@ -24,7 +24,7 @@ What follows from it:
 - Anything above the water disappears at flat angles. The part of a board that is not touching the water is gone. That is right, not a fault.
 - Ripples count double from below, because the light bends twice as visibly. They are half as high here (`ripples` .504).
 - **By eye:** long ripples combed in the direction of the flow look like hair from below. Keep them rounder than on top.
-- `calm` lowers the ripples a little between the lens and the subject. Lower, never to nothing.
+- `calm` lowers the ripples a little between the lens and the subject. Lower, never to nothing: see "Someone seen through the surface".
 
 ## Colour: absorption and haze
 
@@ -46,6 +46,55 @@ What the trials showed, all by eye and with the same patches measured:
 - Tropical means little absorption of green and blue. It does not mean more haze. Haze turns water to milk.
 - Let the darks go neutral. **Measured** in one film: the darkest parts were 29 31 36. Ours were 1 52 62, far too coloured. The demo in this package still has that fault: its far water reads 3 124 162. White water and a pale subject hide it; an empty sea does not.
 - **Published:** pure water swallows red fastest, but over a few metres it is almost colourless. The look numbers are chosen, not real sea water.
+
+## The skin of the wave seen from below
+
+A flat sea can carry its ripples on `rest`, the place each bit of water came from. A breaking wave cannot. **Measured** on one barrel: at the back of the wave the water is drawn out to 2.7 times its length and squeezed to two thirds of its width, so a round ripple becomes a line four times as long as it is wide, and all lines run the same way. It looks ruled.
+
+What worked: ripples with a short life.
+
+1. For each point, go back along the water's own speed for the age of the ripple, at most .28 s, and use the place you arrive at as the coordinate.
+2. Keep two sets, half a life apart, each weighted with `sin²(pi * age / life)`. One is always fading out while the other grows, so nothing pops. Give each new set a new random offset.
+3. Two half-strength patterns added together are flatter than one. Divide by the root of the sum of the squared weights to keep the height even.
+
+A ripple is then born round, travels with the water, and is drawn out only as far as the water stretches in a quarter of a second. **Measured:** long to wide 1.5 to 2.6 instead of 4 and more.
+
+What the footage shows, and the first versions did not:
+
+- **The roof is milky, not a window.** The back of a breaking wave is full of fine bubbles. From below it is a pale, softly lit skin with fine grain. A clear surface there shows hard streaks of sky.
+- **The curve low on the wave is glassy.** No old foam. A dark mirrored band, a frayed edge between window and mirror, and fine ripples that break the mirror into grain.
+- **Dark slivers in the roof can be right.** Where the surface is steep enough it mirrors. Trace the ray before removing them.
+
+## Someone seen through the surface
+
+Anything in the air above, seen from under water, is bent by every ripple on the way. A clean outline looks pasted in. Anything that is in the water itself, such as the underside of a board, stays sharp.
+
+What the footage shows, from a camera a few metres below a surfer:
+
+- The top of the figure is whole with a wavy edge. Arms are notched. Legs and feet break into pieces, with slivers of sky running through them.
+- A foot right at the surface stays clear, because there is no distance over which the bent ray could drift.
+- Close to the wall the figure is also paler and lower in contrast.
+
+**Measure it** instead of guessing. Cut out the figure by colour and compare with the footage:
+
+| What | Footage | Clean figure | What we kept |
+|---|---|---|---|
+| outline length, divided by the root of the area, body | 11 to 18 | 4 | 4 to 5 |
+| the same, legs | up to 25 | 11 | 13 to 14 |
+| part of the outline that changes from frame to frame | 20 to 22 %, more when he is close | 10 % | 13 to 26 % over 24 frames |
+| small patches of him found again in the next frame | 54 to 61 %, 23 % far away | | 58 to 79 % |
+
+The outline is a little calmer than in the footage so that the character can still be read.
+
+What decides the look is the **size** of the ripples in front of him, not only their strength:
+
+- About 40 cm: moves whole pieces of him. This is most of the effect.
+- About 15 cm: cuts notches and slivers. Keep it low, see the next point.
+- Under 6 cm: only frays him, like fur. Almost none.
+
+**A ripple has to be longer than about two and a half times the way the water runs past him per frame.** Ours ran 14 cm per frame. A 15 cm ripple is then replaced by its neighbour in every frame, so it does not travel, it flickers. A still does not show this. Render three neighbouring frames, cropped to the figure.
+
+Let the ripples be up to half again as strong at the feet as at the head. Smooth the shape of the water in front of him first, or one hump cuts off his head, and then put travelling ripples on top.
 
 ## White water seen from below
 

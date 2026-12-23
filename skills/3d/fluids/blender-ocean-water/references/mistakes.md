@@ -44,6 +44,16 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | A brush held behind the board | all strands begin on one straight line, with a gap | start on the tail edge and at the fins, each strand at its own place and strength |
 | Combed bubbles | strands side by side all the way | let each go its own way after half a board |
 | A ribbon laid on top | a flat band of bubbles | strands at different depths, and folds in the water itself |
+| Ruled lines in the roof of the wave | ripples drawn from `rest`, where the water has been drawn out three or four times | give ripples a short life ([the wave's skin](under-water.md#the-skin-of-the-wave-seen-from-below)) |
+| White brush strokes on the glassy curve | old foam painted on the skin and stretched with it | no old foam on the skin seen from below |
+| A smooth sheet of plastic | the mirror has no fine ripples to break it | more height in the ripples of 2 to 15 cm |
+| Hanging curtains | hard-edged colour bands along the flow | soft edges, half the strength, fine ripples inside them |
+| Combed hair in the white water | every size of clump drawn out along the flow | only shapes of 30 to 60 cm follow the pull; smaller ones lie at random |
+| A plastic character among white water | the denoiser is run without its guides to save the foam, and wipes the fur | clean the same render twice: guides on the character, colour only elsewhere |
+| A character above the surface looks pasted in | the water in front of them was calmed to keep the outline clean | put ripples back, mostly 40 cm ones; compare the outline with footage |
+| They look furry instead of bent | the ripples in front of them are too fine | almost none under 6 cm, few of 15 cm, most of 40 cm |
+| A character behind the surface flickers in the film, though every still is fine | the ripples in front of them are about as long as the way the water runs per frame, so each frame shows a different one | ripples at least two and a half times that long; check three neighbouring frames, cropped to the character |
+| A character cut off at the feet | the water between lens and feet is not calm where the bent ray really passes | find the calm window on the finished surface, move the surface, then find it again |
 
 ## The lens
 
