@@ -34,9 +34,9 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 ## Library coverage
 
-- Total: 34
-- With demos: 32
-- 3d/fluids: 5
+- Total: 36
+- With demos: 34
+- 3d/fluids: 7
 - 3d/interiors: 1
 - 3d/materials: 1
 - 3d/organic-forms: 1
@@ -56,6 +56,8 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 | Skill | Category | Live demo | Source | Preview | Prompt |
 | --- | --- | --- | --- | --- | --- |
+| blender-barrel-wave | 3d/fluids | [Open](https://loouis.github.io/skills/blender-barrel-wave/demo/) | [HTML](skills/3d/fluids/blender-barrel-wave/demo/index.html) | [Preview](skills/3d/fluids/blender-barrel-wave/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-barrel-wave/demo/PROMPT.md) |
+| blender-ocean-water | 3d/fluids | [Open](https://loouis.github.io/skills/blender-ocean-water/demo/) | [HTML](skills/3d/fluids/blender-ocean-water/demo/index.html) | [Preview](skills/3d/fluids/blender-ocean-water/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-ocean-water/demo/PROMPT.md) |
 | blender-screen-water | 3d/fluids | [Open](https://loouis.github.io/skills/blender-screen-water/demo/) | [HTML](skills/3d/fluids/blender-screen-water/demo/index.html) | [Preview](skills/3d/fluids/blender-screen-water/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-screen-water/demo/PROMPT.md) |
 | water-optics-clear-studio | 3d/fluids | [Open](https://loouis.github.io/skills/water-optics-clear-studio/demo/) | [HTML](skills/3d/fluids/water-optics-clear-studio/demo/index.html) | [Preview](skills/3d/fluids/water-optics-clear-studio/demo/preview.jpg) | [Prompt](skills/3d/fluids/water-optics-clear-studio/demo/PROMPT.md) |
 | water-pool-sunlight | 3d/fluids | [Open](https://loouis.github.io/skills/water-pool-sunlight/demo/) | [HTML](skills/3d/fluids/water-pool-sunlight/demo/index.html) | [Preview](skills/3d/fluids/water-pool-sunlight/demo/preview.jpg) | [Prompt](skills/3d/fluids/water-pool-sunlight/demo/PROMPT.md) |

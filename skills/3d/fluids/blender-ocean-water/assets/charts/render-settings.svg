@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" width="960" height="372" role="img" aria-label="Three settings that paid for themselves" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fbfcfc"/>
+<text x="32.0" y="40.0" font-size="20" fill="#20323c" text-anchor="start" font-weight="600">Three settings that paid for themselves</text>
+<text x="32.0" y="63.0" font-size="13" fill="#586f7c" text-anchor="start" font-weight="400">Measured in one heavy wave scene at 1920 × 1080. Trust the ratios more than the seconds.</text>
+<text x="32.0" y="104.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="600">Samples where they are needed</text>
+<text x="32.0" y="122.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">time for one picture</text>
+<text x="32.0" y="152.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">32 samples everywhere</text>
+<rect x="32.0" y="162.0" width="200.0" height="20.0" rx="4" fill="#a9b8c0" />
+<text x="240.0" y="177.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="600">69 s</text>
+<text x="32.0" y="226.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">12 to 32, where needed</text>
+<rect x="32.0" y="236.0" width="127.5" height="20.0" rx="4" fill="#257de0" />
+<text x="167.5" y="251.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="600">44 s</text>
+<text x="690.0" y="104.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="600">A limit on direct light</text>
+<text x="690.0" y="122.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">blinking sun glints, 0 to 255</text>
+<text x="690.0" y="152.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">No limit</text>
+<rect x="690.0" y="162.0" width="200.0" height="20.0" rx="4" fill="#a9b8c0" />
+<text x="898.0" y="177.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="600">29</text>
+<text x="690.0" y="226.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Limit 25</text>
+<rect x="690.0" y="236.0" width="41.4" height="20.0" rx="4" fill="#257de0" />
+<text x="739.4" y="251.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="600">6</text>
+<text x="352.0" y="104.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="600">More samples, little less noise</text>
+<text x="352.0" y="122.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">difference between two noise seeds, 0 to 255</text>
+<line x1="372.0" y1="312.0" x2="600.0" y2="312.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="363.0" y="316.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">0</text>
+<line x1="372.0" y1="271.5" x2="600.0" y2="271.5" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="363.0" y="275.5" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">2</text>
+<line x1="372.0" y1="231.0" x2="600.0" y2="231.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="363.0" y="235.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">4</text>
+<line x1="372.0" y1="190.5" x2="600.0" y2="190.5" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="363.0" y="194.5" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">6</text>
+<line x1="372.0" y1="150.0" x2="600.0" y2="150.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="363.0" y="154.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">8</text>
+<path d="M372.0 180.4L486.0 198.6L600.0 212.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="372.0" cy="180.4" r="5.0" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<text x="372.0" y="168.4" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">6.5</text>
+<text x="372.0" y="331.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">8</text>
+<circle cx="486.0" cy="198.6" r="5.0" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<text x="486.0" y="186.6" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">5.6</text>
+<text x="486.0" y="331.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">16</text>
+<circle cx="600.0" cy="212.8" r="5.0" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<text x="600.0" y="200.8" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4.9</text>
+<text x="600.0" y="331.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">32</text>
+<text x="486.0" y="350.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">samples, hardest patch of foam</text>
+</svg>

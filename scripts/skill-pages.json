@@ -349,5 +349,13 @@
       "product CGI",
       "product rendering"
     ]
+  },
+  "blender-barrel-wave": {
+    "title": "Blender Barrel Wave: a surf wave that breaks, peels and keeps moving",
+    "tags": ["Blender", "Cycles", "ocean wave", "barrel wave", "surfing", "water simulation", "camera at the waterline"]
+  },
+  "blender-ocean-water": {
+    "title": "Blender Ocean Water: sea, foam, spray, underwater light and wet glass",
+    "tags": ["Blender", "Cycles", "ocean water", "foam and spray", "underwater", "subsurface scattering", "drops on the lens"]
   }
 }

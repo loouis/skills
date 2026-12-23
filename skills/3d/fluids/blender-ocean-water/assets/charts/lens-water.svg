@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-label="Water on the lens: a fast way in, a longer way out" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fbfcfc"/>
+<text x="32.0" y="40.0" font-size="20" fill="#20323c" text-anchor="start" font-weight="600">Water on the lens: a fast way in, a longer way out</text>
+<text x="32.0" y="63.0" font-size="13" fill="#586f7c" text-anchor="start" font-weight="400">Seconds of real time. 0 is the moment the lens goes under, or comes free.</text>
+<text x="32.0" y="104.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="600">Going in, read off real takes</text>
+<line x1="353.8" y1="116.0" x2="353.8" y2="254.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="353.8" y="272.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">−0.25 s</text>
+<line x1="472.5" y1="116.0" x2="472.5" y2="254.0" stroke="#9fb0b9" stroke-width="1" stroke-linecap="butt"/>
+<text x="472.5" y="272.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0 s</text>
+<line x1="591.2" y1="116.0" x2="591.2" y2="254.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="591.2" y="272.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0.25 s</text>
+<line x1="710.0" y1="116.0" x2="710.0" y2="254.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="710.0" y="272.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0.5 s</text>
+<line x1="828.8" y1="116.0" x2="828.8" y2="254.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="828.8" y="272.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0.75 s</text>
+<text x="32.0" y="140.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Foam edge crosses the glass</text>
+<rect x="353.8" y="128.0" width="118.8" height="16.0" rx="4" fill="#257de0" />
+<text x="32.0" y="174.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">A lump of water rises over the lens</text>
+<rect x="401.2" y="162.0" width="71.2" height="16.0" rx="4" fill="#257de0" />
+<text x="32.0" y="208.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Light falls by a third</text>
+<rect x="472.5" y="196.0" width="15.7" height="16.0" rx="4" fill="#257de0" />
+<text x="32.0" y="242.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Light comes back</text>
+<rect x="488.2" y="230.0" width="364.3" height="16.0" rx="4" fill="#257de0" />
+<text x="32.0" y="312.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="600">Coming out, as lens_water.py plays it</text>
+<line x1="472.5" y1="324.0" x2="472.5" y2="496.0" stroke="#9fb0b9" stroke-width="1" stroke-linecap="butt"/>
+<text x="472.5" y="514.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0 s</text>
+<line x1="591.2" y1="324.0" x2="591.2" y2="496.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="591.2" y="514.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0.25 s</text>
+<line x1="710.0" y1="324.0" x2="710.0" y2="496.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="710.0" y="514.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0.5 s</text>
+<line x1="828.8" y1="324.0" x2="828.8" y2="496.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="828.8" y="514.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0.75 s</text>
+<text x="32.0" y="348.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Wavy folds across the picture</text>
+<rect x="472.5" y="336.0" width="42.8" height="16.0" rx="4" fill="#f47230" />
+<line x1="472.5" y1="333.0" x2="472.5" y2="355.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="32.0" y="382.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Broad lobes that blur everything</text>
+<rect x="472.5" y="370.0" width="109.2" height="16.0" rx="4" fill="#f47230" />
+<line x1="496.2" y1="367.0" x2="496.2" y2="389.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="32.0" y="416.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Upright ropes sliding off</text>
+<rect x="472.5" y="404.0" width="112.1" height="16.0" rx="4" fill="#f47230" />
+<text x="32.0" y="450.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Tall soft drops</text>
+<rect x="496.2" y="438.0" width="218.5" height="16.0" rx="4" fill="#f47230" />
+<text x="32.0" y="484.0" font-size="13" fill="#20323c" text-anchor="start" font-weight="400">Picture too bright, settling</text>
+<rect x="472.5" y="472.0" width="237.5" height="16.0" rx="4" fill="#f47230" />
+<line x1="33.0" y1="534.0" x2="33.0" y2="550.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="42.0" y="547.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">where it is thickest. The settling light is not in lens_water.py: key the exposure yourself.</text>
+</svg>

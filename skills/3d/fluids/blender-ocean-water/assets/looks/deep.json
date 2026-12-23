@@ -1,0 +1,132 @@
+{
+  "about": "Dark blue-green sea, as in clear deep water under a high wave. The version used before the tropical one: about half as bright, with almost no red.",
+  "above": {
+    "shade": [
+      0.0033,
+      0.03,
+      0.0385
+    ],
+    "sunlit": [
+      0.0162,
+      0.1485,
+      0.189
+    ],
+    "foot": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "sea": [
+      0.003,
+      0.016,
+      0.032
+    ],
+    "reach": [
+      0.18,
+      0.6,
+      0.63
+    ],
+    "dim": -0.6,
+    "bright": 0.5,
+    "bend": 0.6,
+    "roughness": 0.02,
+    "wall_mirror": 0.08,
+    "sheet_thickness": 0.8,
+    "sheet_thin": [
+      0.86,
+      0.94,
+      0.96
+    ],
+    "sheet_thick": [
+      0.3,
+      0.55,
+      0.64
+    ],
+    "sheet_crease": [
+      0.2,
+      0.46,
+      0.52
+    ],
+    "sheet_front": 0.3,
+    "sheet_faces": [
+      0.27,
+      1.7
+    ],
+    "shadow_body": [
+      0.3,
+      0.7,
+      0.72
+    ],
+    "shadow_sheet": [
+      0.86,
+      0.95,
+      0.96
+    ],
+    "foam": [
+      0.92,
+      0.95,
+      0.96
+    ],
+    "lace_old": 0.78,
+    "lace_white": 0.92,
+    "chop": 1.0,
+    "folds": 1.0,
+    "relief": 1.0
+  },
+  "below": {
+    "absorb": [
+      0.16,
+      0.105,
+      0.098
+    ],
+    "haze": 0.034,
+    "haze_colour": [
+      0.7,
+      0.95,
+      1.0
+    ],
+    "haze_forward": 0.55,
+    "ripples": 0.504,
+    "sand": [
+      [
+        0.0036,
+        0.0054,
+        0.0048
+      ],
+      [
+        0.078,
+        0.102,
+        0.063
+      ]
+    ],
+    "white_colour": [
+      0.996,
+      0.999,
+      1.0
+    ],
+    "white_forward": 0.2
+  },
+  "light": {
+    "sun_strength": 13.0,
+    "sun_colour": [
+      1.0,
+      0.95,
+      0.88
+    ],
+    "sun_angle": 0.6,
+    "sun_angle_below": 3.0,
+    "azimuth": 120.0,
+    "elevation": 62.0,
+    "sky": 0.23,
+    "sky_seen": 0.14,
+    "sky_saturation": 1.35,
+    "clouds": {
+      "cover": 0.62,
+      "veil": 0.5,
+      "white": 14.0,
+      "turn": 0.0
+    },
+    "exposure": -0.9,
+    "look": "AgX - High Contrast"
+  }
+}

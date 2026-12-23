@@ -1,0 +1,33 @@
+{
+  "about": "Numbers behind the charts that do not come straight out of the scripts. Everything marked measured was measured on our own renders or read off footage; nothing here is a photograph or a frame.",
+  "colour": {
+    "unit": "screen value, 0 to 255, middle of a patch",
+    "source": "Measured. The target is one light tropical clip, itself made on a computer (link in REFERENCES.md). `before` and `now` are our own frames.",
+    "rows": [
+      {"place": "Wall of the wave", "target": [70, 158, 168], "before": [0, 58, 68], "now": [43, 144, 161]},
+      {"place": "Foot of the wave", "target": [60, 126, 150], "before": [1, 68, 77], "now": [65, 146, 161]},
+      {"place": "Flat sea", "target": [95, 120, 132], "before": [53, 104, 122], "now": [97, 155, 172]}
+    ]
+  },
+  "pure_water": {
+    "unit": "absorbed for each metre",
+    "source": "Published: Pope and Fry 1997, from the table at omlc.org, changed from cm to m.",
+    "650": 0.340, "550": 0.0565, "450": 0.00922
+  },
+  "going_in": {
+    "unit": "seconds of real time, 0 = the lens goes under",
+    "source": "Read off two real takes, picture by picture, at 30 frames a second. One step is 0.03 s, so nothing here is finer than that.",
+    "rows": [
+      {"what": "Foam edge crosses the glass", "from": -0.25, "to": 0.0},
+      {"what": "A lump of water rises over the lens", "from": -0.15, "to": 0.0},
+      {"what": "Light falls by a third", "from": 0.0, "to": 0.033},
+      {"what": "Light comes back", "from": 0.033, "to": 0.8}
+    ]
+  },
+  "render": {
+    "source": "Measured on one laptop graphics chip, 1920 x 1080, a full breaking-wave scene. Use the ratios, not the seconds.",
+    "time": [["32 samples everywhere", 69], ["12 to 32, where needed", 44]],
+    "noise": [[8, 6.5], [16, 5.6], [32, 4.9]],
+    "glints": [["No limit", 29], ["Limit 25", 6]]
+  }
+}

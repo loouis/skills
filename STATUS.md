@@ -1,8 +1,12 @@
 # STATUS
 
-_Updated 2026-12-21._
+_Updated 2026-12-23._
 
 ## Completed
+
+- Added [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) under 3D / Fluids: procedural sea materials above and below the surface, foam, spray, a bubble trail and water on the lens, with measured colour targets and seven charts. All Python tests and the Blender background tests pass on one Apple laptop; other systems were not tried.
+
+- Added [Blender Barrel Wave](skills/3d/fluids/blender-barrel-wave/) under 3D / Fluids: a small C++ solver for a breaking wave, tools that lay one crash out along the crest and open the tube, a film clock, a rider's line, nine charts and a page of mistakes and cures. The package test runs 13 checks. The simulated speeds were not compared with a measured wave, and the full film it was made for is not finished.
 
 - [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) now offers Colour, White (fading divider) and Border (constant 1 px divider) in the same Matter demo. Open `demo/index.html#border`. CSS view timelines drive translation and opacity where supported. The JavaScript fallback matches the original curve. Checked both paths, reversal, keyboard, reduced motion, controls, short sections and 320–1711 px layouts. Two headless Chrome wheel traces per white variant at 1280 × 900 (720 px down and back) recorded no paint events or script callbacks during the gesture. Profile again in the receiving project. All 34 library checks and the local site build passed.
 

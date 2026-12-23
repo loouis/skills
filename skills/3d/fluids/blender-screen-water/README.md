@@ -22,6 +22,8 @@ Build and render a top-fed Blender FLIP water sheet for tall displays, with clea
 
 ## More 3D Fluids skills
 
+- [Barrel Wave](../blender-barrel-wave) - A surf barrel that breaks, peels and moves, from a small water solver to the film camera
+- [Blender Ocean Water](../blender-ocean-water) - Real-looking sea water in Cycles, above, below and on the lens
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
 - [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops

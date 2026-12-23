@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Ocean Water"
+  short_description: "Real-looking sea water in Cycles, above, below and on the lens"
+  default_prompt: "Use $blender-ocean-water to make the sea in this Blender scene look real next to my reference clip: match the colour by measuring, make ripples and foam ride on the water, and tell me what still looks wrong."

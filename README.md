@@ -117,12 +117,14 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **34 skills** across 15 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **36 skills** across 15 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
-### 3D Fluids (5)
+### 3D Fluids (7)
 
 [Category guide](skills/3d/fluids/README.md)
 
+- [`blender-barrel-wave`](skills/3d/fluids/blender-barrel-wave) - A surf barrel that breaks, peels and moves, from a small water solver to the film camera
+- [`blender-ocean-water`](skills/3d/fluids/blender-ocean-water) - Real-looking sea water in Cycles, above, below and on the lens
 - [`blender-screen-water`](skills/3d/fluids/blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [`water-optics-clear-studio`](skills/3d/fluids/water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [`water-pool-sunlight`](skills/3d/fluids/water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map

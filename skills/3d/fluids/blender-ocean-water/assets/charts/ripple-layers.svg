@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" width="960" height="432" role="img" aria-label="The surface is several sizes of ripple at once, and none is strong alone" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fbfcfc"/>
+<text x="32.0" y="40.0" font-size="20" fill="#20323c" text-anchor="start" font-weight="600">The surface is several sizes of ripple at once, and none is strong alone</text>
+<text x="32.0" y="63.0" font-size="13" fill="#586f7c" text-anchor="start" font-weight="400">One dot for each layer of ripples. The number is the height given to the shader, in millimetres.</text>
+<line x1="304.3" y1="96.0" x2="304.3" y2="372.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="304.3" y="392.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">1 cm</text>
+<line x1="405.2" y1="96.0" x2="405.2" y2="372.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="405.2" y="392.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">2 cm</text>
+<line x1="538.5" y1="96.0" x2="538.5" y2="372.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="538.5" y="392.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">5 cm</text>
+<line x1="639.3" y1="96.0" x2="639.3" y2="372.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="639.3" y="392.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">10 cm</text>
+<line x1="740.2" y1="96.0" x2="740.2" y2="372.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="740.2" y="392.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">20 cm</text>
+<line x1="873.5" y1="96.0" x2="873.5" y2="372.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="873.5" y="392.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">50 cm</text>
+<text x="32.0" y="128.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="400">Open sea</text>
+<text x="32.0" y="145.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">lies along the crest</text>
+<line x1="230.0" y1="130.0" x2="900.0" y2="130.0" stroke="#c9d4da" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="691.2" cy="130.0" r="7.0" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<text x="691.2" y="115.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">37</text>
+<circle cx="562.1" cy="130.0" r="7.0" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<text x="562.1" y="115.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">14</text>
+<circle cx="430.5" cy="130.0" r="7.0" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<text x="430.5" y="115.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">5.4</text>
+<text x="32.0" y="198.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="400">Long folds on the wall</text>
+<text x="32.0" y="215.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">drawn out up the wave</text>
+<line x1="230.0" y1="200.0" x2="900.0" y2="200.0" stroke="#c9d4da" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="835.3" cy="200.0" r="7.0" fill="#00b894" stroke="#fbfcfc" stroke-width="2"/>
+<text x="835.3" y="185.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">68</text>
+<circle cx="702.0" cy="200.0" r="7.0" fill="#00b894" stroke="#fbfcfc" stroke-width="2"/>
+<text x="702.0" y="185.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">28</text>
+<text x="32.0" y="268.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="400">Ripples on the wall</text>
+<text x="32.0" y="285.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">strong only in places</text>
+<line x1="230.0" y1="270.0" x2="900.0" y2="270.0" stroke="#c9d4da" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="553.8" cy="270.0" r="7.0" fill="#00b894" stroke="#fbfcfc" stroke-width="2"/>
+<text x="553.8" y="255.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">28</text>
+<circle cx="411.1" cy="270.0" r="7.0" fill="#00b894" stroke="#fbfcfc" stroke-width="2"/>
+<text x="411.1" y="255.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">11</text>
+<circle cx="277.8" cy="270.0" r="7.0" fill="#00b894" stroke="#fbfcfc" stroke-width="2"/>
+<text x="277.8" y="255.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4.6</text>
+<text x="32.0" y="338.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="400">Seen from below</text>
+<text x="32.0" y="355.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">half as high</text>
+<line x1="230.0" y1="340.0" x2="900.0" y2="340.0" stroke="#c9d4da" stroke-width="1" stroke-linecap="butt"/>
+<circle cx="846.9" cy="340.0" r="7.0" fill="#f47230" stroke="#fbfcfc" stroke-width="2"/>
+<text x="846.9" y="325.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">25</text>
+<circle cx="691.2" cy="340.0" r="7.0" fill="#f47230" stroke="#fbfcfc" stroke-width="2"/>
+<text x="691.2" y="325.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">11</text>
+<circle cx="562.1" cy="340.0" r="7.0" fill="#f47230" stroke="#fbfcfc" stroke-width="2"/>
+<text x="562.1" y="325.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">4.3</text>
+<circle cx="430.5" cy="340.0" r="7.0" fill="#f47230" stroke="#fbfcfc" stroke-width="2"/>
+<text x="430.5" y="325.0" font-size="12" fill="#20323c" text-anchor="middle" font-weight="400" stroke="#fbfcfc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1.6</text>
+<text x="565.0" y="416.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">Size of the ripples, small to large</text>
+</svg>

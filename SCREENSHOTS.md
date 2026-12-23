@@ -2,10 +2,26 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 32
+- Captured demos: 34
 - Format: JPEG
 
-## 3d/fluids (5)
+## 3d/fluids (7)
+
+### blender-barrel-wave
+
+Make a barrelling (plunging, tubing) ocean wave that really breaks and keeps moving - a small water solver for the lip, landing and trapped tube, one crash laid out along the crest so it peels, a tube opened wide enough to ride in, points carried by the water, a rider's line, one film clock, and a camera at the waterline that goes under and comes up. Use for surf barrels, reef breaks, tube rides and any shot of a wave curling over, as a still or a film, and whenever a wave looks like a frozen sculpture, slides, boils, throws a second hollow arch, or closes too soon to surf; use blender-ocean-water for the look of the water, foam, spray, underwater light and drops on the lens, and evaluate the shape, the motion and the look separately.
+
+[Open the live demo](https://loouis.github.io/skills/blender-barrel-wave/demo/) · [Skill](skills/3d/fluids/blender-barrel-wave) · [Prompt](skills/3d/fluids/blender-barrel-wave/demo/PROMPT.md)
+
+![Barrel Wave: A surf barrel that breaks, peels and moves, from a small water solver to the film camera](skills/3d/fluids/blender-barrel-wave/demo/preview.jpg)
+
+### blender-ocean-water
+
+Make sea water look real in Blender Cycles, above and below the surface - water colour with light soaking in, ripples that travel with the water, sun through a thin crest, foam lace, spray and mist, the window and mirror seen from below, white water, the bubble trail behind a surfboard, and water on the lens when a camera goes under and comes out. Use for any ocean, surf, wave or underwater scene, as a still or a film, and whenever water reads as glass, plastic, ink, smoke, milk or combed hair; use blender-barrel-wave for the shape and motion of a breaking wave and water-pool-sunlight for sunlight patterns on a floor.
+
+[Open the live demo](https://loouis.github.io/skills/blender-ocean-water/demo/) · [Skill](skills/3d/fluids/blender-ocean-water) · [Prompt](skills/3d/fluids/blender-ocean-water/demo/PROMPT.md)
+
+![Blender Ocean Water: Real-looking sea water in Cycles, above, below and on the lens](skills/3d/fluids/blender-ocean-water/demo/preview.jpg)
 
 ### blender-screen-water
 

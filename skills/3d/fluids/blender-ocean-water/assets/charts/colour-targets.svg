@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="The wave had the right hue but half the light, and no red" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fbfcfc"/>
+<text x="32.0" y="40.0" font-size="20" fill="#20323c" text-anchor="start" font-weight="600">The wave had the right hue but half the light, and no red</text>
+<text x="32.0" y="63.0" font-size="13" fill="#586f7c" text-anchor="start" font-weight="400">Middle colour of three patches, screen values 0 to 255. Target: a light tropical clip. Before and now: our own frames.</text>
+<text x="238.0" y="104.0" font-size="13" fill="#586f7c" text-anchor="middle" font-weight="400">Target</text>
+<text x="350.0" y="104.0" font-size="13" fill="#586f7c" text-anchor="middle" font-weight="400">Before</text>
+<text x="462.0" y="104.0" font-size="13" fill="#586f7c" text-anchor="middle" font-weight="400">Now</text>
+<line x1="590.0" y1="116.0" x2="590.0" y2="412.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="590.0" y="432.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0</text>
+<line x1="654.7" y1="116.0" x2="654.7" y2="412.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="654.7" y="432.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">50</text>
+<line x1="719.4" y1="116.0" x2="719.4" y2="412.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="719.4" y="432.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">100</text>
+<line x1="784.1" y1="116.0" x2="784.1" y2="412.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="784.1" y="432.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">150</text>
+<line x1="848.8" y1="116.0" x2="848.8" y2="412.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="848.8" y="432.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">200</text>
+<line x1="913.5" y1="116.0" x2="913.5" y2="412.0" stroke="#dfe6ea" stroke-width="1" stroke-linecap="butt"/>
+<text x="913.5" y="432.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">250</text>
+<text x="32.0" y="165.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="400">Wall of the wave</text>
+<rect x="190.0" y="120.0" width="96.0" height="60.0" rx="4" fill="rgb(70,158,168)" />
+<text x="238.0" y="197.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">70 158 168</text>
+<rect x="302.0" y="120.0" width="96.0" height="60.0" rx="4" fill="rgb(0,58,68)" />
+<text x="350.0" y="197.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">0 58 68</text>
+<rect x="414.0" y="120.0" width="96.0" height="60.0" rx="4" fill="rgb(43,144,161)" />
+<text x="462.0" y="197.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">43 144 161</text>
+<text x="578.0" y="134.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Red</text>
+<line x1="590.0" y1="130.0" x2="645.6" y2="130.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="590.0" cy="130.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="645.6" cy="130.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="680.6" y1="121.0" x2="680.6" y2="139.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="578.0" y="158.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Green</text>
+<line x1="665.1" y1="154.0" x2="776.4" y2="154.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="665.1" cy="154.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="776.4" cy="154.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="794.5" y1="145.0" x2="794.5" y2="163.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="578.0" y="182.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Blue</text>
+<line x1="678.0" y1="178.0" x2="798.4" y2="178.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="678.0" cy="178.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="798.4" cy="178.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="807.4" y1="169.0" x2="807.4" y2="187.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="32.0" y="267.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="400">Foot of the wave</text>
+<rect x="190.0" y="222.0" width="96.0" height="60.0" rx="4" fill="rgb(60,126,150)" />
+<text x="238.0" y="299.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">60 126 150</text>
+<rect x="302.0" y="222.0" width="96.0" height="60.0" rx="4" fill="rgb(1,68,77)" />
+<text x="350.0" y="299.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">1 68 77</text>
+<rect x="414.0" y="222.0" width="96.0" height="60.0" rx="4" fill="rgb(65,146,161)" />
+<text x="462.0" y="299.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">65 146 161</text>
+<text x="578.0" y="236.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Red</text>
+<line x1="591.3" y1="232.0" x2="674.1" y2="232.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="591.3" cy="232.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="674.1" cy="232.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="667.6" y1="223.0" x2="667.6" y2="241.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="578.0" y="260.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Green</text>
+<line x1="678.0" y1="256.0" x2="778.9" y2="256.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="678.0" cy="256.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="778.9" cy="256.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="753.1" y1="247.0" x2="753.1" y2="265.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="578.0" y="284.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Blue</text>
+<line x1="689.6" y1="280.0" x2="798.4" y2="280.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="689.6" cy="280.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="798.4" cy="280.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="784.1" y1="271.0" x2="784.1" y2="289.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="32.0" y="369.0" font-size="14" fill="#20323c" text-anchor="start" font-weight="400">Flat sea</text>
+<rect x="190.0" y="324.0" width="96.0" height="60.0" rx="4" fill="rgb(95,120,132)" />
+<text x="238.0" y="401.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">95 120 132</text>
+<rect x="302.0" y="324.0" width="96.0" height="60.0" rx="4" fill="rgb(53,104,122)" />
+<text x="350.0" y="401.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">53 104 122</text>
+<rect x="414.0" y="324.0" width="96.0" height="60.0" rx="4" fill="rgb(97,155,172)" />
+<text x="462.0" y="401.0" font-size="12" fill="#586f7c" text-anchor="middle" font-weight="400">97 155 172</text>
+<text x="578.0" y="338.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Red</text>
+<line x1="658.6" y1="334.0" x2="715.5" y2="334.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="658.6" cy="334.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="715.5" cy="334.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="712.9" y1="325.0" x2="712.9" y2="343.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="578.0" y="362.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Green</text>
+<line x1="724.6" y1="358.0" x2="790.6" y2="358.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="724.6" cy="358.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="790.6" cy="358.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="745.3" y1="349.0" x2="745.3" y2="367.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="578.0" y="386.0" font-size="12" fill="#586f7c" text-anchor="end" font-weight="400">Blue</text>
+<line x1="747.9" y1="382.0" x2="812.6" y2="382.0" stroke="#b9c7ce" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="747.9" cy="382.0" r="4.5" fill="#8fa1ab" stroke="#fbfcfc" stroke-width="2"/>
+<circle cx="812.6" cy="382.0" r="5.5" fill="#257de0" stroke="#fbfcfc" stroke-width="2"/>
+<line x1="760.8" y1="373.0" x2="760.8" y2="391.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<circle cx="596.0" cy="454.0" r="4.5" fill="#8fa1ab" />
+<text x="607.0" y="458.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">Before</text>
+<circle cx="676.0" cy="454.0" r="5.5" fill="#257de0" />
+<text x="687.0" y="458.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">Now</text>
+<line x1="744.0" y1="446.0" x2="744.0" y2="462.0" stroke="#20323c" stroke-width="2.5" stroke-linecap="butt"/>
+<text x="753.0" y="458.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">Target</text>
+<text x="32.0" y="458.0" font-size="12" fill="#586f7c" text-anchor="start" font-weight="400">The flat sea is now lighter than the target. That was left as it is.</text>
+</svg>
