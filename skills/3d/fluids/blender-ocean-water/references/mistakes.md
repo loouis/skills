@@ -26,6 +26,11 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | Chimney smoke | separate plumes along the crest | one band that clings and leans back |
 | Snow | even, loose dots | clumps and threads |
 | Glass balls | drops close to the lens | `clear_lens()` |
+| Pins and needles above the crest | every drop has its own speed, so clumps are pulled into spikes | neighbours leave with nearly the same speed; the spread grows with height |
+| A cloud floating over the crest | the veil is as dense above as at the crest | densest where it leaves the water, thinner upwards |
+| Snow that melts when you render small | drops smaller than a pixel are cleaned away | judge spray at full size only |
+| A dark window through a ring or an arch, while pale mist lies all round it | the mist round the body is lit from the front; behind the hole nothing reaches it. Turning off the body's shadow changed nothing, and neither did a light-linked sun on a separate mist volume | hang a small cloud BEHIND the hole (never in front: it covers the shape like cotton wool) and give it a weak emission in the colour of the mist beside it, multiplied by its density. Measure both patches and stop a little darker than the neighbour |
+| A coloured spot in the white before the character arrives | the tip of the board comes out first | broken water in front of the tip until the body shows |
 | Flicker | drops or patterns made new in each frame | numbers a drop keeps for ever |
 | A block of ice | thin fog cut off by the wall of its own box | fade it out first; density must be 0 on all six faces of every volume |
 | Polystyrene | torn-off lumps made as round heaps of drops | bent, ragged ribbons, many small and few big |
@@ -53,6 +58,12 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | A character above the surface looks pasted in | the water in front of them was calmed to keep the outline clean | put ripples back, mostly 40 cm ones; compare the outline with footage |
 | They look furry instead of bent | the ripples in front of them are too fine | almost none under 6 cm, few of 15 cm, most of 40 cm |
 | A character behind the surface flickers in the film, though every still is fine | the ripples in front of them are about as long as the way the water runs per frame, so each frame shows a different one | ripples at least two and a half times that long; check three neighbouring frames, cropped to the character |
+| Rock or cauliflower close to the lens | light and dark differ as much in the smallest shapes as in the large ones | real white water close up is soft: contrast at 1/200 of the width is less than half of that at 1/12 |
+| Flat white at the character's height | foam near them only gets the light of the sea | small lamps of its own, linked to that foam only |
+| A character above the surface looks torn | steps of 20 to 40 cm in the surface between lens and character | smooth only those steps, only there, and keep larger and smaller waves |
+| Coral | round heads of foam in every size, tuned on a close view and then used for the whole wave | round heads only at the bottom and in front, where the foam meets still water; torn streaks along the flow higher up and inside. Judge the shape in the view it is made for |
+| Foam that boils instead of rolling | the front of the foam runs ahead of the sea, but its pattern stays with the sea | move the pattern with the front. Patches found again in the next frame went from 0 to 43% up to 90 to 100% |
+| A black pole behind the board, seen from below | the darker stripe between the two pale edges is a solid band of bubbles in its own shade. A lighter colour helps little: .12 of the brightness beside it became .35 | leave most of those bubbles out, so the bright water shows through: 35% stay for a view from the side, 12% from below. Footage has .65 to .83 |
 | A character cut off at the feet | the water between lens and feet is not calm where the bent ray really passes | find the calm window on the finished surface, move the surface, then find it again |
 
 ## The lens
@@ -61,6 +72,8 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | --- | --- | --- |
 | A website transition | the picture is pushed about in two dimensions | bend real rays through a film of water ([lens](lens-water.md)) |
 | Stickers | drops with a rim, or drops that move with the view | edges that run out to nothing, drops that run down the glass |
+| Thin lines drawn three times | a moving frame averaged from only three moments | six moments, or fewer in frames where nothing thin and bright crosses |
+| A character who pops in | they come through the broken surface in scraps, one frame here and one there | leave them out until the surface is calm enough to show them whole, then let them come soft first |
 | A cut with an effect | no change in light, no swing | light falls by a third and comes back, the view is pushed |
 
 ## Working mistakes

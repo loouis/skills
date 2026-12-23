@@ -13,7 +13,7 @@
 | Samples, below | 36 to 48, threshold .02 | the haze needs them. With white water, 10 flickered after denoising |
 | Limit on direct light | 25 | stops sun glints from blinking (29 down to 6) and costs nothing. At 6 the horizon goes dark |
 | Limit on indirect light | 8 above, 6 below | |
-| Volume bounces | 14 above, 36 below with white water | brightness of white water is bounced light |
+| Volume bounces | 14 above, 36 below with white water; 6 above when the mist is thin | brightness of white water is bounced light. In our ride 6 looked the same as 14. Compare one frame before you lower it |
 | Transmission, glossy | 16 and 8 above, 12 and 6 below | fewer saved only 4 to 5% |
 | Path-traced caustics | off | noise; see `water-pool-sunlight` |
 | Light tree | on above, off below | below, it can upset light linking. No clear gain in time either way |
@@ -22,9 +22,27 @@
 
 **Motion blur.** Off for all of this. The first render with it made Cycles compile new graphics code for minutes, which looks like a crash and blocks everything else on the machine. It also hides exactly what you need to judge. If a crossing needs blur, average a few moments yourself.
 
-**Never use a shadow-blocker set on a light** (`light_linking.blocker_collection`) with Metal. On the machine this was made on it hung the graphics chip and froze the display until a restart. Receiver sets are fine.
+**Never use a shadow-blocker set on a light** (`light_linking.blocker_collection`) with Metal. On the machine this was made on the render never came back. Receiver sets are fine.
 
 **The closure warning.** Clear water with a body prints `Maximum number of closures exceeded: 67 > 64`. It does so for a bare cube with a glass surface and absorption plus scattering, so it is not a fault in the material. We saw nothing wrong in the pictures.
+
+## Fur, hair and other detail finer than a pixel
+
+A furry character that is small in the frame comes out like smooth plastic: at 24 to 32 samples the denoiser takes the strands for noise and wipes them away. The guides do not save them, and a larger frame only half.
+
+Render the whole frame as usual. Then render only the box round the character again, with many more samples, and lay it in with a soft edge of about 1% of the width. Scene, camera and denoiser stay the same, so nothing shifts.
+
+**Measured** on one frame, character about 230 pixels high at 1920 wide. Strength of the finest detail on the coat, middle value:
+
+| Frame width, samples in the box | Fine detail | Time for the box |
+| --- | --- | --- |
+| 1280, 24 | .9, plastic | 13 s |
+| 1920, 32 | 1.9 | 18 s |
+| 1920, 128 | 3.0, clearly fur | 38 s |
+| 1920, 256, threshold .01 | 3.6 | 59 s |
+| 1920, 512, threshold .005 | 4.1, single strands | 115 s |
+
+Laying 20% of the unclean render over the clean one gives the same number, but that part is noise and changes in every frame.
 
 ## Speed
 
@@ -34,6 +52,10 @@
 - Biased volumes were quick and turned the white into one glowing lump.
 - Do not average neighbouring frames to hide noise: a third of the fine detail goes with it.
 - Test looks at 480 or 640 wide. Judge foam and drops only at full size.
+- Queue by memory, not only by number of jobs. Ours peaked at 9 to 13 GB for building a scene and 17 to 20 GB for rendering one. Let a job start only when its peak still fits, count what running jobs have not taken yet, and keep room for the next render, or a row of builds blocks it.
+- Give every long run its own copy of the scripts, so an edit does not change a clip halfway Copy the compiled files too: a frozen script that loaded a shared, older library gave us random foam in three frames.
+- For frames with water on the lens, bake the white water to a grid first: 26 s down to 13, 23 down to 10.
+- A fault in one part of a finished scene (too many points, a wrong colour) can often be put right when the scene is opened, before rendering. It saved us minutes of building per frame.
 - For a long film, save each frame as it is finished, make the run able to start again where it stopped, and watch for a render that does no work.
 
 ## Measuring colour
