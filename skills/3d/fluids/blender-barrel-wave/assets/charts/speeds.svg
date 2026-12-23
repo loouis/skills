@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The speeds that must agree</title>
+<desc id="d">Bars of the speeds in the scene in metres per simulated second.</desc>
+<defs><marker id="a191919" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker><marker id="a5f6468" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6468"/></marker><marker id="a257de0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="af47230" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker><marker id="a00b894" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00b894"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32.0" y="44.0" font-size="24" fill="#191919" font-weight="650">The speeds that must agree</text>
+<text x="32.0" y="70.0" font-size="15" fill="#5f6468">Metres per second of the simulation. Mix them up and the water slides, boils or strobes. No real wave was measured for these.</text>
+<line x1="330.0" y1="100.0" x2="330.0" y2="474.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="330.0" y="494.0" font-size="13" fill="#5f6468" text-anchor="middle">0</text>
+<line x1="470.0" y1="100.0" x2="470.0" y2="474.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="470.0" y="494.0" font-size="13" fill="#5f6468" text-anchor="middle">5</text>
+<line x1="610.0" y1="100.0" x2="610.0" y2="474.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="610.0" y="494.0" font-size="13" fill="#5f6468" text-anchor="middle">10</text>
+<line x1="750.0" y1="100.0" x2="750.0" y2="474.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="750.0" y="494.0" font-size="13" fill="#5f6468" text-anchor="middle">15</text>
+<line x1="890.0" y1="100.0" x2="890.0" y2="474.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="890.0" y="494.0" font-size="13" fill="#5f6468" text-anchor="middle">20</text>
+<text x="316.0" y="129.0" font-size="15" fill="#191919" text-anchor="end">Water drawn off the reef</text>
+<path d="M330.0 112.0h17.3a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330.0z" fill="#257de0"/>
+<text x="361.3" y="129.0" font-size="14" fill="#5f6468">0.8, most in this wave after 1.6 s</text>
+<text x="316.0" y="175.0" font-size="15" fill="#191919" text-anchor="end">Wall of the tube turning</text>
+<path d="M330.0 158.0h122.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330.0z" fill="#257de0"/>
+<line x1="442.0" y1="158.0" x2="442.0" y2="180.0" stroke="#ffffff" stroke-width="2"/>
+<text x="466.0" y="175.0" font-size="14" fill="#5f6468">4 to 4.5, one turn in about 1.7 s</text>
+<text x="316.0" y="221.0" font-size="15" fill="#191919" text-anchor="end">Wave to the shore, simulated</text>
+<path d="M330.0 204.0h176.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330.0z" fill="#257de0"/>
+<text x="520.6" y="221.0" font-size="14" fill="#5f6468">6.45</text>
+<text x="316.0" y="267.0" font-size="15" fill="#191919" text-anchor="end">Landing along the crest, simulated</text>
+<path d="M330.0 250.0h192.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330.0z" fill="#f47230"/>
+<text x="536.0" y="267.0" font-size="14" fill="#5f6468">7.0, chosen in peel.py</text>
+<text x="316.0" y="313.0" font-size="15" fill="#191919" text-anchor="end">Swell on the deep side, √(g(d+H))</text>
+<path d="M330.0 296.0h257.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330.0z" fill="#00b894"/>
+<text x="601.5" y="313.0" font-size="14" fill="#5f6468">9.3, formula for a solitary wave</text>
+<text x="316.0" y="359.0" font-size="15" fill="#191919" text-anchor="end">Wave to the shore, tube opened</text>
+<path d="M330.0 342.0h267.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330.0z" fill="#f47230"/>
+<text x="611.0" y="359.0" font-size="14" fill="#5f6468">9.68 = 6.45 × 1.5</text>
+<text x="316.0" y="405.0" font-size="15" fill="#191919" text-anchor="end">Landing along the crest, tube opened</text>
+<path d="M330.0 388.0h270.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330.0z" fill="#f47230"/>
+<text x="614.4" y="405.0" font-size="14" fill="#5f6468">9.8 = 7.0 × 1.4</text>
+<text x="316.0" y="451.0" font-size="15" fill="#191919" text-anchor="end">Rider over the moving water</text>
+<path d="M330.0 434.0h525.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4H330.0z" fill="#f47230"/>
+<line x1="685.6" y1="434.0" x2="685.6" y2="456.0" stroke="#ffffff" stroke-width="2"/>
+<text x="869.2" y="451.0" font-size="14" fill="#5f6468">12.7 to 18.9, on our chosen line</text>
+<rect x="330.0" y="520.0" width="14.0" height="14.0" fill="#257de0" rx="3"/>
+<text x="350.0" y="532.0" font-size="14" fill="#191919">measured in our runs</text>
+<rect x="570.0" y="520.0" width="14.0" height="14.0" fill="#f47230" rx="3"/>
+<text x="590.0" y="532.0" font-size="14" fill="#191919">chosen, or follows from a choice</text>
+<rect x="810.0" y="520.0" width="14.0" height="14.0" fill="#00b894" rx="3"/>
+<text x="830.0" y="532.0" font-size="14" fill="#191919">from a formula</text>
+</svg>

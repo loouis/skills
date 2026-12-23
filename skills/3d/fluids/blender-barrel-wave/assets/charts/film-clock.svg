@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The film on one clock</title>
+<desc id="d">A timeline of film frames minus 60 to 130 with what the wave, the rider and the camera do.</desc>
+<defs><marker id="a191919" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker><marker id="a5f6468" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6468"/></marker><marker id="a257de0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="af47230" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker><marker id="a00b894" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00b894"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32.0" y="44.0" font-size="24" fill="#191919" font-weight="650">The film on one clock</text>
+<text x="32.0" y="70.0" font-size="15" fill="#5f6468">Frame 0 is the landing at y = 0. 24 frames a second on screen, 72 a real second: three times slower than life.</text>
+<text x="32.0" y="90.0" font-size="15" fill="#5f6468">Planned timing after review; the whole film had not been rendered on it when this was written.</text>
+<line x1="170.0" y1="128.0" x2="170.0" y2="432.0" stroke="#dfe4e8" stroke-width="1.4"/>
+<text x="170.0" y="120.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="650">n −60</text>
+<text x="170.0" y="452.0" font-size="13" fill="#5f6468" text-anchor="middle">0 s</text>
+<text x="170.0" y="472.0" font-size="13" fill="#5f6468" text-anchor="middle">−0.75 s</text>
+<line x1="222.1" y1="128.0" x2="222.1" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="274.2" y1="128.0" x2="274.2" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="326.3" y1="128.0" x2="326.3" y2="432.0" stroke="#dfe4e8" stroke-width="1.4"/>
+<text x="326.3" y="120.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="650">n −30</text>
+<text x="326.3" y="452.0" font-size="13" fill="#5f6468" text-anchor="middle">1.25 s</text>
+<text x="326.3" y="472.0" font-size="13" fill="#5f6468" text-anchor="middle">−0.38 s</text>
+<line x1="378.4" y1="128.0" x2="378.4" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="430.5" y1="128.0" x2="430.5" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="482.6" y1="128.0" x2="482.6" y2="432.0" stroke="#dfe4e8" stroke-width="1.4"/>
+<text x="482.6" y="120.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="650">n 0</text>
+<text x="482.6" y="452.0" font-size="13" fill="#5f6468" text-anchor="middle">2.5 s</text>
+<text x="482.6" y="472.0" font-size="13" fill="#5f6468" text-anchor="middle">0.00 s</text>
+<line x1="534.7" y1="128.0" x2="534.7" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="586.8" y1="128.0" x2="586.8" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="638.9" y1="128.0" x2="638.9" y2="432.0" stroke="#dfe4e8" stroke-width="1.4"/>
+<text x="638.9" y="120.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="650">n 30</text>
+<text x="638.9" y="452.0" font-size="13" fill="#5f6468" text-anchor="middle">3.75 s</text>
+<text x="638.9" y="472.0" font-size="13" fill="#5f6468" text-anchor="middle">0.38 s</text>
+<line x1="691.1" y1="128.0" x2="691.1" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="743.2" y1="128.0" x2="743.2" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="795.3" y1="128.0" x2="795.3" y2="432.0" stroke="#dfe4e8" stroke-width="1.4"/>
+<text x="795.3" y="120.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="650">n 60</text>
+<text x="795.3" y="452.0" font-size="13" fill="#5f6468" text-anchor="middle">5 s</text>
+<text x="795.3" y="472.0" font-size="13" fill="#5f6468" text-anchor="middle">0.75 s</text>
+<line x1="847.4" y1="128.0" x2="847.4" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="899.5" y1="128.0" x2="899.5" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="951.6" y1="128.0" x2="951.6" y2="432.0" stroke="#dfe4e8" stroke-width="1.4"/>
+<text x="951.6" y="120.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="650">n 90</text>
+<text x="951.6" y="452.0" font-size="13" fill="#5f6468" text-anchor="middle">6.25 s</text>
+<text x="951.6" y="472.0" font-size="13" fill="#5f6468" text-anchor="middle">1.12 s</text>
+<line x1="1003.7" y1="128.0" x2="1003.7" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="1055.8" y1="128.0" x2="1055.8" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<line x1="1107.9" y1="128.0" x2="1107.9" y2="432.0" stroke="#dfe4e8" stroke-width="1.4"/>
+<text x="1107.9" y="120.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="650">n 120</text>
+<text x="1107.9" y="452.0" font-size="13" fill="#5f6468" text-anchor="middle">7.5 s</text>
+<text x="1107.9" y="472.0" font-size="13" fill="#5f6468" text-anchor="middle">1.50 s</text>
+<line x1="1160.0" y1="128.0" x2="1160.0" y2="432.0" stroke="#dfe4e8" stroke-width="0.7"/>
+<text x="32.0" y="452.0" font-size="13" fill="#5f6468">on screen</text>
+<text x="32.0" y="472.0" font-size="13" fill="#5f6468">simulation</text>
+<line x1="482.6" y1="128.0" x2="482.6" y2="432.0" stroke="#191919" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="32.0" y="175.0" font-size="16" fill="#191919" font-weight="650">Tube</text>
+<rect x="223.1" y="146.0" width="185.6" height="46.0" fill="#fcddcd" rx="4"/>
+<rect x="223.1" y="146.0" width="4.0" height="46.0" fill="#f47230" rx="2"/>
+<text x="232.1" y="174.0" font-size="13" fill="#191919">air and mist blown out</text>
+<rect x="514.9" y="146.0" width="362.7" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="514.9" y="146.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="523.9" y="174.0" font-size="13" fill="#191919">goes over, seen from below</text>
+<rect x="884.8" y="146.0" width="274.2" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="884.8" y="146.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="893.8" y="174.0" font-size="13" fill="#191919">seen from inside</text>
+<text x="32.0" y="247.0" font-size="16" fill="#191919" font-weight="650">Rider</text>
+<rect x="171.0" y="218.0" width="76.2" height="46.0" fill="#d9dadb" rx="4"/>
+<rect x="171.0" y="218.0" width="4.0" height="46.0" fill="#5f6468" rx="2"/>
+<text x="180.0" y="246.0" font-size="13" fill="#191919">hidden</text>
+<rect x="254.4" y="218.0" width="39.7" height="46.0" fill="#fcddcd" rx="4"/>
+<rect x="254.4" y="218.0" width="4.0" height="46.0" fill="#f47230" rx="2"/>
+<text x="263.4" y="246.0" font-size="13" fill="#191919">out</text>
+<rect x="296.1" y="218.0" width="216.8" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="296.1" y="218.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="305.1" y="246.0" font-size="13" fill="#191919">comes at the camera</text>
+<rect x="514.9" y="218.0" width="39.7" height="46.0" fill="#fcddcd" rx="4"/>
+<rect x="514.9" y="218.0" width="4.0" height="46.0" fill="#f47230" rx="2"/>
+<text x="523.9" y="246.0" font-size="13" fill="#191919">over</text>
+<rect x="556.6" y="218.0" width="602.4" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="556.6" y="218.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="565.6" y="246.0" font-size="13" fill="#191919">runs on ahead</text>
+<text x="32.0" y="319.0" font-size="16" fill="#191919" font-weight="650">Camera</text>
+<rect x="171.0" y="290.0" width="237.7" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="171.0" y="290.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="180.0" y="318.0" font-size="13" fill="#191919">floats 20 to 40 cm above the water</text>
+<rect x="410.7" y="290.0" width="50.1" height="46.0" fill="#fcddcd" rx="4"/>
+<rect x="410.7" y="290.0" width="4.0" height="46.0" fill="#f47230" rx="2"/>
+<text x="419.7" y="310.0" font-size="13" fill="#191919">goes</text>
+<text x="419.7" y="326.0" font-size="13" fill="#191919">under</text>
+<rect x="462.8" y="290.0" width="414.8" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="462.8" y="290.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="471.8" y="318.0" font-size="13" fill="#191919">under water, looks up and turns after the rider</text>
+<rect x="884.8" y="290.0" width="91.8" height="46.0" fill="#fcddcd" rx="4"/>
+<rect x="884.8" y="290.0" width="4.0" height="46.0" fill="#f47230" rx="2"/>
+<text x="893.8" y="318.0" font-size="13" fill="#191919">comes up</text>
+<rect x="983.8" y="290.0" width="175.2" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="983.8" y="290.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="992.8" y="318.0" font-size="13" fill="#191919">water runs off</text>
+<text x="32.0" y="391.0" font-size="16" fill="#191919" font-weight="650">Lens opening</text>
+<rect x="171.0" y="362.0" width="289.8" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="171.0" y="362.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="180.0" y="390.0" font-size="13" fill="#191919">wide, f/2.8: soft foreground</text>
+<rect x="462.8" y="362.0" width="487.8" height="46.0" fill="#d9dadb" rx="4"/>
+<rect x="462.8" y="362.0" width="4.0" height="46.0" fill="#5f6468" rx="2"/>
+<text x="471.8" y="390.0" font-size="13" fill="#191919">closes while nobody can see it</text>
+<rect x="952.6" y="362.0" width="206.4" height="46.0" fill="#cbe0f8" rx="4"/>
+<rect x="952.6" y="362.0" width="4.0" height="46.0" fill="#257de0" rx="2"/>
+<text x="961.6" y="390.0" font-size="13" fill="#191919">f/16 to f/22: drops</text>
+<text x="32.0" y="512.0" font-size="14" fill="#5f6468">Every frame is its own moment of the simulation: wave, white water, rider and camera are all worked out for that n, then one scene is rendered.</text>
+<text x="32.0" y="534.0" font-size="14" fill="#5f6468">A lens opening that changes on camera shows. Under water is the place to change it.</text>
+</svg>

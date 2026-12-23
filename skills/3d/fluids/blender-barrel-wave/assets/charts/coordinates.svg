@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Two frames of reference, one clock</title>
+<desc id="d">Three plan views. Seen from the sea the wave moves and a float stands still. Seen from the wave it is the other way round. The third shows the mistake of mixing them.</desc>
+<defs><marker id="a191919" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker><marker id="a5f6468" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6468"/></marker><marker id="a257de0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="af47230" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker><marker id="a00b894" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00b894"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32.0" y="44.0" font-size="24" fill="#191919" font-weight="650">Two frames of reference, one clock</text>
+<text x="32.0" y="70.0" font-size="15" fill="#5f6468">Seen from above: x (right) points to the shore, y (up) runs along the crest. Light: frame 0. Dark: frame 24, one second later on screen.</text>
+<text x="32.0" y="90.0" font-size="15" fill="#5f6468">The wave runs 0.121 m to the shore and 0.1225 m along the crest per film frame. Solid blue: unbroken crest. Dotted: broken.</text>
+<text x="32.0" y="144.0" font-size="17" fill="#191919" font-weight="650">Sea metres: the water stands still</text>
+<clipPath id="c1"><rect x="32.0" y="160.0" width="368.0" height="370.0"/></clipPath><g clip-path="url(#c1)">
+<rect x="32.0" y="160.0" width="368.0" height="370.0" fill="#f3f8fc"/>
+<line x1="114.0" y1="460.0" x2="114.0" y2="150.0" stroke="#257de0" stroke-width="5" opacity="0.35"/>
+<line x1="114.0" y1="460.0" x2="114.0" y2="540.0" stroke="#9db8cc" stroke-width="5" stroke-dasharray="2 7" opacity="0.35"/>
+<circle cx="114.0" cy="460.0" r="8" fill="#a8cbf4" stroke="#ffffff" stroke-width="2"/>
+<line x1="294.0" y1="277.7" x2="294.0" y2="150.0" stroke="#257de0" stroke-width="5"/>
+<line x1="294.0" y1="277.7" x2="294.0" y2="540.0" stroke="#9db8cc" stroke-width="5" stroke-dasharray="2 7"/>
+<circle cx="294.0" cy="277.7" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="238.0" cy="398.0" r="7" fill="#99e3d4" stroke="#ffffff" stroke-width="2"/>
+<circle cx="238.0" cy="398.0" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<line x1="122.0" y1="452.0" x2="285.0" y2="286.7" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#a191919)"/>
+<text x="224.0" y="403.0" font-size="14" fill="#191919" text-anchor="end">a float</text>
+<text x="110.0" y="490.0" font-size="14" fill="#5f6468">landing, frame 0</text>
+<text x="280.0" y="265.7" font-size="14" fill="#191919" text-anchor="end">frame 24</text>
+</g>
+<rect x="32.0" y="160.0" width="368.0" height="370.0" fill="none" stroke="#dfe4e8"/>
+<text x="32.0" y="554.0" font-size="14" fill="#5f6468">Reef, ripples, foam lace, bubbles left behind</text>
+<text x="416.0" y="144.0" font-size="17" fill="#191919" font-weight="650">Riding metres: the wave stands still</text>
+<clipPath id="c2"><rect x="416.0" y="160.0" width="368.0" height="370.0"/></clipPath><g clip-path="url(#c2)">
+<rect x="416.0" y="160.0" width="368.0" height="370.0" fill="#f3f8fc"/>
+<line x1="498.0" y1="460.0" x2="498.0" y2="150.0" stroke="#257de0" stroke-width="5"/>
+<line x1="498.0" y1="460.0" x2="498.0" y2="540.0" stroke="#9db8cc" stroke-width="5" stroke-dasharray="2 7"/>
+<circle cx="498.0" cy="460.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="659.2" cy="249.2" r="7" fill="#99e3d4" stroke="#ffffff" stroke-width="2"/>
+<circle cx="479.2" cy="431.5" r="7" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<line x1="651.2" y1="257.2" x2="488.2" y2="422.5" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#a191919)"/>
+<text x="655.2" y="235.2" font-size="14" fill="#5f6468" text-anchor="middle">the float, frame 0</text>
+<text x="487.2" y="453.5" font-size="13" fill="#191919" text-anchor="end">frame 24</text>
+<text x="512.0" y="486.0" font-size="14" fill="#191919">landing</text>
+</g>
+<rect x="416.0" y="160.0" width="368.0" height="370.0" fill="none" stroke="#dfe4e8"/>
+<text x="416.0" y="554.0" font-size="14" fill="#5f6468">Tube, lip, landing, rider, camera path</text>
+<text x="800.0" y="144.0" font-size="17" fill="#191919" font-weight="650">Mixed up: the mistake</text>
+<clipPath id="c3"><rect x="800.0" y="160.0" width="368.0" height="370.0"/></clipPath><g clip-path="url(#c3)">
+<rect x="800.0" y="160.0" width="368.0" height="370.0" fill="#f3f8fc"/>
+<line x1="882.0" y1="460.0" x2="882.0" y2="150.0" stroke="#257de0" stroke-width="5"/>
+<line x1="882.0" y1="460.0" x2="882.0" y2="540.0" stroke="#9db8cc" stroke-width="5" stroke-dasharray="2 7"/>
+<circle cx="882.0" cy="460.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="912.2" cy="283.9" rx="30" ry="16" fill="#f47230" opacity="0.25"/>
+<ellipse cx="912.2" cy="344.7" rx="30" ry="16" fill="#f47230" opacity="0.5"/>
+<ellipse cx="912.2" cy="405.4" rx="30" ry="16" fill="#f47230" opacity="0.75"/>
+<ellipse cx="912.2" cy="466.2" rx="30" ry="16" fill="#f47230" opacity="1"/>
+<line x1="950.2" y1="292.6" x2="950.2" y2="447.6" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#a191919)"/>
+<text x="962.2" y="352.6" font-size="14" fill="#191919">it slides back 12 cm</text>
+<text x="962.2" y="372.6" font-size="14" fill="#191919">a frame and seems</text>
+<text x="962.2" y="392.6" font-size="14" fill="#191919">to boil</text>
+</g>
+<rect x="800.0" y="160.0" width="368.0" height="370.0" fill="none" stroke="#dfe4e8"/>
+<text x="800.0" y="554.0" font-size="14" fill="#5f6468">White water saved in sea metres, read as riding</text>
+<text x="32.0" y="594.0" font-size="16" fill="#191919" font-weight="650">sea = riding + speed × t</text>
+<text x="250.0" y="594.0" font-size="14" fill="#5f6468">t = n / 80 s of the simulation. Work things out in riding metres, name the frame in every file, convert in one place (film_clock.py).</text>
+</svg>

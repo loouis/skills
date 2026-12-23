@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barrel Wave</title>
+<style>
+:root{color-scheme:light;--ink:#20323c;--dim:#506671;--line:#c3cfd5}*{box-sizing:border-box}body{margin:0;background:#e9eef1;color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:36px 32px}header{display:flex;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:15px;font:11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto 1fr;column-gap:32px;margin-top:20px}.stage figure{margin:0;grid-column:1;grid-row:1/4}.intro{grid-column:2;grid-row:1}h1{font-size:40px;font-weight:500;letter-spacing:-.045em;line-height:1.05;margin:0}h2{font-size:24px;font-weight:500;letter-spacing:-.02em;margin:56px 0 0}p{color:var(--dim);margin:16px 0 0}.controls{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}button{padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:transparent;color:inherit;cursor:pointer;font:12px system-ui}button[aria-pressed=true]{background:#20323c;color:#fff}button:focus-visible,a:focus-visible{outline:2px solid #27889c;outline-offset:4px}.picture{aspect-ratio:16/9;overflow:hidden;background:#dce5e9;border-radius:6px}.picture img{display:block;width:100%;height:100%;object-fit:cover}figcaption{padding:10px 0 0;display:flex;justify-content:space-between;gap:20px;font-size:13px}figcaption small{font-size:12px;color:var(--dim);text-align:right}.caption{grid-column:2;grid-row:3;align-self:end;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--dim)}.charts{display:grid;gap:24px;margin-top:20px}.charts a{display:block;overflow-x:auto;background:#fff;border-radius:6px}.charts img{display:block;width:100%;height:auto}footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:32px;padding-top:13px;font-size:12px;color:var(--dim)}footer a{color:inherit;text-underline-offset:3px}
+@media(max-width:900px){main{padding:24px 16px}.stage{display:block}.controls{margin:18px 0 14px}.caption{border:0;padding-top:0;margin-top:8px}figcaption{display:block}figcaption small{display:block;text-align:left;margin-top:2px}.charts img{min-width:900px}footer{flex-direction:column}header{font-size:10px}}
+</style>
+<main>
+<header><span>3D / Barrel wave</span><span>Own water solver · Original simulated water</span></header>
+<div class="stage">
+<div class="intro"><h1>One crash,<br>laid out along<br>the crest.</h1><p>A small solver throws the lip. Every place along the crest shows the same crash a little earlier or later, so the wave peels. Then the tube is opened until it can be surfed.</p></div>
+<div class="controls"><button data-view="front" aria-pressed="true">From the front</button><button data-view="inside" aria-pressed="false">Inside the tube</button></div>
+<figure><div class="picture"><img id="shot" src="front.jpg" alt="A turquoise wave throwing its lip over an open tube, seen from water level in front of the breaking part" width="1280" height="720"></div><figcaption><span id="label">01 / From the water, in front of the landing</span><small id="note">The lip lands in the middle, the tube runs away behind it</small></figcaption></figure>
+<div class="caption">1280 × 720 · quick shading on the processor · 12 cm cells · no white water, no rider</div>
+</div>
+<h2>How it works, in nine charts</h2>
+<div class="charts">
+<a href="../assets/charts/wave-stages.svg"><img src="../assets/charts/wave-stages.svg" width="1200" height="1440" alt="Eight side views of the wave, from the dip that comes first to the tube rolling under"></a>
+<a href="../assets/charts/flow-round-the-tube.svg"><img src="../assets/charts/flow-round-the-tube.svg" width="1200" height="640" alt="Arrows of the flow round the tube, and a map of how hard the water is pushed"></a>
+<a href="../assets/charts/peeling-wave.svg"><img src="../assets/charts/peeling-wave.svg" width="1200" height="640" alt="The peeling wave as a pile of slices, unbroken in front and broken behind"></a>
+<a href="../assets/charts/settings-and-results.svg"><img src="../assets/charts/settings-and-results.svg" width="1200" height="1440" loading="lazy" alt="What the five main settings do to the tube"></a>
+<a href="../assets/charts/open-tube.svg"><img src="../assets/charts/open-tube.svg" width="1200" height="520" loading="lazy" alt="The tube before and after opening, and its size behind the landing"></a>
+<a href="../assets/charts/false-arch.svg"><img src="../assets/charts/false-arch.svg" width="1200" height="640" loading="lazy" alt="The false second hollow after the landing, and the same moments without it"></a>
+<a href="../assets/charts/coordinates.svg"><img src="../assets/charts/coordinates.svg" width="1200" height="630" loading="lazy" alt="Sea metres and riding metres seen from above, and what happens when they are mixed up"></a>
+<a href="../assets/charts/speeds.svg"><img src="../assets/charts/speeds.svg" width="1200" height="560" loading="lazy" alt="Bars of the speeds in the scene"></a>
+<a href="../assets/charts/film-clock.svg"><img src="../assets/charts/film-clock.svg" width="1200" height="560" loading="lazy" alt="Timeline of the tube, the rider, the camera and the lens opening by film frame"></a>
+</div>
+<footer><span>The pictures show the solver's shape, not finished water. They have no production beauty score.</span><span><a href="../SKILL.md">Read the skill</a> · <a href="PROMPT.md">Recreate</a></span></footer>
+</main>
+<script>
+const views={
+front:['01 / From the water, in front of the landing','The lip lands in the middle, the tube runs away behind it','A turquoise wave throwing its lip over an open tube, seen from water level in front of the breaking part'],
+inside:['02 / Inside the tube, looking out','About 4.6 m behind the landing point','The inside of the tube: a smooth water wall, a roof with light coming through, and a small bright opening ahead']};
+const shot=document.getElementById('shot'),label=document.getElementById('label'),note=document.getElementById('note'),buttons=[...document.querySelectorAll('button[data-view]')];
+function show(v){const m=views[v];shot.src=v+'.jpg';shot.alt=m[2];label.textContent=m[0];note.textContent=m[1];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));}
+buttons.forEach(b=>b.onclick=()=>show(b.dataset.view));
+new Image().src='inside.jpg';
+window.__demoPose=()=>show('front');
+</script>
+</html>

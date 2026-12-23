@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Opening the tube</title>
+<desc id="d">Left, the outline of the tube before and after opening. Right, width and height behind the landing.</desc>
+<defs><marker id="a191919" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker><marker id="a5f6468" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6468"/></marker><marker id="a257de0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="af47230" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker><marker id="a00b894" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00b894"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32.0" y="44.0" font-size="24" fill="#191919" font-weight="650">Opening the tube</text>
+<text x="32.0" y="70.0" font-size="15" fill="#5f6468">The simulated tube is narrow and flattens within a few metres. Moving its points apart, without a new run, makes it about 3.2 m wide and 2.9 m high.</text>
+<clipPath id="c1"><rect x="32.0" y="128.0" width="520.0" height="312.0"/></clipPath><g clip-path="url(#c1)">
+<rect x="32.0" y="128.0" width="520.0" height="312.0" fill="#f7f9fb"/>
+<path d="M495.8 384.4L411.6 383.8L391.3 380.7L375.7 359.4L364.8 316.8L357.0 301.7L355.4 286.1L346.1 263.2L321.6 229.9L280.6 198.2L252.5 185.2L205.7 170.6L130.8 157.1L93.4 154.0L27.8 156.1L-56.4 162.8L-131.3 171.2L-234.2 191.4L-346.6 223.2L-412.1 237.7L-608.6 274.1L-889.4 317.3L-1132.8 346.9L-1226.4 350.0L-1301.3 347.4L-1352.2 337.6L-1404.2 320.9L-1432.3 317.8L-1507.2 320.4L-1834.8 320.4L-1837.9 337.6L-1838.4 682.3L-1834.8 684.9L1909.2 684.4L1912.3 682.3L1912.3 366.2L1909.2 355.8L1169.8 355.8L1066.8 362.0L879.6 364.1L814.1 368.8L720.5 371.4L495.8 384.4ZM292.0 258.5L314.9 280.4L331.5 301.7L358.6 344.8L369.0 366.2L364.3 380.7L354.9 388.0L346.1 390.6L308.6 390.1L252.5 378.1L233.8 369.3L219.2 359.4L203.1 337.6L198.9 316.2L201.5 294.4L209.8 273.1L224.4 254.9L233.8 248.6L252.5 244.0L271.2 247.1L292.0 258.5Z" fill="#bcd9ee" stroke="#4d86b3" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd"/>
+<line x1="32.0" y1="356.8" x2="552.0" y2="356.8" stroke="#5f6468" stroke-width="1" stroke-dasharray="3 5" opacity="0.8"/>
+<path d="M421.0 380.7L364.8 380.7L351.3 377.6L340.9 358.9L333.6 322.0L328.4 309.0L327.4 295.4L321.1 275.2L305.0 246.6L277.4 219.0L258.7 207.6L227.5 194.6L177.6 183.1L152.6 180.5L109.0 182.1L52.8 187.8L2.9 195.6L-65.8 213.3L-140.6 240.3L-184.3 253.3L-315.4 285.0L-502.6 322.5L-664.8 348.5L-727.2 351.1L-777.1 349.0L-810.9 340.2L-845.8 325.6L-864.5 322.5L-914.4 325.6L-1132.8 325.6L-1134.9 340.2L-1134.9 639.7L-1132.8 641.8L1363.2 641.8L1365.3 639.7L1365.3 365.1L1363.2 355.8L870.2 356.3L801.6 361.5L676.8 363.0L633.1 367.2L570.7 369.3L421.0 380.7ZM285.2 271.5L300.3 290.2L311.2 309.0L329.4 346.4L336.2 365.1L333.1 377.6L327.4 383.8L321.1 385.9L296.2 385.9L258.7 375.5L246.2 367.7L236.4 358.9L226.0 340.2L222.8 321.4L224.9 302.7L230.6 284.0L240.0 267.9L246.2 262.7L258.7 258.5L271.2 261.6L285.2 271.5Z" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="286.8" y1="375.0" x2="286.8" y2="312.6" stroke="#191919" stroke-width="5"/>
+</g>
+<rect x="32.0" y="128.0" width="520.0" height="312.0" fill="none" stroke="#dfe4e8"/>
+<line x1="383.0" y1="155.0" x2="407.0" y2="155.0" stroke="#f47230" stroke-width="2"/>
+<text x="415.0" y="160.0" font-size="14" fill="#191919">simulated</text>
+<rect x="383.0" y="173.0" width="24.0" height="12.0" fill="#bcd9ee" rx="2" stroke="#4d86b3"/>
+<text x="415.0" y="184.0" font-size="14" fill="#191919">opened</text>
+<line x1="395.0" y1="196.0" x2="395.0" y2="214.0" stroke="#191919" stroke-width="5"/>
+<text x="415.0" y="210.0" font-size="14" fill="#191919">crouched rider,</text>
+<text x="415.0" y="227.0" font-size="14" fill="#191919">1.2 m</text>
+<text x="32.0" y="464.0" font-size="14" fill="#5f6468">Stretched by 1.5 to the shore, 1.15 upwards and 1.4 along the crest.</text>
+<line x1="660.0" y1="420.0" x2="1140.0" y2="420.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="650.0" y="425.0" font-size="13" fill="#5f6468" text-anchor="end">0 m</text>
+<line x1="660.0" y1="330.0" x2="1140.0" y2="330.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="650.0" y="335.0" font-size="13" fill="#5f6468" text-anchor="end">2 m</text>
+<line x1="660.0" y1="240.0" x2="1140.0" y2="240.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="650.0" y="245.0" font-size="13" fill="#5f6468" text-anchor="end">4 m</text>
+<line x1="660.0" y1="150.0" x2="1140.0" y2="150.0" stroke="#dfe4e8" stroke-width="1"/>
+<text x="650.0" y="155.0" font-size="13" fill="#5f6468" text-anchor="end">6 m</text>
+<text x="660.0" y="442.0" font-size="13" fill="#5f6468" text-anchor="middle">0</text>
+<text x="780.0" y="442.0" font-size="13" fill="#5f6468" text-anchor="middle">3</text>
+<text x="900.0" y="442.0" font-size="13" fill="#5f6468" text-anchor="middle">6</text>
+<text x="1020.0" y="442.0" font-size="13" fill="#5f6468" text-anchor="middle">9</text>
+<text x="1140.0" y="442.0" font-size="13" fill="#5f6468" text-anchor="middle">12</text>
+<text x="900.0" y="464.0" font-size="14" fill="#5f6468" text-anchor="middle">metres behind the landing point</text>
+<path d="M900.0 268.8L896.0 268.8L892.0 268.8L888.0 268.8L884.0 263.4L880.0 268.8L876.0 268.8L872.0 268.8L868.0 268.8L864.0 268.8L860.0 268.8L856.0 268.8L852.0 274.2L848.0 268.8L844.0 279.6L836.0 263.4L832.0 268.8L828.0 274.2L824.0 274.2L820.0 279.6L816.0 279.6L812.0 279.6L808.0 279.6L804.0 279.6L800.0 279.6L796.0 279.6L792.0 285.0L788.0 285.0L784.0 285.0L780.0 285.0L776.0 285.0L772.0 285.0L732.0 317.4L728.0 317.4L724.0 317.4L720.0 317.4L716.0 317.4L712.0 317.4L708.0 322.8L704.0 322.8L700.0 322.8L696.0 322.8L692.0 322.8L688.0 322.8L684.0 322.8L680.0 322.8L676.0 322.8L672.0 322.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900.0 371.4L896.0 371.4L892.0 366.0L888.0 366.0L884.0 366.0L880.0 360.6L876.0 360.6L872.0 360.6L868.0 349.8L864.0 349.8L860.0 349.8L856.0 349.8L852.0 349.8L848.0 349.8L844.0 349.8L836.0 349.8L832.0 349.8L828.0 349.8L824.0 349.8L820.0 349.8L816.0 349.8L812.0 344.4L808.0 344.4L804.0 344.4L800.0 339.0L796.0 339.0L792.0 339.0L788.0 339.0L784.0 333.6L780.0 333.6L776.0 333.6L772.0 333.6L732.0 317.4L728.0 317.4L724.0 312.0L720.0 312.0L716.0 312.0L712.0 306.6L708.0 306.6L704.0 306.6L700.0 306.6L696.0 306.6L692.0 306.6L688.0 306.6L684.0 306.6L680.0 306.6L676.0 306.6L672.0 306.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M1136.0 193.2L1130.4 209.4L1119.2 185.1L1113.6 193.2L1108.0 201.3L1102.4 201.3L1096.8 209.4L1091.2 209.4L1085.6 209.4L1080.0 209.4L1074.4 209.4L1068.8 209.4L1063.2 209.4L1057.6 217.5L1052.0 217.5L1046.4 217.5L1040.8 217.5L1034.8 217.5L1028.0 217.5L906.4 266.1L889.6 266.1L872.8 266.1L856.0 266.1L839.2 266.1L822.4 266.1L805.6 274.2L788.8 274.2L772.0 274.2L755.6 274.2L740.0 274.2L725.6 274.2L712.4 274.2L700.4 274.2L690.0 274.2L680.8 274.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1136.0 339.4L1130.4 339.4L1119.2 339.4L1113.6 339.4L1108.0 339.4L1102.4 339.4L1096.8 339.4L1091.2 339.4L1085.6 333.1L1080.0 333.1L1074.4 333.1L1068.8 326.9L1063.2 326.9L1057.6 326.9L1052.0 326.9L1046.4 320.6L1040.8 320.6L1034.8 320.6L1028.0 320.6L906.4 302.1L889.6 302.1L872.8 295.8L856.0 295.8L839.2 295.8L822.4 289.5L805.6 289.5L788.8 289.5L772.0 289.5L755.6 289.5L740.0 289.5L725.6 289.5L712.4 289.5L700.4 289.5L690.0 289.5L680.8 289.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="660.0" y="134.0" font-size="17" fill="#191919" font-weight="650">Size of the closed tube</text>
+<line x1="872.0" y1="129.0" x2="892.0" y2="129.0" stroke="#f47230" stroke-width="2"/>
+<text x="898.0" y="134.0" font-size="14" fill="#191919">simulated</text>
+<line x1="982.0" y1="129.0" x2="1002.0" y2="129.0" stroke="#257de0" stroke-width="2"/>
+<text x="1008.0" y="134.0" font-size="14" fill="#191919">opened</text>
+<text x="660.0" y="488.0" font-size="14" fill="#5f6468">Solid: width. Dashed: height.</text>
+</svg>
