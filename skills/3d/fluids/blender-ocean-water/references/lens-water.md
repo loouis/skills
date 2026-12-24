@@ -29,6 +29,23 @@ The picture starts a third too bright and settles in half a second. The view sin
 
 Being hit by white water is a different event: milky, uneven, slower to clear. Do not mix the two.
 
+## Measure it by size
+
+A single frame of the crossing is hard to judge by eye, because the real one is nearly unreadable too. This helps: scale the picture to 480 points wide, take grey values 0 to 255, split them with blurs of 2, 5, 12, 30 and 90 points, and note the spread of each band.
+
+| | 2 | 5 | 12 | 30 | 90 | Large to small | Stretched |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Edge climbs, half covered | 3 to 5 | 4 to 6 | 5 to 10 | 6 to 13 | 10 to 17 | 1.7 to 1.8 | 1.0 to 1.2 |
+| Covered and smeared, milky | 2 to 3 | 2 to 5 | 3 to 9 | 4 to 10 | 8 to 16 | 1.8 to 2.3 | 1.2 to 1.5 |
+| A clear window opens | 3 to 4 | 3 to 6 | 4 to 10 | 7 to 11 | 14 to 15 | 1.7 to 2.9 | 1.2 to 1.4 |
+| Ours when it looked like popcorn | 9.6 | 11.1 | 7.7 | 6.0 | 10.3 | .86 | 1.07 |
+
+Measured on seven frames of two takes. "Large to small" is the last two bands over bands 5 and 12. "Stretched" is the pull along the flow, 1 meaning none.
+
+- **Real water at the lens is mostly large shapes**: one side bright, one side dark, smeared along the flow. If small and middle shapes win, there are bubbles or foam drawn sharp within about a metre of the glass. Leave them out, or blur them as far as that lens would.
+- Small sharp bubbles belong only inside the clear window, once it opens.
+- Drops that fly at the camera earlier in the shot can stay on the glass and be the first water the sheet joins. Eight in a two-second shot were enough, 3 to 8 mm before they spread.
+
 ## Two ways to make it, for two moments
 
 **While the sea still crosses the glass: render it.** Put a glass dome of about 12 cm radius round the camera, with the lens 5 to 7 cm behind its front. For each point of the dome, know whether it is wet. Only the wet part bends light. While fully under, move the lens to the middle of the dome, where it bends nothing. The waterline is then the real surface of the real sea, and the lump in front of the lens is the sea too.

@@ -35,6 +35,7 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | A block of ice | thin fog cut off by the wall of its own box | fade it out first; density must be 0 on all six faces of every volume |
 | Polystyrene | torn-off lumps made as round heaps of drops | bent, ragged ribbons, many small and few big |
 | Too perfect | one white band of even thickness along the lip | tear edge and white in several sizes at once ([recipe](../../blender-barrel-wave/references/mistakes.md#the-rim-that-is-too-perfect)) |
+| Grey specks on white mist | drops in front of a mist body lie in its shadow. A real drop there shows the white behind it | leave out about 85% of the drops with dense mist behind them, and all that are deep inside it |
 | Paint | new foam ignores the old | grow it out of the threads that are there |
 | Paper cut-outs on the water | flat patches of foam, all equally bright, with sharp edges | soft edges, thin places, uneven brightness, holes of very different sizes |
 | Dry brush strokes on the water | a foam net seen at a flat angle: its holes shrink to lines | make the holes four to six times longer in depth than across |
@@ -77,6 +78,7 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | It looks like | Because | Cure |
 | --- | --- | --- |
 | A website transition | the picture is pushed about in two dimensions | bend real rays through a film of water ([lens](lens-water.md)) |
+| Popcorn | foam and bubbles of one size, drawn sharp right in front of the glass | none within a metre; large folds smeared along the flow. [Measure by size](lens-water.md#measure-it-by-size) |
 | Stickers | drops with a rim, or drops that move with the view | edges that run out to nothing, drops that run down the glass |
 | Thin lines drawn three times | a moving frame averaged from only three moments | six moments, or fewer in frames where nothing thin and bright crosses |
 | A character who pops in | they come through the broken surface in scraps, one frame here and one there | leave them out until the surface is calm enough to show them whole, then let them come soft first |

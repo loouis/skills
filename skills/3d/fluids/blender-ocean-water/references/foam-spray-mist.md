@@ -45,7 +45,7 @@ White water is not one thing. Seen from above it comes in six kinds, and each ne
 
 - It has a direction. It comes off an edge, all at the speed of that edge, and then bends back in the wind.
 - Off the crest it is one band clinging to the edge and leaning back. As separate plumes it looked like a row of chimneys.
-- Out of the tube it comes in bursts, long and stretched along the tube.
+- Out of the tube it is one round front, then a slope of mist. It needs drops and a soft body together: [the blast out of the tube](spray-out-of-the-tube.md).
 - The drops carry the look, not the haze round them. About 750,000 drops in strings did what no amount of haze could.
 
 ## Mist

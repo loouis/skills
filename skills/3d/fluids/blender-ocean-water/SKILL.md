@@ -13,6 +13,7 @@ Everything is procedural. There are no textures and no simulation caches. The sc
 
 - **Water seen from the air**, its colour, ripples, the lip, sky and sun: read [the surface and its colour](references/surface-and-colour.md).
 - **White water from above**, foam, drops, spray, mist, clear air round the lens: read [foam, spray and mist](references/foam-spray-mist.md).
+- **Spray shot out of a closing barrel**, with a rider coming out of the mist: read [the blast out of the tube](references/spray-out-of-the-tube.md).
 - **A camera below the surface**, window and mirror, haze, white water, the trail behind a board: read [under water](references/under-water.md).
 - **A camera that crosses the surface**: read [water on the lens](references/lens-water.md).
 - **Render settings, speed, measuring colour and movement**, and what was tested: read [render and measure](references/render-and-measure.md).
