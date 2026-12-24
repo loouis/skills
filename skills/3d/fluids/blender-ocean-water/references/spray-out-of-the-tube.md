@@ -59,6 +59,18 @@ What works is a step after the render, in a few seconds and without the graphics
 - **Fur in mist wants a pass of its own.** Render the rider alone, without water or mist, and multiply only its fine structure onto the picture. That replaced a crop with many samples (135 s) by about 50 s, and it shows no grain from the mist. Make it weaker where the mist is thick: ours goes from 0 at the first ghost to .2, .45 and .66 as the rider clears. Limit it to the strands, or shoes and board get light spots.
 - **A crop laid back into the picture must not bring its own brightness.** Ours was rendered with other sample settings, its mist came out thinner, and a straight upright seam stood beside the rider. Take only the fine part from the crop: `out = crop + blur(picture - crop, 16 px)`. Everything wider than 16 pixels then comes from the main picture. Check with stretched contrast.
 
+## Seen from inside, with the rider leaving into it
+
+The same blast from behind the rider looks different. In the footage we matched it is milky and calm for almost a second and covers the picture from the lip side with one slanting edge. Single drops show only at the very end, a few of them large and soft on the lens.
+
+- **Fold the body, leave out the snow.** We first added torn strands and thousands of short streaks. It looked like driving through snow at night. What worked: soft round folds, a torn front edge, about one fifth of the drops, round, mostly low above the water and in front of the rider, and a handful of large soft ones over the last ten frames.
+- **Thin mist has no colour of its own.** Over water it stays between white and the blue-green behind it. A warm tint spread evenly over the whole body turned brown at the thin edge, and pink and violet showed beside the rider. Let the tint grow with the cover and leave it out where the water still shows.
+- **Fade the rider in every layer at once.** When only the colour faded, the fur's relief stayed and the body looked like plaster. The strands, the shading, the shoes and the board have to go together. What should be left last is a pale shape in the body's own colour with the hole still readable.
+- **Soften the outline as the mist thickens**: at 1280 pixels wide about 1 pixel to begin with, 3 four frames later, 6 two frames after that. A constant sharp outline looks cut out with scissors. Let the folds of the mist run across the body with the same light and dark as beside it.
+- **Drops in a bright body may only lighten.** Test every layer that adds grain or drops for points darker than their surroundings.
+
+All of this can be laid on the finished picture without rendering again, if the depth of the mist, the outline of the rider and the camera are kept for each frame.
+
 ## Traps
 
 | It looks like | Because | Cure |
