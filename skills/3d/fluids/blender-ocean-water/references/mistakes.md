@@ -81,6 +81,7 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | Popcorn | foam and bubbles of one size, drawn sharp right in front of the glass | none within a metre; large folds smeared along the flow. [Measure by size](lens-water.md#measure-it-by-size) |
 | Stickers | drops with a rim, or drops that move with the view | edges that run out to nothing, drops that run down the glass |
 | Thin lines drawn three times | a moving frame averaged from only three moments | six moments, or fewer in frames where nothing thin and bright crosses |
+| Fur or cloth that turns to plastic | behind mist and a film of water the noise is stronger than the hairs, and the cleaning takes both. More samples or another lamp do not help: four moments of the same coat had 0 to 4 % of their finest shapes in common | [a pass of its own](render-and-measure.md#fur-seen-through-water-and-mist): the character alone, no water, no volumes, multiplied onto the finished picture |
 | A character who pops in | they come through the broken surface in scraps, one frame here and one there | leave them out until the surface is calm enough to show them whole, then let them come soft first |
 | A cut with an effect | no change in light, no swing | light falls by a third and comes back, the view is pushed |
 
@@ -95,4 +96,5 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 - **Leaving the picture the viewer liked.** One still had a good mark. We moved on to a new shape that measured closer to the footage, and it looked worse. Keep the liked picture as the base and change one thing at a time.
 - **Letting the numbers decide.** Brightness and fold contrast tell you what is off. They do not tell you that it looks like water.
 - **Scoring without a photo from the same place.** A trail got 9.4 from us and 8 from the viewer. Nothing goes above 9 until a real photo from the same camera position lies beside it at the same size.
+- **Mistaking noise for detail.** A raw picture full of grain looks like it holds fine texture. Render the same thing twice with another seed: what is not alike in both was never there.
 - **Judging a crop.** Light on sand and haze were right in an enlarged strip and gone in the whole picture. Decide in the framing the film will have.

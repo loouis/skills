@@ -44,6 +44,19 @@ Render the whole frame as usual. Then render only the box round the character ag
 
 Laying 20% of the unclean render over the clean one gives the same number, but that part is noise and changes in every frame.
 
+### Fur seen through water and mist
+
+Behind a mist volume, or through the film of water when the lens dips, the box above stops working. The noise of the volume is stronger than the light and shade between the hairs. In our dive the coat was smooth plastic at 192 samples and double size. Four renders with different seeds had 0 to 4 % of their finest shapes in common, so there was no fur in them to save.
+
+Give the hairs a pass of their own:
+
+1. Same scene, camera and moment, but only the character and what they stand on. Hide the water, the volumes and the bubbles. Add one lamp that skims the coat. Draw it at two to three times the size.
+2. Take the fine structure only: the pass divided by the same pass blurred by about 6 points at 1280 wide, limited to .5 to 1.6, inside the character's outline.
+3. Multiply it onto the finished picture. Do this before the water on the lens is laid over it, so drops and streaks still pass in front.
+4. The main picture now only has to deliver smooth light on the character and gets by with few samples.
+
+Check that two seeds of the pass agree (over 60 %). Fade the edge of the box over about 12 points, or its corners show as straight cuts beside the feet. Measured at 1280 wide, finest shapes on the coat: 1.2 before, 5 to 10 after, 15 in a clear view through air. Seen in one still so far, not yet in motion.
+
 ## Speed
 
 - Keep Blender open and render many frames in one session with persistent data: 36 s a frame down to 21.
