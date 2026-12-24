@@ -56,6 +56,8 @@ What works is a step after the render, in a few seconds and without the graphics
 - **Lamps on the rider have to follow the mist.** It swallows their light on the way in as well, so fur turns into a dark blue shape. We raised the lamps up to 2.8 times where the mist is densest and brought them back to 1 as it clears.
 - Remove old drops before the rider is clear, or their face stays dotted. Ours keep half the drops in front of them at the ghost and a sixth when clear.
 - Judge the coat only after its own fine pass is laid in. Without it fur in mist looks like felt.
+- **Fur in mist wants a pass of its own.** Render the rider alone, without water or mist, and multiply only its fine structure onto the picture. That replaced a crop with many samples (135 s) by about 50 s, and it shows no grain from the mist. Make it weaker where the mist is thick: ours goes from 0 at the first ghost to .2, .45 and .66 as the rider clears. Limit it to the strands, or shoes and board get light spots.
+- **A crop laid back into the picture must not bring its own brightness.** Ours was rendered with other sample settings, its mist came out thinner, and a straight upright seam stood beside the rider. Take only the fine part from the crop: `out = crop + blur(picture - crop, 16 px)`. Everything wider than 16 pixels then comes from the main picture. Check with stretched contrast.
 
 ## Traps
 

@@ -69,6 +69,9 @@ Check that two seeds of the pass agree (over 60 %). Fade the edge of the box ove
 - Give every long run its own copy of the scripts, so an edit does not change a clip halfway Copy the compiled files too: a frozen script that loaded a shared, older library gave us random foam in three frames.
 - For frames with water on the lens, bake the white water to a grid first: 26 s down to 13, 23 down to 10.
 - A fault in one part of a finished scene (too many points, a wrong colour) can often be put right when the scene is opened, before rendering. It saved us minutes of building per frame.
+- **Look for the fixed price before you cut samples.** Water moving over the lens was averaged from 16 moments with one sample each. Every moment cost about 30 s to prepare and next to nothing to sample, so the frame took 17 minutes. Four to six moments with four samples each show the same blur.
+- Order the frames by what can be judged first: every eighth, then every fourth, then every second, then the rest. A fault shows after a few frames, and a rough film exists early.
+- Measure the light of the whole picture and of six regions frame by frame, and compare each with the mean of its two neighbours. A frame made with older files stood out at once (8 levels darker, all others within 3).
 - For a long film, save each frame as it is finished, make the run able to start again where it stopped, and watch for a render that does no work.
 
 ## Measuring colour
