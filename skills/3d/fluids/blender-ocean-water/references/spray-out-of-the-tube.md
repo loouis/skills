@@ -34,6 +34,22 @@ A density grid counted from the same flow, blurred, lit as a volume.
 - **Move the large shape slowly.** After the front has gone, take it from the mean of about 13 neighbouring frames and keep the fine texture from the frame itself. Before that, a tongue of mist stood in front of the lip within three frames.
 - Keep a clear strip low over the water ahead of the rider.
 
+## Folds in the mist
+
+A drifting spray body is never plain. Measured on phone footage of a blast at 640 pixels wide, the brightness spread by size of spot is about 1 (2 to 5 px), 1.8 (5 to 12), 3.2 (12 to 30) and 5 (30 to 70). A rendered volume had half of that, however lumpy its density was.
+
+Two things do not work:
+
+- **More or less density.** Along five metres of mist the lumps average out.
+- **A darker scatter colour.** In Cycles a Volume Scatter colour only changes how much is scattered per channel. Thick mist turns white again whatever the colour. Test with a loud red: only the thin edges go red.
+
+What works is a step after the render, in a few seconds and without the graphics chip:
+
+1. Give every point of the flow a lane: smooth noise looked up by the place and the time it left the mouth, in three or four sizes (about 0.2 to 1 m).
+2. Project the points through the shot camera, weighted by `exp(-2 * optical depth before the point)`, so that the first layer counts.
+3. Add the same points from six pictures before to six after, with falling weight. Water rushing past a lens draws itself out into streaks. From one picture alone the folds boil: neighbours matched 0.4, with 13 pictures 0.9.
+4. Bring each size to the measured strength, locally, and add it to the picture times the mist cover there. Around the rider count only the mist in front of them. Fade it out at the hard edge of the lip.
+
 ## The rider in it
 
 - Give the mist between lens and rider its own clock, apart from the rest. Ours falls from 1.0 to .85 in 8 frames, to .48 in 7 more, to .18 in 6 more, then to nearly nothing.
@@ -48,6 +64,8 @@ A density grid counted from the same flow, blurred, lit as a volume.
 | A white block | smooth, dense body | thinner and smaller at the start, drops in front of it |
 | Fog | mist everywhere, face and sea as pale as the core | give it a border, clear strip along the water |
 | Snow | loose dots only | add the soft body |
+| A plain sheet of white behind the rider | the volume averages its own lumps away | folds laid over the finished picture, see above |
+| Blender crashes at the first sample | a Mix node in front of a volume shader (5.3) | Color Ramp or Math nodes instead |
 | An explosion | drops fly ahead of the front all round | one round front; the body covers most of the spikes |
 | A solid white patch at the shoe that no lamp or cloud explains | thousands of fine drops of the board's own trail bunched in one place | hide one group of objects at a time until it goes. A ray cast misses it, because rays pass through point clouds |
 | Grey specks on the white | a drop with dense mist behind it stands in its shadow | leave out nearly all drops with an optical depth of about 1 or more behind them, small and large ones alike |
