@@ -66,6 +66,22 @@ The papers do describe a real second jet at this spot. It is torn water, not a c
 | A smooth snow heap at the landing | the cloud is too dense. At 170 per metre it hides every drop inside it and draws one smooth skin, however rough its shape is | about 60 per metre with thin, sloping sides. The drops make the white, the cloud only fills in |
 | The rim of the lip is one clean line | its edge comes straight from the solver | tear it in the lip's own coordinates, so the pattern falls with the water: bites of 3 m, 1 m and 25 cm, clumps in four sizes with a third of the places left empty, thin torn strips |
 | One foot is under water | a fixed riding depth | take height and tilt from the water |
+| The board leaves a boat's wake | several ridges and strands spread out behind it | one band, no wider than the board near the tail, that runs on out of the picture |
+| The spray behind the board stands up | drops are thrown upwards | back and to the sides, at a few degrees above the water. Nothing rises above the deck |
+| The trail looks weak from inside the barrel | it begins as a point at the tail and lies flat | see below |
+| The landing looks like an explosion | the splash is thrown straight up | throw it forwards, with the wave. The heap leans ahead and slopes down to the foot of the lip, with torn low splashes on the clear water in front |
+
+### The trail seen from behind the rider
+
+Measured on photos taken inside the tube, behind the surfer, in lengths of the board:
+
+- **It begins under the rail on the open side**, 0.7 to 0.85 of the way from tail to nose. That is between the feet, not at the tail.
+- **A body of torn white** lies against the rail, about 0.2 deep, densest at the rail.
+- **Strings and drops** fly from it back and to the side, up to about 0.6, with dark water showing between them.
+- **A second, thin streak of mist** leaves the tail and runs up the wall with the flow.
+- Further back everything ages into a net of foam that stays where the water is.
+
+A closed white skin for the body looks like icing, and grey lines in it look like marble. Building it from fine drops and thin mist was in progress when this was written.
 | A website transition | two finished shots with a wipe | one scene, one camera, one take |
 
 ## Working method
@@ -84,6 +100,6 @@ The papers do describe a real second jet at this spot. It is torn water, not a c
 - The simulated tube is too upright before opening, and rounder than lidar measures after it.
 - The burst at the landing was still lower than in real waves of this size.
 - The second hollow is cut away, not prevented. A second swell with its own hollow follows 1.2 to 1.5 s after landing, so keep the camera off the wave that long after the landing or cover it.
-- The spit of mist out of the closing tube was in progress. Its cause was taken from a glossary, not measured.
+- The spit of mist out of the closing tube was in progress. In footage it fills the whole mouth, overtakes the surfer and is smooth and thin. A test with a median density of 27 per metre came out as a solid ball; the next one aims for 1 to 2 per metre, fading to nothing over the outer 1.5 m.
 - Speeds, pushes and sizes come from the solver and from pictures with a surfer as a ruler. No instrument was in the water.
 - One long take of the whole film on the new timing had not been finished or approved when this was written.
