@@ -71,7 +71,7 @@ The foam ball is the churning white water at the deep end of the tube. Seen:
 
 **The spit**: as the tube closes behind, air and spray are blown out of the open end. The source for this is a surf glossary, so treat the reason as likely, not proven.
 
-Measured here: this wave's tube is sealed for about 1.1 s and has almost no loose water in it for the first 0.95 s. **The solver does not make the foam ball or the spit.** They have to be added: start 0.1 to 0.2 s after landing, full by about 0.5 s, turned at the speed of the wall. How to build and light them is in [blender-ocean-water](../../blender-ocean-water/SKILL.md). The spit was still being worked on when this was written.
+Measured here: this wave's tube is sealed for about 1.1 s and has almost no loose water in it for the first 0.95 s. **The solver does not make the foam ball or the spit.** They have to be added: start 0.1 to 0.2 s after landing, full by about 0.5 s, turned at the speed of the wall. How to build and light them is in [blender-ocean-water](../../blender-ocean-water/SKILL.md). How the spit moves, frame by frame, and how to build it: [the blast out of the tube](../../blender-ocean-water/references/spray-out-of-the-tube.md).
 
 ## How big a real barrel is
 
