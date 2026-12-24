@@ -29,6 +29,8 @@ The picture starts a third too bright and settles in half a second. The view sin
 
 Being hit by white water is a different event: milky, uneven, slower to clear. Do not mix the two.
 
+**Single drops from a burst of spray**, on a lens that is otherwise dry, need less. A drop of 6 mm on the glass came out 85 points wide in a 1280 picture, grey, with a hard rim: a pebble. At 3 to 4 mm, seen through 0.3 of the real lens opening instead of 0.2, it is a small soft smear, and a ring of picture round it goes soft with it. That passed for water. Checked in one still.
+
 ## Measure it by size
 
 A single frame of the crossing is hard to judge by eye, because the real one is nearly unreadable too. This helps: scale the picture to 480 points wide, take grey values 0 to 255, split them with blurs of 2, 5, 12, 30 and 90 points, and note the spread of each band.
