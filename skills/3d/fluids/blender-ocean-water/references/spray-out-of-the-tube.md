@@ -64,6 +64,9 @@ What works is a step after the render, in a few seconds and without the graphics
 | A white block | smooth, dense body | thinner and smaller at the start, drops in front of it |
 | Fog | mist everywhere, face and sea as pale as the core | give it a border, clear strip along the water |
 | Snow | loose dots only | add the soft body |
+| An even field of flakes on the dark wave beside the body | the loose spray is spread evenly | keep it in strands: noise by birth place and birth time, drop about four fifths of the points between them. Footage has clear dark water there. The closed body keeps all its drops |
+| A zoom effect | seen from behind, the folds are stretched along the flight, so every line runs to the vanishing point | round, soft folds and one slanting edge; real mist from behind is milky and calm |
+| Mist that looks brown or dirty | neutral grey next to turquoise water | in the shade give it the colour of the wave: red 14 to 18 levels below green, blue a little above. Neutral white only where the sun hits it |
 | A plain sheet of white behind the rider | the volume averages its own lumps away | folds laid over the finished picture, see above |
 | Blender crashes at the first sample | a Mix node in front of a volume shader (5.3) | Color Ramp or Math nodes instead |
 | An explosion | drops fly ahead of the front all round | one round front; the body covers most of the spikes |
