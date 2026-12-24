@@ -36,6 +36,8 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | Polystyrene | torn-off lumps made as round heaps of drops | bent, ragged ribbons, many small and few big |
 | Too perfect | one white band of even thickness along the lip | tear edge and white in several sizes at once ([recipe](../../blender-barrel-wave/references/mistakes.md#the-rim-that-is-too-perfect)) |
 | Paint | new foam ignores the old | grow it out of the threads that are there |
+| Paper cut-outs on the water | flat patches of foam, all equally bright, with sharp edges | soft edges, thin places, uneven brightness, holes of very different sizes |
+| Dry brush strokes on the water | a foam net seen at a flat angle: its holes shrink to lines | make the holes four to six times longer in depth than across |
 
 ## Under water
 
@@ -60,6 +62,10 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | A character behind the surface flickers in the film, though every still is fine | the ripples in front of them are about as long as the way the water runs per frame, so each frame shows a different one | ripples at least two and a half times that long; check three neighbouring frames, cropped to the character |
 | Rock or cauliflower close to the lens | light and dark differ as much in the smallest shapes as in the large ones | real white water close up is soft: contrast at 1/200 of the width is less than half of that at 1/12 |
 | Flat white at the character's height | foam near them only gets the light of the sea | small lamps of its own, linked to that foam only |
+| Whipped cream, melted wax | hard rims, smooth areas and creases that run sideways. Its tone can match the footage and it still looks like this | torn edges that melt into the water, folds that run down with the flow |
+| Milk in the white water itself | haze and light from behind lift the darkest places | keep the dark gaps. In footage the darkest twentieth of the white sits near 45 to 55 of 255 and the middle near 120 to 130 |
+| Confetti in the sun's path | choppy ripples break the reflection into hundreds of hard flecks | one connected band: longer, calmer ripples inside it, a soft halo about as wide as the core, a thin second line below, almost nothing elsewhere |
+| Sand out of focus | grain halved and a veil added in the same step | keep about three quarters of the small shapes, start the veil further away, and check that the net of light still shows in the whole picture |
 | A character above the surface looks torn | steps of 20 to 40 cm in the surface between lens and character | smooth only those steps, only there, and keep larger and smaller waves |
 | Coral | round heads of foam in every size, tuned on a close view and then used for the whole wave | round heads only at the bottom and in front, where the foam meets still water; torn streaks along the flow higher up and inside. Judge the shape in the view it is made for |
 | Foam that boils instead of rolling | the front of the foam runs ahead of the sea, but its pattern stays with the sea | move the pattern with the front. Patches found again in the next frame went from 0 to 43% up to 90 to 100% |
@@ -84,3 +90,7 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 - **Changing three things at once.** You will not know which one helped.
 - **Marking your own work.** We gave ourselves high marks for water that looked like glass to the next person.
 - **Adding instead of removing.** Haze, glow and extra ripples were each added to hide something. Taking them out was usually the step forward.
+- **Leaving the picture the viewer liked.** One still had a good mark. We moved on to a new shape that measured closer to the footage, and it looked worse. Keep the liked picture as the base and change one thing at a time.
+- **Letting the numbers decide.** Brightness and fold contrast tell you what is off. They do not tell you that it looks like water.
+- **Scoring without a photo from the same place.** A trail got 9.4 from us and 8 from the viewer. Nothing goes above 9 until a real photo from the same camera position lies beside it at the same size.
+- **Judging a crop.** Light on sand and haze were right in an enlarged strip and gone in the whole picture. Decide in the framing the film will have.
