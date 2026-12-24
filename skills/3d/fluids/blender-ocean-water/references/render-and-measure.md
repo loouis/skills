@@ -66,13 +66,15 @@ Check that two seeds of the pass agree (over 60 %). Fade the edge of the box ove
 - Do not average neighbouring frames to hide noise: a third of the fine detail goes with it.
 - Test looks at 480 or 640 wide. Judge foam and drops only at full size.
 - Queue by memory, not only by number of jobs. Ours peaked at 9 to 13 GB for building a scene and 17 to 20 GB for rendering one. Let a job start only when its peak still fits, count what running jobs have not taken yet, and keep room for the next render, or a row of builds blocks it.
-- Give every long run its own copy of the scripts, so an edit does not change a clip halfway Copy the compiled files too: a frozen script that loaded a shared, older library gave us random foam in three frames.
+- Give every long run its own copy of the scripts, so an edit does not change a clip halfway. Copy the compiled files too: a frozen script that loaded a shared, older library gave us random foam in three frames.
 - For frames with water on the lens, bake the white water to a grid first: 26 s down to 13, 23 down to 10.
 - A fault in one part of a finished scene (too many points, a wrong colour) can often be put right when the scene is opened, before rendering. It saved us minutes of building per frame.
 - **Look for the fixed price before you cut samples.** Water moving over the lens was averaged from 16 moments with one sample each. Every moment cost about 30 s to prepare and next to nothing to sample, so the frame took 17 minutes. In a test at half size, four moments with two samples each looked right and took about two minutes.
 - Order the frames by what can be judged first: every eighth, then every fourth, then every second, then the rest. A fault shows after a few frames, and a rough film exists early.
 - Measure the light of the whole picture and of six regions frame by frame, and compare each with the mean of its two neighbours. A frame made with older files stood out at once (8 levels darker, all others within 3).
 - For a long film, save each frame as it is finished, make the run able to start again where it stopped, and watch for a render that does no work.
+- Check each finished frame for raw noise by machine before it goes into the film. In our case a share of 3% separated a spoiled frame (11.6%) from 59 good ones (.9% at most). Real spray is close to noise, so set the limit on your own good frames.
+- Building scenes may not take the memory the next render needs. With several finished scenes waiting, build one at a time or none.
 
 ## Measuring colour
 

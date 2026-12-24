@@ -98,3 +98,6 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 - **Scoring without a photo from the same place.** A trail got 9.4 from us and 8 from the viewer. Nothing goes above 9 until a real photo from the same camera position lies beside it at the same size.
 - **Mistaking noise for detail.** A raw picture full of grain looks like it holds fine texture. Render the same thing twice with another seed: what is not alike in both was never there.
 - **Judging a crop.** Light on sand and haze were right in an enlarged strip and gone in the whole picture. Decide in the framing the film will have.
+- **Copying a scene to another folder depth.** Relative library links break. Blender only writes "Cannot find lib" in its log and renders on, and our character was simply missing. Search the log for that line and refuse the picture.
+- **Moving pixels before cleaning them.** We shifted the water beside the character sideways and ran the denoiser afterwards: 44% of that area stayed raw grain, because the filter took shifted noise for a pattern. Cleaned first and shifted afterwards: .3%.
+- **A check that knows only one case.** A test for "the character is in the picture" also threw out the frames in which a swell is meant to hide them. Write down for which frames each check counts.

@@ -122,6 +122,9 @@ What made it look right:
 - Streaks lie along the path of the water as seen from the wave, not from the sea bed.
 - The white fades between 1.5 m and .45 m from the lens, or it fills the frame with grey.
 - An end to every sheet. One without a top filled the air above and went black.
+- **Close to the lens, single bubbles.** Within a few metres a cloud alone looks like ice or meringue, however fine its shapes. What cured it: the cloud made thinner, and separate points .8 to 3.2 mm in radius over it, dense in the bright tufts, thin in the gaps, some loose outside the edge. Each bubble is fixed in the water's own coordinates, and its size, never its presence, follows the share of white at its place, so nothing pops.
+- **An outline that runs out.** A white that is full to its last cell reads as a closed shell. Let the density rise over at least 25 cm behind the outline, tear that edge, and let the far side of the roll dissolve into the haze over about 2 m.
+- **Fade every grid before its box ends.** White that reaches the side of its grid is cut off dead straight. It looks like a pane of glass in the water.
 
 `white_water_material()` takes a `density` grid from any solver. It needs about 36 volume bounces, because white water swallows almost nothing and all its brightness is bounced light.
 
