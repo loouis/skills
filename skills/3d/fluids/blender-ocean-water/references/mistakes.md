@@ -37,6 +37,9 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | Too perfect | one white band of even thickness along the lip | tear edge and white in several sizes at once ([recipe](../../blender-barrel-wave/references/mistakes.md#the-rim-that-is-too-perfect)) |
 | Grey specks on white mist | drops in front of a mist body lie in its shadow. A real drop there shows the white behind it | leave out about 85% of the drops with dense mist behind them, and all that are deep inside it |
 | Paint | new foam ignores the old | grow it out of the threads that are there |
+| A fishing net | the holes in the foam are smooth ovals | bend the edge of every hole with noise in the hole's own coordinates, so that it is torn and still travels with the foam |
+| White water that vanishes under its own drops | a layer of fine drops lies over the foam and hides it; in one sheet of ours up to 99% was gone | over thick white let the drops cover at most about 65%. Rims and drops in front of dark water stay as they are |
+| A cross-fade | a white screen thins out evenly | let it part into a few large torn veils. Open sea and the mouth of the tube come free first |
 | Paper cut-outs on the water | flat patches of foam, all equally bright, with sharp edges | soft edges, thin places, uneven brightness, holes of very different sizes |
 | Dry brush strokes on the water | a foam net seen at a flat angle: its holes shrink to lines | make the holes four to six times longer in depth than across |
 
@@ -82,6 +85,7 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 | Stickers | drops with a rim, or drops that move with the view | edges that run out to nothing, drops that run down the glass |
 | Thin lines drawn three times | a moving frame averaged from only three moments | six moments, or fewer in frames where nothing thin and bright crosses |
 | Fur or cloth that turns to plastic | behind mist and a film of water the noise is stronger than the hairs, and the cleaning takes both. More samples or another lamp do not help: four moments of the same coat had 0 to 4 % of their finest shapes in common | [a pass of its own](render-and-measure.md#fur-seen-through-water-and-mist): the character alone, no water, no volumes, multiplied onto the finished picture |
+| Broken glass in front of the picture | a few large ripples with hard edges | many small, soft ones. Checked in single test frames only |
 | A character who pops in | they come through the broken surface in scraps, one frame here and one there | leave them out until the surface is calm enough to show them whole, then let them come soft first |
 | A cut with an effect | no change in light, no swing | light falls by a third and comes back, the view is pushed |
 
@@ -97,6 +101,9 @@ Start here when a picture is wrong and you cannot say why. Find the word that fi
 - **Letting the numbers decide.** Brightness and fold contrast tell you what is off. They do not tell you that it looks like water.
 - **Scoring without a photo from the same place.** A trail got 9.4 from us and 8 from the viewer. Nothing goes above 9 until a real photo from the same camera position lies beside it at the same size.
 - **Mistaking noise for detail.** A raw picture full of grain looks like it holds fine texture. Render the same thing twice with another seed: what is not alike in both was never there.
+- **Mending the recipe when a later step did it.** Foam near one join was combed into even strokes. We planned to mix in the foam of the next shot, but the strokes came from a small streak effect of our own that ran after the render. List every step after the render and switch those off first.
+- **Passing a join on a small test.** A frame was fine at 640 pixels and combed at 1280. Judge joins at the size of the film.
+- **Checking only the light at a join.** Light and colour were even, and still three things came too suddenly: the underside of the board, its coloured edge and the character. Go through the frames and write down what is there in one and gone in the next.
 - **Judging a crop.** Light on sand and haze were right in an enlarged strip and gone in the whole picture. Decide in the framing the film will have.
 - **Copying a scene to another folder depth.** Relative library links break. Blender only writes "Cannot find lib" in its log and renders on, and our character was simply missing. Search the log for that line and refuse the picture.
 - **Moving pixels before cleaning them.** We shifted the water beside the character sideways and ran the denoiser afterwards: 44% of that area stayed raw grain, because the filter took shifted noise for a pattern. Cleaned first and shifted afterwards: .3%.
