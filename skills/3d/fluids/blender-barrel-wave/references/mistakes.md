@@ -44,7 +44,7 @@ Three numbers from the picture tell the two apart. They were taken 20 to 50 cm o
 - **Both in one take:** change from one to the other only while something covers the whole picture, such as the spit or the sheet of water on the lens.
 - Draw the bare shape from the film's camera before any water is rendered. It takes seconds and shows all three faults.
 
-The viewer approved the last shape as a bare drawing. It had not been rendered with water when this was written.
+The viewer approved the last shape as a bare drawing. Rendered with water it keeps the slant of the fall and the smooth crest.
 
 ### The false second hollow
 
@@ -68,6 +68,7 @@ The papers do describe a real second jet at this spot. It is torn water, not a c
 | Ripples that flicker | texture on the mean travel of the water (`path`) | `carry.py` |
 | Creases on the lip jump by 4 cm a frame | fixed to their place on the wave | fix them to the water: 0.3 to 0.5 cm a frame |
 | The tube seems to stop turning | mist too even, or turned too slowly | torn rings with gaps, turned at the wall's speed, then look for patches in two neighbouring frames |
+| The foam in the hollow is there, gone and back again | it was judged in a few stills. In our sketches its white covered 8% of the hollow at most moments and under 1% at two of them | a ring of torn threads round a dark middle, the same threads from frame to frame. Measure their share at every moment; ours now stays between 7 and 9% over thirty frames |
 | A new pattern in every frame | the foam's front was made new each time | renew slowly, about 0.15 |
 | The rider swings like a pendulum | a regular wave was used for the body | a few decisions, each settling like a weight on a spring |
 
@@ -91,6 +92,7 @@ The papers do describe a real second jet at this spot. It is torn water, not a c
 | The board leaves a boat's wake | several ridges and strands spread out behind it | one band, no wider than the board near the tail, that runs on out of the picture |
 | The spray behind the board stands up | drops are thrown upwards | back and to the sides, at a few degrees above the water. Nothing rises above the deck |
 | The trail looks weak from inside the barrel | it begins as a point at the tail and lies flat | see below |
+| A website transition | two finished shots with a wipe | one scene, one camera, one take |
 | The landing looks like an explosion | the splash is thrown straight up | throw it forwards, with the wave. The heap leans ahead and slopes down to the foot of the lip, with torn low splashes on the clear water in front |
 
 ### The trail seen from behind the rider
@@ -104,7 +106,6 @@ Measured on photos taken inside the tube, behind the surfer, in lengths of the b
 - Further back everything ages into a net of foam that stays where the water is.
 
 A closed white skin for the body looks like icing, and grey lines in it look like marble. Building it from fine drops and thin mist was in progress when this was written.
-| A website transition | two finished shots with a wipe | one scene, one camera, one take |
 
 ## Working method
 
