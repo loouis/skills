@@ -27,6 +27,25 @@ A real rim changes on its way down. At the crest it is thin, clear water with a 
 - **White**: uneven too, clear high up and broken lower down.
 - **Fix all of it to the falling water**: use the moment that bit of the lip was thrown and its place along the crest as the coordinates. Then it falls with the water and does not crawl along the edge.
 
+### A tube opened for the inside looks wrong from the outside
+
+Leaning the walls outward and widening the tube ahead of the landing made a better view for the rider. Seen from the water in front, the same wave got worse. A viewer who compared the two pictures drew the difference in red: a corner in the lip, water falling straight down, and a lump on the crest.
+
+Three numbers from the picture tell the two apart. They were taken 20 to 50 cm over the water with a 24 mm lens, the wave coming from the right:
+
+| In the picture | Plain opening | Leaned and widened | Plain, crest stretched |
+| --- | --- | --- | --- |
+| Slant of the falling water, from the horizontal | 54 to 65 degrees | 85 to 90 | 56 to 64 |
+| Line of the lip from the landing to the right | always rising, ever flatter | drops for a third of the way | always rising |
+| Bulge of the top outline over a straight line, share of the wave's height | 31 % | 59 % | 33 % |
+
+- **Outside view:** the plain opening in `open_tube.py`, no lean. If the lip sags on the far side, stretch the crest along y ahead of the landing (1.6 times, from about 1 m before the landing to 9 m ahead, fading in and out).
+- **Inside view:** the leaned shape may stay.
+- **Both in one take:** change from one to the other only while something covers the whole picture, such as the spit or the sheet of water on the lens.
+- Draw the bare shape from the film's camera before any water is rendered. It takes seconds and shows all three faults.
+
+The viewer approved the last shape as a bare drawing. It had not been rendered with water when this was written.
+
 ### The false second hollow
 
 ![The false hollow and what removes it](../assets/charts/false-arch.svg)
