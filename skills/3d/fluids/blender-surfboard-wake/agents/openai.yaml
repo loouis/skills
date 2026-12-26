@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Surfboard Wake"
+  short_description: "Attach bubble trails to fins and spray to wet rails"
+  default_prompt: "Use $blender-surfboard-wake to build a wake from the fins and rails of my animated board, then check the turn and the size of the bubbles in camera."

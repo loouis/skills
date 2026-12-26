@@ -2,10 +2,10 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 36
+- Captured demos: 37
 - Format: JPEG
 
-## 3d/fluids (9)
+## 3d/fluids (10)
 
 ### blender-barrel-wave
 
@@ -30,6 +30,14 @@ Build and render a top-fed Blender FLIP water sheet for tall displays, with clea
 [Open the live demo](https://loouis.github.io/skills/blender-screen-water/demo/) · [Skill](skills/3d/fluids/blender-screen-water) · [Prompt](skills/3d/fluids/blender-screen-water/demo/PROMPT.md)
 
 ![Blender Screen Water: Clear FLIP water sheets, clustered bubbles and loops](skills/3d/fluids/blender-screen-water/demo/preview.jpg)
+
+### blender-surfboard-wake
+
+Use for a surfboard wake in Blender, including fin-tip bubble trails below the surface, rail spray above it and the transition back into foam. Diagnose detached trails, large beads, a wake that turns with the board or a white strip across the tail.
+
+[Local demo source](skills/3d/fluids/blender-surfboard-wake/demo/index.html) · [Skill](skills/3d/fluids/blender-surfboard-wake) · [Prompt](skills/3d/fluids/blender-surfboard-wake/demo/PROMPT.md)
+
+![Blender Surfboard Wake: Attach bubble trails to fins and spray to wet rails](skills/3d/fluids/blender-surfboard-wake/demo/preview.jpg)
 
 ### blender-underwater-barrel
 

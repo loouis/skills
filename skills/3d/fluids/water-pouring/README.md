@@ -25,6 +25,7 @@ Build and refine Blender Cycles stills and motion of a clear stream pouring from
 - [Blender Barrel Wave](../blender-barrel-wave) - Shape a peeling surf barrel and tune the falling lip
 - [Blender Ocean Water](../blender-ocean-water) - Shade moving seawater and compare colour across shots
 - [Blender Screen Water](../blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
+- [Blender Surfboard Wake](../blender-surfboard-wake) - Attach bubble trails to fins and spray to wet rails
 - [Blender Underwater Barrel](../blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
 - [Blender Waterline Camera](../blender-waterline-camera) - Cross the sea surface and drain water from a camera port
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections

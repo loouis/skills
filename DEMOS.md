@@ -34,9 +34,9 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 ## Library coverage
 
-- Total: 38
-- With demos: 36
-- 3d/fluids: 9
+- Total: 39
+- With demos: 37
+- 3d/fluids: 10
 - 3d/interiors: 1
 - 3d/materials: 1
 - 3d/organic-forms: 1
@@ -59,6 +59,7 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 | blender-barrel-wave | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-barrel-wave/demo/index.html) | [Preview](skills/3d/fluids/blender-barrel-wave/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-barrel-wave/demo/PROMPT.md) |
 | blender-ocean-water | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-ocean-water/demo/index.html) | [Preview](skills/3d/fluids/blender-ocean-water/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-ocean-water/demo/PROMPT.md) |
 | blender-screen-water | 3d/fluids | [Open](https://loouis.github.io/skills/blender-screen-water/demo/) | [HTML](skills/3d/fluids/blender-screen-water/demo/index.html) | [Preview](skills/3d/fluids/blender-screen-water/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-screen-water/demo/PROMPT.md) |
+| blender-surfboard-wake | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-surfboard-wake/demo/index.html) | [Preview](skills/3d/fluids/blender-surfboard-wake/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-surfboard-wake/demo/PROMPT.md) |
 | blender-underwater-barrel | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-underwater-barrel/demo/index.html) | [Preview](skills/3d/fluids/blender-underwater-barrel/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-underwater-barrel/demo/PROMPT.md) |
 | blender-waterline-camera | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-waterline-camera/demo/index.html) | [Preview](skills/3d/fluids/blender-waterline-camera/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-waterline-camera/demo/PROMPT.md) |
 | water-optics-clear-studio | 3d/fluids | [Open](https://loouis.github.io/skills/water-optics-clear-studio/demo/) | [HTML](skills/3d/fluids/water-optics-clear-studio/demo/index.html) | [Preview](skills/3d/fluids/water-optics-clear-studio/demo/preview.jpg) | [Prompt](skills/3d/fluids/water-optics-clear-studio/demo/PROMPT.md) |

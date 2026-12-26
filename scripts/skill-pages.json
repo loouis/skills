@@ -369,5 +369,10 @@
     "localLinksOnly": true,
     "title": "Blender Waterline Camera: split shots, a dry dome and wet lens effects",
     "tags": ["Blender", "Cycles", "waterline", "underwater camera", "dome port", "wet lens", "refraction"]
+  },
+  "blender-surfboard-wake": {
+    "localLinksOnly": true,
+    "title": "Blender Surfboard Wake: fin bubbles, tail spray and rail foam",
+    "tags": ["Blender", "Cycles", "surfboard", "fin bubbles", "wake", "rail spray", "foam"]
   }
 }

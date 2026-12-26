@@ -1,0 +1,6 @@
+- [Tahiti from Below, wake behind the fins around 1m36s](https://www.youtube.com/watch?v=1waqQQqM6ew&t=96s)
+- [Surfer inside a barrel in slow motion](https://www.youtube.com/watch?v=7BOhDaJH0m4)
+- [Surfboard in a barrel seen from below](https://uppbeat.io/stock-video/asset/underwater-view-of-surfboard-in-wave-barrel-7098)
+- [S. I. Green on tip vortices and bubbles](https://thesis.caltech.edu/1139/)
+- [Blender evaluated dependency graph](https://docs.blender.org/api/current/bpy.types.Depsgraph.html)
+- [Blender frame sampling](https://docs.blender.org/api/current/bpy.types.Scene.html#bpy.types.Scene.frame_set)
