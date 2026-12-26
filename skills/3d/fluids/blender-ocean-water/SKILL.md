@@ -1,15 +1,17 @@
 ---
 name: blender-ocean-water
-description: Make sea water look real in Blender Cycles, above and below the surface - water colour with light soaking in, ripples that travel with the water, sun through a thin crest, foam lace, spray and mist, the window and mirror seen from below, white water, the bubble trail behind a surfboard, and water on the lens when a camera goes under and comes out. Use for any ocean, surf, wave or underwater scene, as a still or a film, and whenever water reads as glass, plastic, ink, smoke, milk or combed hair; use blender-barrel-wave for the shape and motion of a breaking wave and water-pool-sunlight for sunlight patterns on a floor.
+description: Use for Blender Cycles ocean materials, travelling ripples and foam, transmission at a breaking lip, and consistent water colour across camera angles or a loop. Includes shader builders, two lighting presets and matched-lightness diagnostics. Start here if the sea looks like glass or if foam slides across the face.
 ---
 
 # Blender Ocean Water
 
-Sea water is not glass. Light goes in, travels, and comes out soft, and every ripple, thread of foam and bubble rides on the same moving water. This package holds the materials, the numbers and the lessons from building a breaking wave that a camera flies through, goes under and comes out of.
+Set the light and the scale of the water first. Carry ripples and foam along the moving surface. Judge the wall, the crest and the view through the surface independently.
 
 Everything is procedural. There are no textures and no simulation caches. The scripts were tested in Blender 5.3 with Cycles.
 
 ## Pick the relevant workflow
+
+- **Connect a solver mesh or diagnose colour continuity** using [the surface attributes and matched lightness guide](references/water-continuity.md). It includes a runnable comparison of the two study pictures.
 
 - **Water seen from the air**, its colour, ripples, the lip, sky and sun: read [the surface and its colour](references/surface-and-colour.md).
 - **White water from above**, foam, drops, spray, mist, clear air round the lens: read [foam, spray and mist](references/foam-spray-mist.md).
@@ -72,14 +74,14 @@ All numbers live in `assets/looks/`. They belong to this sun and this exposure.
 ## Preserve the distinctions
 
 - **One set of coordinates.** Ripples, foam, bubbles and fine detail in white water are all drawn from the water's own place. A pattern fixed to the scene is the fastest way to a fake.
-- **Above is opaque, below is clear.** They are two materials for two cameras. Do not make one that does both.
+- **Match the camera medium.** The two demonstration materials suit separate views. During a crossing use a single continuous interface with suitable front and back responses.
 - **Absorption gives colour, haze gives distance.** Turning up haze to get colour gives milk.
 - **White water is water.** It has weight and lands. It never drifts like smoke, and it never glows.
 - **Mist has no surface, foam has one.** A cloud with an edge is cream; foam without one is fog.
 - **What is random belongs to the drop.** Take it from a number the drop keeps for ever, never from the frame.
 - **The trail stays where the water is.** It begins on the tail edge and at the fins, and the board leaves it behind.
 - **Water on the lens is optics, not an effect.** Bend rays through a film of water; do not push the picture about.
-- **No shadow-blocker sets on lights, no motion blur, no bloom.** The first can hang a Mac's graphics chip, the second hides what you must judge, the third makes water glow.
+- **Review without blur or bloom.** Look for slipping foam and false glow. A tested Metal setup stalled with light-linking blockers, so check a small frame before using those settings.
 
 ## Checks before you call it done
 
@@ -96,8 +98,10 @@ All numbers live in `assets/looks/`. They belong to this sun and this exposure.
 - This is a chosen appearance, not a physical model of a sea. Ripples are drawn, not simulated.
 - The wave does not break here. Shape, simulation, film clock and camera move are in `blender-barrel-wave`.
 - The solver for white water under the wave and the generators for spray are described, not included.
-- The bubble trail and white water close to the camera are not finished. Marks in the references come from our own critic, not from a client.
+- The board in this study uses a simplified trail. For evaluated fin geometry use `blender-surfboard-wake` if available. Historical still scores in the references describe specific tests.
 - Tested on one Mac with Blender 5.3 only.
+
+For a submerged roll use `blender-underwater-barrel`. For ejected drops and a moving splash use `blender-wave-spray`. For an actual port crossing use `blender-waterline-camera`. Each is an optional standalone skill.
 
 For related water, use `water-pool-sunlight` for floor light and sun rays, `water-optics-clear-studio` for clear studio water, `water-product-splash` and `water-pouring` for simulated liquid, and `blender-screen-water` for water on a screen.
 

@@ -4,6 +4,8 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) includes an sRGB patch comparison at matched lightness. Shadow, highlight, hue wrap, insufficient data and mixed colour checks pass. Select like surfaces before interpreting a colour shift.
+
 - [Blender Barrel Wave](skills/3d/fluids/blender-barrel-wave/) now keeps the upper curl fixed while the foot advances and supplies the ocean material’s surface coordinates. The small solver, deformation and Blender reopen checks passed, including the connection to the ocean shader. The optional lean is a shape edit. Recheck contact and actual flow for each scene.
 
 - Added [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) under 3D / Fluids: procedural sea materials above and below the surface, foam, spray, a bubble trail and water on the lens, with measured colour targets and seven charts. All Python tests and the Blender background tests pass on one Apple laptop; other systems were not tried.

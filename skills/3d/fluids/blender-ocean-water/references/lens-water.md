@@ -69,7 +69,7 @@ It changes only what the water does. The settling light, the swing of the view a
 
 ## Movement and blur
 
-- Average 3 to 10 moments within each frame's shutter during the crossing. Use a short shutter, about .15 of a frame, and .5 while the water hits.
+- First inspect individual moments without motion blur. If the creative brief calls for shutter integration, sample the moving water at real subframes and compare against the sharp test.
 - The water on the glass moves by itself. If it moves with the picture, it becomes a sticker.
 - Move the camera like a camera in somebody's hands. A crossing with a perfectly smooth path looks like a website transition, however good the water is.
 
@@ -80,4 +80,4 @@ It changes only what the water does. The settling light, the swing of the view a
 - Drops with a rim. Every one had a hard ring round it; the thickness has to run out to nothing.
 - Noise straight from a grid in the film of water. The square pattern shows through the blur, so it is turned and bent first.
 
-Our critic gave going in 9.2 and coming out 9 out of 10, against the clips. Not approved. `lens_water.py` is a shorter version of the step used there, with its thicknesses and timing; it has no moments and no moving camera.
+For a real split shot, see the optional `blender-waterline-camera` skill. This local `lens_water.py` is a post-emergence approximation. It assumes a single input plate with overscan and cannot reveal surfaces hidden in that plate.

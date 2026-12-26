@@ -23,7 +23,7 @@ Build and refine Blender Cycles stills and motion of a clear stream pouring from
 ## More 3D Fluids skills
 
 - [Blender Barrel Wave](../blender-barrel-wave) - Shape a peeling surf barrel and tune the falling lip
-- [Blender Ocean Water](../blender-ocean-water) - Real-looking sea water in Cycles, above, below and on the lens
+- [Blender Ocean Water](../blender-ocean-water) - Shade moving seawater and compare colour across shots
 - [Blender Screen Water](../blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map

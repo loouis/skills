@@ -17,11 +17,11 @@ Use for a plunging surf barrel in Blender when the lip must curl, pitch forward 
 
 ### blender-ocean-water
 
-Make sea water look real in Blender Cycles, above and below the surface - water colour with light soaking in, ripples that travel with the water, sun through a thin crest, foam lace, spray and mist, the window and mirror seen from below, white water, the bubble trail behind a surfboard, and water on the lens when a camera goes under and comes out. Use for any ocean, surf, wave or underwater scene, as a still or a film, and whenever water reads as glass, plastic, ink, smoke, milk or combed hair; use blender-barrel-wave for the shape and motion of a breaking wave and water-pool-sunlight for sunlight patterns on a floor.
+Use for Blender Cycles ocean materials, travelling ripples and foam, transmission at a breaking lip, and consistent water colour across camera angles or a loop. Includes shader builders, two lighting presets and matched-lightness diagnostics. Start here if the sea looks like glass or if foam slides across the face.
 
-[Open the live demo](https://loouis.github.io/skills/blender-ocean-water/demo/) · [Skill](skills/3d/fluids/blender-ocean-water) · [Prompt](skills/3d/fluids/blender-ocean-water/demo/PROMPT.md)
+[Local demo source](skills/3d/fluids/blender-ocean-water/demo/index.html) · [Skill](skills/3d/fluids/blender-ocean-water) · [Prompt](skills/3d/fluids/blender-ocean-water/demo/PROMPT.md)
 
-![Blender Ocean Water: Real-looking sea water in Cycles, above, below and on the lens](skills/3d/fluids/blender-ocean-water/demo/preview.jpg)
+![Blender Ocean Water: Shade moving seawater and compare colour across shots](skills/3d/fluids/blender-ocean-water/demo/preview.jpg)
 
 ### blender-screen-water
 

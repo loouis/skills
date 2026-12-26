@@ -23,7 +23,7 @@ Make sunlit swimming-pool water in Blender Cycles with the net of sunlight on th
 ## More 3D Fluids skills
 
 - [Blender Barrel Wave](../blender-barrel-wave) - Shape a peeling surf barrel and tune the falling lip
-- [Blender Ocean Water](../blender-ocean-water) - Real-looking sea water in Cycles, above, below and on the lens
+- [Blender Ocean Water](../blender-ocean-water) - Shade moving seawater and compare colour across shots
 - [Blender Screen Water](../blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops

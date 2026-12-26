@@ -155,7 +155,7 @@ Bubbles have a middle radius of .62 mm and are drawn four fifths translucent, on
 
 `--bubbles .05` on the demo draws a twentieth of them, larger, for a quick look.
 
-**Not finished.** Our critic gave the three versions of this trail in the film 5, 7 and 8.5 out of 10. What was wrong with the third: the dark stripe is too short, and from some angles the strands look like blunt, parallel hairs that do not touch the fin. The start and the wandering were rebuilt here after that, for exactly this reason. The new version was checked on one still, has no mark yet, was not seen in motion, and has not been approved.
+**Scope of the included test.** The simplified board example shows a bubble trail. For a turn, sample evaluated trailing edges at each birth time, advect the released air independently and test each tip for occlusion. Measure the sizes of bright specks in the decoded frames. The largest fraction of bright specks can dominate a subtle wake even when the median is small.
 
 ## Sand and sun rays
 
