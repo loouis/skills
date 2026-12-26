@@ -4,6 +4,8 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- [Blender Underwater Barrel](skills/3d/fluids/blender-underwater-barrel/) separates the first sky exit, reflected bed, second water crossing and aerated roll. Eleven numerical tests and checks on the three reopened Cycles studies passed. Run the ray test in an immersed control without a dry housing.
+
 - [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) covers Cycles sea materials, two lighting setups and a colour check that reports shifts in matching brightness bands. The tests include a case where opposite shifts cancel. Use the local surface normal at a curved lip and convert the sun azimuth before testing sky paths.
 
 - [Blender Barrel Wave](skills/3d/fluids/blender-barrel-wave/) includes the solver, timed tube, travel checks and a local adjustment for the falling lip with a separate trailing fade. The clock diagram and helpers now use the same 80 frames per simulated second. The tiny solver, shift checks, geometry tests and Blender connection to the ocean material passed. Wave speeds still need calibration against measured surf.

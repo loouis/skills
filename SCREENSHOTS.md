@@ -2,10 +2,10 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 34
+- Captured demos: 35
 - Format: JPEG
 
-## 3d/fluids (7)
+## 3d/fluids (8)
 
 ### blender-barrel-wave
 
@@ -30,6 +30,14 @@ Build and render a top-fed Blender FLIP water sheet for tall displays, with clea
 [Open the live demo](https://loouis.github.io/skills/blender-screen-water/demo/) · [Skill](skills/3d/fluids/blender-screen-water) · [Prompt](skills/3d/fluids/blender-screen-water/demo/PROMPT.md)
 
 ![Blender Screen Water: Clear FLIP water sheets, clustered bubbles and loops](skills/3d/fluids/blender-screen-water/demo/preview.jpg)
+
+### blender-underwater-barrel
+
+Use for a submerged Blender Cycles view of a plunging wave. Build the refracting underside of the tube, diagnose the window and mirrored wall, and light rolling plumes of aerated water beneath the impact. Includes an OpenVDB air exporter, a sky visibility probe and a procedural study.
+
+[Local demo source](skills/3d/fluids/blender-underwater-barrel/demo/index.html) · [Skill](skills/3d/fluids/blender-underwater-barrel) · [Prompt](skills/3d/fluids/blender-underwater-barrel/demo/PROMPT.md)
+
+![Blender Underwater Barrel: Refracted light and rolling foam below a breaking wave](skills/3d/fluids/blender-underwater-barrel/demo/preview.jpg)
 
 ### water-optics-clear-studio
 

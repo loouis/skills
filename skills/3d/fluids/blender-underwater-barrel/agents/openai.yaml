@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Underwater Barrel"
+  short_description: "Refracted light and rolling foam below a breaking wave"
+  default_prompt: "Use $blender-underwater-barrel to build a submerged view of a breaking wave, check the sky paths and shape the aerated roll beneath the lip."

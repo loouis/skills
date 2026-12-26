@@ -359,5 +359,10 @@
     "localLinksOnly": true,
     "title": "Blender Ocean Water: sea, foam, spray, underwater light and wet glass",
     "tags": ["Blender", "Cycles", "ocean water", "foam and spray", "underwater", "subsurface scattering", "drops on the lens"]
+  },
+  "blender-underwater-barrel": {
+    "localLinksOnly": true,
+    "title": "Blender Underwater Barrel: refracted light, rolling foam and trapped air",
+    "tags": ["Blender", "Cycles", "underwater wave", "barrel", "refraction", "OpenVDB", "bubbles"]
   }
 }

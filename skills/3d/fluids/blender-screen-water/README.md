@@ -24,6 +24,7 @@ Build and render a top-fed Blender FLIP water sheet for tall displays, with clea
 
 - [Blender Barrel Wave](../blender-barrel-wave) - Shape a peeling surf barrel and tune the falling lip
 - [Blender Ocean Water](../blender-ocean-water) - Shade moving seawater and compare colour across shots
+- [Blender Underwater Barrel](../blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
 - [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops

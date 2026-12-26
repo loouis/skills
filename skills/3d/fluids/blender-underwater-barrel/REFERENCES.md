@@ -1,0 +1,5 @@
+- [Tahiti from Below, the glass ceiling at 0:19 and the rolling air at 0:24](https://www.youtube.com/watch?v=1waqQQqM6ew&t=19s)
+- [A submerged vortex beneath a shore break at 0:54](https://www.youtube.com/watch?v=_eVXXij_tIg&t=54s)
+- [Total internal reflection and the critical angle](https://hyperphysics.gsu.edu/hbase/phyopt/totint.html)
+- [Blender Cycles light paths](https://docs.blender.org/manual/en/5.3/render/cycles/render_settings/light_paths.html)
+- [Blender Volume Scatter](https://docs.blender.org/manual/en/5.2/render/shader_nodes/shader/volume_scatter.html)
