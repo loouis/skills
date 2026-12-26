@@ -129,7 +129,7 @@ This snapshot contains **41 skills** across 15 categories. `find skills -name SK
 - [`blender-surf-riding`](skills/3d/fluids/blender-surf-riding) - Plant the feet and animate a readable turn and tube exit
 - [`blender-surfboard-wake`](skills/3d/fluids/blender-surfboard-wake) - Attach bubble trails to fins and spray to wet rails
 - [`blender-underwater-barrel`](skills/3d/fluids/blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
-- [`blender-waterline-camera`](skills/3d/fluids/blender-waterline-camera) - Cross the sea surface and drain water from a camera port
+- [`blender-waterline-camera`](skills/3d/fluids/blender-waterline-camera) - Animate water crossing the lens on a dive and rise
 - [`blender-wave-spray`](skills/3d/fluids/blender-wave-spray) - Shape crest spray, landing splashes and barrel mist
 - [`water-optics-clear-studio`](skills/3d/fluids/water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [`water-pool-sunlight`](skills/3d/fluids/water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map

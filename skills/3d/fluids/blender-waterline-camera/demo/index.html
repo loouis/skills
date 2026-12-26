@@ -70,6 +70,60 @@ figcaption{gap:11px;font-size:13px;min-height:34px;margin-top:10px}
 footer{margin-top:18px;gap:8px}
 }
 @media (max-width:520px){header .engine{display:none}footer{align-items:flex-start;flex-direction:column}nav{gap:18px}}
+
+:root{--sea:#006a6e}
+header{height:clamp(54px,4.55vw,76px)}
+article{margin-top:clamp(16px,1.55vw,26px)}
+main{padding-bottom:8px}
+h1{font-size:clamp(36px,3.6vw,57px)}
+.intro{margin-bottom:18px}
+.frame video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.switch{display:flex;gap:3px;padding:3px;background:#d6e2e2;border-radius:7px;margin-bottom:13px}
+.switch button{flex:1;font-size:14px;height:33px;text-align:center;color:#2f5053;border-radius:5px}
+.switch button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:560;box-shadow:0 1px 3px #244b4c18}
+.choices button{height:clamp(42px,3.65vw,57px)}
+.choices button::after{grid-column:3;grid-row:1}
+.choices button[aria-pressed=true]::after{box-shadow:0 0 0 3px var(--bg),0 0 0 4px #006a6e50}
+.action{margin-top:18px}
+.transport{display:flex;align-items:center;gap:11px;margin:10px 0 0;min-height:40px}
+.transport button{height:38px;min-width:41px;display:grid;place-items:center;border-radius:50%;color:var(--ink);padding:0}
+#play{background:var(--ink);color:white;width:38px;min-width:38px}
+#play svg{width:19px;height:19px;fill:currentColor}
+#play:hover{background:var(--sea)}
+#speed{font:500 13px/1 ui-monospace,monospace;min-width:48px;border:1px solid #aec4c4;border-radius:6px;height:32px}
+#speed:hover{background:var(--paper)}
+.track{flex:1;min-width:22px;position:relative;height:38px;display:flex;align-items:center}
+.track svg{position:absolute;inset:3px 7px;width:calc(100% - 14px);height:32px;overflow:visible}
+#profile{fill:#9bc6c880;stroke:var(--sea);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#scrub{position:absolute;inset:0;width:100%;height:100%;appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;cursor:ew-resize}
+#scrub::-webkit-slider-thumb{width:14px;height:36px;appearance:none;-webkit-appearance:none;border-radius:4px;background:var(--ink);border:2px solid var(--bg)}
+#scrub::-moz-range-thumb{width:11px;height:32px;appearance:none;border-radius:4px;background:var(--ink);border:2px solid var(--bg)}
+#runtime{font:500 12px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+figcaption{margin-top:7px;min-height:22px;font-size:clamp(13px,1.05vw,16px)}
+footer{margin-top:14px;padding-top:6px}
+@media(max-width:1020px) and (min-width:811px){
+ .choices button{height:37px}.intro{margin-bottom:10px}.switch{margin-bottom:9px}.switch button{height:29px}.action{margin-top:14px}
+}
+@media(max-width:810px){
+ .switch{order:4;width:100%;margin-bottom:12px}.choices{order:5}.action{order:6}
+ h1{font-size:clamp(30px,6.4vw,44px)}.intro{margin:11px 0 14px}.transport{gap:6px}
+ .choices button{height:44px}figcaption{min-height:37px}
+ .frame video{touch-action:manipulation}footer{padding-top:8px}
+}
+@media(max-width:530px){#runtime{display:none}figcaption{gap:9px}#speed{min-width:43px}}
+
+#overlay{pointer-events:none}
+#runChart{fill:#e69b505e;stroke:#a14d16;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map{font-size:13px;font-weight:500;min-width:54px;border-radius:6px;height:32px;border:1px solid #aec4c4}
+#map[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#map:hover{border-color:var(--ink)}
+#readings{display:flex;align-items:center;gap:12px;color:var(--muted);white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+#readings span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--sea)}
+#readings #filmRead::before{background:#b3581c}
+#profile,#runChart{stroke-width:1.4}
+figcaption{flex-wrap:wrap;row-gap:3px}
+@media(max-width:1040px){#caption{width:100%;font-size:13px}#readings{font-size:12px}}
+@media(max-width:500px){#map{min-width:44px}#readings{gap:8px}.transport{gap:6px}}
 </style>
 </head>
 <body>
@@ -82,7 +136,9 @@ footer{margin-top:18px;gap:8px}
 <article>
 <figure>
 <div class="frame">
-<img id="still" src="split.jpg" alt="A red and white buoy split by a diagonal wave at the camera port." width="1280" height="720" draggable="false">
+<video id="movie" src="transition.mp4" muted playsinline preload="auto" poster="split.jpg" aria-label="Three-second dive beside a striped buoy, followed by water draining off the camera."></video>
+<canvas id="overlay" width="160" height="90" aria-hidden="true" hidden></canvas>
+<img hidden id="still" src="split.jpg" alt="A red and white buoy split by a diagonal wave at the camera port." width="1280" height="720" draggable="false">
 <div id="compare" class="compare" hidden>
 <img src="clear.jpg" alt="Dry rise" draggable="false">
 <img src="rise.jpg" alt="Wet rise" class="left-shot" draggable="false">
@@ -92,95 +148,271 @@ footer{margin-top:18px;gap:8px}
 </div>
 </div>
 
-<figcaption><span class="count" id="count">01 / 04</span><span id="caption" aria-live="polite">Water covers 67% of the sampled view. The buoy is continuous across the surface.</span></figcaption>
+<div class="transport" id="transport" role="group" aria-label="Playback controls">
+<button type="button" id="play" aria-label="Play from start"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M6 3L17 10L6 17Z"/></svg></button>
+<div class="track">
+<svg viewBox="0 0 710 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34H710" stroke="#9eb9b9"/><path id="profile"/><path id="runChart"/></svg>
+<input type="range" id="scrub" min="1" max="72" step="1" value="13" aria-label="Step through the dive and rise. The chart shows the sea and residual water at the lens.">
+</div>
+<output id="runtime" aria-live="off">0.50 / 3.00 s</output>
+<button type="button" id="map" title="Show submerged areas and runoff" aria-pressed="false" aria-label="Toggle water contact map">Map</button>
+<button id="speed" type="button" aria-label="Play at quarter speed" aria-pressed="false">1×</button>
+</div>
+<figcaption><span class="count" id="count">13 / 72</span><span id="readings"><span id="seaRead">Sea 51.6%</span><span id="filmRead">Runoff 0%</span></span><span id="caption" aria-live="off">The wave splits the buoy across the lens.</span></figcaption>
 </figure>
 <section aria-label="Study controls">
 <h1>Through the waterline</h1>
-<p class="intro">Follow the stripe on the buoy through a moving surface. On the way back up, the sea clears the lens before the last water drains off.</p>
-<div class="choices" role="group" aria-label="Still views">
+<p class="intro">Follow the stripe on the buoy. Switch on the map to see where the lens is underwater and where the last drops cling.</p>
+<div class="switch" role="group" aria-label="Study mode">
+<button id="motionTab" type="button" aria-pressed="true">Motion</button>
+<button id="stillTab" type="button" aria-pressed="false">Still views</button>
+</div>
+<div class="choices" id="chapters" role="group" aria-label="Jump to a frame">
+<button type="button" data-frame="13" aria-pressed="true"><span class="idx" aria-hidden="true">01</span>Cross the lens</button>
+<button type="button" data-frame="28" aria-pressed="false"><span class="idx" aria-hidden="true">02</span>Below the surface</button>
+<button type="button" data-frame="43" aria-pressed="false"><span class="idx" aria-hidden="true">03</span>Break through</button>
+<button type="button" data-frame="48" aria-pressed="false"><span class="idx" aria-hidden="true">04</span>Drain into drops</button>
+</div>
+<div class="choices" id="stills" role="group" aria-label="Still views" hidden>
 <button type="button" aria-pressed="true"><span class="idx" aria-hidden="true">01</span>Split</button>
 <button type="button" aria-pressed="false"><span class="idx" aria-hidden="true">02</span>Below</button>
 <button type="button" aria-pressed="false"><span class="idx" aria-hidden="true">03</span>Wet rise</button>
 <button type="button" aria-pressed="false"><span class="idx" aria-hidden="true">04</span>Dry rise</button>
 </div>
-<button type="button" class="action" id="action"><svg class="" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"><path d="M10 2V18M7 5H2V15H7M13 5H18V15H13"/></svg><span>Compare wet and dry</span></button>
+<button type="button" class="action" id="action"><svg class="" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"><path d="M10 2V18M7 5H2V15H7M13 5H18V15H13"/></svg><span>Compare rise stills</span></button>
 </section>
 </article>
 <footer>
 <nav aria-label="Resources"><a href="../SKILL.md">Skill notes <span aria-hidden="true">↗</span></a><a href="PROMPT.md">Rebuild in Blender <span aria-hidden="true">↗</span></a></nav>
-<a id="large" href="split.jpg" target="_blank" rel="noopener">Full-size still <span aria-hidden="true">↗</span></a>
+<a id="large" href="transition.mp4" target="_blank" rel="noopener">Open clip <span aria-hidden="true">↗</span></a>
 </footer>
 </main>
+<script src="contact.js"></script>
 <script>
 'use strict';
 const views = [["split","Split","A red and white buoy split by a diagonal wave at the camera port.","Water covers 67% of the sampled view. The buoy is continuous across the surface."],["under","Below","A submerged buoy and mooring rope below a rippling reflection.","The port is submerged. A reflection doubles the red top of the buoy."],["rise","Wet rise","Water streaks bend the buoys and green headlands as the lens rises.","At 0.19 s the housing is clear of the sea. A thin film still bends the horizon."],["clear","Dry rise","Buoys and headlands from the very same camera after the port drains.","At 0.80 s the port is clear. Only the film has changed since the wet view."]];
 const $ = id => document.getElementById(id);
 const still = $('still'), caption = $('caption'), count = $('count'), action = $('action');
-const buttons = [...document.querySelectorAll('.choices button')];
-let current = 0;
-const pad = n => String(n).padStart(2,'0');
-function mark(index) {
-  buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+const movie=$('movie'), play=$('play'), scrub=$('scrub'), rate=$('speed');
+const pair=$('compare'), divider=$('divider');
+const tabs=[$('motionTab'),$('stillTab')];
+const stills=[...$('stills').querySelectorAll('button')];
+const chapters=[...$('chapters').querySelectorAll('button')];
+const {width:mw,height:mh,frames,fps}=lensMap, total=frames.length;
+const wet=[], runoff=[];
+for (const runs of frames) {
+  const counts=[0,0,0];
+  for (const code of runs) counts[code%3]+=Math.floor(code/3);
+  wet.push(Math.round(1000*counts[1]/(mw*mh))/10);
+  runoff.push(Math.round(1000*counts[2]/(mw*mh))/10);
+}
+const ctx=$('overlay').getContext('2d');
+const swatches=[[0,0,0,0],[0,109,128,128],[255,146,32,148]];
+const pixels=ctx.createImageData(mw,mh);
+function drawMap() {
+  $('overlay').hidden=!moving || !pair.hidden || $('map').getAttribute('aria-pressed')!=='true';
+  if ($('overlay').hidden) return;
+  let p=0;
+  for (const code of frames[frame-1]) {
+    const end=p+Math.floor(code/3);
+    while (p<end) pixels.data.set(swatches[code%3],4*p++);
+  }
+  ctx.putImageData(pixels,0,0);
+}
+$('map').onclick=()=>{
+  press($('map'),$('map').getAttribute('aria-pressed')!=='true');
+  drawMap();
+};
+const pad=n=>String(n).padStart(2,'0');
+const press=(el,flag)=>el.setAttribute('aria-pressed',String(flag));
+let moving=true, current=0, frame=13, first=true, looping=0, failed=false;
+for (const [id,series] of [['profile',wet],['runChart',runoff]]) {
+  const firstWet=Math.max(0,series.findIndex(value=>value>0)-1);
+  const lastWet=Math.min(total-1,total-series.slice().reverse().findIndex(value=>value>0));
+  $(id).setAttribute('d',series.slice(firstWet,lastWet+1)
+    .map((v,i)=>(i?'L':'M')+((i+firstWet)*710/(total-1))+' '+(34-.31*v)).join(' '));
+}
+function describe(n) {
+  if (n<11) return 'A crest rises from the lower right.';
+  if (n<16) return 'The wave splits the buoy across the lens.';
+  if (n<42) return 'Look up at the buoy and its reflection.';
+  if (n<46) return 'The top drains while the bottom stays under.';
+  if (n<48) return 'The sea clears. A sheet still bends the view.';
+  if (n<52) return 'The sheet pulls apart, revealing the stripe.';
+  if (n<59) return 'A few drops linger on the dome.';
+  return 'The last drops are gone.';
+}
+function display(n) {
+  if (!moving || !pair.hidden) return;
+  frame=Math.min(total,Math.max(1,n));
+  const percent=wet[frame-1];
+  count.textContent=pad(frame)+' / '+total;
+  $('seaRead').textContent='Sea '+percent+'%';
+  $('filmRead').textContent='Runoff '+runoff[frame-1]+'%';
+  caption.textContent=describe(frame);
+  drawMap();
+  scrub.value=frame;
+  scrub.setAttribute('aria-valuetext','Frame '+frame+' of '+total+', '+percent+'% submerged, '+runoff[frame-1]+'% runoff');
+  $('runtime').textContent=((frame-1)/fps).toFixed(2)+' / '+(total/fps).toFixed(2)+' s';
+  const which=frame<16?0:frame<42?1:frame<48?2:3;
+  chapters.forEach((b,i)=>press(b,i===which));
+}
+function icon() {
+  const ready=movie.paused || movie.ended;
+  $('icon').setAttribute('d',ready?'M6 3L17 10L6 17Z':'M5 3H9V17H5ZM12 3H16V17H12Z');
+  play.setAttribute('aria-label',ready?(first||frame===total?'Play from start':'Resume playback'):'Pause playback');
+}
+function cancelTick() {
+  if (!looping) return;
+  if (movie.cancelVideoFrameCallback) movie.cancelVideoFrameCallback(looping);
+  else cancelAnimationFrame(looping);
+  looping=0;
+}
+function tick(now,metadata) {
+  if (!movie.paused && !movie.ended) {
+    const seconds=metadata ? metadata.mediaTime : movie.currentTime;
+    const n=1+Math.floor(seconds*fps+.00001);
+    if (frame!==n) display(n);
+    looping=movie.requestVideoFrameCallback ? movie.requestVideoFrameCallback(tick) : requestAnimationFrame(tick);
+  }
+}
+function seek(n) {
+  movie.pause();
+  first=false;
+  display(n);
+  // Seek just inside the sample, away from a frame boundary on mobile decoders.
+  movie.currentTime=(frame-1+.12)/fps;
+  icon();
+}
+async function toggle() {
+  if (movie.paused || movie.ended) {
+    if (first || frame===total) seek(1);
+    try { await movie.play(); } catch (e) {
+      if (e.name!=='AbortError') fallback();
+    }
+  } else movie.pause();
+}
+movie.onplay=()=>{ cancelTick(); tick(); icon(); };
+movie.onpause=()=>{ cancelTick(); icon(); };
+movie.onended=()=>{display(total);icon();};
+play.onclick=movie.onclick=toggle;
+scrub.oninput=()=>seek(Number(scrub.value));
+rate.onclick=()=>{
+  const slow=movie.playbackRate===1;
+  movie.playbackRate=slow ? .25 : 1;
+  rate.textContent=slow?'¼×':'1×';
+  rate.setAttribute('aria-label',slow?'Play at normal speed':'Play at quarter speed');
+  press(rate,slow);
+};
+function reset() {
+  pair.hidden=true;
+  press(action,false);
+  action.querySelector('span').textContent='Compare rise stills';
+  $('large').hidden=false;
+}
+function mode(motion) {
+  movie.pause();
+  reset();
+  moving=motion;
+  movie.hidden=!moving;
+  $('transport').hidden=$('readings').hidden=!moving;
+  drawMap();
+  $('chapters').hidden=!moving;
+  still.hidden=moving;
+  $('stills').hidden=moving;
+  press(tabs[0],moving);
+  press(tabs[1],!moving);
+  $('large').innerHTML=(moving?'Open clip':'Full-size still')+' <span aria-hidden="true">↗</span>';
+}
+function jump(n) {
+  mode(true);
+  $('large').href=movie.src;
+  seek(n);
 }
 function select(i) {
-  reset();
-  current = i;
-  const [file, label, alt, description] = views[i];
-  still.src = file + '.jpg';
-  still.alt = alt;
-  still.hidden = false;
-  $('large').href = still.src;
-  $('large').hidden = false;
-  caption.textContent = description;
-  count.textContent = pad(i+1) + ' / ' + pad(views.length);
-  mark(i);
+  mode(false);
+  current=i;
+  const [file,,alt,description]=views[i];
+  still.src=file+'.jpg';
+  still.alt=alt;
+  $('large').href=still.src;
+  count.textContent=pad(i+1)+' / '+pad(views.length);
+  caption.textContent=description;
+  stills.forEach((b,j)=>press(b,j===i));
 }
-buttons.forEach((b,i) => {
-  b.onclick = () => select(i);
-  b.onkeydown = event => {
-    const k = event.key;
-    const n = buttons.length;
-    const idx = {ArrowUp:(i+n-1)%n, ArrowLeft:(i+n-1)%n, ArrowDown:(i+1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[k];
-    if (idx===undefined) return;
-    event.preventDefault();
-    select(idx);
-    buttons[idx].focus();
-  };
-});
-const pair=$('compare'), divider=$('divider');
-function reset() {
-  pair.hidden = true;
-  action.setAttribute('aria-pressed','false');
-  action.querySelector('span').textContent = 'Compare wet and dry';
+function fallback() {
+  if (failed) return;
+  failed=true;
+  select(0);
+  tabs[0].disabled=true;
+  caption.textContent='The clip could not load. The four stills and comparison are available.';
 }
+function restore() { if (moving) jump(frame); else select(current); }
+tabs[0].onclick=()=>jump(frame);
+tabs[1].onclick=()=>select(current);
+function choices(buttons,choose) {
+  buttons.forEach((button,i)=>{
+    button.onclick=()=>choose(i);
+    button.onkeydown=e=>{
+      const n=buttons.length;
+      const j={ArrowUp:(i+n-1)%n,ArrowLeft:(i+n-1)%n,ArrowDown:(i+1)%n,
+               ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
+      if (j===undefined) return;
+      e.preventDefault();
+      choose(j);
+      buttons[j].focus();
+    };
+  });
+}
+choices(stills,select);
+choices(chapters,i=>jump(Number(chapters[i].dataset.frame)));
 function showFraction() {
-  pair.style.setProperty('--pos', divider.value + '%');
-  divider.setAttribute('aria-valuetext', divider.value + '% Wet rise');
+  pair.style.setProperty('--pos',divider.value+'%');
+  divider.setAttribute('aria-valuetext',divider.value+'% wet rise');
 }
-divider.oninput = showFraction;
-action.onclick = () => {
-  if (!pair.hidden) return select(current);
-  still.hidden = true;
-  $('large').hidden = true;
-  mark(-1);
-  pair.hidden = false;
-  action.setAttribute('aria-pressed','true');
-  action.querySelector('span').textContent = 'Back to still';
-  count.textContent = 'A / B';
-  caption.textContent = 'Drag over the distant buoys. The camera, water and focus stay fixed.';
-  divider.value = 50;
+divider.oninput=showFraction;
+action.onclick=()=>{
+  if (!pair.hidden) return restore();
+  movie.pause();
+  movie.hidden=still.hidden=$('transport').hidden=$('large').hidden=true;
+  pair.hidden=false;
+  $('overlay').hidden=$('readings').hidden=true;
+  press(action,true);
+  action.querySelector('span').textContent=moving?'Back to motion':'Back to still';
+  count.textContent='A / B';
+  caption.textContent='Separate rise stills. Drag to compare the same pose with and without lens water.';
+  divider.value=50;
   showFraction();
   if (matchMedia('(max-width:810px)').matches) pair.scrollIntoView({block:'center'});
   divider.focus({preventScroll:true});
 };
-action.setAttribute('aria-pressed','false');
-document.addEventListener('keydown',event => {
-  if(event.key==='Escape') {
-    select(current);
-    buttons[current].focus();
+press(action,false);
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape') {
+    if (!pair.hidden) { restore(); action.focus(); }
+    else movie.pause();
+  }
+  if (event.key===' ' && moving && pair.hidden && (event.target===document.body || event.target===scrub)) {
+    event.preventDefault();
+    toggle();
   }
 });
-window.__demoPose = () => { select(0); return still.decode(); };
+movie.addEventListener('error',fallback);
+if (movie.error) fallback();
+else if (movie.readyState>=1) {jump(13);first=true;icon();}
+else movie.addEventListener('loadedmetadata',()=>{
+  if (!failed && first && moving && pair.hidden) { jump(13); first=true; icon(); }
+},{once:true});
+window.__demoPose=async()=>{
+  if (!movie.readyState && !movie.error) await new Promise(resolve=>{
+    movie.addEventListener('loadedmetadata',resolve,{once:true});
+    movie.addEventListener('error',resolve,{once:true});
+  });
+  if (failed || movie.error) {select(0);return still.decode();}
+  jump(13); first=true; icon();
+  if (movie.seeking || movie.readyState<2) await new Promise(resolve=>movie.addEventListener('seeked',resolve,{once:true}));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+};
 </script>
 </body>
 </html>

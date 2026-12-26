@@ -9,6 +9,7 @@ import bpy
 from mathutils import Vector
 import numpy as np
 
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import port
 
@@ -69,13 +70,13 @@ def height(x,y,t=0.):
     return h + .0011*sin(88*b-67*a+.6*sin(48*b))
 
 
-def sea(t):
+def sea(t, surface=height):
     def axis(limit, size):
         u = np.linspace(0.,np.arcsinh(limit/.067),size)
         return .067*np.sinh(u)
     x, y = axis(19,201), axis(34,261)
     X, Y = np.meshgrid(np.r_[-x[:0:-1],x], np.r_[-y[141:0:-1],y])
-    Z = height(X,Y,t)
+    Z = surface(X,Y,t)
     top = np.stack((X,Y,Z),-1).reshape(-1,3)
     ids = np.arange(len(top)).reshape(Z.shape)
     i = ids[:-1,:-1].ravel()
@@ -120,14 +121,20 @@ def tube(name, radius, depth, pos, mat):
     return bind(ob,mat)
 
 
-def markers(t):
+def fleck_offset(t, phase):
+    return Vector((-.057*t+.022*np.sin(t*2.8+phase),-.08*t,-.19+.055*t))
+
+
+def markers(t, surface=height, drift=False):
+    floats, flecks = [], []
     red = solid("Poppy",(.94,.051,.006),.24)
     white = solid("Ceramic",(.98,.95,.83),.3)
     ring = solid("Rubber",(.009,.025,.033),.44)
     metal = solid("Brass",(.66,.31,.09),.27,.73)
     rope = solid("Ochre rope",(.99,.47,.064),.72)
     for i,(x,y,r) in enumerate(((-.38,1.9,.294),(1.02,3.3,.195),(1.6,6.5,.219),(2.,9.1,.23))):
-        z=float(height(x,y,t))
+        before = set(bpy.context.scene.objects)
+        z=float(surface(x,y,t))
         bpy.ops.mesh.primitive_uv_sphere_add(segments=72,ring_count=44, radius=r,location=(x,y,z+.056))
         b=bpy.context.object
         b.name="Channel float"
@@ -150,6 +157,7 @@ def markers(t):
             g=y+.3*np.sin(v*3.4)+.006*np.cos(phi)
             u=z+.056-1.54*r-2.16*v
             strand("Mooring",np.column_stack((f,g,u)),.007,rope)
+        floats.append((x,y,z,set(bpy.context.scene.objects)-before))
     # Bright grains close to the float locate the first submerged plane.
     rng=np.random.default_rng(156)
     mat=water_glass("Air",False)
@@ -164,6 +172,10 @@ def markers(t):
         d=rng.uniform(.05,1.0)
         p.location=(.34+.20*a+.18*np.cos(5*d),1.04+.19*b,-.08-.68*d)
         p.scale=(.0012+.0043*rng.random()**5,)*3
+        if drift:
+            flecks.append((p,p.location.copy(),c))
+            p.location += fleck_offset(t,c)
+    return floats,flecks
 
 
 def terrain():
@@ -258,7 +270,9 @@ def lighting(scene):
     obj("Sun",sun).rotation_euler=Vector((-.65,.34,-.92)).to_track_quat("-Z","Y").to_euler()
 
 
-def make(take, size, samples, t=0.):
+def setup(size, samples, t):
+    if not bpy.app.background or bpy.data.filepath:
+        raise RuntimeError("Use a fresh background process for the demonstration scene")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     scene.render.engine="CYCLES"
@@ -280,11 +294,16 @@ def make(take, size, samples, t=0.):
             setattr(scene.render,k,False)
     scene.cycles.sample_clamp_indirect=5.
     scene["swell_seconds"]=t
-    z,age=TAKES[take]
     cam=scene.camera=obj("Camera",bpy.data.cameras.new("Port"))
     cam.data.lens=26.
     cam.data.sensor_width=36.
     cam.data.sensor_fit="HORIZONTAL"
+    return scene, cam
+
+
+def make(take, size, samples, t=0.):
+    scene,cam=setup(size,samples,t)
+    z,age=TAKES[take]
     cam.location=(0.,0.,z)
     cam.rotation_euler=Vector((0.,1.,.20 if take=="under" else -.02)).to_track_quat("-Z","Y").to_euler()
     cam.data.clip_start=.005
@@ -300,7 +319,12 @@ def make(take, size, samples, t=0.):
     else:
         if np.max(d)>-.005:
             raise ValueError("Sea is still too close to the lens")
-        port.add_film(cam,water_glass("Wet film",False),age,resolution=288)
+        film = port.shell(age,resolution=288)
+        if film is not None:
+            points = np.einsum("ij,nj->ni",mat[:3,:3],film[0]) + mat[:3,3]
+            if np.max(height(points[:,0], points[:,1], t)-points[:,2]) > -.001:
+                raise ValueError("Overscan film intersects the water. Use local emergence times.")
+        port.attach(cam, water_glass("Wet film",False), film)
     lighting(scene)
     markers(t)
     terrain()
@@ -330,7 +354,7 @@ def main():
         print(name,report,flush=True)
         (opt.output/(name+".json")).write_text(json.dumps(report,indent=2)+"\n")
         if opt.save:
-            bpy.ops.wm.save_as_mainfile(filepath=str((opt.output/(name+".blend")).resolve()),compress=True)
+            bpy.ops.wm.save_as_mainfile(filepath=str((opt.output/(name+".blend")).resolve()),compress=True,copy=True)
         if not opt.build_only:
             sc.render.filepath=str((opt.output/(name+".jpg")).resolve())
             bpy.ops.render.render(write_still=True)

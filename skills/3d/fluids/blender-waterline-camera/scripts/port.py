@@ -88,8 +88,8 @@ def thickness(x, y, age, seed=13):
     return wet
 
 
-def shell(age, radius=.12, offset=.045, resolution=240, seed=13, span=(1.,.65)):
-    """Two faces of a closed wet patch. Return local vertices, quads and peak depth."""
+def grid_points(radius=.12, offset=.045, resolution=240, span=(1.,.65)):
+    """Overscanned port in local metres. Unlike sensor sampling, first row is bottom."""
     check_port(radius, offset)
     if resolution < 24 or not all(math.isfinite(q) and q>0 for q in span):
         raise ValueError("Use a positive span and at least 24 intervals")
@@ -99,7 +99,13 @@ def shell(age, radius=.12, offset=.045, resolution=240, seed=13, span=(1.,.65)):
     x, y = np.meshgrid(np.linspace(-span[0], span[0], nx),np.linspace(-span[1], span[1], ny))
     d = np.stack((x, y, -np.ones_like(x)), -1)
     d /= np.linalg.norm(d, axis=-1, keepdims=True)
-    inner = port_points(d, radius, offset)
+    return port_points(d, radius, offset)
+
+
+def shell(age, radius=.12, offset=.045, resolution=240, seed=13, span=(1.,.65)):
+    """Two faces of a closed wet patch. Return local vertices, quads and peak depth."""
+    inner = grid_points(radius, offset, resolution, span)
+    ny, nx = inner.shape[:2]
     r = np.array([0., 0., offset])
     wet = thickness(inner[...,0], inner[...,1], age, seed)
     if wet.max() < 1.e-6:
@@ -117,15 +123,37 @@ def shell(age, radius=.12, offset=.045, resolution=240, seed=13, span=(1.,.65)):
     return verts,quads,float(wet.max())
 
 
+def near_limit(slope, aperture=0., radius=.12, offset=.045):
+    """Conservative axial distance to the sphere for a cone of displaced rays."""
+    check_port(radius, offset)
+    if (not math.isfinite(slope) or slope < 0 or not math.isfinite(aperture)
+            or aperture < 0 or math.hypot(offset, aperture) >= radius):
+        raise ValueError("Use a positive cone and keep the aperture inside the housing")
+    a, b = 1. + slope*slope, offset + slope*aperture
+    return (math.sqrt(b*b + a*(radius*radius - offset*offset - aperture*aperture)) - b) / a
+
+
 def camera_check(cam, radius, offset):
+    import bpy
     check_port(radius, offset)
     if cam.type != "CAMERA" or cam.data.type != "PERSP":
         raise ValueError("Use a perspective camera")
     basis = np.array(cam.matrix_world)[:3,:3]
     if not np.allclose(basis.T @ basis, np.eye(3), atol=1.e-5) or np.linalg.det(basis)<0.:
         raise ValueError("Apply camera scale and remove shear")
-    if cam.data.clip_start >= radius-offset:
-        raise ValueError("Move the near clip inside the port")
+    corners = cam.data.view_frame(scene=bpy.context.scene)
+    slope = max(math.hypot(p.x, p.y)/abs(p.z) for p in corners)
+    dof = cam.data.dof
+    pupil = 0.
+    if dof.use_dof:
+        pupil = cam.data.lens/(2000.*dof.aperture_fstop)*max(1., 1./dof.aperture_ratio)
+        focus = dof.focus_distance
+        if dof.focus_object:
+            target = dof.focus_object.matrix_world.translation
+            focus = abs((cam.matrix_world.inverted() @ target).z)
+        slope += pupil/max(1.e-6, focus)
+    if cam.data.clip_start >= near_limit(slope, pupil, radius, offset):
+        raise ValueError("Move the near clip inside the port at every frame corner")
 
 
 def cut_port(water, cam, radius=.12, offset=.045, segments=128):
@@ -158,16 +186,22 @@ def cut_port(water, cam, radius=.12, offset=.045, segments=128):
 
 def add_film(camera, material, age, radius=.12, offset=.045, **options):
     """New local still-frame mesh. Call only on a dry, unobstructed port."""
-    import bpy
     camera_check(camera, radius, offset)
-    data = shell(age, radius, offset, **options)
+    return attach(camera, material, shell(age, radius, offset, **options))
+
+
+def attach(camera, material, data):
+    """Add one camera-local shell in a fresh scene."""
+    import bpy
     if data is None:
         return None
     v, f, peak = data
     me = bpy.data.meshes.new("Draining water")
     me.from_pydata(v.tolist(), [], f.tolist())
     me.update()
-    me.shade_smooth()
+    # Smooth the two optical surfaces while keeping the narrow side wall flat.
+    sides = f < len(v)//2
+    me.polygons.foreach_set("use_smooth", (sides.all(axis=1) | (~sides).all(axis=1)))
     me.materials.append(material)
     ob = bpy.data.objects.new("Draining water", me)
     bpy.context.collection.objects.link(ob)

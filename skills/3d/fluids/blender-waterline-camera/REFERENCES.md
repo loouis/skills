@@ -1,3 +1,5 @@
 - [Blender Manual · Boolean modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html)
 - [Blender Manual · Cameras and clipping](https://docs.blender.org/manual/en/latest/render/cameras.html)
 - [Blender Manual · Glass BSDF](https://docs.blender.org/manual/en/5.0/render/shader_nodes/shader/glass.html)
+- [Blender Manual · Absolute shape keys and evaluation time](https://docs.blender.org/manual/en/5.0/animation/shape_keys/shape_keys_panel.html)
+- [Blender Manual · Cycles motion blur](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/motion_blur.html)

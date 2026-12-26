@@ -1,11 +1,11 @@
 ---
 name: blender-waterline-camera
-description: Use for a Blender camera going through the sea surface, a split above and below water shot, or the wet lens as the camera rises. Cut a dry dome into a closed water mesh, measure its submerged area, then drain a thin refractive film across the port.
+description: Use in Blender for water transitions across the camera, split-level shots, a dive through the surface or a wet lens on resurfacing. Trace the waterline over a dry dome, then let a clinging sheet tear into streaks and drops as the scene comes back into focus.
 ---
 
 # Blender Waterline Camera
 
-Follow a single object as the water crosses it. A stripe on a buoy or the rail of a surfboard makes a useful witness. It should split at the waterline, bend in the remaining wash, then come back into focus at its original position.
+Follow a single object as the water crosses it. A stripe on a buoy or the rail of a surfboard makes a useful witness. It should split at the waterline, bend in the remaining wash, then come back into focus where the camera motion predicts. Start with the [moving study](demo/transition.mp4). For frame stepping and a matched wet and dry comparison, open the [local viewer](demo/index.html).
 
 ## Choose the boundary
 
@@ -15,15 +15,16 @@ Follow a single object as the water crosses it. A stripe on a buoy or the rail o
 
 ## Cross the surface
 
-1. Choose a port radius and entrance pupil. The study uses a 120 mm radius and a centre 45 mm behind the pupil. It leaves 75 mm of air looking forward. Put the near clip inside that distance. This is a single water–air boundary, with no acrylic thickness.
+1. Choose a port radius and entrance pupil. The study uses a 120 mm radius and a centre 45 mm behind the pupil. It leaves 75 mm of air looking forward. Put the near clip closer than the nearest **axial** port point, including sensor corners and aperture offsets. The example uses 5 mm. This is a single water–air boundary, with no acrylic thickness.
 2. Use `scripts/port.py` from Blender. Call `cut_port(water, camera)` **once**, after any deformation or remeshing. It adds an Exact Boolean difference with a hidden, camera-parented cutter. The cavity normals should point into the air. Inspect the evaluated geometry.
 3. Sample `coverage` on each frame with the current camera transform and signed depth of the original water. Plot the fraction wet, then look at the actual crossing. Covered rays can see sky and uncovered rays can still hit the sea farther away.
 4. Keep the same sea and background through the crossing. Check the distance to the nearest surface on both sides of the housing. A timed change of background, fog or exposure at half coverage can make a visible cut.
-5. Once the port fully clears, set film age to zero. Use `add_film` with a transmissive water material in a fresh frame build. The double surface drains into streaks and beads. Keep its seed stable. On re-entry, remove the residual film from the wet area before adding fresh wash. For a simple rig, end the effect before the next contact.
-6. Pair the wet frame with the identical camera, world and surface without the film. Watch both at delivery size. Check the horizon, object edges and any apparent gap under the subject. If contact is correct in geometry and the dry control, test refraction and focus before moving the subject.
+5. **Dive.** Lead with a foreground swell. Let it cut the bottom corner, cross the subject at an angle and fill the lens before the underwater reveal. Keep the distant surface moving. If a line just scrolls up the frame, check the housing against the near crest from the side.
+6. **Rise.** Record when each point on the dome leaves the sea. Let a sheet of water cling to newly exposed regions, pull apart into thick rims and run down into streaks and beads. Keep the part below the surface free of extra glass. Sample again on re-entry. The [transition recipe](references/transitions.md) includes a portable contact clock and Blender example.
+7. Hold the lens, aperture, exposure, time and subject fixed for a wet versus dry pair. Follow the stripe and horizon through the last drops. If a foot seems to float, check refraction and focus with the film hidden before moving the foot.
 
-Read [Port optics and timing](references/port-optics.md) for the depth function, limits, code and debugging sequence.
+Use [Port optics](references/port-optics.md) for ray conventions, the one-frame helper and contact checks. Use [Moving the camera through water](references/transitions.md) for a sequence. For a board passing overhead, drops hitting the dome or a separate lens pass, follow [Shooting a surf pass](references/surf-pass.md).
 
 ## Verify
 
-Run `python3 -B scripts/test_port.py` with NumPy. Follow the [rebuild and reopen commands](demo/PROMPT.md) for a four-view Cycles study. Check that a partial cut, a complete immersion, a wet rise and a dry rise all read differently. Review the full transition in motion in the receiving scene. Report times, actual wet fractions, any excluded views and whether the result uses the demo approximation or measured housing optics.
+Run `python3 -B scripts/test_port.py` and `python3 -B scripts/test_transition.py` with NumPy. Follow the [rebuild and reopen commands](demo/PROMPT.md) for the motion study and four control views. Review both crossings at speed and step through the wet edge. Report the first and last contact, how long water remains on the lens, any excluded rays and whether the shot uses measured optics or the dome approximation.

@@ -11,7 +11,7 @@ Start with the part of the shot that looks wrong. The seven skills work independ
 | The tube spins in place or the lip falls vertically | [Barrel Wave](blender-barrel-wave/) | Hold a camera still in sea coordinates. Track the crest and landing separately. Adjust the [lower sheet](blender-barrel-wave/references/field-to-material.md) without flattening the roof. |
 | The sea looks glassy or changes colour at a cut | [Ocean Water](blender-ocean-water/) | Check that the material moves with the water. Compare [matching brightness bands](blender-ocean-water/references/water-continuity.md) in two clean patches. |
 | The underside of the tube goes dark or solid white | [Underwater Barrel](blender-underwater-barrel/) | Switch off the plume. Trace the [first and second water crossings](blender-underwater-barrel/references/optics.md) before changing the light. |
-| The dive feels like a wipe or the picture swims after the rise | [Waterline Camera](blender-waterline-camera/) | Compare the [wet and dry port](blender-waterline-camera/references/port-optics.md) with the same camera and wave. |
+| The dive feels like a wipe or the picture swims after the rise | [Waterline Camera](blender-waterline-camera/) | [Watch the crossing](blender-waterline-camera/demo/transition.mp4) and [track where the lens clears](blender-waterline-camera/references/transitions.md). |
 | A white cloud sits on the lip | [Wave Spray](blender-wave-spray/) | Separate wind, landing and the pulse out of the tube. Follow [one packet of drops](blender-wave-spray/references/flight.md) through its rise and fall. |
 | Bubbles are too big or detached from the tail | [Surfboard Wake](blender-surfboard-wake/) | Mark each [moving fin tip](blender-surfboard-wake/references/method.md). Check the air at delivery size against a clean view. |
 | The feet slide or the rider shrinks away | [Surf Riding](blender-surf-riding/) | Measure [sole contact and projected travel](blender-surf-riding/references/ride.md) with the mist hidden. Then check how the cover returns. |
@@ -37,7 +37,7 @@ The barrel package includes a small liquid solver. The other studies isolate ind
 | [Blender Surf Riding](blender-surf-riding) | Plant the feet and animate a readable turn and tube exit |
 | [Blender Surfboard Wake](blender-surfboard-wake) | Attach bubble trails to fins and spray to wet rails |
 | [Blender Underwater Barrel](blender-underwater-barrel) | Refracted light and rolling foam below a breaking wave |
-| [Blender Waterline Camera](blender-waterline-camera) | Cross the sea surface and drain water from a camera port |
+| [Blender Waterline Camera](blender-waterline-camera) | Animate water crossing the lens on a dive and rise |
 | [Blender Wave Spray](blender-wave-spray) | Shape crest spray, landing splashes and barrel mist |
 | [Water Optics · Clear Studio](water-optics-clear-studio) | Clear water, curved contact and controlled reflections |
 | [Water Pool · Sunlight](water-pool-sunlight) | Floor sunlight and sun rays for pool water, from one light map |

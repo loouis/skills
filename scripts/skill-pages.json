@@ -366,9 +366,10 @@
     "tags": ["Blender", "Cycles", "underwater wave", "barrel", "refraction", "OpenVDB", "bubbles"]
   },
   "blender-waterline-camera": {
+    "clip": "transition.mp4",
     "localLinksOnly": true,
-    "title": "Blender Waterline Camera: split shots, a dry dome and wet lens effects",
-    "tags": ["Blender", "Cycles", "waterline", "underwater camera", "dome port", "wet lens", "refraction"]
+    "title": "Blender Waterline Camera: diving, resurfacing and wet lens transitions",
+    "tags": ["Blender", "Cycles", "waterline", "underwater camera", "water transitions", "dome port", "wet lens", "runoff", "refraction"]
   },
   "blender-surfboard-wake": {
     "localLinksOnly": true,

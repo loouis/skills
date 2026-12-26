@@ -28,7 +28,7 @@ Make sunlit swimming-pool water in Blender Cycles with the net of sunlight on th
 - [Blender Surf Riding](../blender-surf-riding) - Plant the feet and animate a readable turn and tube exit
 - [Blender Surfboard Wake](../blender-surfboard-wake) - Attach bubble trails to fins and spray to wet rails
 - [Blender Underwater Barrel](../blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
-- [Blender Waterline Camera](../blender-waterline-camera) - Cross the sea surface and drain water from a camera port
+- [Blender Waterline Camera](../blender-waterline-camera) - Animate water crossing the lens on a dive and rise
 - [Blender Wave Spray](../blender-wave-spray) - Shape crest spray, landing splashes and barrel mist
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops

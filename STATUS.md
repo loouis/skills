@@ -12,7 +12,7 @@ _Updated 2026-12-27._
 
 - [Blender Surfboard Wake](skills/3d/fluids/blender-surfboard-wake/) seeds three fin threads and two rail fans from evaluated edges. Eighteen numerical tests, including fixed subframe history, and the Blender release checks passed. The wake comparison uses a matched control without air.
 
-- [Blender Waterline Camera](skills/3d/fluids/blender-waterline-camera/) includes a live dome cutter, coverage measurement and a draining refractive film. Six numerical tests, wet and dry ray checks, and the saved film geometry passed at two wave phases. The study models the water boundary and omits housing glass.
+- [Blender Waterline Camera](skills/3d/fluids/blender-waterline-camera/) includes a 72-frame Cycles dive and rise, an editable timeline generator, a lens contact map and an optional spray transfer. Twenty numerical tests passed. Reopening the scene verified 21,420 rays and 19 runoff meshes. The separate host test covered both a clean lens and an airborne impact. The model omits acrylic and uses procedural drainage.
 
 - [Blender Underwater Barrel](skills/3d/fluids/blender-underwater-barrel/) separates the first sky exit, reflected bed, second water crossing and aerated roll. Eleven numerical tests and checks on the three reopened Cycles studies passed. Run the ray test in an immersed control without a dry housing.
 

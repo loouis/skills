@@ -57,11 +57,11 @@ Use for a submerged Blender Cycles view of a plunging wave. Build the refracting
 
 ### blender-waterline-camera
 
-Use for a Blender camera going through the sea surface, a split above and below water shot, or the wet lens as the camera rises. Cut a dry dome into a closed water mesh, measure its submerged area, then drain a thin refractive film across the port.
+Use in Blender for water transitions across the camera, split-level shots, a dive through the surface or a wet lens on resurfacing. Trace the waterline over a dry dome, then let a clinging sheet tear into streaks and drops as the scene comes back into focus.
 
 [Local demo source](skills/3d/fluids/blender-waterline-camera/demo/index.html) · [Skill](skills/3d/fluids/blender-waterline-camera) · [Prompt](skills/3d/fluids/blender-waterline-camera/demo/PROMPT.md)
 
-![Blender Waterline Camera: Cross the sea surface and drain water from a camera port](skills/3d/fluids/blender-waterline-camera/demo/preview.jpg)
+![Blender Waterline Camera: Animate water crossing the lens on a dive and rise](skills/3d/fluids/blender-waterline-camera/demo/preview.jpg)
 
 ### blender-wave-spray
 
