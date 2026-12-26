@@ -15,14 +15,16 @@ Read this for a camera below the surface. The builder is `below_material()`; for
 
 ![The window to the sky and the mirror round it](../assets/charts/window-and-mirror.svg)
 
-**Published:** light coming from the water at more than 48.6 degrees from straight up cannot leave. So you see the whole sky squeezed into a window about 97 degrees wide, and round it a perfect mirror of the deep.
+For water at IOR 1.333 next to air, the critical angle is about 48.6° **from the local outward normal**. The diagram assumes a flat horizontal surface. In that case the sky fits into a window about 97° across. On a curved barrel the normal turns with the lip. A ray that exits the first surface may hit water again.
+
+Check the optical path with a camera fully in water first. A camera inside a dry dome starts in air and needs a separate port test. The `blender-underwater-barrel` sky diagnostic takes its azimuth from +X toward +Y. This skill’s `ocean_water.py` uses +Y toward +X. For the same world direction use `diagnostic_azimuth = (90 - ocean_azimuth) % 360`.
 
 What follows from it:
 
 - Looking up steeply, you see sky. Looking along the surface, you see the reef and the blue mirrored. To show something white, such as a trail, keep the camera low so it stands against the mirror.
 - **The colour of the bottom sets the colour of the mirror.** A dark surface from below is often cured by lighter sand, not by more light.
-- Anything above the water disappears at flat angles. The part of a board that is not touching the water is gone. That is right, not a fault.
-- Ripples count double from below, because the light bends twice as visibly. They are half as high here (`ripples` .504).
+- At a grazing view an above-water rail can disappear while the immersed fins remain visible. Check the local exit path before moving the board.
+- The underwater view exaggerates ripple distortion in this setup. The example uses roughly half the above-water amplitude (`ripples` .504).
 - **By eye:** long ripples combed in the direction of the flow look like hair from below. Keep them rounder than on top.
 - `calm` lowers the ripples a little between the lens and the subject. Lower, never to nothing: see "Someone seen through the surface".
 

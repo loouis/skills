@@ -40,6 +40,8 @@ python3 -B scripts/test_match_water.py
 
 The two median L* values include all sampled pixels. The hue comparison removes near-neutrals and gives each common lightness band the same weight on both sides, limited to the smaller population. It uses circular HSV hue. A red patch crossing 360° should read as a small change. Positive shifts go from cyan towards blue near 180°. The number is a hue diagnostic, **not** a perceptual colour error or proof of continuity.
 
+Check `bands` before the overall shift. Each band lists its L* interval, two sample counts and two circular concentrations. A mixed band has no reported angle. A +15° shift in the shadows and −15° in the highlights can nearly cancel in the average. `largest_band_shift_degrees` retains the sign of the largest reliable difference. Inspect a sparsely sampled band at full size before changing the grade.
+
 - Set `--lightness 38 46` to check a shadow. Use `--bin-width` to change the default four lightness units. The two patches must have samples in common. With no overlap the result is inconclusive.
 - Low concentration means colours disagree within a crop. Isolate a smaller coherent patch and inspect the mattes. The helper rejects a concentration below .75 by default. It cannot identify two wrong objects of similar colour.
 - A matching hue with a brighter roof often means transmission or visibility has changed. Check reflected sky, the path through the back of the lip and air density before changing the whole grade.

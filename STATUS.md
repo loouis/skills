@@ -4,11 +4,9 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) covers Cycles sea materials, two lighting setups and a colour check that reports shifts in matching brightness bands. The tests include a case where opposite shifts cancel. Use the local surface normal at a curved lip and convert the sun azimuth before testing sky paths.
+
 - [Blender Barrel Wave](skills/3d/fluids/blender-barrel-wave/) includes the solver, timed tube, travel checks and a local adjustment for the falling lip with a separate trailing fade. The clock diagram and helpers now use the same 80 frames per simulated second. The tiny solver, shift checks, geometry tests and Blender connection to the ocean material passed. Wave speeds still need calibration against measured surf.
-
-- [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) includes an sRGB patch comparison at matched lightness. Shadow, highlight, hue wrap, insufficient data and mixed colour checks pass. Select like surfaces before interpreting a colour shift.
-
-- Added [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) under 3D / Fluids: procedural sea materials above and below the surface, foam, spray, a bubble trail and water on the lens, with measured colour targets and seven charts. All Python tests and the Blender background tests pass on one Apple laptop; other systems were not tried.
 
 - [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) now offers Colour, White (fading divider) and Border (constant 1 px divider) in the same Matter demo. Open `demo/index.html#border`. CSS view timelines drive translation and opacity where supported. The JavaScript fallback matches the original curve. Checked both paths, reversal, keyboard, reduced motion, controls, short sections and 320–1711 px layouts. Two headless Chrome wheel traces per white variant at 1280 × 900 (720 px down and back) recorded no paint events or script callbacks during the gesture. Profile again in the receiving project. All 34 library checks and the local site build passed.
 

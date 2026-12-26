@@ -1,7 +1,10 @@
 import unittest
 import numpy as np
 
-from match_water import compare, samples
+import tempfile
+from pathlib import Path
+from PIL import Image
+from match_water import compare, samples, crop
 
 
 def swatch(*colours):
@@ -9,6 +12,23 @@ def swatch(*colours):
 
 
 class TestPatches(unittest.TestCase):
+    def test_crop_edges(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"test.png"
+            im=np.zeros((100,100,3),np.uint8)
+            im[29:56,29:56]=87
+            Image.fromarray(im).save(p)
+            picked=crop(p,[.29,.29,.56,.56])
+            self.assertEqual(picked.shape,(27,27,3))
+            self.assertTrue(np.all(picked==87))
+
+    def test_opposite_shifts(self):
+        r=compare(swatch((17,84,84),(37,184,184)),swatch((20,82,102),(37,187,149)))
+        self.assertLess(abs(r["shift_degrees"]),1.)
+        self.assertGreater(r["bands"][0]["shift_degrees"],14.)
+        self.assertLess(r["bands"][1]["shift_degrees"],-15.)
+        self.assertLess(r["largest_band_shift_degrees"],-15.)
+
     def test_black_and_white(self):
         self.assertAlmostEqual(samples(swatch((0,0,0)))[-1],0.)
         self.assertAlmostEqual(samples(swatch((255,255,255)))[-1],100.)
