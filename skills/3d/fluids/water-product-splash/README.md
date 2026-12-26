@@ -26,6 +26,7 @@ Reconstruct and refine suspended product-water splashes in Blender, including fo
 - [Blender Ocean Water](../blender-ocean-water) - Shade moving seawater and compare colour across shots
 - [Blender Screen Water](../blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [Blender Underwater Barrel](../blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
+- [Blender Waterline Camera](../blender-waterline-camera) - Cross the sea surface and drain water from a camera port
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
 - [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops

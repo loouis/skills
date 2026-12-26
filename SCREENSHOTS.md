@@ -2,10 +2,10 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 35
+- Captured demos: 36
 - Format: JPEG
 
-## 3d/fluids (8)
+## 3d/fluids (9)
 
 ### blender-barrel-wave
 
@@ -38,6 +38,14 @@ Use for a submerged Blender Cycles view of a plunging wave. Build the refracting
 [Local demo source](skills/3d/fluids/blender-underwater-barrel/demo/index.html) · [Skill](skills/3d/fluids/blender-underwater-barrel) · [Prompt](skills/3d/fluids/blender-underwater-barrel/demo/PROMPT.md)
 
 ![Blender Underwater Barrel: Refracted light and rolling foam below a breaking wave](skills/3d/fluids/blender-underwater-barrel/demo/preview.jpg)
+
+### blender-waterline-camera
+
+Use for a Blender camera going through the sea surface, a split above and below water shot, or the wet lens as the camera rises. Cut a dry dome into a closed water mesh, measure its submerged area, then drain a thin refractive film across the port.
+
+[Local demo source](skills/3d/fluids/blender-waterline-camera/demo/index.html) · [Skill](skills/3d/fluids/blender-waterline-camera) · [Prompt](skills/3d/fluids/blender-waterline-camera/demo/PROMPT.md)
+
+![Blender Waterline Camera: Cross the sea surface and drain water from a camera port](skills/3d/fluids/blender-waterline-camera/demo/preview.jpg)
 
 ### water-optics-clear-studio
 

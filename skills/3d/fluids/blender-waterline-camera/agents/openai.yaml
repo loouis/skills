@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Waterline Camera"
+  short_description: "Cross the sea surface and drain water from a camera port"
+  default_prompt: "Use $blender-waterline-camera to take my Blender camera through the surface. Check the split line and compare a wet rise with a dry view from the same camera."

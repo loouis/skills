@@ -1,0 +1,3 @@
+- [Blender Manual · Boolean modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html)
+- [Blender Manual · Cameras and clipping](https://docs.blender.org/manual/en/latest/render/cameras.html)
+- [Blender Manual · Glass BSDF](https://docs.blender.org/manual/en/5.0/render/shader_nodes/shader/glass.html)

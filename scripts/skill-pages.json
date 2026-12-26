@@ -364,5 +364,10 @@
     "localLinksOnly": true,
     "title": "Blender Underwater Barrel: refracted light, rolling foam and trapped air",
     "tags": ["Blender", "Cycles", "underwater wave", "barrel", "refraction", "OpenVDB", "bubbles"]
+  },
+  "blender-waterline-camera": {
+    "localLinksOnly": true,
+    "title": "Blender Waterline Camera: split shots, a dry dome and wet lens effects",
+    "tags": ["Blender", "Cycles", "waterline", "underwater camera", "dome port", "wet lens", "refraction"]
   }
 }

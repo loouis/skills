@@ -4,6 +4,8 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- [Blender Waterline Camera](skills/3d/fluids/blender-waterline-camera/) includes a live dome cutter, coverage measurement and a draining refractive film. Six numerical tests, wet and dry ray checks, and the saved film geometry passed at two wave phases. The study models the water boundary and omits housing glass.
+
 - [Blender Underwater Barrel](skills/3d/fluids/blender-underwater-barrel/) separates the first sky exit, reflected bed, second water crossing and aerated roll. Eleven numerical tests and checks on the three reopened Cycles studies passed. Run the ray test in an immersed control without a dry housing.
 
 - [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) covers Cycles sea materials, two lighting setups and a colour check that reports shifts in matching brightness bands. The tests include a case where opposite shifts cancel. Use the local surface normal at a curved lip and convert the sun azimuth before testing sky paths.

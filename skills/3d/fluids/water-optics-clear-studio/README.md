@@ -26,6 +26,7 @@ Reproduce and refine clear studio water in Blender with droplet, immersed air-ca
 - [Blender Ocean Water](../blender-ocean-water) - Shade moving seawater and compare colour across shots
 - [Blender Screen Water](../blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [Blender Underwater Barrel](../blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
+- [Blender Waterline Camera](../blender-waterline-camera) - Cross the sea surface and drain water from a camera port
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
 - [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops
 - [Water · Product Splash](../water-product-splash) - Folded water sheets, torn rims and product splashes
