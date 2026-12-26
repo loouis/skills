@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Wave Spray"
+  short_description: "Shape crest spray, landing splashes and barrel mist"
+  default_prompt: "Use $blender-wave-spray to make the crest shed fine spray, throw a moving splash where the lip lands and carry a pulse of mist out of the barrel. Check the release and fall in consecutive frames."

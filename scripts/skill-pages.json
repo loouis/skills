@@ -374,5 +374,10 @@
     "localLinksOnly": true,
     "title": "Blender Surfboard Wake: fin bubbles, tail spray and rail foam",
     "tags": ["Blender", "Cycles", "surfboard", "fin bubbles", "wake", "rail spray", "foam"]
+  },
+  "blender-wave-spray": {
+    "localLinksOnly": true,
+    "title": "Blender Wave Spray: spindrift, lip impact and mist from a surf barrel",
+    "tags": ["Blender", "Cycles", "wave spray", "droplets", "spindrift", "barrel mist", "OpenVDB"]
   }
 }

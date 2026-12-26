@@ -117,9 +117,9 @@ Conventions:
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **39 skills** across 15 categories. `find skills -name SKILL.md | sort` is the source of truth.
+This snapshot contains **40 skills** across 15 categories. `find skills -name SKILL.md | sort` is the source of truth.
 
-### 3D Fluids (10)
+### 3D Fluids (11)
 
 [Category guide](skills/3d/fluids/README.md)
 
@@ -129,6 +129,7 @@ This snapshot contains **39 skills** across 15 categories. `find skills -name SK
 - [`blender-surfboard-wake`](skills/3d/fluids/blender-surfboard-wake) - Attach bubble trails to fins and spray to wet rails
 - [`blender-underwater-barrel`](skills/3d/fluids/blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
 - [`blender-waterline-camera`](skills/3d/fluids/blender-waterline-camera) - Cross the sea surface and drain water from a camera port
+- [`blender-wave-spray`](skills/3d/fluids/blender-wave-spray) - Shape crest spray, landing splashes and barrel mist
 - [`water-optics-clear-studio`](skills/3d/fluids/water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [`water-pool-sunlight`](skills/3d/fluids/water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
 - [`water-pouring`](skills/3d/fluids/water-pouring) - Animate a clear pour, rising bubbles and surface pops

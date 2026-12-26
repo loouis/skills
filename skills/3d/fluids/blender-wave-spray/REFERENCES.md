@@ -1,0 +1,5 @@
+- [High-speed surf footage, lip impact and suspended spray](https://www.youtube.com/watch?v=jhGtdJtjVF8)
+- [Reef wave, crest spray and mist](https://www.youtube.com/watch?v=7woVTuN8k3c)
+- [Barrel ride from water level](https://www.youtube.com/watch?v=7BOhDaJH0m4)
+- [Blender Cycles light paths](https://docs.blender.org/manual/en/5.3/render/cycles/render_settings/light_paths.html)
+- [Blender Volume Scatter](https://docs.blender.org/manual/en/5.3/render/shader_nodes/shader/volume_scatter.html)

@@ -2,10 +2,10 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 37
+- Captured demos: 38
 - Format: JPEG
 
-## 3d/fluids (10)
+## 3d/fluids (11)
 
 ### blender-barrel-wave
 
@@ -54,6 +54,14 @@ Use for a Blender camera going through the sea surface, a split above and below 
 [Local demo source](skills/3d/fluids/blender-waterline-camera/demo/index.html) · [Skill](skills/3d/fluids/blender-waterline-camera) · [Prompt](skills/3d/fluids/blender-waterline-camera/demo/PROMPT.md)
 
 ![Blender Waterline Camera: Cross the sea surface and drain water from a camera port](skills/3d/fluids/blender-waterline-camera/demo/preview.jpg)
+
+### blender-wave-spray
+
+Build or repair ocean spray in Blender Cycles. Use for spindrift torn off a crest, splash where a plunging lip lands, or a pulse of mist and droplets blown out of a closing barrel. Includes persistent spray trajectories, moving-surface re-entry and a soft OpenVDB veil. Use a board wake workflow for fins and rails, and a liquid simulation or barrel model for the breaking water itself.
+
+[Local demo source](skills/3d/fluids/blender-wave-spray/demo/index.html) · [Skill](skills/3d/fluids/blender-wave-spray) · [Prompt](skills/3d/fluids/blender-wave-spray/demo/PROMPT.md)
+
+![Blender Wave Spray: Shape crest spray, landing splashes and barrel mist](skills/3d/fluids/blender-wave-spray/demo/preview.jpg)
 
 ### water-optics-clear-studio
 

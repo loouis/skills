@@ -34,9 +34,9 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 ## Library coverage
 
-- Total: 39
-- With demos: 37
-- 3d/fluids: 10
+- Total: 40
+- With demos: 38
+- 3d/fluids: 11
 - 3d/interiors: 1
 - 3d/materials: 1
 - 3d/organic-forms: 1
@@ -62,6 +62,7 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 | blender-surfboard-wake | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-surfboard-wake/demo/index.html) | [Preview](skills/3d/fluids/blender-surfboard-wake/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-surfboard-wake/demo/PROMPT.md) |
 | blender-underwater-barrel | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-underwater-barrel/demo/index.html) | [Preview](skills/3d/fluids/blender-underwater-barrel/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-underwater-barrel/demo/PROMPT.md) |
 | blender-waterline-camera | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-waterline-camera/demo/index.html) | [Preview](skills/3d/fluids/blender-waterline-camera/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-waterline-camera/demo/PROMPT.md) |
+| blender-wave-spray | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-wave-spray/demo/index.html) | [Preview](skills/3d/fluids/blender-wave-spray/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-wave-spray/demo/PROMPT.md) |
 | water-optics-clear-studio | 3d/fluids | [Open](https://loouis.github.io/skills/water-optics-clear-studio/demo/) | [HTML](skills/3d/fluids/water-optics-clear-studio/demo/index.html) | [Preview](skills/3d/fluids/water-optics-clear-studio/demo/preview.jpg) | [Prompt](skills/3d/fluids/water-optics-clear-studio/demo/PROMPT.md) |
 | water-pool-sunlight | 3d/fluids | [Open](https://loouis.github.io/skills/water-pool-sunlight/demo/) | [HTML](skills/3d/fluids/water-pool-sunlight/demo/index.html) | [Preview](skills/3d/fluids/water-pool-sunlight/demo/preview.jpg) | [Prompt](skills/3d/fluids/water-pool-sunlight/demo/PROMPT.md) |
 | water-pouring | 3d/fluids | [Open](https://loouis.github.io/skills/water-pouring/demo/) | [HTML](skills/3d/fluids/water-pouring/demo/index.html) | [Preview](skills/3d/fluids/water-pouring/demo/preview.jpg) | [Prompt](skills/3d/fluids/water-pouring/demo/PROMPT.md) |

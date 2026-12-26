@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Wave Spray · Study</title>
+<style>
+:root{--bg:#eaf0f1;--ink:#10272a;--muted:#415d60;--line:#becdce;--accent:#006a6e;--paper:#f9fcfb;--pad:clamp(18px,2.7vw,56px);--gap:clamp(22px,2.6vw,44px)}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0;}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.42 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1680px;margin:auto;padding:0 var(--pad) 22px}
+header,footer,nav,figcaption,.run,.line{display:flex;align-items:center}
+header,footer,.line{justify-content:space-between}
+header{height:clamp(62px,5.5vw,88px);border-bottom:1px solid var(--line)}
+.kicker,.count,.idx,.num,header{font:500 clamp(10px,.86vw,13px)/1.28 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.064em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+header .id{display:flex;align-items:center;gap:14px}
+header .engine{color:var(--muted)}
+header svg{width:36px;height:25px;stroke:var(--accent)}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,22.7vw,355px);gap:var(--gap);margin-top:clamp(18px,1.86vw,34px);align-items:start}
+figure{margin:0;min-width:0}
+.frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#bfd6d9;isolation:isolate}
+.frame img,.frame canvas,.compare,.handle{display:block;position:absolute;inset:0;width:100%;height:100%}
+img{object-fit:contain;user-select:none;-webkit-user-drag:none}
+[hidden]{display:none!important}
+figcaption{gap:16px;align-items:baseline;margin-top:13px;min-height:28px;font-size:clamp(13px,1.05vw,16px);line-height:1.4}
+.count{white-space:nowrap;color:var(--accent)}
+h1{font-size:clamp(39px,3.75vw,60px);letter-spacing:-.054em;line-height:1.01;font-weight:540;text-wrap:balance;margin:0 0 .34em}
+.intro{font-size:clamp(15px,1.23vw,19px);line-height:1.44;letter-spacing:-.01em;margin:0 0 clamp(17px,1.9vw,30px);color:#314c4e}
+button,input,a{touch-action:manipulation}
+button,a{color:inherit}
+button{background:transparent;border:0;font:inherit;cursor:pointer;position:relative;text-align:left;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #00716d;outline-offset:3px;z-index:1}
+.choices{border-top:1px solid var(--line)}
+.choices button{padding:0 3px;display:grid;grid-template-columns:34px 1fr 18px;width:100%;align-items:center;height:clamp(45px,4.05vw,62px);border-bottom:1px solid var(--line);font-size:clamp(14px,1.21vw,18px)}
+.idx{color:var(--muted);letter-spacing:0}
+.choices button::after{content:"";width:8px;height:8px;border-radius:50%;border:1px solid #779093;justify-self:center}
+.choices button[aria-pressed="true"]{font-weight:600;color:var(--accent)}
+.choices button[aria-pressed="true"] .idx{color:var(--accent)}
+.choices button[aria-pressed="true"]::after{background:currentColor;border-color:currentColor}
+.action{margin-top:clamp(18px,2.2vw,34px);padding:0 18px;height:46px;border-radius:6px;display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:white;font-size:15px;font-weight:500}
+.action svg{width:17px;height:17px}
+@media (hover:hover){.choices button:hover{background:rgba(255,255,255,.48)}.action:hover{background:var(--accent)}a:hover{color:var(--accent);text-decoration:underline}}
+footer{margin-top:clamp(13px,1.17vw,30px);padding-top:11px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);gap:16px;flex-wrap:wrap}
+nav{gap:22px}
+a{display:inline-flex;gap:7px;align-items:center;text-decoration:none;color:var(--ink);min-height:34px}
+a span{font-size:1.12em}
+.run{width:100%;gap:15px;padding-top:8px;margin-bottom:-4px}
+.run input{flex:1;accent-color:var(--accent);min-width:0;height:30px;margin:0;cursor:ew-resize}
+.num{color:var(--accent);letter-spacing:.02em;min-width:69px;text-align:right}
+.action svg.pause{display:none}
+.action.playing svg.pause{display:block}
+.action.playing svg.start{display:none}
+@media (max-width:1020px) and (min-width:811px){
+article{grid-template-columns:minmax(0,1fr) 236px;gap:21px}
+h1{font-size:35px}.intro{font-size:14px;margin-bottom:15px}.choices button{height:42px}.action{margin-top:17px;height:42px}
+}
+@media (max-width:810px){
+header{height:58px}header svg{width:30px}.engine{font-size:10px}
+article{display:flex;flex-direction:column;gap:0;margin-top:19px}
+section{display:contents}
+h1{order:1;font-size:clamp(33px,6.4vw,46px);margin-bottom:12px}
+figure{order:2;width:100%}.intro{order:3;font-size:15px;margin:14px 0 18px}
+.choices{order:4;width:100%}
+.action{order:5;font-size:14px;align-self:start}
+figcaption{gap:11px;font-size:13px;min-height:34px;margin-top:10px}
+footer{margin-top:18px;gap:8px}
+}
+@media (max-width:520px){header .engine{display:none}footer{align-items:flex-start;flex-direction:column}nav{gap:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="id"><svg viewBox="0 0 40 28" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 10C15 10 14 2 24 2S35 8 38 8M2 17C15 17 14 9 24 9S35 15 38 15M2 24C15 24 14 16 24 16S35 22 38 22"/></svg>
+<span>3D &nbsp;/&nbsp; Wave Spray</span></div>
+<span class="engine">Blender Cycles &nbsp; · &nbsp; Motion study</span>
+</header>
+<article>
+<figure>
+<div class="frame">
+<img id="still" src="impact.jpg" alt="Two fans of droplets lift from a plunging turquoise lip against the shaded wave." width="1280" height="720" draggable="false">
+<canvas hidden id="movie" width="512" height="288" role="img" aria-label="25 samples at 72 Hz, played at 15 fps to follow each fan."></canvas>
+</div>
+<div class="run" id="timeline" hidden><input type="range" min="0" max="24" step="1" id="scrub" value="0" aria-label="Review a frame"><output id="position" for="scrub" class="num"></output></div>
+<figcaption><span class="count" id="count">01 / 03</span><span id="caption" aria-live="polite">The near fan rises while the heavy outside fringe falls back into the sea.</span></figcaption>
+</figure>
+<section aria-label="Study controls">
+<h1>Where the lip lands</h1>
+<p class="intro">A burst at impact, wind off the crest and mist leaving a barrel have different sources. Watch where each one starts and how it falls.</p>
+<div class="choices" role="group" aria-label="Still views">
+<button type="button" aria-pressed="true"><span class="idx" aria-hidden="true">01</span>Impact</button>
+<button type="button" aria-pressed="false"><span class="idx" aria-hidden="true">02</span>Crest</button>
+<button type="button" aria-pressed="false"><span class="idx" aria-hidden="true">03</span>Barrel mist</button>
+</div>
+<button type="button" class="action" id="action"><svg class="start" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"><path d="M4.7 2.8 17 10 4.7 17.2Z" fill="currentColor"/></svg><svg class="pause" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5"><path d="M7 4V16M13 4V16" stroke-width="3"/></svg><span>Play the impact</span></button>
+</section>
+</article>
+<footer>
+<nav aria-label="Resources"><a href="../SKILL.md">Skill notes <span aria-hidden="true">↗</span></a><a href="PROMPT.md">Rebuild in Blender <span aria-hidden="true">↗</span></a></nav>
+<a id="large" href="impact.jpg" target="_blank" rel="noopener">Full-size still <span aria-hidden="true">↗</span></a>
+</footer>
+</main>
+<script>
+'use strict';
+const views = [["impact","Impact","Two fans of droplets lift from a plunging turquoise lip against the shaded wave.","The near fan rises while the heavy outside fringe falls back into the sea."],["crest","Crest","Fine backlit spindrift rises off a sunlit crest.","Airborne grains peel away from the ridge. The smallest ones turn with the wind."],["spit","Barrel mist","A pale uneven pulse emerges from the opening of the tube.","A diffuse pulse travels out of the opening with scattered drops at its edge."]];
+const $ = id => document.getElementById(id);
+const still = $('still'), caption = $('caption'), count = $('count'), action = $('action');
+const buttons = [...document.querySelectorAll('.choices button')];
+let current = 0;
+const pad = n => String(n).padStart(2,'0');
+function mark(index) {
+  buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+}
+function select(i) {
+  reset();
+  current = i;
+  const [file, label, alt, description] = views[i];
+  still.src = file + '.jpg';
+  still.alt = alt;
+  still.hidden = false;
+  $('large').href = still.src;
+  $('large').hidden = false;
+  caption.textContent = description;
+  count.textContent = pad(i+1) + ' / ' + pad(views.length);
+  mark(i);
+}
+buttons.forEach((b,i) => {
+  b.onclick = () => select(i);
+  b.onkeydown = event => {
+    const k = event.key;
+    const n = buttons.length;
+    const idx = {ArrowUp:(i+n-1)%n, ArrowLeft:(i+n-1)%n, ArrowDown:(i+1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[k];
+    if (idx===undefined) return;
+    event.preventDefault();
+    select(idx);
+    buttons[idx].focus();
+  };
+});
+const movie={"src":"impact-sheet","frames":25,"cols":5,"w":512,"h":288,"fps":15};
+const screen=$('movie'), pen=screen.getContext('2d'), scrub=$('scrub'), readout=$('position');
+const sheet=new Image();
+sheet.src=movie.src+'.jpg';
+let playing=false, frame=0, handle=0, origin=0, ticket=0;
+function stop() {
+  ticket++;
+  playing=false;
+  cancelAnimationFrame(handle);
+  action.classList.remove('playing');
+  action.querySelector('span').textContent='Play the impact';
+}
+function reset() {
+  stop();
+  frame=0;
+  screen.hidden=true;
+  $('timeline').hidden=true;
+}
+function draw(i) {
+  frame=Math.max(0,Math.min(movie.frames-1,i));
+  const x=frame%movie.cols*movie.w, y=Math.floor(frame/movie.cols)*movie.h;
+  pen.drawImage(sheet,x,y,movie.w,movie.h,0,0,movie.w,movie.h);
+  readout.textContent=pad(frame+1)+' / '+movie.frames;
+  scrub.value=frame;
+  scrub.setAttribute('aria-valuetext','Frame '+(frame+1)+' of '+movie.frames);
+}
+function tick(now) {
+  if (!playing) return;
+  draw(Math.floor((now-origin)*movie.fps/1000));
+  if (frame>=movie.frames-1) {stop();return;}
+  handle=requestAnimationFrame(tick);
+}
+scrub.oninput=()=>{stop();draw(Number(scrub.value));};
+action.onclick=async () => {
+  if (playing) {stop();return;}
+  const n=++ticket;
+  try { await sheet.decode(); } catch {
+    if (n===ticket) caption.textContent='The motion sheet could not be loaded. Check that the whole demo folder is present.';
+    return;
+  }
+  if (n!==ticket) return;
+  const wasHidden=screen.hidden;
+  still.hidden=true;
+  screen.hidden=false;
+  $('large').hidden=true;
+  $('timeline').hidden=false;
+  mark(-1);
+  caption.textContent='25 samples at 72 Hz, played at 15 fps to follow each fan.';
+  count.textContent='Motion';
+  if (wasHidden && matchMedia('(max-width:810px)').matches) screen.scrollIntoView({block:'center'});
+  playing=true;
+  action.classList.add('playing');
+  action.querySelector('span').textContent='Pause';
+  if (frame===movie.frames-1) frame=0;
+  draw(frame);
+  origin=performance.now()-frame*1000/movie.fps;
+  handle=requestAnimationFrame(tick);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+document.addEventListener('keydown',event => {
+  if(event.key==='Escape') {
+    select(current);
+    buttons[current].focus();
+  }
+});
+window.__demoPose = () => { select(0); return still.decode(); };
+</script>
+</body>
+</html>

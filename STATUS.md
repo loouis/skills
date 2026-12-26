@@ -4,6 +4,8 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- [Blender Wave Spray](skills/3d/fluids/blender-wave-spray/) covers crest grains, the impact fan and a volume pulse. Twenty-nine numerical tests, 72 adjacent sample comparisons and a Blender save and reopen check passed. Include output and shutter times when testing spray retirement. The demonstration uses a prescribed pulse.
+
 - [Blender Surfboard Wake](skills/3d/fluids/blender-surfboard-wake/) seeds three fin threads and two rail fans from evaluated edges. Eighteen numerical tests, including fixed subframe history, and the Blender release checks passed. The wake comparison uses a matched control without air.
 
 - [Blender Waterline Camera](skills/3d/fluids/blender-waterline-camera/) includes a live dome cutter, coverage measurement and a draining refractive film. Six numerical tests, wet and dry ray checks, and the saved film geometry passed at two wave phases. The study models the water boundary and omits housing glass.

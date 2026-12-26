@@ -28,6 +28,7 @@ Reproduce and refine clear studio water in Blender with droplet, immersed air-ca
 - [Blender Surfboard Wake](../blender-surfboard-wake) - Attach bubble trails to fins and spray to wet rails
 - [Blender Underwater Barrel](../blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
 - [Blender Waterline Camera](../blender-waterline-camera) - Cross the sea surface and drain water from a camera port
+- [Blender Wave Spray](../blender-wave-spray) - Shape crest spray, landing splashes and barrel mist
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
 - [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops
 - [Water · Product Splash](../water-product-splash) - Folded water sheets, torn rims and product splashes
