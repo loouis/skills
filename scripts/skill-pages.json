@@ -351,6 +351,7 @@
     ]
   },
   "blender-barrel-wave": {
+    "localLinksOnly": true,
     "title": "Blender Barrel Wave: a surf wave that breaks, peels and keeps moving",
     "tags": ["Blender", "Cycles", "ocean wave", "barrel wave", "surfing", "water simulation", "camera at the waterline"]
   },

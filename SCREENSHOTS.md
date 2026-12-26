@@ -9,11 +9,11 @@ Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) f
 
 ### blender-barrel-wave
 
-Make a barrelling (plunging, tubing) ocean wave that really breaks and keeps moving - a small water solver for the lip, landing and trapped tube, one crash laid out along the crest so it peels, a tube opened wide enough to ride in, points carried by the water, a rider's line, one film clock, and a camera at the waterline that goes under and comes up. Use for surf barrels, reef breaks, tube rides and any shot of a wave curling over, as a still or a film, and whenever a wave looks like a frozen sculpture, slides, boils, throws a second hollow arch, or closes too soon to surf; use blender-ocean-water for the look of the water, foam, spray, underwater light and drops on the lens, and evaluate the shape, the motion and the look separately.
+Use for a plunging surf barrel in Blender when the lip must curl, pitch forward and land, a reef break needs to peel down the line, or a wave looks frozen in a tracking shot. Includes a C++ water solver, field-to-mesh tools, timing, carried surface coordinates and a rider path.
 
-[Open the live demo](https://loouis.github.io/skills/blender-barrel-wave/demo/) · [Skill](skills/3d/fluids/blender-barrel-wave) · [Prompt](skills/3d/fluids/blender-barrel-wave/demo/PROMPT.md)
+[Local demo source](skills/3d/fluids/blender-barrel-wave/demo/index.html) · [Skill](skills/3d/fluids/blender-barrel-wave) · [Prompt](skills/3d/fluids/blender-barrel-wave/demo/PROMPT.md)
 
-![Barrel Wave: A surf barrel that breaks, peels and moves, from a small water solver to the film camera](skills/3d/fluids/blender-barrel-wave/demo/preview.jpg)
+![Blender Barrel Wave: Shape a peeling surf barrel and tune the falling lip](skills/3d/fluids/blender-barrel-wave/demo/preview.jpg)
 
 ### blender-ocean-water
 

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Barrel Wave"
-  short_description: "A surf barrel that breaks, peels and moves, from a small water solver to the film camera"
-  default_prompt: "Use $blender-barrel-wave to make a barrelling wave that peels along a reef, open enough to surf, and film it from the waterline."
+  display_name: "Blender Barrel Wave"
+  short_description: "Shape a peeling surf barrel and tune the falling lip"
+  default_prompt: "Use $blender-barrel-wave to build a peeling reef break, check its landing from the side and export the moving surface for Cycles."

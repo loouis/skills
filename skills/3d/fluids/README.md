@@ -1,11 +1,11 @@
 # 3D Fluids
 
-These Blender skills cover pouring water and surface bubbles, FLIP sheets, clear studio droplets, product splashes and sunlit pools with floor caustics and underwater sun rays. Distinguish simulated liquid from added bubble geometry, and distinguish source renders from display or product integration.
+These Blender skills cover breaking waves, ocean shading, pouring water and surface bubbles, FLIP sheets, clear studio droplets, product splashes and sunlit pools with floor caustics and underwater sun rays. Distinguish simulated liquid from added bubble geometry, and distinguish source renders from display or product integration.
 
 <!-- skills:start -->
 | Skill | Use it for |
 | --- | --- |
-| [Barrel Wave](blender-barrel-wave) | A surf barrel that breaks, peels and moves, from a small water solver to the film camera |
+| [Blender Barrel Wave](blender-barrel-wave) | Shape a peeling surf barrel and tune the falling lip |
 | [Blender Ocean Water](blender-ocean-water) | Real-looking sea water in Cycles, above, below and on the lens |
 | [Blender Screen Water](blender-screen-water) | Clear FLIP water sheets, clustered bubbles and loops |
 | [Water Optics · Clear Studio](water-optics-clear-studio) | Clear water, curved contact and controlled reflections |

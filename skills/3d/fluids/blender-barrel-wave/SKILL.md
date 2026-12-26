@@ -1,18 +1,19 @@
 ---
 name: blender-barrel-wave
-description: Make a barrelling (plunging, tubing) ocean wave that really breaks and keeps moving - a small water solver for the lip, landing and trapped tube, one crash laid out along the crest so it peels, a tube opened wide enough to ride in, points carried by the water, a rider's line, one film clock, and a camera at the waterline that goes under and comes up. Use for surf barrels, reef breaks, tube rides and any shot of a wave curling over, as a still or a film, and whenever a wave looks like a frozen sculpture, slides, boils, throws a second hollow arch, or closes too soon to surf; use blender-ocean-water for the look of the water, foam, spray, underwater light and drops on the lens, and evaluate the shape, the motion and the look separately.
+description: Use for a plunging surf barrel in Blender when the lip must curl, pitch forward and land, a reef break needs to peel down the line, or a wave looks frozen in a tracking shot. Includes a C++ water solver, field-to-mesh tools, timing, carried surface coordinates and a rider path.
 ---
 
-# Barrel Wave
+# Blender Barrel Wave
 
-A barrel is not a shape that is modelled. It is water that is drawn off a reef, sucked up a wall, thrown over and dropped. So let a solver throw it, then lay that one crash out along the crest and film it from its own frame of reference.
+A barrel forms when water rises up a face, pitches over and traps air. Solve one break, lay it out at different ages along the crest, then check the shape and the apparent speed independently.
 
-The solver is one C++ file with no dependencies. The helpers need Python with numpy and scipy (Pillow for pictures). Blender comes last. This skill ends at a moving water surface, the places of things in it and the camera; colour, foam, spray, mist and wet glass are in [blender-ocean-water](../blender-ocean-water/SKILL.md).
+The C++17 solver uses the standard library. Blender needs its OpenVDB Python module for surface export. The helpers need Python with numpy and scipy (Pillow for pictures). Blender comes last. This skill ends at a moving water surface, the places of things in it and the camera; colour, foam, spray, mist and wet glass are in [blender-ocean-water](../blender-ocean-water/SKILL.md).
 
 ## Pick the relevant workflow
 
 - **Understanding or judging a barrel**: read [how a barrel works](references/how-a-barrel-works.md) for the stages, the flow round the tube, the landing, the foam ball and the spit, and real sizes to compare with.
 - **Making or changing the wave**: read [the simulation](references/simulation.md) for the settings and what each does, the two-stage run, laying the crash out, opening the tube, following the water, checks, file formats and running costs.
+- **Adjust the lower lip or export a mesh for Cycles** using [the field and material guide](references/field-to-material.md). It includes a small end-to-end test.
 - **Filming it**: read [motion and camera](references/motion-and-camera.md) for the clock, sea metres against riding metres, the rider's line, the camera at the waterline and building every frame from its own moment.
 - **Something looks wrong**: read [mistakes](references/mistakes.md) first. It lists what failed, how it looked and what cured it, and what is still not solved.
 
@@ -21,7 +22,8 @@ The solver is one C++ file with no dependencies. The helpers need Python with nu
 From the skill folder:
 
 ```sh
-python3 scripts/test_package.py                                   # compiles, runs a tiny wave, tries every helper; half a minute, longer on a busy machine
+python3 -B scripts/test_package.py  # tiny solver and Python checks
+python3 -B scripts/test_lip_foot.py  # geometry and mask checks
 python3 scripts/run_wave.py /tmp/barrel/run --dx 0.12 --crest 1.92 --end 4.2
 python3 scripts/wave_frames.py stats /tmp/barrel/run              # when does the tube close, how big is it
 python3 scripts/peel.py /tmp/barrel/run /tmp/barrel/field.npz --opened --from -16 --to 16
@@ -38,7 +40,7 @@ That took three to five minutes on a ten-core laptop that was busy with renders.
 4. **Lay it out** with `peel.py`: a place y metres along the crest shows the crash y / V seconds younger. This also takes away the solver's false second hollow. Add `--opened` when somebody rides in it.
 5. **Fix the clock** before anything else is placed: n = 0 is the landing at y = 0. Put every conversion through `film_clock.py`.
 6. **Build each film frame from its own moment**: `peel.py --t` with `t = n / 80`, then white water, rider and camera for the same n, then one scene. Never bend or slide one mesh.
-7. **Fix the texture to the water.** `wave_to_blender.py --run` stores for every point where its water came from (`origin`). Drive ripples, streaks and foam from that.
+7. **Fix the texture to the water.** `wave_to_blender.py --run` stores for every point where its water came from (`rest`, also exported under the original name `origin`). Drive ripples, streaks and foam from that.
 8. **Check motion before beauty.** Play a small, rough clip. Run `slide_check.py` on it: near sea stays put, lip and landing water move alike.
 
 ## Defaults
@@ -72,5 +74,5 @@ That took three to five minutes on a ten-core laptop that was busy with renders.
 
 - The simulated tube stands too upright: its long axis leans about 65 degrees at landing where lidar of real waves gives about 40. Opening it brings that to about 40, but it stays rounder than the real ones. It is also empty: the foam ball has to be added. A second hollow grows about half a second after landing and is cut away, not cured.
 - The speeds and pushes in the charts are this solver's. They were not compared with a measured wave.
-- The film timing in the charts is a plan made after a review. The whole film had not been rendered and approved when this was written.
+- The charts describe a timing study. Choose display cadence, simulation time and lens time for each new edit.
 - Tested on one Apple laptop: Python 3.9, Apple clang, Blender 5.3. The solver uses only standard C++, but other compilers and systems were not tried.

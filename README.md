@@ -123,7 +123,7 @@ This snapshot contains **36 skills** across 15 categories. `find skills -name SK
 
 [Category guide](skills/3d/fluids/README.md)
 
-- [`blender-barrel-wave`](skills/3d/fluids/blender-barrel-wave) - A surf barrel that breaks, peels and moves, from a small water solver to the film camera
+- [`blender-barrel-wave`](skills/3d/fluids/blender-barrel-wave) - Shape a peeling surf barrel and tune the falling lip
 - [`blender-ocean-water`](skills/3d/fluids/blender-ocean-water) - Real-looking sea water in Cycles, above, below and on the lens
 - [`blender-screen-water`](skills/3d/fluids/blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [`water-optics-clear-studio`](skills/3d/fluids/water-optics-clear-studio) - Clear water, curved contact and controlled reflections

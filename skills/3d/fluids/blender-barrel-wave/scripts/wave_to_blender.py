@@ -2,9 +2,10 @@
 
     blender -b --factory-startup --python-exit-code 1 -P wave_to_blender.py -- FIELD.npz OUT.blend [--run RUN] [--n 0]
 
-Makes one object, Wave, in riding metres (y = 0 is the landing), with the vector attribute `origin`: where that water lay in the sea before the wave took hold
-of it. Use `origin` for every ripple, streak and scrap of foam. With --run (a solver folder made with vel=1) it is followed through the water's own speeds,
-which takes minutes; without it only the open sea in front is right, because there the water hardly moves. --n is the film frame, for the sea's own place.
+Makes one object, Wave, in riding metres (y = 0 is the landing), with matching vector attributes `rest` and `origin`: where that water lay in the sea before the wave took hold
+of it. Use `rest` for every ripple, streak and scrap of foam. With --run (a solver folder made with vel=1) it is followed through the water's own speeds,
+which takes minutes; without it only the open sea in front is right, because there the water hardly moves. The default time comes from FIELD.t. --n overrides it in ticks at 80 Hz.
+--foot X Z FALL HALF_WIDTH REACH ANGLE adjusts the lower sheet. See references/field-to-material.md.
 Build a new mesh for every film frame: the water really changes, so moving or bending one mesh will show.
 """
 import argparse
@@ -17,6 +18,7 @@ import openvdb
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import open_tube
+from lip_foot import Foot, material_masks
 from film_clock import Clock
 
 
@@ -57,9 +59,23 @@ def main():
     a.add_argument("field")
     a.add_argument("out")
     a.add_argument("--run")
-    a.add_argument("--n", type=float, default=0.0)
+    a.add_argument("--n", type=float)
+    a.add_argument("--foot", nargs=6, type=float, metavar=("X", "Z", "FALL", "HALF_WIDTH", "REACH", "ANGLE"))
+    a.add_argument("--weight", type=float, default=1.0)
     o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    d, p, quads = surface(o.field)
+    if os.path.lexists(o.out):
+        a.error("Choose a fresh .blend path")
+    if not o.out.lower().endswith(".blend") or not os.path.isdir(os.path.dirname(os.path.abspath(o.out))):
+        a.error("Use a .blend path in an existing directory")
+    d, raw, quads = surface(o.field)
+    n = 80 * float(d["t"]) if o.n is None else o.n
+    if not np.isfinite(n):
+        a.error("The water time must be finite")
+    p = Foot(*o.foot).move(raw, o.weight) if o.foot else raw
+    # Deforming the surface must not move its material addresses.
+    address = origin(d, raw, n, o.run).astype(np.float32)
+    if not np.isfinite(address).all():
+        a.error("Invalid water coordinates")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     me = bpy.data.meshes.new("Wave")
     me.vertices.add(len(p))
@@ -71,8 +87,19 @@ def main():
     me.update(calc_edges=True)
     me.validate()
     me.shade_smooth()
-    me.attributes.new("origin", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", origin(d, p, o.n, o.run).astype(np.float32).ravel())
+    for name in ("rest", "origin"):
+        me.attributes.new(name, "FLOAT_VECTOR", "POINT").data.foreach_set("vector", address.ravel())
+    normals = np.empty((len(p), 3), np.float32)
+    me.vertices.foreach_get("normal", normals.ravel())
+    sea = float(d["sea"])
+    masks = material_masks(p, normals, sea, max(0.1, float(d["z"][-1]) - sea))
+    for name, values in masks.items():
+        me.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", values.astype(np.float32))
+    me.update()
     ob = bpy.data.objects.new("Wave", me)
+    ob["wave_seconds"] = n / 80.0
+    ob["coordinates"] = "riding metres"
+    ob["rest_source"] = "velocity backtrace near wave" if o.run else "still sea approximation"
     bpy.context.scene.collection.objects.link(ob)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(o.out), compress=True)
     up = sum(q.normal.z * q.area for q in me.polygons if q.center.z > float(d["sea"]) - 1.5)

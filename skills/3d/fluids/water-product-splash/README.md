@@ -22,7 +22,7 @@ Reconstruct and refine suspended product-water splashes in Blender, including fo
 
 ## More 3D Fluids skills
 
-- [Barrel Wave](../blender-barrel-wave) - A surf barrel that breaks, peels and moves, from a small water solver to the film camera
+- [Blender Barrel Wave](../blender-barrel-wave) - Shape a peeling surf barrel and tune the falling lip
 - [Blender Ocean Water](../blender-ocean-water) - Real-looking sea water in Cycles, above, below and on the lens
 - [Blender Screen Water](../blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
