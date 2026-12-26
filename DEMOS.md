@@ -34,9 +34,9 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 
 ## Library coverage
 
-- Total: 40
-- With demos: 38
-- 3d/fluids: 11
+- Total: 41
+- With demos: 39
+- 3d/fluids: 12
 - 3d/interiors: 1
 - 3d/materials: 1
 - 3d/organic-forms: 1
@@ -59,6 +59,7 @@ node scripts/validate-skills.cjs     # check every skill against the folder cont
 | blender-barrel-wave | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-barrel-wave/demo/index.html) | [Preview](skills/3d/fluids/blender-barrel-wave/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-barrel-wave/demo/PROMPT.md) |
 | blender-ocean-water | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-ocean-water/demo/index.html) | [Preview](skills/3d/fluids/blender-ocean-water/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-ocean-water/demo/PROMPT.md) |
 | blender-screen-water | 3d/fluids | [Open](https://loouis.github.io/skills/blender-screen-water/demo/) | [HTML](skills/3d/fluids/blender-screen-water/demo/index.html) | [Preview](skills/3d/fluids/blender-screen-water/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-screen-water/demo/PROMPT.md) |
+| blender-surf-riding | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-surf-riding/demo/index.html) | [Preview](skills/3d/fluids/blender-surf-riding/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-surf-riding/demo/PROMPT.md) |
 | blender-surfboard-wake | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-surfboard-wake/demo/index.html) | [Preview](skills/3d/fluids/blender-surfboard-wake/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-surfboard-wake/demo/PROMPT.md) |
 | blender-underwater-barrel | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-underwater-barrel/demo/index.html) | [Preview](skills/3d/fluids/blender-underwater-barrel/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-underwater-barrel/demo/PROMPT.md) |
 | blender-waterline-camera | 3d/fluids | Run locally | [HTML](skills/3d/fluids/blender-waterline-camera/demo/index.html) | [Preview](skills/3d/fluids/blender-waterline-camera/demo/preview.jpg) | [Prompt](skills/3d/fluids/blender-waterline-camera/demo/PROMPT.md) |

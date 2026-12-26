@@ -379,5 +379,10 @@
     "localLinksOnly": true,
     "title": "Blender Wave Spray: spindrift, lip impact and mist from a surf barrel",
     "tags": ["Blender", "Cycles", "wave spray", "droplets", "spindrift", "barrel mist", "OpenVDB"]
+  },
+  "blender-surf-riding": {
+    "localLinksOnly": true,
+    "title": "Blender Surf Riding: foot contact, surfboard turns and a barrel exit",
+    "tags": ["Blender", "surfing", "character animation", "foot contact", "inverse kinematics", "camera tracking"]
   }
 }

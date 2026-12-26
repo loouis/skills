@@ -2,10 +2,10 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 38
+- Captured demos: 39
 - Format: JPEG
 
-## 3d/fluids (11)
+## 3d/fluids (12)
 
 ### blender-barrel-wave
 
@@ -30,6 +30,14 @@ Build and render a top-fed Blender FLIP water sheet for tall displays, with clea
 [Open the live demo](https://loouis.github.io/skills/blender-screen-water/demo/) · [Skill](skills/3d/fluids/blender-screen-water) · [Prompt](skills/3d/fluids/blender-screen-water/demo/PROMPT.md)
 
 ![Blender Screen Water: Clear FLIP water sheets, clustered bubbles and loops](skills/3d/fluids/blender-screen-water/demo/preview.jpg)
+
+### blender-surf-riding
+
+Use for a Blender surfer or character riding a board across a wave. Fit the hull to the face, plant feet, load a turn, shorten a ride and give a tube exit visible travel. Measure foot slip and projected board size in a saved or animated shot.
+
+[Local demo source](skills/3d/fluids/blender-surf-riding/demo/index.html) · [Skill](skills/3d/fluids/blender-surf-riding) · [Prompt](skills/3d/fluids/blender-surf-riding/demo/PROMPT.md)
+
+![Blender Surf Riding: Plant the feet and animate a readable turn and tube exit](skills/3d/fluids/blender-surf-riding/demo/preview.jpg)
 
 ### blender-surfboard-wake
 

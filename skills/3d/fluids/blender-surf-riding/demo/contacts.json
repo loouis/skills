@@ -1,0 +1,34 @@
+[
+  {
+    "object": "BackFoot",
+    "vertex": 0
+  },
+  {
+    "object": "BackFoot",
+    "vertex": 8
+  },
+  {
+    "object": "BackFoot",
+    "vertex": 16
+  },
+  {
+    "object": "BackFoot",
+    "vertex": 24
+  },
+  {
+    "object": "FrontFoot",
+    "vertex": 0
+  },
+  {
+    "object": "FrontFoot",
+    "vertex": 8
+  },
+  {
+    "object": "FrontFoot",
+    "vertex": 16
+  },
+  {
+    "object": "FrontFoot",
+    "vertex": 24
+  }
+]

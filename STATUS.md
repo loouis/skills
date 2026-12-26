@@ -4,6 +4,10 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- The [surf guide](skills/3d/fluids/README.md#surf-shots) links seven skills. Demos use original studies with local assets. The new comparisons and playback controls passed desktop, mobile and keyboard checks. Keep links local until these skills are on the live site.
+
+- [Blender Surf Riding](skills/3d/fluids/blender-surf-riding/) adds a 37-frame articulated rig, a trajectory adapter and a projected travel report. Seven numerical tests, 584 half-frame contact probes, two deliberate contact errors and conversion of 81 solver poses passed. The bank and two foam marks are staging aids.
+
 - [Blender Wave Spray](skills/3d/fluids/blender-wave-spray/) covers crest grains, the impact fan and a volume pulse. Twenty-nine numerical tests, 72 adjacent sample comparisons and a Blender save and reopen check passed. Include output and shutter times when testing spray retirement. The demonstration uses a prescribed pulse.
 
 - [Blender Surfboard Wake](skills/3d/fluids/blender-surfboard-wake/) seeds three fin threads and two rail fans from evaluated edges. Eighteen numerical tests, including fixed subframe history, and the Blender release checks passed. The wake comparison uses a matched control without air.

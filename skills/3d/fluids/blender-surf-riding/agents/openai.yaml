@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Surf Riding"
+  short_description: "Plant the feet and animate a readable turn and tube exit"
+  default_prompt: "Use $blender-surf-riding to improve my surf shot. Check the feet, back knee and board travel, then make the exit read before spray covers the rider."

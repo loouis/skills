@@ -1,0 +1,4 @@
+- [Blender API · World to camera view](https://docs.blender.org/api/current/bpy_extras.object_utils.html)
+- [Blender Manual · Inverse Kinematics](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html)
+- [Blender API · Evaluated dependency graph](https://docs.blender.org/api/current/bpy.types.Depsgraph.html)
+- [Surf footage · Barrel stance and direction of travel](https://www.youtube.com/watch?v=bTqVqk7FSmY)
