@@ -60,6 +60,7 @@ def main():
     a.add_argument("out")
     a.add_argument("--run")
     a.add_argument("--n", type=float)
+    a.add_argument("--trail",type=float,default=0.,help="optional fade in metres on the broken side")
     a.add_argument("--foot", nargs=6, type=float, metavar=("X", "Z", "FALL", "HALF_WIDTH", "REACH", "ANGLE"))
     a.add_argument("--weight", type=float, default=1.0)
     o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
@@ -71,7 +72,9 @@ def main():
     n = 80 * float(d["t"]) if o.n is None else o.n
     if not np.isfinite(n):
         a.error("The water time must be finite")
-    p = Foot(*o.foot).move(raw, o.weight) if o.foot else raw
+    if o.trail and not o.foot:
+        a.error("Use --trail with --foot")
+    p = Foot(*o.foot, trail=o.trail).move(raw, o.weight) if o.foot else raw
     # Deforming the surface must not move its material addresses.
     address = origin(d, raw, n, o.run).astype(np.float32)
     if not np.isfinite(address).all():

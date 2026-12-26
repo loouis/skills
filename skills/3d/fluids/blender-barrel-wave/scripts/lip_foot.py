@@ -23,9 +23,11 @@ class Foot:
     reach: float      # fade from the impact to this far into the unbroken side
     degrees: float    # angle of the extra horizontal run over the fall
 
+    trail: float = 0. # optional fade behind landing, zero keeps full follow-through
+
     def __post_init__(self):
         if (not all(map(math.isfinite, vars(self).values())) or
-                min(self.fall, self.half_width, self.reach) <= 0 or abs(self.degrees) >= 89):
+                min(self.fall, self.half_width, self.reach) <= 0 or self.trail < 0 or abs(self.degrees) >= 89):
             raise ValueError("Use finite lengths, positive spans and a small angle")
         # The lateral fade spans half_width/2. max slope of ease = 1.5.
         if 3.0 * abs(self.run) >= self.half_width:
@@ -44,6 +46,8 @@ class Foot:
         x, y, z = p.T
         across = ease(2.0 * (1.0 - abs(x - self.x) / self.half_width))
         along = ease(1.0 - y / self.reach)
+        if self.trail > 0.:
+            along *= ease(1.0 + y / self.trail)
         up = (z - self.z) / self.fall
         # Hold the top and bottom. Fade below the surface as well.
         down = (1.0 - ease(up)) * ease(1.0 + up)

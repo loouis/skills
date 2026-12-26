@@ -5,8 +5,8 @@
 ![The film on one clock](../assets/charts/film-clock.svg)
 
 - Film frame `n`; n = 0 is the moment the lip lands at y = 0.
-- 24 pictures are shown a second. 72 stand for a real second, so everything runs three times slower than life.
-- Simulation time is `t = n / 80`. It is 80 and not 72 because the opened wave is taller, and a taller wave falls more slowly.
+- The chart starts at frame −60. Playback time from the first picture is `(n + 60) / 24` seconds.
+- Solver time relative to impact is `n / 80` seconds. Each second on screen advances the simulation by 0.30 seconds. This is a playback choice. For exact 3× slow motion at 24 fps choose 72 frames per simulated second everywhere, then regenerate every dependent pass.
 - Every file carries its frame number. A missing frame is reported by name and never filled with its neighbour.
 
 The numbers are choices. The rule is that wave, white water, rider and camera all read the same `n`. `scripts/film_clock.py` is the only place where they are converted.
@@ -37,7 +37,9 @@ So: work things out in riding metres, write the frame of reference into the file
 python3 scripts/slide_check.py FRAMES --zone sea=0.06,0.70,0.47,0.97 --zone lip=0.39,0.11,0.75,0.39 --zone landing=0.30,0.40,0.60,0.62
 ```
 
-With a floating camera the near sea and its foam stay put, and lip and landing move alike (here 6 to 9 pixels a frame at 640 wide).
+In this 640 px floating view the near surface barely moved and the lip and landing moved about 6–9 px per frame. A tracking camera or wind can give different numbers. Compare a second view held still in sea coordinates before changing the clock. If the crest advances there and stays centred in the shot, let the tracking camera lag. If it stalls in both views, check the timed mesh and the water coordinates first.
+
+Use zero-padded frame numbers. Positive shifts go right and down. Track textured crops at least 40 px across and high for the default search radius of 16 px. The largest accepted shift on either axis is 15 px. For larger movements, increase `--radius` and use at least `2 × radius + 8` pixels per side. Flat crops, uncertain peaks, weak matches (default correlation below 0.35) and out-of-range peaks are unmeasured. Change the crop or sampling interval. Periodic patterns and changing foam can fool a correlation peak. Verify the same feature by eye.
 
 ## The speeds
 

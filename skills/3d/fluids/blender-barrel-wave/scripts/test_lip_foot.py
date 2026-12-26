@@ -16,6 +16,14 @@ class TestFoot(unittest.TestCase):
         np.testing.assert_array_equal(self.f.move(p, 0), p)
         np.testing.assert_allclose(self.f.move(p, .5), .5 * (q + p))
 
+    def test_trailing_fade(self):
+        f = Foot(3, 5, 2.5, 2.25, 4, 8, trail=6.)
+        p = [[3, y, 5] for y in (-20, -6, -3, 0, 2, 4)]
+        np.testing.assert_allclose(f.shift(p)/f.run,[0.,0.,.5,1.,.5,0.])
+        self.assertAlmostEqual(self.f.shift(p)[0],self.f.run)
+        with self.assertRaises(ValueError):
+            Foot(3, 5, 2.5, 2.25, 4, 8, trail=-1)
+
     def test_injective(self):
         x = np.linspace(-1, 7, 10001)
         for a in (12, -12):

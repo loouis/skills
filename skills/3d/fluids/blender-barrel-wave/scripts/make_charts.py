@@ -371,7 +371,7 @@ def coordinates():
 
 def clock():
     g = Svg(1200, 560, "The film on one clock", "A timeline of film frames minus 60 to 130 with what the wave, the rider and the camera do.",
-            ["Frame 0 is the landing at y = 0. 24 frames a second on screen, 72 a real second: three times slower than life.", "Planned timing after review; the whole film had not been rendered on it when this was written."])
+            ["Frame 0 is the landing at y = 0. At 24 fps, each second on screen advances the simulation by 0.30 seconds.", "This example starts at frame −60. Frame 0 falls 2.5 seconds into playback."])
     x, w = 170, 990
     X = lambda n: x + (n + 60) / 190 * w
     for n in range(-60, 131, 10):

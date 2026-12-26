@@ -4,8 +4,8 @@
 <defs><marker id="a191919" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191919"/></marker><marker id="a5f6468" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6468"/></marker><marker id="a257de0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#257de0"/></marker><marker id="af47230" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f47230"/></marker><marker id="a00b894" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00b894"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="32.0" y="44.0" font-size="24" fill="#191919" font-weight="650">The film on one clock</text>
-<text x="32.0" y="70.0" font-size="15" fill="#5f6468">Frame 0 is the landing at y = 0. 24 frames a second on screen, 72 a real second: three times slower than life.</text>
-<text x="32.0" y="90.0" font-size="15" fill="#5f6468">Planned timing after review; the whole film had not been rendered on it when this was written.</text>
+<text x="32.0" y="70.0" font-size="15" fill="#5f6468">Frame 0 is the landing at y = 0. At 24 fps, each second on screen advances the simulation by 0.30 seconds.</text>
+<text x="32.0" y="90.0" font-size="15" fill="#5f6468">This example starts at frame −60. Frame 0 falls 2.5 seconds into playback.</text>
 <line x1="170.0" y1="128.0" x2="170.0" y2="432.0" stroke="#dfe4e8" stroke-width="1.4"/>
 <text x="170.0" y="120.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="650">n −60</text>
 <text x="170.0" y="452.0" font-size="13" fill="#5f6468" text-anchor="middle">0 s</text>

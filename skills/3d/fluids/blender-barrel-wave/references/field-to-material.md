@@ -38,6 +38,8 @@ If the top already curls well, leave it alone. For a fall of 2.5 m, an extra 8°
 
 The six arguments are contact x and z, fall height, half width of the affected x band, fade distance into the unbroken crest (+y), then extra lean in degrees. The values above are a worked example. The deformation peaks at contact and returns to zero at the top and below the disturbed surface. The maximum across-band slope of the offset is bounded below one by the constructor. Check the new landing against the foreground, fins and camera. No such bound protects against a separate object.
 
+On the broken side (all y ≤ 0) the default keeps full strength along the crest, including any receiving water inside the x and z masks. If the adjustment should stay near touchdown, add `--trail 6` to fade to zero over 6 m behind the landing. Pass `trail=6` to `Foot` for attached effects too. Measure both widths on your own section.
+
 - Apply `Foot.move(points, weight)` to the mesh and attached foam **once**, in the same riding frame. Use a smooth envelope for a partial shot. Preserve movement through the middle of the adjustment.
 - Re-evaluate the lowest falling edge against the sea. Seed secondary spray there. An airborne drop keeps its birth position and launch velocity, including the velocity of the moving source. Retesting the current frame's deform on every old drop makes a moving wall of spray.
 - Inspect a slice before, through and after touchdown. The downward slope should keep changing while the upper curl stays put. Compare the camera view against a fixed-camera control. If the crest travels in the control only, reduce tracking before increasing the peel speed.

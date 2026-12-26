@@ -4,13 +4,11 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- [Blender Barrel Wave](skills/3d/fluids/blender-barrel-wave/) includes the solver, timed tube, travel checks and a local adjustment for the falling lip with a separate trailing fade. The clock diagram and helpers now use the same 80 frames per simulated second. The tiny solver, shift checks, geometry tests and Blender connection to the ocean material passed. Wave speeds still need calibration against measured surf.
+
 - [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) includes an sRGB patch comparison at matched lightness. Shadow, highlight, hue wrap, insufficient data and mixed colour checks pass. Select like surfaces before interpreting a colour shift.
 
-- [Blender Barrel Wave](skills/3d/fluids/blender-barrel-wave/) now keeps the upper curl fixed while the foot advances and supplies the ocean material’s surface coordinates. The small solver, deformation and Blender reopen checks passed, including the connection to the ocean shader. The optional lean is a shape edit. Recheck contact and actual flow for each scene.
-
 - Added [Blender Ocean Water](skills/3d/fluids/blender-ocean-water/) under 3D / Fluids: procedural sea materials above and below the surface, foam, spray, a bubble trail and water on the lens, with measured colour targets and seven charts. All Python tests and the Blender background tests pass on one Apple laptop; other systems were not tried.
-
-- Added [Blender Barrel Wave](skills/3d/fluids/blender-barrel-wave/) under 3D / Fluids: a small C++ solver for a breaking wave, tools that lay one crash out along the crest and open the tube, a film clock, a rider's line, nine charts and a page of mistakes and cures. The package test runs 13 checks. The simulated speeds have yet to be calibrated against measured waves.
 
 - [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) now offers Colour, White (fading divider) and Border (constant 1 px divider) in the same Matter demo. Open `demo/index.html#border`. CSS view timelines drive translation and opacity where supported. The JavaScript fallback matches the original curve. Checked both paths, reversal, keyboard, reduced motion, controls, short sections and 320–1711 px layouts. Two headless Chrome wheel traces per white variant at 1280 × 900 (720 px down and back) recorded no paint events or script callbacks during the gesture. Profile again in the receiving project. All 34 library checks and the local site build passed.
 
