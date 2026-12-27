@@ -6,7 +6,7 @@ Shape a suspended water splash around a product in Blender. Separate the broad s
 
 [![A folded ribbon of clear water wraps around a red cylinder on deep blue](../../../../assets/covers/water-product-splash.jpg)](https://loouis.github.io/skills/water-product-splash/demo/)
 
-[Open demo](https://loouis.github.io/skills/water-product-splash/demo/) · [Skill page](https://loouis.github.io/skills/water-product-splash/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/water-product-splash/demo/) · [Skill page](https://loouis.github.io/skills/water-product-splash/) · [Install this skill](https://loouis.github.io/skills/install/#water-product-splash) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Hide the labels and trace the outline of the product through the water. Restore 
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill water-product-splash
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/water-product-splash`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $water-product-splash to reconstruct a suspended product splash, review each
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
