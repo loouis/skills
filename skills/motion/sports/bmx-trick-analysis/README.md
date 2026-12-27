@@ -6,7 +6,7 @@ Break down a BMX trick frame by frame. Compare rider posture, bike rotation and 
 
 [![Side view of a BMX bike in the air with wheel positions marked along the jump](../../../../assets/covers/bmx-trick-analysis.jpg)](SKILL.md)
 
-[Skill page](https://loouis.github.io/skills/bmx-trick-analysis/) · [SKILL.md](SKILL.md) · [Original on X](https://x.com/loouis___/status/2131336546087514294)
+[Skill page](https://loouis.github.io/skills/bmx-trick-analysis/) · [Install this skill](https://loouis.github.io/skills/install/#bmx-trick-analysis) · [How I made it](https://loouis.github.io/skills/made/bmx-trick-analysis/) · [SKILL.md](SKILL.md) · [Original on X](https://x.com/loouis___/status/2131336546087514294)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Mark the last frame on the ramp, the top of the jump and the first tyre contact.
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill bmx-trick-analysis
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/bmx-trick-analysis`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $bmx-trick-analysis to study the trick in this clip and compare it with our 
 ---
 
 [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
