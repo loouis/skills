@@ -4,7 +4,9 @@ _Updated 2026-12-27._
 
 ## Completed
 
-- [Gallery and search](scripts/site/README.md) now share 34 covers, summaries and original examples across GitHub and the website. The production build checks 67 indexable URLs and 34 sitemap images. A local review can include eight extra examples. All 39 demos opened from the review, and 19 test searches returned the expected first result. Local Lighthouse SEO checks scored 100 on all 67 pages.
+- [Gallery and search](scripts/site/README.md) now cover 34 skills in six groups, 32 demos, 24 motion clips and eight still comparisons. Five project collections, four breakdowns, a two-effect comparison and a command builder share the same catalogue. The README and `skills.sh.json` use the same groups. Original posts are linked only where confirmed.
+- Checked 80 public URLs and 34 sitemap images. All public URLs scored 100 for SEO and accessibility in local Lighthouse tests. Mobile performance on the gallery, installer, comparison and ice article scored 97, 100, 100 and 97 respectively. These are local tests. Indexing, rankings and visitor performance need a live site.
+- The separate local review contains eight more skills and seven more demos. All 39 demos opened. Tested exact names, IDs, original posts, 35 task descriptions, all 51 motion pairs, keyboard interaction and responsive layouts. Checked the saved Blender reflection study and its three exported examples.
 - The Skills CLI lists all 34 packages after quoting 12 YAML descriptions. The text and lesson bodies are unchanged. Keep the packaging step after regenerating skill families.
 
 - [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) now offers Colour, White (fading divider) and Border (constant 1 px divider) in the same Matter demo. Open `demo/index.html#border`. CSS view timelines drive translation and opacity where supported. The JavaScript fallback matches the original curve. Checked both paths, reversal, keyboard, reduced motion, controls, short sections and 320–1711 px layouts. Two headless Chrome wheel traces per white variant at 1280 × 900 (720 px down and back) recorded no paint events or script callbacks during the gesture. Profile again in the receiving project. All 34 library checks and the local site build passed.
@@ -64,7 +66,7 @@ _Updated 2026-12-27._
 
 ## Current
 
-- The new gallery is on `codex/skill-previews`. Keep branch-only examples out of the Pages deployment. Original screenshots remain available under **Demo frame**. Run the check in [the gallery guide](scripts/site/README.md) before publishing or adding a skill.
+- The gallery and README changes are local on `codex/skill-previews` for review. The live About text still reflects the earlier README. Preserve the separate branch samples and keep personal launch materials outside the deployment.
 
 - Active `water-product-splash` refinement now records one-time evaluated-mesh reuse versus repeated subdivision memory, manifold-versus-optical-boundary checks, bounded trail reconstruction, preservation of accidentally removed closed pieces, and a depth twist for a stiff root fold. Two local visual gates hold in full-quality checks, while the receiving project's upper plume remains below its target. New branch-field lessons distinguish smooth boundary weights from a natural silhouette and preserve detached droplet shapes. All21 library skills validate; matching Codex references are synchronized. Generic demo/helpers and private source assets remain unchanged; no whole-image, user or motion approval.
 
@@ -81,6 +83,7 @@ _Updated 2026-12-27._
 
 ## Next
 
+- After approval, compare the current main branch against the tested base. Publish only the reviewed main catalogue, coordinate the About field with the first README sentence and verify the live links, previews and install commands.
 - Review native probes and at least two repeated cycles whenever the water recipe is used for a new production bake, resolution or display integration.
 - Continue masking/transition validation in receiving projects and material testing on other Blender versions. Package the expanding panel controller when requested.
 
