@@ -4,9 +4,9 @@
 
 Build an accessible glass dropdown with faceted ice buttons, moving highlights and a seam that opens into the menu.
 
-<a href="https://loouis.github.io/skills/ice-shard-menu/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/ice-shard-menu.jpg"><img src="../../../../assets/featured/ice-shard-menu.gif" alt="A glass Chapters menu opening over the dark blue cave and its rock pool"></picture></a>
+<a href="demo/preview.jpg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/ice-shard-menu.jpg"><img src="../../../../assets/featured/ice-shard-menu.gif" alt="A glass Chapters menu opening over the dark blue cave and its rock pool"></picture></a>
 
-[Open demo](https://loouis.github.io/skills/ice-shard-menu/demo/) · [Skill page](https://loouis.github.io/skills/ice-shard-menu/) · [Install this skill](https://loouis.github.io/skills/install/#ice-shard-menu) · [How I made it](https://loouis.github.io/skills/made/ice-shard-menu/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2130576262183964734)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2130576262183964734)
 
 ## What to look for
 
@@ -36,8 +36,6 @@ Use $ice-shard-menu to add the ice button and rising-seam dropdown to my site.
 Use $ice-shard-menu. Restyle the existing chapter menu as cut glass. Keep the current links, labels and type. Check that a tap reopens it, Escape returns focus and long chapter titles fit on a phone.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/ice-shard-menu/#existing)
-
 </details>
 
 ## Try next
@@ -47,6 +45,6 @@ Use $ice-shard-menu. Restyle the existing chapter menu as cut glass. Keep the cu
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

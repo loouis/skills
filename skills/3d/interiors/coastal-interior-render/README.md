@@ -4,9 +4,9 @@
 
 Render a coastal interior in Blender with soft daylight, warm timber and quiet stone. Study the joinery at room scale and in close-up.
 
-[![A brass tap over pale stone with oak cabinets in soft natural light](../../../../assets/covers/coastal-interior-render.jpg)](https://loouis.github.io/skills/coastal-interior-render/demo/)
+[![A brass tap over pale stone with oak cabinets in soft natural light](../../../../assets/covers/coastal-interior-render.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/coastal-interior-render/demo/) · [Skill page](https://loouis.github.io/skills/coastal-interior-render/) · [Install this skill](https://loouis.github.io/skills/install/#coastal-interior-render) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $coastal-interior-render to build an editable premium coastal kitchen and li
 Use $coastal-interior-render. Relight my existing interior for soft coastal daylight in a separate scene. Keep the architecture and camera. Compare the wide view with a close-up of the timber and fabric.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/coastal-interior-render/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $coastal-interior-render. Relight my existing interior for soft coastal dayl
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

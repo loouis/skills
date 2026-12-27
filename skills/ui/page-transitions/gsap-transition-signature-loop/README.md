@@ -4,9 +4,9 @@
 
 Use a handwritten flourish as a GSAP route transition. A long stroke sweeps up, folds over itself and carries the next page into view.
 
-[![A single handwritten stroke looping over its path and sweeping out to the right](../../../../assets/covers/gsap-transition-signature-loop.jpg)](https://loouis.github.io/skills/gsap-transition-signature-loop/demo/)
+[![A single handwritten stroke looping over its path and sweeping out to the right](../../../../assets/covers/gsap-transition-signature-loop.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-signature-loop/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-signature-loop/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-signature-loop) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-signature-loop) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gsap-transition-signature-loop to add the Signature Loop page transition to
 Use $gsap-transition-signature-loop. Use the signature loop between my index and detail pages. Keep the existing page loader. Check the top loop on a narrow phone and restore focus to the new title.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-signature-loop/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gsap-transition-signature-loop. Use the signature loop between my index and
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

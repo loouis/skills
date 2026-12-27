@@ -4,9 +4,9 @@
 
 Swipe through a set of posters in Three.js. The faster you drag, the more the paper bends. Let go and it settles into place.
 
-<a href="https://loouis.github.io/skills/threejs-curved-deck/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/threejs-curved-deck.jpg"><img src="../../../../assets/featured/threejs-curved-deck.gif" alt="A curved pink and black poster sits between two prints that turn away at the edges of a Three.js carousel."></picture></a>
+<a href="demo/preview.jpg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/threejs-curved-deck.jpg"><img src="../../../../assets/featured/threejs-curved-deck.gif" alt="A curved pink and black poster sits between two prints that turn away at the edges of a Three.js carousel."></picture></a>
 
-[Open demo](https://loouis.github.io/skills/threejs-curved-deck/demo/) · [Skill page](https://loouis.github.io/skills/threejs-curved-deck/) · [Install this skill](https://loouis.github.io/skills/install/#threejs-curved-deck) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $threejs-curved-deck to turn my portfolio into a swipeable Three.js gallery 
 Use $threejs-curved-deck. Keep my gallery, captions and links. Curve the cards as I drag and snap to one poster on release. Check a quick reversal, a phone swipe and reduced motion.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/threejs-curved-deck/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $threejs-curved-deck. Keep my gallery, captions and links. Curve the cards a
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

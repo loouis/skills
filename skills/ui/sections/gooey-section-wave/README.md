@@ -4,9 +4,9 @@
 
 Use a wide, soft wave to connect two sections of a web page. The crest spreads with scroll speed and eases back to a level edge.
 
-[![A broad rolling wave with a smooth shoulder trailing to the right](../../../../assets/covers/gooey-section-wave.jpg)](https://loouis.github.io/skills/gooey-section-wave/demo/)
+[![A broad rolling wave with a smooth shoulder trailing to the right](../../../../assets/covers/gooey-section-wave.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-wave/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-wave/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-wave) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-wave) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gooey-section-wave to add the wave gooey edge between the sections of this 
 Use $gooey-section-wave. Connect my existing sections with a wave that responds to scroll speed. Keep the content positions fixed and compare a gentle scroll with a flick and reduced motion.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-wave/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gooey-section-wave. Connect my existing sections with a wave that responds 
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

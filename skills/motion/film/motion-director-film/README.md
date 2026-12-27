@@ -6,7 +6,7 @@ Turn a creative brief into a short film with Remotion or GSAP. Plan the shots, m
 
 [![A film timeline with three framed views of a green ring, edit points and a waveform](../../../../assets/covers/motion-director-film.jpg)](SKILL.md)
 
-[Skill page](https://loouis.github.io/skills/motion-director-film/) · [Install this skill](https://loouis.github.io/skills/install/#motion-director-film) · [SKILL.md](SKILL.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it)
 
 ## What to look for
 
@@ -33,8 +33,6 @@ Use $motion-director-film to make a finished short film from this brief: plan it
 ```text
 Use $motion-director-film. Plan a tighter cut of my current reel using only the supplied shots. Preserve the format and end card. Give me a timecoded shot list and flag missing coverage before rendering.
 ```
-
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/motion-director-film/#existing)
 
 </details>
 

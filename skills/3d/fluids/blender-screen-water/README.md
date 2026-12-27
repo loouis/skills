@@ -4,9 +4,9 @@
 
 Prepare a looping sheet of water for a tall screen in Blender. Study transparent folds, bright rims and bubble clusters against black.
 
-[![Two narrow curtains of water with silver edges on a black background](../../../../assets/covers/blender-screen-water.jpg)](https://loouis.github.io/skills/blender-screen-water/demo/)
+[![Two narrow curtains of water with silver edges on a black background](../../../../assets/covers/blender-screen-water.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/blender-screen-water/demo/) · [Skill page](https://loouis.github.io/skills/blender-screen-water/) · [Install this skill](https://loouis.github.io/skills/install/#blender-screen-water) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $blender-screen-water to create a clear descending water sheet with clustere
 Use $blender-screen-water. Stage a water sheet over a copy of my locked shot. Keep the framing, duration and frame rate. Show the wet and dry frames together and mark any proxy geometry before the fluid bake.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/blender-screen-water/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $blender-screen-water. Stage a water sheet over a copy of my locked shot. Ke
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

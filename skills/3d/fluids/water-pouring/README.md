@@ -4,9 +4,9 @@
 
 Animate a clear stream filling a glass in Blender. Match the rising level to the pour, then follow the bubbles as they reach the surface.
 
-[![A narrow stream enters a clear glass and sends air bubbles down through the water](../../../../assets/covers/water-pouring.jpg)](https://loouis.github.io/skills/water-pouring/demo/)
+[![A narrow stream enters a clear glass and sends air bubbles down through the water](../../../../assets/covers/water-pouring.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/water-pouring/demo/) · [Skill page](https://loouis.github.io/skills/water-pouring/) · [Install this skill](https://loouis.github.io/skills/install/#water-pouring) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $water-pouring to render a continuous Blender pour into a glass from empty t
 Use $water-pouring. Use a copy of my glass and jug scene. Keep the camera and pour timing. Match the water level to the incoming stream and show a low-resolution test before a full bake.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/water-pouring/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $water-pouring. Use a copy of my glass and jug scene. Keep the camera and po
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

@@ -4,9 +4,9 @@
 
 Draw a rising diagonal stroke across the viewport, expand it over a route change and reveal the next page along the same curve.
 
-[![A thick diagonal brush stroke with two sweeping bends](../../../../assets/covers/gsap-transition-diagonal-tide.jpg)](https://loouis.github.io/skills/gsap-transition-diagonal-tide/demo/)
+[![A thick diagonal brush stroke with two sweeping bends](../../../../assets/covers/gsap-transition-diagonal-tide.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-diagonal-tide/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-diagonal-tide/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-diagonal-tide) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-diagonal-tide) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gsap-transition-diagonal-tide to add the Diagonal Tide page transition to t
 Use $gsap-transition-diagonal-tide. Add the diagonal wipe to my existing route transition. Keep the brand colour. Check all four corners at the content swap on desktop and portrait screens.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-diagonal-tide/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gsap-transition-diagonal-tide. Add the diagonal wipe to my existing route t
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

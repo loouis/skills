@@ -4,9 +4,9 @@
 
 Give a web page a heavy liquid boundary that rises gently under scroll pressure and slowly droops back into a straight divider.
 
-[![A wide amber pool drooping through a series of closely spaced contours](../../../../assets/covers/gooey-section-honey.jpg)](https://loouis.github.io/skills/gooey-section-honey/demo/)
+[![A wide amber pool drooping through a series of closely spaced contours](../../../../assets/covers/gooey-section-honey.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-honey/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-honey/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-honey) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-honey) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gooey-section-honey to add the honey gooey edge between the sections of thi
 Use $gooey-section-honey. Give the edge below my project grid a slow, viscous return. Keep the type still. Check the final settling motion and make sure the footer remains reachable.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-honey/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gooey-section-honey. Give the edge below my project grid a slow, viscous re
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

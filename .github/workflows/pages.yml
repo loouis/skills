@@ -1,10 +1,7 @@
-# Builds the skills website with scripts/build-site.cjs and publishes it to GitHub Pages
-# (https://loouis.github.io/skills/) on every push to main.
+# The gallery is offline. Keep this workflow disabled until a relaunch is approved.
 name: Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

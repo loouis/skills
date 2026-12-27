@@ -4,9 +4,9 @@
 
 Build a spring-driven divider that overshoots its target, bounces back and settles between two sections as you scroll.
 
-[![A bright spring-shaped boundary with contour lines on either side of its resting point](../../../../assets/covers/gooey-section-elastic.jpg)](https://loouis.github.io/skills/gooey-section-elastic/demo/)
+[![A bright spring-shaped boundary with contour lines on either side of its resting point](../../../../assets/covers/gooey-section-elastic.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-elastic/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-elastic/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-elastic) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-elastic) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gooey-section-elastic to add the elastic gooey edge between the sections of
 Use $gooey-section-elastic. Give the divider above my footer a short elastic return. Keep the footer links clickable and show how the edge settles after a flick on a phone.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-elastic/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gooey-section-elastic. Give the divider above my footer a short elastic ret
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

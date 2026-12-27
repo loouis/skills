@@ -4,9 +4,9 @@
 
 Move the crest of a liquid section divider sideways as the visitor scrolls. Reverse the direction to send it back across the page.
 
-[![Successive curves show the crest of the page divider moving to the right](../../../../assets/covers/gooey-section-drift.jpg)](https://loouis.github.io/skills/gooey-section-drift/demo/)
+[![Successive curves show the crest of the page divider moving to the right](../../../../assets/covers/gooey-section-drift.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-drift/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-drift/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-drift) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-drift) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gooey-section-drift to add the drift gooey edge between the sections of thi
 Use $gooey-section-drift. Add a drifting boundary between the two existing case studies. Preserve the scroll height. Check that it follows a slow reversal without pointer input.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-drift/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gooey-section-drift. Add a drifting boundary between the two existing case 
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

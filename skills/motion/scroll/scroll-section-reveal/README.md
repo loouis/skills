@@ -4,9 +4,9 @@
 
 Reveal the next section beneath a moving edge with scroll-driven CSS and a JavaScript fallback. Compare three divider styles.
 
-[![Acid yellow and blue panels meet across the oversized type of a radio schedule](../../../../assets/covers/scroll-section-reveal.jpg)](https://loouis.github.io/skills/scroll-section-reveal/demo/)
+[![Acid yellow and blue panels meet across the oversized type of a radio schedule](../../../../assets/covers/scroll-section-reveal.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/scroll-section-reveal/demo/) · [Skill page](https://loouis.github.io/skills/scroll-section-reveal/) · [Install this skill](https://loouis.github.io/skills/install/#scroll-section-reveal) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $scroll-section-reveal to reveal the next section beneath the previous one a
 Use $scroll-section-reveal. Reveal the next project beneath the current one as I scroll. Reuse the existing sections and spacing. Check a short section, reverse scrolling and the reduced-motion view on mobile.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/scroll-section-reveal/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $scroll-section-reveal. Reveal the next project beneath the current one as I
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

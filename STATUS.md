@@ -4,11 +4,11 @@ _Updated 2026-12-27._
 
 ## Completed
 
-- The 27 December gallery is [live](https://loouis.github.io/skills/). All 82 pages matched the tested build. The [Editorial Web Design demo](https://loouis.github.io/skills/editorial-web-design/demo/) is available online alongside its local source.
+- Took the microsite offline. The profile and pinned repository show Favourite skills and Latest skills directly on GitHub. All seven Blender surf skills link to the existing public branch. The main library and four animated previews stay available without Pages.
 
-- All four featured README images link to the demos and have reduced motion stills. Ice Shard Menu uses the blue cave. Curved Deck and Scroll Card Stack show live demo interactions. The Pool Sunlight GIF uses 66 new Cycles frames from the existing demo, with shared maps for the rays and floor light. See the [render commands](scripts/site/README.md#pool-sunlight-gif).
+- All four featured README images link to the skill guides and have reduced motion stills. Ice Shard Menu uses the blue cave. Curved Deck and Scroll Card Stack show live demo interactions. The Pool Sunlight GIF uses 66 new Cycles frames from the existing demo, with shared maps for the rays and floor light. See the [render commands](scripts/site/README.md#pool-sunlight-gif).
 
-- Added [Curved Deck](skills/3d/threejs/threejs-curved-deck/) and the Three.js filter. The demo uses five original posters, an offline Three.js build, touch, keyboard, reduced motion and a 2D fallback. Fabric Hover remains native WebGL 2. Featured README examples give Demo, Code and Prompt their own row. The mobile filters keep a single row of labels.
+- Added [Curved Deck](skills/3d/threejs/threejs-curved-deck/) and the Three.js filter. The demo uses five original posters, an offline Three.js build, touch, keyboard, reduced motion and a 2D fallback. Fabric Hover remains native WebGL 2. Featured examples link to their guides and prompts. The mobile filters keep a single row of labels.
 - Verified 35 skills, 82 release pages and 99 private review pages. Checked 172 prompt choices across 43 examples, all 51 comparison pairs, agent selection and all four featured routes. Tested Curved Deck at 14 viewport sizes, including touch, quick reversals, wraparound, keyboard and fallback paths. The gallery and installer now include the Three.js example.
 - [The gallery](scripts/site/README.md) now uses the Loouis colours and type scale. There are two views of the same 35 skills. The 14-column layout alternates the wide image between sides and the compact index shows a thumbnail beside each name. The header pairs the title and count with the description and search. The ring animation, stills, footer badge and favicon have been removed. The README opens with the description, navigation and four featured skills. There is no banner above them. The black “View my skills” cursor is for the profile and link previews.
 - The [identity notes](scripts/site/README.md#loouis-identity) cover type, artwork and private previews. The normal build uses installed fonts with a system fallback. Keep licensed Matter files outside Git. Confirm the intended host is covered before enabling them in a deployment.
@@ -73,7 +73,7 @@ _Updated 2026-12-27._
 
 ## Current
 
-- The 27 December release covers 35 skills. The preflight verified 82 pages, 2,035 internal references, 35 sitemap images and all 15 comparison engines. Preserve the separate branch samples and keep personal launch materials outside the deployment.
+- 35 skills are on main. The website is a separate local preview. Pages is unpublished, its workflow is disabled and pushes no longer deploy. Keep the surf studies on their branch and private reviews outside the repository.
 
 - Active `water-product-splash` refinement now records one-time evaluated-mesh reuse versus repeated subdivision memory, manifold-versus-optical-boundary checks, bounded trail reconstruction, preservation of accidentally removed closed pieces, and a depth twist for a stiff root fold. Two local visual gates hold in full-quality checks, while the receiving project's upper plume remains below its target. New branch-field lessons distinguish smooth boundary weights from a natural silhouette and preserve detached droplet shapes. All21 library skills validate; matching Codex references are synchronized. Generic demo/helpers and private source assets remain unchanged; no whole-image, user or motion approval.
 
@@ -90,7 +90,7 @@ _Updated 2026-12-27._
 
 ## Next
 
-- After a Pages deployment, check the gallery, the four featured demos and the installer using the published URLs. Keep the About description aligned with the first README sentence.
+- Keep the About description aligned with the README opening. Maintain favourite and latest links on GitHub. Wait for explicit approval before enabling the separate microsite.
 - Review native probes and at least two repeated cycles whenever the water recipe is used for a new production bake, resolution or display integration.
 - Continue masking/transition validation in receiving projects and material testing on other Blender versions. Package the expanding panel controller when requested.
 
@@ -128,11 +128,9 @@ _Updated 2026-12-27._
 - Added 20 repository topics on GitHub (agent-skills, claude-code, claude-skills, codex, ai-agents, blender, blender-cycles, 3d-rendering, fluid-simulation, caustics, god-rays, gsap, page-transitions, scroll-animation, web-animation, motion-design, svg-animation, logo-animation, remotion, webflow).
 - Checked: validator passes all 24 skills and fails when a landing page is removed; 452 local links in the changed Markdown resolve. Not done: GitHub's social preview image can only be set in the repository's web settings. Search engines pick up the changes when they next crawl.
 
-## Live site — 11 November 2026
+## Previous gallery — 11 November 2026
 
-- GitHub Pages is on (built by GitHub Actions) at https://loouis.github.io/skills/, which is now the repository's homepage. `.github/workflows/pages.yml` runs the validator and `scripts/build-site.cjs` on every push to `main` and deploys the result; `_site/` is not committed. The site has a home page grouped by category, a page per skill with its search title, description, canonical address, Open Graph image, tags, install steps and structured data, every demo running live at `/<skill-name>/demo/` (with a description added to the copy), a sitemap and a 404 page.
-- The README, each skill's landing page, DEMOS.md and the screenshot gallery now link to the live demos. `scripts/serve-site.cjs` previews the built site locally; the Skills project's `.claude/launch.json` runs it as `skills-site`.
-- Checked: all 23 demos load in a browser from the local build with no console errors, the pool skill page fits a 375 px screen, 523 links in the built pages resolve, and the first deploy succeeded. On the live site the home page, skill and demo pages, preview images, demo JavaScript modules (served as JavaScript), sitemap, styles and 404 all answer correctly. Not done: submitting the sitemap to Google Search Console (needs Louis's Google account) and the social preview image.
+- The original Pages build served 23 demos. It has since been unpublished. The local preview command is `node scripts/serve-site.cjs`.
 
 ## Branching rosette
 

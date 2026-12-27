@@ -4,9 +4,9 @@
 
 Add a hand-drawn S-shaped page wipe with GSAP. Start with the Tidal sweep path and compare it with five other transition shapes.
 
-[![An S-shaped brush stroke bending from the top to the bottom of a page](../../../../assets/covers/gsap-transition-suite.jpg)](https://loouis.github.io/skills/gsap-transition-suite/demo/)
+[![An S-shaped brush stroke bending from the top to the bottom of a page](../../../../assets/covers/gsap-transition-suite.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-suite/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-suite/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-suite) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-suite) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gsap-transition-suite to add the Suite page transition to this site.
 Use $gsap-transition-suite. Compare Wide Tide and Signature Loop on the same route in my site. Reuse the existing links and router. Check the swap frame and give reduced-motion visitors a direct transition.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-suite/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gsap-transition-suite. Compare Wide Tide and Signature Loop on the same rou
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

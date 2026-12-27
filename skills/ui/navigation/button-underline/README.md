@@ -4,9 +4,9 @@
 
 Add a CSS underline that sweeps under a link or appears on hover. Pair it with an arrow and keep focus visible for keyboard navigation.
 
-[![A large underlined View work link with a diagonal arrow on a dark background](../../../../assets/covers/button-underline.jpg)](https://loouis.github.io/skills/button-underline/demo/)
+[![A large underlined View work link with a diagonal arrow on a dark background](../../../../assets/covers/button-underline.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/button-underline/demo/) · [Skill page](https://loouis.github.io/skills/button-underline/) · [Install this skill](https://loouis.github.io/skills/install/#button-underline) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $button-underline to add an eased underline to a text link, with an optional
 Use $button-underline. Apply the underline to existing text links in my site header. Keep the hit areas and baseline fixed. Check focus, the active page and reduced motion with a keyboard.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/button-underline/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $button-underline. Apply the underline to existing text links in my site hea
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

@@ -1,5 +1,7 @@
 # Skills gallery
 
+The microsite is offline. Preview it locally in a separate checkout. GitHub links point to the repository, skill READMEs, source files and prompts. Keep the Pages workflow disabled until the site is approved for publication.
+
 The gallery, GitHub skill pages and shared links use the same cover and the same short explanation. Run the commands from the repository root.
 
 ## Add a skill
@@ -32,7 +34,7 @@ node scripts/build-site.cjs
 node scripts/serve-site.cjs
 ```
 
-The GitHub README and the individual skill guides use GIFs from `assets/featured/`. Each preview links to its demo. The `picture` source selects a still for reduced motion. The menu and poster demos play in turn. Scroll Card Stack uses the live scroll position, with larger titles and the key colours from the cover. Run the GIF command before regenerating the guides. The gallery keeps its MP4 previews and still comparisons.
+The GitHub README and the individual skill guides use GIFs from `assets/featured/`. Featured previews open their GitHub skill guides. Each guide includes a preview, prompts and local demo instructions where available. The `picture` source selects a still for reduced motion. The menu and poster demos play in turn. Scroll Card Stack uses the live scroll position, with larger titles and the key colours from the cover. Run the GIF command before regenerating the guides. The gallery keeps its MP4 previews and still comparisons.
 
 ### Pool Sunlight GIF
 
@@ -115,7 +117,7 @@ The generator writes a static title, description, canonical URL, social image an
 
 Keep task language and spelling variants in [search.js](search.js). Add representative phrases to [test-site.cjs](test-site.cjs), then try a real skill ID, a display name and a verified post URL in the gallery. Check that a matching collection is helpful and that no matches can be reset.
 
-Public links use the URLs in [lib.cjs](../lib.cjs). Change the portfolio address in [collection.cjs](collection.cjs) and the root README if it moves. Share a skill’s Pages URL for its dedicated artwork. Example URLs can also carry search state, such as `#q=pool+caustics` and `#posts=1`.
+Public links use the URLs in [lib.cjs](../lib.cjs). Change the portfolio address in [collection.cjs](collection.cjs) and the root README if it moves. Share a skill’s GitHub folder. Local previews can also carry search state, such as `#q=pool+caustics` and `#posts=1`.
 
 The GitHub menu still and the two-effect comparison image are generated from the menu demo and transition curves. To refresh them, run `node scripts/site/render-covers.cjs ice-shard-menu gooey-section-taffy`. Inspect the two skill covers it also renders before committing.
 

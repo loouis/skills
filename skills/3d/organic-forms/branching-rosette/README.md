@@ -4,9 +4,9 @@
 
 Rebuild a branching coral form from a photo or a short turn in Blender. Compare the editable stem guides with a fused, lit surface.
 
-[![Fine amber branches beside their fused teal coral form with golden tips](../../../../assets/covers/branching-rosette.jpg)](https://loouis.github.io/skills/branching-rosette/demo/)
+[![Fine amber branches beside their fused teal coral form with golden tips](../../../../assets/covers/branching-rosette.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/branching-rosette/demo/) · [Skill page](https://loouis.github.io/skills/branching-rosette/) · [Install this skill](https://loouis.github.io/skills/install/#branching-rosette) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $branching-rosette to reconstruct this organic form in Blender and compare i
 Use $branching-rosette. Refine one fork of my existing coral mesh against my reference. Preserve its root and silhouette. Check the join from a second angle before extending the rest of the branches.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/branching-rosette/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $branching-rosette. Refine one fork of my existing coral mesh against my ref
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

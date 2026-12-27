@@ -1,7 +1,7 @@
 // node scripts/validate-skills.cjs
 // Checks every skill against the folder contract in CONTRIBUTING.md. Exits 1 on any failure.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const { ROOT, SKILLS, listSkills, categories, skillPages, needsQuotes } = require('./lib.cjs');
+const { ROOT, SKILLS, SITE, listSkills, categories, skillPages, needsQuotes } = require('./lib.cjs');
 const skills = listSkills(), pages = skillPages(), failures = [];
 const fail = (where, msg) => failures.push(`${where}: ${msg}`);
 
@@ -102,6 +102,11 @@ if(!failures.length) {
   const {collection}=require('./site/collection.cjs');
   const {index,config}=library(collection());
   const root=fs.readFileSync(path.join(ROOT,'README.md'),'utf8');
+  // The public library must be usable while the gallery is offline.
+  const docs = ['README.md', 'DEMOS.md', 'SCREENSHOTS.md', 'SCREENSHOTS.html', ...skills.map(s => path.join(s.rel, 'README.md'))];
+  for (const file of docs) {
+    if (fs.readFileSync(path.join(ROOT, file), 'utf8').includes(SITE + '/')) fail(file, 'link to the GitHub skill or source instead of the offline gallery');
+  }
   if(!root.includes('<!-- library:start -->\n'+index.trim()+'\n<!-- library:end -->'))fail('README.md','refresh the library index');
   const cfg=path.join(ROOT,'skills.sh.json');
   if(!fs.existsSync(cfg)||fs.readFileSync(cfg,'utf8')!==JSON.stringify(config,null,2)+'\n')fail('skills.sh.json','run node scripts/build-gallery.cjs');

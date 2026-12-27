@@ -4,9 +4,9 @@
 
 Transition between pages with a single GSAP stroke that climbs twice. Time the route change for the moment both waves fill the view.
 
-[![A continuous ribbon rising into two high arches separated by a low turn](../../../../assets/covers/gsap-transition-double-swell.jpg)](https://loouis.github.io/skills/gsap-transition-double-swell/demo/)
+[![A continuous ribbon rising into two high arches separated by a low turn](../../../../assets/covers/gsap-transition-double-swell.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-double-swell/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-double-swell/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-double-swell) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-double-swell) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gsap-transition-double-swell to add the Double Swell page transition to thi
 Use $gsap-transition-double-swell. Join the two existing case studies with a double sweep. Check the trough for exposed text at the swap and keep navigation immediate for reduced motion.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-double-swell/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gsap-transition-double-swell. Join the two existing case studies with a dou
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

@@ -4,9 +4,9 @@
 
 Make one side of a section boundary rise as the other dips. A change in scroll direction reverses the tilt across the page.
 
-[![One side of a liquid boundary lifting while the other falls](../../../../assets/covers/gooey-section-slosh.jpg)](https://loouis.github.io/skills/gooey-section-slosh/demo/)
+[![One side of a liquid boundary lifting while the other falls](../../../../assets/covers/gooey-section-slosh.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-slosh/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-slosh/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-slosh) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-slosh) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gooey-section-slosh to add the slosh gooey edge between the sections of thi
 Use $gooey-section-slosh. Let the edge between my two colour sections tilt as I scroll. Preserve the existing layout. Reverse halfway through the tilt and check that it settles cleanly.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-slosh/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gooey-section-slosh. Let the edge between my two colour sections tilt as I 
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

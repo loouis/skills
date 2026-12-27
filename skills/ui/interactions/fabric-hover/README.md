@@ -4,9 +4,9 @@
 
 Make still images and video ripple together like fabric in a WebGL gallery. Compare silk, canvas, pleats and a flag in motion.
 
-[![A cobalt record sleeve with white rings beside a red print of twisting black discs](../../../../assets/covers/fabric-hover.jpg)](https://loouis.github.io/skills/fabric-hover/demo/)
+[![A cobalt record sleeve with white rings beside a red print of twisting black discs](../../../../assets/covers/fabric-hover.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/fabric-hover/demo/) · [Skill page](https://loouis.github.io/skills/fabric-hover/) · [Install this skill](https://loouis.github.io/skills/install/#fabric-hover) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $fabric-hover to make this image and video grid ripple like one piece of clo
 Use $fabric-hover. Add a cloth ripple to my existing project grid. Keep the gaps, media crops and links. Compare silk and canvas. Check the static layout with touch, reduced motion and WebGL disabled.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/fabric-hover/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $fabric-hover. Add a cloth ripple to my existing project grid. Keep the gaps
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

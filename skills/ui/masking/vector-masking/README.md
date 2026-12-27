@@ -4,9 +4,9 @@
 
 Build precise SVG masks for overlapping shapes. Keep the source paths whole while clipping hidden strokes and controlling the final gap.
 
-[![Two rounded outlined blocks sliding behind a contrasting centre panel](../../../../assets/covers/vector-masking.jpg)](https://loouis.github.io/skills/vector-masking/demo/)
+[![Two rounded outlined blocks sliding behind a contrasting centre panel](../../../../assets/covers/vector-masking.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/vector-masking/demo/) · [Skill page](https://loouis.github.io/skills/vector-masking/) · [Install this skill](https://loouis.github.io/skills/install/#vector-masking) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $vector-masking to build accurate masks for these vector pieces, preserving 
 Use $vector-masking. Clean up the cutouts in my existing SVG. Preserve the silhouette, fills and viewBox. Inspect joins at icon size and at 4×, including the transparent gaps.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/vector-masking/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $vector-masking. Clean up the cutouts in my existing SVG. Preserve the silho
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

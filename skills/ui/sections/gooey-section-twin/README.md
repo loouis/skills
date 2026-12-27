@@ -4,9 +4,9 @@
 
 Add two linked bulges to a scroll-driven section edge. A smaller crest follows the main pull along the same continuous surface.
 
-[![A tall liquid bulge and a second smaller crest sharing one edge](../../../../assets/covers/gooey-section-twin.jpg)](https://loouis.github.io/skills/gooey-section-twin/demo/)
+[![A tall liquid bulge and a second smaller crest sharing one edge](../../../../assets/covers/gooey-section-twin.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-twin/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-twin/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-twin) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-twin) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gooey-section-twin to add the twin gooey edge between the sections of this 
 Use $gooey-section-twin. Add two offset crests to my project divider. Keep the titles clear and both colours unchanged. Test both sides of the divider and the narrowest phone layout.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-twin/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gooey-section-twin. Add two offset crests to my project divider. Keep the t
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

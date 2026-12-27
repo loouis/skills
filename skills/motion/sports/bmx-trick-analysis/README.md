@@ -6,7 +6,7 @@ Break down a BMX trick frame by frame. Compare rider posture, bike rotation and 
 
 [![Side view of a BMX bike in the air with wheel positions marked along the jump](../../../../assets/covers/bmx-trick-analysis.jpg)](SKILL.md)
 
-[Skill page](https://loouis.github.io/skills/bmx-trick-analysis/) · [Install this skill](https://loouis.github.io/skills/install/#bmx-trick-analysis) · [How I made it](https://loouis.github.io/skills/made/bmx-trick-analysis/) · [SKILL.md](SKILL.md) · [Original on X](https://x.com/loouis___/status/2131336546087514294)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Original on X](https://x.com/loouis___/status/2131336546087514294)
 
 ## What to look for
 
@@ -33,8 +33,6 @@ Use $bmx-trick-analysis to study the trick in this clip and compare it with our 
 ```text
 Use $bmx-trick-analysis. Compare my current jump animation with the supplied riding clip. Align takeoff and landing, mark the biggest pose mismatch and suggest one timing change that keeps the wheel path intact.
 ```
-
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/bmx-trick-analysis/#existing)
 
 </details>
 

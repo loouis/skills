@@ -4,9 +4,9 @@
 
 Light mirror-polished metal in Blender with reflection cards. Compare satin, low roughness and controlled chrome on the same objects.
 
-[![A chrome cylinder and polished ring reflecting long strips of studio light](../../../../assets/covers/blender-polished-chrome.jpg)](https://loouis.github.io/skills/blender-polished-chrome/demo/)
+[![A chrome cylinder and polished ring reflecting long strips of studio light](../../../../assets/covers/blender-polished-chrome.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/blender-polished-chrome/demo/) · [Skill page](https://loouis.github.io/skills/blender-polished-chrome/) · [Install this skill](https://loouis.github.io/skills/install/#blender-polished-chrome) · [How I made it](https://loouis.github.io/skills/made/polished-chrome/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2117897618688971070)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2117897618688971070)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $blender-polished-chrome to refine this Blender scene into convincing mirror
 Use $blender-polished-chrome. Keep my product geometry and camera. In a duplicate scene, shape the studio reflections so the chrome edge reads against the background. Show the same view with the reflection cards on and off.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/blender-polished-chrome/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $blender-polished-chrome. Keep my product geometry and camera. In a duplicat
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

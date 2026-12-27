@@ -4,9 +4,9 @@
 
 Shape a suspended water splash around a product in Blender. Separate the broad sheet, thin folded edges and droplets under studio lighting.
 
-[![A folded ribbon of clear water wraps around a red cylinder on deep blue](../../../../assets/covers/water-product-splash.jpg)](https://loouis.github.io/skills/water-product-splash/demo/)
+[![A folded ribbon of clear water wraps around a red cylinder on deep blue](../../../../assets/covers/water-product-splash.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/water-product-splash/demo/) · [Skill page](https://loouis.github.io/skills/water-product-splash/) · [Install this skill](https://loouis.github.io/skills/install/#water-product-splash) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $water-product-splash to reconstruct a suspended product splash, review each
 Use $water-product-splash. Use a duplicate of my product scene. Keep the approved hero angle and label clear. Block the splash around the base and check the contact silhouette before simulating the droplets.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/water-product-splash/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $water-product-splash. Use a duplicate of my product scene. Keep the approve
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

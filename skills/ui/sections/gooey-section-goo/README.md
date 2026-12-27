@@ -4,9 +4,9 @@
 
 Pull up a tight peak between two web sections with a little dip on either side. Scroll speed drives the height of the effect.
 
-[![A narrow liquid crest with a small dip on each side](../../../../assets/covers/gooey-section-goo.jpg)](https://loouis.github.io/skills/gooey-section-goo/demo/)
+[![A narrow liquid crest with a small dip on each side](../../../../assets/covers/gooey-section-goo.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-goo/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-goo/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-goo) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-goo) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gooey-section-goo to add the goo gooey edge between the sections of this pa
 Use $gooey-section-goo. Let the boundary below my hero react to the pointer. Retain the current colours and links. Check an off-centre drag, touch scrolling and a still reduced-motion fallback.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-goo/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gooey-section-goo. Let the boundary below my hero react to the pointer. Ret
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

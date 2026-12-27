@@ -4,9 +4,9 @@
 
 Study refraction in Blender Cycles with a clear droplet, an air cavity and folded water. Control the highlights where water meets a surface.
 
-[![A clear bead of water and an air pocket bending the same pale studio light](../../../../assets/covers/water-optics-clear-studio.jpg)](https://loouis.github.io/skills/water-optics-clear-studio/demo/)
+[![A clear bead of water and an air pocket bending the same pale studio light](../../../../assets/covers/water-optics-clear-studio.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/water-optics-clear-studio/demo/) · [Skill page](https://loouis.github.io/skills/water-optics-clear-studio/) · [Install this skill](https://loouis.github.io/skills/install/#water-optics-clear-studio) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $water-optics-clear-studio to refine this Blender water scene against my ref
 Use $water-optics-clear-studio. Test the clear droplets in a copy of my product shot. Keep the label and lights fixed. Compare the glass edge, air pocket and contact shadow at the same magnification.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/water-optics-clear-studio/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $water-optics-clear-studio. Test the clear droplets in a copy of my product 
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

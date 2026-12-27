@@ -4,9 +4,9 @@
 
 Light a swimming pool in Blender with one moving map for rippled caustics on the floor and shafts of sunlight through the water.
 
-<a href="https://loouis.github.io/skills/water-pool-sunlight/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/water-pool-sunlight.jpg"><img src="../../../../assets/featured/water-pool-sunlight.gif" alt="Aqua pool tiles patterned with sunlight beneath pale diagonal rays"></picture></a>
+<a href="demo/preview.jpg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/water-pool-sunlight.jpg"><img src="../../../../assets/featured/water-pool-sunlight.gif" alt="Aqua pool tiles patterned with sunlight beneath pale diagonal rays"></picture></a>
 
-[Open demo](https://loouis.github.io/skills/water-pool-sunlight/demo/) · [Skill page](https://loouis.github.io/skills/water-pool-sunlight/) · [Install this skill](https://loouis.github.io/skills/install/#water-pool-sunlight) · [How I made it](https://loouis.github.io/skills/made/pool-sunlight/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2120095370118312398)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2120095370118312398)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $water-pool-sunlight to give this Blender pool scene sunlight on the floor a
 Use $water-pool-sunlight. Light the pool in a copy of my Blender scene. Keep the camera and tiles. Drive floor caustics and rays from one moving map, then show both passes separately at the same frame.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/water-pool-sunlight/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $water-pool-sunlight. Light the pool in a copy of my Blender scene. Keep the
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

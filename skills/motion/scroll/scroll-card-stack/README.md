@@ -4,9 +4,9 @@
 
 Pin a stack of cards and move the heading, colour and button with each card as the reader scrolls forwards or back.
 
-<a href="https://loouis.github.io/skills/scroll-card-stack/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/scroll-card-stack.jpg"><img src="../../../../assets/featured/scroll-card-stack.gif" alt="Five overlapping coloured cards with a different geometric symbol on each"></picture></a>
+<a href="demo/preview.jpg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/scroll-card-stack.jpg"><img src="../../../../assets/featured/scroll-card-stack.gif" alt="Five overlapping coloured cards with a different geometric symbol on each"></picture></a>
 
-[Open demo](https://loouis.github.io/skills/scroll-card-stack/demo/) · [Skill page](https://loouis.github.io/skills/scroll-card-stack/) · [Install this skill](https://loouis.github.io/skills/install/#scroll-card-stack) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $scroll-card-stack to build a section where the cards stack up as you scroll
 Use $scroll-card-stack. Make our five service cards stack as I scroll. Keep the copy, links and design tokens. Check the labels when I scroll backwards and keep a readable list for reduced motion.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/scroll-card-stack/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $scroll-card-stack. Make our five service cards stack as I scroll. Keep the 
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

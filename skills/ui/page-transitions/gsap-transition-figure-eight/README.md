@@ -4,9 +4,9 @@
 
 Trace a loose figure eight over a page with GSAP. Expand both loops until the screen is covered, swap the content and draw away.
 
-[![A hand-drawn ribbon looping into a sideways figure eight](../../../../assets/covers/gsap-transition-figure-eight.jpg)](https://loouis.github.io/skills/gsap-transition-figure-eight/demo/)
+[![A hand-drawn ribbon looping into a sideways figure eight](../../../../assets/covers/gsap-transition-figure-eight.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-figure-eight/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-figure-eight/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-figure-eight) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-figure-eight) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gsap-transition-figure-eight to add the Figure Eight page transition to thi
 Use $gsap-transition-figure-eight. Use a figure-eight wipe on my project links. Preserve the current URLs. Check the centre crossing at quarter speed and test two quick clicks.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-figure-eight/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gsap-transition-figure-eight. Use a figure-eight wipe on my project links. 
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

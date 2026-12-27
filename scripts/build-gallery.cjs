@@ -5,9 +5,8 @@
 // skills/<category>/README.md (between their <!-- library:start/end --> and
 // <!-- skills:start/end --> markers).
 const fs = require('node:fs'), path = require('node:path');
-const { ROOT, SITE, listSkills, categories, replaceBetween, skillPages, needsQuotes } = require('./lib.cjs');
+const { ROOT, listSkills, categories, replaceBetween, skillPages, needsQuotes } = require('./lib.cjs');
 const skills = listSkills(), cats = categories(skills), pages = skillPages();
-const live = s => pages[s.name]?.localLinksOnly ? s.demo : `${SITE}/${s.name}/demo/`;
 const withDemo = skills.filter(s => s.demo);
 const w = (f, t) => { fs.writeFileSync(path.join(ROOT, f), t); console.log('wrote', f); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -29,29 +28,24 @@ for (const s of skills) {
 const { collection, xURL } = require('./site/collection.cjs');
 const cards = collection();
 const {library}=require('./site/library.cjs');
-const {stories}=require('./site/stories.cjs');
-const projects=stories(cards,'');
 for (const s of cards) {
   const page = s.info;
   const up = path.relative(s.dir, ROOT).split(path.sep).join('/');
-  const example = s.demo ? (page.localLinksOnly ? 'demo/index.html' : live(s)) : 'SKILL.md';
+  const example = s.demo ? 'demo/preview.jpg' : 'SKILL.md';
   const more = s.related.map(other => {
     const dir = path.relative(s.dir, other.dir).split(path.sep).join('/');
     return `- [${other.info.name}](${dir}/) · ${other.info.summary}`;
   });
   const links = [
-    s.demo && `[${page.localLinksOnly ? 'Demo source' : 'Open demo'}](${example})`,
-    !page.localLinksOnly && `[Skill page](${s.url})`,
-    !page.localLinksOnly && `[Install this skill](${SITE}/install/#${s.id})`,
-    ...projects.filter(p=>p.ids.includes(s.id)).map(p=>`[How I made it](${SITE}/made/${p.slug}/)`),
-    ['sections','page-transitions'].includes(s.topic) && `[Compare effects](${SITE}/compare/#${s.id})`,
-    '[SKILL.md](SKILL.md)',
+    '[Skill guide](SKILL.md)',
+    '[Install and try](#try-it)',
     s.prompt && '[Demo prompt](demo/PROMPT.md)',
     s.post && `[Original on X](${xURL(s.post.post)})`,
     s.post?.breakdown && `[Breakdown on X](${xURL(s.post.breakdown)})`,
   ].filter(Boolean);
   const docs = [
-    s.demo && !page.localLinksOnly && '[Demo source](demo/index.html)',
+    s.demo && '[Demo source](demo/index.html)',
+    s.demo && '[Run locally]('+up+'/DEMOS.md#run-a-demo)',
     fs.existsSync(path.join(s.dir, 'REFERENCES.md')) && '[References](REFERENCES.md)',
     `[All skills](${up}/README.md)`
   ].filter(Boolean);
@@ -73,7 +67,7 @@ for (const s of cards) {
     '```text', s.ui.default_prompt, '```', '',
     '<details><summary>Adapt this to an existing project</summary>', '',
     '```text', `Use $${s.id}. ${page.adapt}`, '```', '',
-    ...(page.localLinksOnly?[]:[`[Copy the Codex or Claude Code prompt](${s.url}#existing)`, '']), '</details>', '',
+    '</details>', '',
     '## Try next', '', ...more, '',
     '---', '', docs.join(' · '), '',
     '[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.', ''
@@ -107,7 +101,7 @@ for (const g of new Set(cats.filter(c => c.id.includes('/')).map(c => c.id.split
 // ---------- DEMOS.md ----------
 w('DEMOS.md', `# Skill Demos
 
-[Browse the preview gallery](https://loouis.github.io/skills/) or use the index below to find the standalone demos, original screenshots and prompts.
+Browse the [screenshots](SCREENSHOTS.md) or find a skill below. Each example includes its source files and the prompt that made it.
 
 ## Folder contract
 
@@ -149,9 +143,9 @@ ${cats.map(c => `- ${c.id}: ${c.skills.length}`).join('\n')}
 
 ## Demo index
 
-| Skill | Category | Live demo | Source | Preview | Prompt |
-| --- | --- | --- | --- | --- | --- |
-${withDemo.map(s => `| ${s.name} | ${s.category} | ${pages[s.name]?.localLinksOnly ? 'Run locally' : `[Open](${live(s)})`} | [HTML](${s.demo}) | [Preview](${s.preview || s.demo}) | [Prompt](${s.prompt}) |`).join('\n')}
+| Skill | Category | Source | Preview | Prompt |
+| --- | --- | --- | --- | --- |
+${withDemo.map(s => `| [${s.name}](${s.rel}/) | ${s.category} | [HTML](${s.demo}) | [Preview](${s.preview}) | [Prompt](${s.prompt}) |`).join('\n')}
 `);
 
 // ---------- SCREENSHOTS.md ----------
@@ -168,7 +162,7 @@ ${c.skills.filter(s => s.preview).map(s => `### ${s.name}
 
 ${s.fm.description}
 
-[${pages[s.name]?.localLinksOnly ? 'Local demo source' : 'Open the live demo'}](${live(s)}) · [Skill](${s.rel}) · [Prompt](${s.prompt})
+[Demo source](${s.demo}) · [Skill](${s.rel}) · [Prompt](${s.prompt})
 
 ![${s.display}: ${s.short}](${s.preview})
 `).join('\n')}`).join('\n')}`);
@@ -201,10 +195,10 @@ w('SCREENSHOTS.html', `<!DOCTYPE html>
 <body>
 <main>
   <h1>Demo screenshots</h1>
-  <p class="sub">${withDemo.length} demos across ${cats.length} ${cats.length === 1 ? 'category' : 'categories'}. Open a demo or <a href="https://loouis.github.io/skills/">browse the skill pages</a>.</p>
+  <p class="sub">${withDemo.length} demos across ${cats.length} ${cats.length === 1 ? 'category' : 'categories'}. Open a local demo or <a href="README.md">browse the skill index</a>.</p>
 ${cats.map(c => `  <h2>${esc(c.title)}</h2>
   <div class="grid">
-${c.skills.filter(s => s.preview).map(s => `    <a class="card" href="${esc(live(s))}"><img width="1280" height="720" src="${esc(s.preview)}" alt="${esc(s.display)}: ${esc(s.short)}" loading="lazy"><div class="meta"><b>${esc(s.display)}</b><span>${esc(s.short)}</span></div></a>`).join('\n')}
+${c.skills.filter(s => s.preview).map(s => `    <a class="card" href="${esc(s.demo)}"><img width="1280" height="720" src="${esc(s.preview)}" alt="${esc(s.display)}: ${esc(s.short)}" loading="lazy"><div class="meta"><b>${esc(s.display)}</b><span>${esc(s.short)}</span></div></a>`).join('\n')}
   </div>`).join('\n')}
 </main>
 </body>

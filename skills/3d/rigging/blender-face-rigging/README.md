@@ -4,9 +4,9 @@
 
 Rig expressive faces in Blender with shape keys and drivers. Scrub a character study to compare eye aim, eyelid contact and jaw motion.
 
-[![A green dragon glancing aside, blinking and grinning in three frames](../../../../assets/covers/blender-face-rigging.jpg)](https://loouis.github.io/skills/blender-face-rigging/demo/)
+[![A green dragon glancing aside, blinking and grinning in three frames](../../../../assets/covers/blender-face-rigging.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/blender-face-rigging/demo/) · [Skill page](https://loouis.github.io/skills/blender-face-rigging/) · [Install this skill](https://loouis.github.io/skills/install/#blender-face-rigging) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $blender-face-rigging to inspect this character, fit or refine the controls,
 Use $blender-face-rigging. Test the blink on a duplicate of my character. Preserve the existing keys and drivers. Check the closed lid from the side and flag any intersections before changing the rig.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/blender-face-rigging/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $blender-face-rigging. Test the blink on a duplicate of my character. Preser
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

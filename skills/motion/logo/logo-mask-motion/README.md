@@ -4,9 +4,9 @@
 
 Animate a line logo with one mask per moving piece. Build the reveal in stages and finish on the exact outline of the original mark.
 
-[![Five outlined petals spreading from a closed bud into a finished logo](../../../../assets/covers/logo-mask-motion.jpg)](https://loouis.github.io/skills/logo-mask-motion/demo/)
+[![Five outlined petals spreading from a closed bud into a finished logo](../../../../assets/covers/logo-mask-motion.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/logo-mask-motion/demo/) · [Skill page](https://loouis.github.io/skills/logo-mask-motion/) · [Install this skill](https://loouis.github.io/skills/install/#logo-mask-motion) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $logo-mask-motion to animate the pieces of this outlined logo moving apart a
 Use $logo-mask-motion. Animate a copy of my SVG mark in stroke order. Keep its viewBox and colours. Check the overlaps halfway through, then compare the last frame with the original at 100% zoom.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/logo-mask-motion/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $logo-mask-motion. Animate a copy of my SVG mark in stroke order. Keep its v
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

@@ -4,9 +4,9 @@
 
 Stretch a liquid edge between website sections as you scroll. Let go to see a single soft overshoot before it settles.
 
-[![A long rounded pull and the shallow return of a soft liquid divider](../../../../assets/covers/gooey-section-taffy.jpg)](https://loouis.github.io/skills/gooey-section-taffy/demo/)
+[![A long rounded pull and the shallow return of a soft liquid divider](../../../../assets/covers/gooey-section-taffy.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-taffy/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-taffy/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-taffy) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-taffy) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gooey-section-taffy to add the taffy gooey edge between the sections of thi
 Use $gooey-section-taffy. Join my intro and work sections with a stretchy edge. Keep both backgrounds intact. Check the rebound after a fast scroll and use a straight edge for reduced motion.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-taffy/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gooey-section-taffy. Join my intro and work sections with a stretchy edge. 
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

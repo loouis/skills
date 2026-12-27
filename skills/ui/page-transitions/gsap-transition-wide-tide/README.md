@@ -4,9 +4,9 @@
 
 Create a wide GSAP page transition with long horizontal passes and turns outside the viewport. Compare desktop and portrait coverage.
 
-[![A broad ribbon sweeping across three horizontal passes with turns at the edges](../../../../assets/covers/gsap-transition-wide-tide.jpg)](https://loouis.github.io/skills/gsap-transition-wide-tide/demo/)
+[![A broad ribbon sweeping across three horizontal passes with turns at the edges](../../../../assets/covers/gsap-transition-wide-tide.jpg)](demo/preview.jpg)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-wide-tide/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-wide-tide/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-wide-tide) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-wide-tide) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Skill guide](SKILL.md) · [Install and try](#try-it) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,8 +34,6 @@ Use $gsap-transition-wide-tide to add the Wide Tide page transition to this site
 Use $gsap-transition-wide-tide. Use a broad wipe between my project list and detail view. Keep the current router. Swap pages only under full cover and test focus and Back navigation.
 ```
 
-[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-wide-tide/#existing)
-
 </details>
 
 ## Try next
@@ -45,6 +43,6 @@ Use $gsap-transition-wide-tide. Use a broad wipe between my project list and det
 
 ---
 
-[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [Run locally](../../../../DEMOS.md#run-a-demo) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
