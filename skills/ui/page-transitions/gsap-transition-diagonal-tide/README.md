@@ -6,7 +6,7 @@ Draw a rising diagonal stroke across the viewport, expand it over a route change
 
 [![A thick diagonal brush stroke with two sweeping bends](../../../../assets/covers/gsap-transition-diagonal-tide.jpg)](https://loouis.github.io/skills/gsap-transition-diagonal-tide/demo/)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-diagonal-tide/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-diagonal-tide/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gsap-transition-diagonal-tide/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-diagonal-tide/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-diagonal-tide) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-diagonal-tide) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Follow the leading edge from the lower left. At the thickest point, check the op
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gsap-transition-diagonal-tide
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gsap-transition-diagonal-tide`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gsap-transition-diagonal-tide to add the Diagonal Tide page transition to t
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
