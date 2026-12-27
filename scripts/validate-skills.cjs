@@ -58,14 +58,16 @@ for (const s of skills) {
   }
   const landing = path.join(s.dir, 'README.md');
   const md = fs.existsSync(landing) ? fs.readFileSync(landing, 'utf8') : '';
-  if (!page || [`# ${page.title}\n`, page.summary, page.lesson, page.adapt, `![${page.alt}]`,
+  const animated = fs.existsSync(path.join(ROOT,'assets/featured',s.name+'.gif'));
+  if (animated && (!md.includes('/assets/featured/'+s.name+'.gif') || !md.includes('(prefers-reduced-motion: reduce)'))) fail(at,'missing animated preview or still fallback');
+  if (!page || [`# ${page.title}\n`, page.summary, page.lesson, page.adapt, animated ? `alt="${page.alt}"` : `![${page.alt}]`,
       `/assets/covers/${s.name}.jpg`, `npx skills add loouis/skills --skill ${s.name}`, s.ui.default_prompt].some(part => !md.includes(part))) {
     fail(at, 'README.md landing page is missing or out of date (run node scripts/build-gallery.cjs)');
   }
   // public hygiene
   for (const f of fs.readdirSync(s.dir, { recursive: true })) {
     const full = path.join(s.dir, f);
-    if (fs.statSync(full).isFile() && /\.(jpe?g|png|webp|mp4)$/i.test(f)) {
+    if (fs.statSync(full).isFile() && /\.(jpe?g|png|webp|gif|mp4)$/i.test(f)) {
       const bytes=fs.readFileSync(full);
       if (['/Users/','/Volumes/','/private/tmp/','\\Users\\'].some(m=>bytes.includes(m)) || (bytes.includes('Blender:File:') && /Blender:File:(?!<untitled>)[^\0\r\n\xff]+/.test(bytes.toString('latin1')))) fail(at+'/'+f,'remove local source paths from exported media');
     }

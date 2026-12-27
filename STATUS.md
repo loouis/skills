@@ -4,6 +4,8 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- Ice Shard Menu uses a blue cave for the demo, article and gallery. Its guide links an animated dropdown to the demo and has a reduced motion still. Tested the menu and article links at narrow and wide widths.
+
 - Featured README examples link to the demo, code and prompt. All 34 generated guides have a prompt for an existing project. The gallery carries the chosen agent to both install links, groups 21 skills under Motion and points to individual surf studies on their own branch. Fabric Hover is native WebGL 2. Comparison links can restore a paused frame and speed.
 - Verified the 34 packages, 80 release pages and 97 local review pages. The browser checks covered 168 prompt choices across 42 examples, all 51 comparison pairs, phone menu taps, and the install command for each agent. Check social cards, live rendering and search traffic after publication.
 - [The gallery](scripts/site/README.md) now uses the Loouis colours and type scale. There are two views of the same 34 skills. The 14-column layout alternates the wide image between sides and the compact index shows a thumbnail beside each name. The chrome double o responds to a nearby pointer and has a still fallback. The README opens with the description, navigation and three featured skills. There is no banner above them. The black “View my skills” cursor remains on the profile draft and is used for link previews.

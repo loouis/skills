@@ -4,7 +4,7 @@
 
 Build an accessible glass dropdown with faceted ice buttons, moving highlights and a seam that opens into the menu.
 
-[![A blue glass chapter menu suspended over fine underwater contour lines](../../../../assets/covers/ice-shard-menu.jpg)](https://loouis.github.io/skills/ice-shard-menu/demo/)
+<a href="https://loouis.github.io/skills/ice-shard-menu/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/ice-shard-menu.jpg"><img src="../../../../assets/featured/ice-shard-menu.gif" alt="A glass Chapters menu opening over the dark blue cave and its rock pool"></picture></a>
 
 [Open demo](https://loouis.github.io/skills/ice-shard-menu/demo/) · [Skill page](https://loouis.github.io/skills/ice-shard-menu/) · [Install this skill](https://loouis.github.io/skills/install/#ice-shard-menu) · [How I made it](https://loouis.github.io/skills/made/ice-shard-menu/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2130576262183964734)
 

@@ -69,14 +69,9 @@
 .mk-pick:focus-visible+label {outline:3px solid var(--link);outline-offset:2px}
 .mk-ice {
   position:relative;isolation:isolate;min-height:338px;
-  background:radial-gradient(ellipse at 70% 15%,#27505a,#0b232d 88%);color:#edfaff;
+  background:#020914;color:#edfaff;
 }
-.mk-ice::before {
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(#b5d7d61c 1px, transparent 1px),linear-gradient(90deg,#b5d7d61c 1px,transparent 1px);
-  background-size:48px 48px;background-position:center;
-}
-.mk-ice>svg {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.mk-ice>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;pointer-events:none}
 .mk-ice nav {position:absolute;top:13%;left:50%;transform:translateX(-56%);--ice-width:clamp(190px,16vw,266px);--ice-type-size:clamp(21px,1.7vw,28px)}
 .mk-ice ice-shard[data-ice-ready] summary::after {content:none}
 .mk-ice ice-shard[data-ice-ready] details {font:inherit}

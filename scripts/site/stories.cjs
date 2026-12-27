@@ -27,14 +27,8 @@ function renders(s,label,items,selected=0,hero=false) {
 // The navigation here is the actual component from the skill. Give its links
 // real destinations in the article, including with scripting switched off.
 function ice() {
-  const contours=Array.from({length:24},(_,i)=>
-    `<use href="#mk-island" transform="scale(${(.5+i*.071).toFixed(3)} ${(.55+i*.095).toFixed(3)})" opacity="${i%4===0?'.72':'.39'}"/>`
-  ).join('');
   return `<figure><div class="mk-ice">
-    <svg aria-hidden="true" viewBox="0 0 800 465" preserveAspectRatio="xMidYMid slice">
-      <defs><path id="mk-island" d="M-204 -30C-160 -96 -109 -44 -68 -121S115 -164 150 -133 177 -40 212 -7 195 85 156 81 82 83 54 137 -70 127 -87 92 -173 113 -202 53Z" vector-effect="non-scaling-stroke"/></defs>
-      <g fill="none" stroke="#b5d7d6" stroke-width=".82" transform="translate(548 200) rotate(-19)">${contours}</g>
-    </svg>
+    <img src="../../ice-shard-menu/demo/cave.webp" width="1440" height="810" alt="" decoding="async">
     <nav aria-label="In this article"><ice-shard><details open><summary>Chapters</summary><ul>
       <li><a href="#glint">The glint</a></li><li><a href="#seam">The seam</a></li><li><a href="#try-it">The prompt</a></li>
     </ul></details></ice-shard></nav>

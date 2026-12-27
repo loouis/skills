@@ -59,7 +59,8 @@ const dividers = {
   wave:    ['#d9e5fb','#2a577a','#9bdefa',.36, 1]
 };
 const timing = {
-  'button-underline':1.85, 'ice-shard-menu':2.5, 'fabric-hover':2.7,
+  'threejs-curved-deck':5,
+  'button-underline':1.85, 'ice-shard-menu':4, 'fabric-hover':2.7,
   'scroll-card-stack':4.5, 'scroll-section-reveal':4.1,
   'logo-mask-motion':2.5, 'vector-masking':2.1
 };
@@ -87,10 +88,10 @@ async function render(cards, root) {
           channel:process.env.CHROME_PATH ? undefined : 'chrome',
           args:['--enable-unsafe-swiftshader']
         });
-        const page = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:.5});
+        const page = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:id==='ice-shard-menu'?1:.5});
         try {
-          await prepare(page,id,pathToFileURL(path.join(cwd,'index.html')).href);
-          await encode(page,id,file,seconds);
+          const menu=await prepare(page,id,pathToFileURL(path.join(cwd,'index.html')).href);
+          await encode(page,id,file,seconds,menu);
         } finally { await page.close(); }
       }
       console.log('motion',id,Math.round(fs.statSync(file).size/1024)+' KiB');
@@ -169,12 +170,6 @@ function divider([paper,ink,accent,cx,sign]) {
 
 // Capture only the working surface. Keep controls and labels in the demo.
 const views = {
-  'ice-shard-menu': `
-    header,section,footer,figure h1,figure figcaption{display:none!important}
-    main,figure{margin:0!important;width:1280px!important;min-height:720px!important;height:720px!important;overflow:hidden}
-    figure{background:radial-gradient(ellipse at 50% 70%,#3c7885 0,#173b4e 51%,#071922 99%)!important}
-    nav{top:64px!important;right:auto!important;left:466px!important;transform-origin:top left;transform:scale(1.56)}
-    .chart{transform:scale(1.35) translateX(-12%);opacity:.83!important}`,
   'fabric-hover': `
     main{padding:0!important;max-width:none!important}main> :not(#grid){display:none!important}
     #grid{width:1280px!important;margin:0!important;position:absolute;left:0;top:0}
@@ -274,9 +269,7 @@ function setup({id,palette}) {
       el('#sweep').click();
       if (!el('canvas')) throw Error('Fabric needs WebGL2');
     }
-    const menu = el('nav details');
     window.capture = t => {
-      if (menu) menu.open = t>=.62;
       while (now < first + t*1000) {
         now += 1000/60;
         const queue = Array.from(callbacks.values());
@@ -290,13 +283,20 @@ function setup({id,palette}) {
 async function prepare(page,id,url) {
   // The transition demo's frame inspector works locally, without GSAP.
   await page.route(/^https?:/,route => route.abort());
+  if(id==='ice-shard-menu')await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(url);
+  if(id==='ice-shard-menu')return require('./render-readme-gifs.cjs').menu(page);
   await page.addStyleTag({content:'#skill-links{display:none!important}'});
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(Array.from(document.images).filter(img=>img.src).map(img=>img.decode()));
   });
-  if (id.startsWith('gooey-section-')) {
+  if (id==='threejs-curved-deck') {
+    await page.evaluate(async()=>{
+      await window.__demoPose('cover');
+      window.capture=t=>window.posterDeck.seek(t);
+    });
+  } else if (id.startsWith('gooey-section-')) {
     await page.evaluate(divider,dividers[id.slice('gooey-section-'.length)]);
   } else {
     if (views[id]) await page.addStyleTag({content:views[id]});
@@ -305,7 +305,7 @@ async function prepare(page,id,url) {
   }
 }
 
-async function encode(page,id,file,seconds) {
+async function encode(page,id,file,seconds,menu) {
   const proc = spawn('ffmpeg',[...ffmpeg,'-f','image2pipe','-framerate','30','-i','-',
     '-vf','scale=640:360',...output(file)],{stdio:['pipe','ignore','inherit']});
   const done = once(proc,'close');
@@ -314,7 +314,7 @@ async function encode(page,id,file,seconds) {
   proc.stdin.on('error',error=>{failure=error;});
   try {
     for (let f=0;f<Math.round(30*seconds);f++) {
-      const encoded = await page.evaluate(t => window.capture(t),f/30);
+      const encoded = menu ? await menu(Math.min(78,f*2/3)) : await page.evaluate(t => window.capture(t),f/30);
       const chunk = encoded ? Buffer.from(encoded,'base64') : await page.screenshot({type:'png'});
       if (failure) throw failure;
       if (!proc.stdin.write(chunk)) await once(proc.stdin,'drain');

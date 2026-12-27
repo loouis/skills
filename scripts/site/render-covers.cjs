@@ -18,13 +18,8 @@ const photos = {
   'blender-surfboard-wake':'under.jpg', 'blender-ocean-water':'above.jpg', 'blender-surf-riding':'turn.jpg',
 };
 const styles = {
-  'ice-shard-menu': `
-    header,section,footer,figure h1,figure figcaption{display:none!important}
-    main,figure{margin:0!important;width:1280px!important;min-height:720px!important;height:720px!important;overflow:hidden}
-    figure{background:radial-gradient(ellipse at 50% 70%,#3c7885 0,#173b4e 51%,#071922 99%)!important}
-    nav{top:64px!important;right:auto!important;left:466px!important;transform-origin:top left;transform:scale(1.56)}
-    .chart{transform:scale(1.35) translateX(-12%);opacity:.83!important}
-  `,
+  'threejs-curved-deck':'body {margin:0}',
+  'ice-shard-menu':'body{margin:0}',
   'editorial-web-design': `
     .hero{position:fixed!important;inset:0!important;height:720px!important;background:#7f482c;z-index:9999}
     .hero h1{font-size:142px!important;line-height:.96;letter-spacing:-.066em}
@@ -74,8 +69,11 @@ async function render(page,s) {
   if(styles[s.id]) {
     await page.goto(base);
     await page.addStyleTag({content:styles[s.id]});
+    if (s.id==='threejs-curved-deck') await page.evaluate(()=>window.__demoPose('cover'));
     if (s.id==='fabric-hover') await page.evaluate(()=>window.__demoPose?.());
-    if (s.id==='ice-shard-menu') await page.waitForSelector('[data-ice-ready]');
+    if (s.id==='ice-shard-menu') {
+      await require('./render-readme-gifs.cjs').menu(page,false);
+    }
   } else {
     const drawing = await graphic(s);
     const html = drawing || studio(s.id);
@@ -92,7 +90,7 @@ async function render(page,s) {
   // Encode both sizes from the same composition. A scaled DevTools clip
   // can reflow SVG content independently of the viewport.
   const png = await page.screenshot({type:'png',animations:'disabled'});
-  const [large,small] = await page.evaluate(async src=>{
+  const [large,small,compact] = await page.evaluate(async src=>{
     const frame = new Image();
     frame.src=src;
     await frame.decode();
@@ -104,30 +102,15 @@ async function render(page,s) {
       ctx.drawImage(frame,0,0,w,h);
       return canvas.toDataURL(mime,q).split(',')[1];
     };
-    return [encode(1280,720,'image/jpeg',.84),encode(768,432,'image/webp',.82)];
+    return [encode(1280,720,'image/jpeg',.84),encode(768,432,'image/webp',.82),encode(720,405,'image/jpeg',.90)];
   },'data:image/png;base64,'+png.toString('base64'));
   fs.writeFileSync(s.image,Buffer.from(large,'base64'));
   fs.writeFileSync(s.image.replace(/\.jpg$/,'.webp'),Buffer.from(small,'base64'));
-  // The compact README row needs the glass to hold up at phone size.
-  // Frame the trigger and first option in the actual demo, leaving the full
-  // four-chapter composition for the gallery and individual skill page.
   if(s.id==='ice-shard-menu'){
-    await page.setViewportSize({width:720,height:405});
-    await page.addStyleTag({content:`
-      main,figure{width:720px!important;min-height:405px!important;height:405px!important}
-      nav{top:3px!important;left:74px!important;transform:scale(2.55)!important}
-      nav .tap-hint{display:none!important}
-      nav .ice-leaf{left:-22.4px!important;--ice-inset:30%!important}
-      nav .ice-leaf li:nth-child(n+2){visibility:hidden}
-      nav ice-shard{--ice-width:224px;--ice-type-size:25px}
-      figure .chart{transform:scale(1.8) translateX(-9%)}
-    `});
-    const first=page.locator('nav .ice-leaf a').first();
-    await first.hover({position:{x:28,y:37}});
-    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))});
+    // Reduced motion and the first animated frame share the same full menu.
     const out=path.join(ROOT,'assets','featured');
     fs.mkdirSync(out,{recursive:true});
-    await page.screenshot({type:'jpeg',quality:90,path:path.join(out,'ice-shard-menu.jpg'),animations:'disabled'});
+    fs.writeFileSync(path.join(out,'ice-shard-menu.jpg'),Buffer.from(compact,'base64'));
   }
 }
 async function renderPair(page) {
@@ -146,7 +129,7 @@ async function renderPair(page) {
     const queue = cards.filter(s=>!args.length||args.includes(s.id));
     for(const arg of args) if(!queue.some(s=>s.id===arg)) throw Error('Unknown skill '+arg);
     for(const s of queue) {
-      const p = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'reduce'});
+      const p = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:s.id==='ice-shard-menu'?4/3:1,reducedMotion:'reduce'});
       try {
         await render(p,s);
         if(s.id==='gooey-section-taffy' || (s.id==='gsap-transition-figure-eight' && !queue.some(c=>c.id==='gooey-section-taffy')))await renderPair(p);
