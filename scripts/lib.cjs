@@ -3,6 +3,12 @@ const fs = require('node:fs'), path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const SKILLS = path.join(ROOT, 'skills');
 
+// The package format uses a single line per field. JSON strings are valid
+// YAML scalars and preserve punctuation in descriptions such as "Twist: ...".
+function needsQuotes(value) {
+  return !value.startsWith('"') && /:\s|\s#/.test(value);
+}
+
 function frontmatter(text) {
   if (!text.startsWith('---\n')) return null;
   const end = text.indexOf('\n---', 4);
@@ -10,7 +16,9 @@ function frontmatter(text) {
   const out = {};
   for (const line of text.slice(4, end).split('\n')) {
     const m = line.match(/^([a-z_-]+):\s*(.*)$/i);
-    if (m) out[m[1]] = m[2].trim();
+    if (!m) continue;
+    const value = m[2].trim();
+    out[m[1]] = value.startsWith('"') ? JSON.parse(value) : value;
   }
   return out;
 }
@@ -73,4 +81,4 @@ function skillPages() { return fs.existsSync(PAGES) ? JSON.parse(fs.readFileSync
 // Where the repository and its GitHub Pages site live (scripts/build-site.cjs builds the site).
 const REPO = 'https://github.com/loouis/skills';
 const SITE = 'https://loouis.github.io/skills';
-module.exports = { ROOT, SKILLS, REPO, SITE, listSkills, categories, replaceBetween, frontmatter, yamlInterface, skillPages };
+module.exports = { ROOT, SKILLS, REPO, SITE, listSkills, categories, replaceBetween, frontmatter, needsQuotes, yamlInterface, skillPages };

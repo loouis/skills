@@ -1,7 +1,7 @@
 // node scripts/validate-skills.cjs
 // Checks every skill against the folder contract in README.md. Exits 1 on any failure.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const { ROOT, SKILLS, listSkills, categories, skillPages } = require('./lib.cjs');
+const { ROOT, SKILLS, listSkills, categories, skillPages, needsQuotes } = require('./lib.cjs');
 const skills = listSkills(), pages = skillPages(), failures = [];
 const fail = (where, msg) => failures.push(`${where}: ${msg}`);
 
@@ -30,7 +30,10 @@ for (const s of skills) {
     if (s.fm.description.length > 1024) fail(at, `description is ${s.fm.description.length} chars (max 1024)`);
     if (!/\buse\b/i.test(s.fm.description)) fail(at, 'description should say when to use the skill');
   }
-  const lines = fs.readFileSync(path.join(s.dir, 'SKILL.md'), 'utf8').split('\n').length;
+  const source = fs.readFileSync(path.join(s.dir, 'SKILL.md'), 'utf8');
+  const description = source.split('\n---')[0].match(/^description: +(.+)$/m);
+  if (description && needsQuotes(description[1])) fail(at, 'ambiguous YAML description, run node scripts/build-gallery.cjs before distributing');
+  const lines = source.split('\n').length;
   if (lines > 500) fail(at, `SKILL.md is ${lines} lines; move detail into references/`);
   // agents/openai.yaml
   if (!fs.existsSync(path.join(s.dir, 'agents/openai.yaml'))) fail(at, 'missing agents/openai.yaml');

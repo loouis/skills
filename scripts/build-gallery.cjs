@@ -5,13 +5,25 @@
 // skills/<category>/README.md (between their <!-- library:start/end --> and
 // <!-- skills:start/end --> markers).
 const fs = require('node:fs'), path = require('node:path');
-const { ROOT, SITE, listSkills, categories, replaceBetween, skillPages } = require('./lib.cjs');
+const { ROOT, SITE, listSkills, categories, replaceBetween, skillPages, needsQuotes } = require('./lib.cjs');
 const skills = listSkills(), cats = categories(skills), pages = skillPages();
 const live = s => pages[s.name]?.localLinksOnly ? s.demo : `${SITE}/${s.name}/demo/`;
 const withDemo = skills.filter(s => s.demo);
 const w = (f, t) => { fs.writeFileSync(path.join(ROOT, f), t); console.log('wrote', f); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sentence = s => /[.!?]$/.test(s) ? s : s + '.';
+
+// Run this packaging step after importing generated skills too. Only quote
+// ambiguous YAML, before the first closing delimiter. Leave the lesson alone.
+for (const s of skills) {
+  const file = path.join(s.dir, 'SKILL.md');
+  const text = fs.readFileSync(file, 'utf8');
+  const stop = text.indexOf('\n---', 4);
+  if (stop < 0) continue;
+  const front = text.slice(0, stop).replace(/^description: +(.+)$/m, (line, v) =>
+    needsQuotes(v) ? 'description: ' + JSON.stringify(v.trim()) : line);
+  if (front !== text.slice(0, stop)) fs.writeFileSync(file, front + text.slice(stop));
+}
 
 // ---------- skill landing pages ----------
 for (const c of cats) for (const s of c.skills) {
