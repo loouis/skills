@@ -41,7 +41,7 @@ function libraryMeta(skills) {
   const image=site+'assets/skills-preview.jpg';
   const list = { '@type':'ItemList', numberOfItems:listed.length,
     itemListElement:listed.map((s,i)=>({ '@type':'ListItem',position:i+1,name:s.info.name,url:s.url })) };
-  return meta({title, description, url:site, image, alt:'Loouis Skills for Codex and Claude Code, with two sculpted pink chrome loops',
+  return meta({title, description, url:site, image, alt:'Loouis Skills for Codex and Claude Code, with a silver cursor and pink trail',
     schema:graph(website,{ '@type':'CollectionPage', name:title, description, url:site, image, isPartOf:{'@id':website['@id']},mainEntity:list })});
 }
 function skillMeta(s, demo=false) {

@@ -7,7 +7,7 @@ const {ROOT}=require('../lib.cjs');
 const {typography}=require('./type.cjs');
 const out=process.argv[2]&&path.resolve(process.argv[2]);
 const sheet=typography(null,{inline:true,required:true});
-const object=fs.readFileSync(path.join(ROOT,'assets/loops.webp')).toString('base64');
+const drawCursor=require('./cursor-art.cjs');
 const art=`<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <style>
@@ -22,12 +22,12 @@ strong{font-size:51px;letter-spacing:-.06em;font-weight:500}
 code{font:500 25px/1 "Matter Mono";letter-spacing:-.035em}
 h1{font:500 294px/.9 Matter;letter-spacing:-.057em;margin:0 0 0 -.027em}
 h1 span{padding-right:.032em}
-img{width:636px;margin-right:-32px}
+#cursor{display:block;width:584px;height:300px;flex:none}
 footer{border-top:1.5px solid #101010}
 @media(min-height:700px){body{padding-block:39px;grid-template-rows:105px 1fr 105px}}
 </style>
 <header><strong>Loouis</strong><code>[github.com/loouis/skills]</code></header>
-<main><h1>S<span>k</span>ills</h1><img alt="" width="636" height="318" src="data:image/webp;base64,${object}"></main>
+<main><h1>S<span>k</span>ills</h1><canvas id="cursor" aria-hidden="true"></canvas></main>
 <footer><span>UI/UX, web &amp; motion design</span><span>Codex &amp; Claude Code</span></footer>
 </html>`;
 async function render(){
@@ -36,15 +36,30 @@ async function render(){
     for(const height of (out?[720,640]:[720])){
       const page=await browser.newPage({viewport:{width:1280,height},deviceScaleFactor:1});
       await page.setContent(art);
+      await page.evaluate(drawCursor);
       const valid=await page.evaluate(async()=>{
         await document.fonts.ready;
-        await Promise.all([...document.images].map(i=>i.decode()));
+        const title=document.querySelector('h1').getBoundingClientRect();
+        const art=document.querySelector('#cursor').getBoundingClientRect();
         return [...document.fonts].every(face=>face.status==='loaded') &&
           document.body.scrollWidth===1280 && document.body.scrollHeight===innerHeight &&
-          document.querySelector('h1').getBoundingClientRect().right < document.querySelector('img').getBoundingClientRect().left;
+          title.right < art.left && art.right<=1238 && art.top>=document.querySelector('header').getBoundingClientRect().bottom &&
+          art.bottom<=document.querySelector('footer').getBoundingClientRect().top;
       });
       if(!valid)throw Error('Check Matter and the headline fit');
-      const image=await page.screenshot({type:'jpeg',quality:95});
+      // Keep colour at full resolution. Chroma subsampling blurs thin pink lines.
+      const png=await page.screenshot({type:'png'});
+      const jpg=await page.evaluate(async src=>{
+        const img=new Image();
+        img.src=src;
+        await img.decode();
+        const canvas=document.createElement('canvas');
+        canvas.width=img.naturalWidth;
+        canvas.height=img.naturalHeight;
+        canvas.getContext('2d').drawImage(img,0,0);
+        return canvas.toDataURL('image/jpeg',1).split(',')[1];
+      },'data:image/png;base64,'+png.toString('base64'));
+      const image=Buffer.from(jpg,'base64');
       if (image.length>=1e6) throw Error('Image exceeds the sharing budget');
       const name=height===720?'skills-preview.jpg':'repo-card.jpg';
       const dest=out||path.join(ROOT,'assets');

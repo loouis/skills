@@ -61,7 +61,7 @@ SKILLS_FONT_DIR="$FONT_DIR" node scripts/site/render-identity.cjs
 SKILLS_FONT_DIR="$FONT_DIR" node scripts/site/render-identity.cjs "$ARTWORK"
 ```
 
-Use fresh output folders. Keep both proof directories private. The HTML proof embeds its fonts in `assets/type.css`. The HTTP build places WOFF2 in its output. Only the rasterised JPEG and the original loop artwork belong in the repository. The GitHub sharing image is applied separately after approval. The identity renderer needs local Chrome and `playwright-core`.
+Use fresh output folders. Keep both proof directories private. The HTML proof embeds its fonts in `assets/type.css`. The HTTP build places WOFF2 in its output. The README and sharing image use the silver cursor and pink trail from the profile. [The cursor renderer](cursor-art.cjs) draws the resting pose with WebGL 2 when exporting the two JPEGs. Keep both ends of the trail inside the type margins. The gallery masthead uses its own interactive artwork. Commit only the 1280 × 720 output and its source. Apply the 1280 × 640 GitHub sharing image separately after approval. The renderer needs local Chrome with WebGL 2 and `playwright-core`.
 
 Check the first and last filtered index rows, opening the mobile menu, resetting search, keyboard playback, still labels, a direct index link, navigation without JavaScript and the fallback fonts. Verify both themes at phone, tablet and desktop widths.
 
