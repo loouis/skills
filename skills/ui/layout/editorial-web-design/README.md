@@ -14,7 +14,13 @@ Compare how much of the arch is visible in each composition. Shrink the window u
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill editorial-web-design
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/editorial-web-design`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $editorial-web-design to compare original page compositions with the same co
 ---
 
 [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
