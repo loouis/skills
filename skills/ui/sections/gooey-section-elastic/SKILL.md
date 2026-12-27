@@ -1,6 +1,6 @@
 ---
 name: gooey-section-elastic
-description: Rebuilds the 'Elastic' gooey section edge from Louis's motion labs (gooey-sections.html, tab 5): twangy: it overshoots whatever the scroll asks for and springs back past flat before settling. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the elastic goo or elastic edge, or wants a bouncy, springy, twangy or rubber-band section edge, or for gooey sections tab 5, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Elastic' gooey section edge from Louis's motion labs (gooey-sections.html, tab 5): twangy: it overshoots whatever the scroll asks for and springs back past flat before settling. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the elastic goo or elastic edge, or wants a bouncy, springy, twangy or rubber-band section edge, or for gooey sections tab 5, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Elastic
