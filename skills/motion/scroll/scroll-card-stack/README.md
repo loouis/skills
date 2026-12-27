@@ -4,7 +4,7 @@
 
 Pin a stack of cards and move the heading, colour and button with each card as the reader scrolls forwards or back.
 
-[![Five overlapping coloured cards with a different geometric symbol on each](../../../../assets/covers/scroll-card-stack.jpg)](https://loouis.github.io/skills/scroll-card-stack/demo/)
+<a href="https://loouis.github.io/skills/scroll-card-stack/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/scroll-card-stack.jpg"><img src="../../../../assets/featured/scroll-card-stack.gif" alt="Five overlapping coloured cards with a different geometric symbol on each"></picture></a>
 
 [Open demo](https://loouis.github.io/skills/scroll-card-stack/demo/) · [Skill page](https://loouis.github.io/skills/scroll-card-stack/) · [Install this skill](https://loouis.github.io/skills/install/#scroll-card-stack) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 

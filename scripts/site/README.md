@@ -32,7 +32,7 @@ node scripts/build-site.cjs
 node scripts/serve-site.cjs
 ```
 
-The GitHub README and the individual Ice Shard Menu and Curved Deck guides use staggered GIFs from the actual demos in `assets/featured/`. Their `picture` tags select a still when reduced motion is enabled. Run the GIF command before regenerating the guides. The site uses the lighter MP4 previews and static covers.
+The GitHub README and the individual skill guides use GIFs from `assets/featured/`. Each preview links to its demo. The `picture` source selects a still for reduced motion. The menu and poster demos play in turn. Scroll Card Stack uses the live scroll position, with larger titles and the key colours from the cover. Run the GIF command before regenerating the guides. The gallery keeps its MP4 previews and still comparisons.
 
 The cover renderer writes one 1280 × 720 JPEG for GitHub and shared links and one 768 × 432 WebP for the grid. Omitting the name rebuilds all project covers. Link previews have a separate renderer. The gallery generator also quotes ambiguous YAML descriptions on import, including those from generated families.
 

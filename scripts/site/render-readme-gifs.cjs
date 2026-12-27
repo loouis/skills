@@ -1,5 +1,5 @@
-// node scripts/site/render-readme-gifs.cjs [ice-shard-menu|threejs-curved-deck]
-// Render the two clickable GitHub thumbnails from the actual demos. Requires
+// node scripts/site/render-readme-gifs.cjs [ice-shard-menu|threejs-curved-deck|scroll-card-stack]
+// Render the clickable GitHub interface previews from the actual demos. Requires
 // Chrome, playwright-core, and ffmpeg with palettegen and paletteuse.
 const {ROOT}=require('../lib.cjs');
 const {collection}=require('./collection.cjs');
@@ -8,7 +8,7 @@ const {once}=require('node:events');
 const {spawn}=require('node:child_process');
 const {pathToFileURL}=require('node:url');
 const dir=path.join(ROOT,'assets','featured');
-const choices=['ice-shard-menu','threejs-curved-deck'];
+const choices=['ice-shard-menu','threejs-curved-deck','scroll-card-stack'];
 const fps=20,frames=132;
 
 async function menu(page,animate=true){
@@ -90,15 +90,76 @@ async function posters(page){
   };
 }
 
+// Use the real sticky stage. The tighter capture keeps the moving title, keys
+// and top card readable even in a 134px phone thumbnail.
+function stackPosition(i){
+  const ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
+  return [8,30,52,74].reduce((p,t)=>p+ease((i-t)/14),0)-4*ease((i-100)/26);
+}
+
+async function cards(page,skill){
+  await page.setViewportSize({width:1280,height:720});
+  await page.waitForFunction(()=>document.querySelector('[data-stack]')?.cardStack?.step>1);
+  const art=require('./artwork.cjs').graphic(skill);
+  await page.addStyleTag({content:`
+    html,body{margin:0;padding:0;background:#13243d;scrollbar-width:none}
+    .readout,.stack__head,.stack__words{display:none}
+    .stack[data-on]{--h:500px;--w:394px;--top:118px;--bg:#13243d;--radius:0;--gap:118px;--end:118px}
+    .stack[data-on] .stack__card{left:762px;box-shadow:0 13px 0 #06132848;border-radius:30px;background:var(--c)}
+    .stack__card>svg{fill:#13243d;inline-size:67%;inset:32% auto auto 16.5%}
+    .stack__num{font:700 73px/1 Arial,sans-serif;letter-spacing:-.07em;left:9%;top:6%;bottom:auto;color:#13243d}
+    .stack[data-on] .stack__name,.stack[data-on] .stack__keys{left:22px;inline-size:692px}
+    .stack[data-on] .stack__name{font:600 100px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.048em;top:346px;color:#faf9f6}
+    .stack[data-on] .stack__keys{top:429px;gap:14px}
+    .stack__key svg{inline-size:70px}
+    .stack[data-on] .stack__list{mask-image:linear-gradient(#000 633px,transparent 675px)}
+  `});
+  await page.evaluate(async svg=>{
+    const root=document.querySelector('[data-stack]');
+    const ink=new DOMParser().parseFromString(svg,'image/svg+xml');
+    const colors=Array.from(ink.querySelectorAll('g'),g=>g.querySelectorAll('rect')[1].getAttribute('fill'));
+    for(const selector of ['[data-item]','[data-key]']){
+      const nodes=root.querySelectorAll(selector);
+      if(nodes.length!==colors.length||colors.length!==5)throw Error('Check stack palette');
+      nodes.forEach((el,n)=>el.style.setProperty('--c',colors[n]));
+    }
+    await document.fonts.ready;
+    root.cardStack.measure();
+  },art);
+  return async i=>{
+    const at=stackPosition(i);
+    await page.evaluate(async p=>{
+      const stack=document.querySelector('[data-stack]').cardStack;
+      scrollTo({top:stack.start+p*stack.step,behavior:'instant'});
+      stack.frame();
+      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+      if(Math.abs(stack.p-p)>.003)throw Error('Unexpected scroll position');
+      const keys=document.querySelector('.stack__keys').getBoundingClientRect();
+      for(const title of document.querySelectorAll('[data-part="name"]')){
+        if(+title.style.opacity>.01&&title.getBoundingClientRect().bottom>keys.top-8)
+          throw Error('Title too close to the keys at '+p);
+      }
+      if(Number.isInteger(p)){
+        const active=document.querySelector('[data-front] [data-part="name"]');
+        const key=document.querySelector('[data-key][aria-current=true]');
+        const box=active.getBoundingClientRect();
+        if(key?.getAttribute('aria-label')!==active.textContent||box.height>110||+active.style.opacity<.999)
+          throw Error('Check card title, key and width at '+p);
+      }
+    },at);
+  };
+}
+
 async function render(browser,skill){
-  const isMenu=skill.id===choices[0];
+  const isMenu=skill.id===choices[0],isStack=skill.id==='scroll-card-stack';
   const page=await browser.newPage({viewport:{width:960,height:540},reducedMotion:'no-preference',offline:true});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   if(isMenu)await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto(pathToFileURL(path.join(skill.dir,'demo/index.html')).href);
-  const position=await (isMenu?menu(page):posters(page));
+  const position=await (isMenu?menu(page):isStack?cards(page,skill):posters(page));
   const file=path.join(dir,skill.id+'.gif');
-  const [size,colors,dither]=isMenu?['512:288',256,'bayer:bayer_scale=4']:['400:225',112,'none'];
+  const [size,colors,dither]=isMenu ? ['512:288',256,'bayer:bayer_scale=4']
+                         : isStack ? ['480:270',160,'none'] : ['400:225',112,'none'];
   const palette='scale='+size+':flags=lanczos,split[src][pal];[pal]palettegen=max_colors='+colors+'[p];[src][p]paletteuse=dither='+dither+':diff_mode=rectangle';
   const proc=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-i','-','-filter_complex',palette,'-loop','0',file],{stdio:['pipe','ignore','inherit']});
   const exit=once(proc,'close');
@@ -106,13 +167,15 @@ async function render(browser,skill){
   proc.stdin.on('error',e=>failure=e);
   try{
     for(let i=0;i<frames;i++){
-      // Leave the two GIFs on the same clock. Hold one while the other plays.
-      if(!chunk||(isMenu?i<=78:(i>81&&i<=97||i>110&&i<=126))){
+      // Menu and posters move in turn. Scrub the sticky stack in both directions.
+      const moving=isMenu ? i<=78 : isStack ? stackPosition(i)!==stackPosition(i-1)
+                                               : (i>81&&i<=97||i>110&&i<=126);
+      if(!chunk||moving){
         await position(i);
         chunk=await page.screenshot({type:'png'});
         if(!i)initial=chunk;
       }
-      if(isMenu&&i>=79)chunk=initial;
+      if((isMenu&&i>=79)||(isStack&&i>=126))chunk=initial;
       if(errors.length||failure)throw failure||Error(errors.join(', '));
       if(!proc.stdin.write(chunk))await once(proc.stdin,'drain');
     }

@@ -22,7 +22,7 @@ Free UI/UX, web design and motion design skills for Codex and Claude Code, from 
 <td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/threejs-curved-deck/#use" title="Curved Deck · Prompt">Prompt</a></td>
 </tr>
 <tr>
-<td colspan="3" width="50%" align="center"><a href="https://loouis.github.io/skills/scroll-card-stack/demo/"><img width="385" src="assets/covers/scroll-card-stack.jpg" alt="Try five cards that stack as you scroll"></a></td>
+<td colspan="3" width="50%" align="center"><a href="https://loouis.github.io/skills/scroll-card-stack/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/covers/scroll-card-stack.jpg"><img width="385" src="assets/featured/scroll-card-stack.gif" alt="Five workshop cards stack as you scroll and their titles change in sync"></picture></a></td>
 <td colspan="3" width="50%"><strong><a href="https://loouis.github.io/skills/scroll-card-stack/demo/">Scroll Card Stack</a></strong><br>Sticky cards with synced text.</td>
 </tr>
 <tr>
