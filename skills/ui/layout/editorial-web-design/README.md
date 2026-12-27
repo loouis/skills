@@ -4,9 +4,9 @@
 
 Compose a responsive editorial page with a consistent type scale and spacing. Try an overlay, a masthead and an inset layout with the same art.
 
-[![A serif headline over a sunlit terracotta arch and a long courtyard shadow](../../../../assets/covers/editorial-web-design.jpg)](demo/index.html)
+[![A serif headline over a sunlit terracotta arch and a long courtyard shadow](../../../../assets/covers/editorial-web-design.jpg)](https://loouis.github.io/skills/editorial-web-design/demo/)
 
-[Demo source](demo/index.html) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/editorial-web-design/demo/) · [Skill page](https://loouis.github.io/skills/editorial-web-design/) · [Install this skill](https://loouis.github.io/skills/install/#editorial-web-design) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -34,6 +34,8 @@ Use $editorial-web-design to compare original page compositions with the same co
 Use $editorial-web-design. Refine the grid and type scale on my work page. Keep all project names, images and links. Test the longest title and compare the first screen at 390 and 1440 pixels.
 ```
 
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/editorial-web-design/#existing)
+
 </details>
 
 ## Try next
@@ -43,6 +45,6 @@ Use $editorial-web-design. Refine the grid and type scale on my work page. Keep 
 
 ---
 
-[References](REFERENCES.md) · [All skills](../../../../README.md)
+[Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
 
 [Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.

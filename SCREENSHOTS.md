@@ -147,7 +147,7 @@ Make a whole row of images and videos ripple like one piece of cloth as the poin
 
 Design and review image-led web pages with a clear reading order, deliberate spacing and expressive type. Use for reference analysis, UX and section planning, original hero concepts, side-by-side font trials, responsive grids, scroll reveals, or precise spacing and interaction fixes in an editorial layout.
 
-[Local demo source](skills/ui/layout/editorial-web-design/demo/index.html) · [Skill](skills/ui/layout/editorial-web-design) · [Prompt](skills/ui/layout/editorial-web-design/demo/PROMPT.md)
+[Open the live demo](https://loouis.github.io/skills/editorial-web-design/demo/) · [Skill](skills/ui/layout/editorial-web-design) · [Prompt](skills/ui/layout/editorial-web-design/demo/PROMPT.md)
 
 ![Editorial Web Design: Compare page layouts, typography, spacing and motion](skills/ui/layout/editorial-web-design/demo/preview.jpg)
 

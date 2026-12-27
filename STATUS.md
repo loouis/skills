@@ -4,6 +4,8 @@ _Updated 2026-12-27._
 
 ## Completed
 
+- The 27 December gallery is [live](https://loouis.github.io/skills/). All 82 pages matched the tested build. The [Editorial Web Design demo](https://loouis.github.io/skills/editorial-web-design/demo/) is available online alongside its local source.
+
 - All four featured README images link to the demos and have reduced motion stills. Ice Shard Menu uses the blue cave. Curved Deck and Scroll Card Stack show live demo interactions. The Pool Sunlight GIF uses 66 new Cycles frames from the existing demo, with shared maps for the rays and floor light. See the [render commands](scripts/site/README.md#pool-sunlight-gif).
 
 - Added [Curved Deck](skills/3d/threejs/threejs-curved-deck/) and the Three.js filter. The demo uses five original posters, an offline Three.js build, touch, keyboard, reduced motion and a 2D fallback. Fabric Hover remains native WebGL 2. Featured README examples give Demo, Code and Prompt their own row. The mobile filters keep a single row of labels.
