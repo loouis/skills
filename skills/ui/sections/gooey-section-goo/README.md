@@ -6,7 +6,7 @@ Pull up a tight peak between two web sections with a little dip on either side. 
 
 [![A narrow liquid crest with a small dip on each side](../../../../assets/covers/gooey-section-goo.jpg)](https://loouis.github.io/skills/gooey-section-goo/demo/)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-goo/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-goo/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gooey-section-goo/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-goo/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-goo) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-goo) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Put the pointer just off centre and nudge the page. Look at the shallow troughs 
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gooey-section-goo
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gooey-section-goo`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gooey-section-goo to add the goo gooey edge between the sections of this pa
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
