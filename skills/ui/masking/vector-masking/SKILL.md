@@ -1,6 +1,6 @@
 ---
 name: vector-masking
-description: Construct accurate masks for overlapping outlined vector logos, icons and illustrations using whole shapes, occluding silhouettes, clean joins and controlled gaps. Use when masking vector pieces, fixing seams or hidden edges, or keeping their occlusion correct as pieces move. Also covers open-line marks such as rings with spokes or strokes that pass under other strokes: each line is extended under its neighbours and revealed, turned or threaded inside a mask cut from the front stroke, so no notch shows where a line meets a ring.
+description: "Construct accurate masks for overlapping outlined vector logos, icons and illustrations using whole shapes, occluding silhouettes, clean joins and controlled gaps. Use when masking vector pieces, fixing seams or hidden edges, or keeping their occlusion correct as pieces move. Also covers open-line marks such as rings with spokes or strokes that pass under other strokes: each line is extended under its neighbours and revealed, turned or threaded inside a mask cut from the front stroke, so no notch shows where a line meets a ring."
 ---
 
 # Vector Masking
