@@ -6,7 +6,7 @@ Make still images and video ripple together like fabric in a WebGL gallery. Comp
 
 [![A cobalt record sleeve with white rings beside a red print of twisting black discs](../../../../assets/covers/fabric-hover.jpg)](https://loouis.github.io/skills/fabric-hover/demo/)
 
-[Open demo](https://loouis.github.io/skills/fabric-hover/demo/) · [Skill page](https://loouis.github.io/skills/fabric-hover/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/fabric-hover/demo/) · [Skill page](https://loouis.github.io/skills/fabric-hover/) · [Install this skill](https://loouis.github.io/skills/install/#fabric-hover) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Move across the space between two posters. The wave should carry into the next p
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill fabric-hover
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/fabric-hover`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $fabric-hover to make this image and video grid ripple like one piece of clo
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
