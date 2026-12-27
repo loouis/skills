@@ -1,6 +1,6 @@
 ---
 name: gooey-section-honey
-description: Rebuilds the 'Honey' gooey section edge from Louis's motion labs (gooey-sections.html, tab 4): a heavy, full blob that is slow to rise and droops back very slowly. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the honey goo or honey edge, or wants a heavy, slow, syrupy or droopy section edge, or for gooey sections tab 4, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Honey' gooey section edge from Louis's motion labs (gooey-sections.html, tab 4): a heavy, full blob that is slow to rise and droops back very slowly. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the honey goo or honey edge, or wants a heavy, slow, syrupy or droopy section edge, or for gooey sections tab 4, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Honey
