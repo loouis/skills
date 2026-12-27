@@ -1,6 +1,6 @@
 ---
 name: gooey-section-wave
-description: Rebuilds the 'Wave' gooey section edge from Louis's motion labs (gooey-sections.html, tab 1): a broad, flowing crest with a soft shoulder trailing to its right. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the wave goo, the wave edge, the wave section divider, 'the wave one' or Louis's favourite goo, or for gooey sections tab 1, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Wave' gooey section edge from Louis's motion labs (gooey-sections.html, tab 1): a broad, flowing crest with a soft shoulder trailing to its right. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the wave goo, the wave edge, the wave section divider, 'the wave one' or Louis's favourite goo, or for gooey sections tab 1, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Wave
