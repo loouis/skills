@@ -6,7 +6,7 @@ Light a swimming pool in Blender with one moving map for rippled caustics on the
 
 [![Aqua pool tiles patterned with sunlight beneath pale diagonal rays](../../../../assets/covers/water-pool-sunlight.jpg)](https://loouis.github.io/skills/water-pool-sunlight/demo/)
 
-[Open demo](https://loouis.github.io/skills/water-pool-sunlight/demo/) · [Skill page](https://loouis.github.io/skills/water-pool-sunlight/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2120095370118312398)
+[Open demo](https://loouis.github.io/skills/water-pool-sunlight/demo/) · [Skill page](https://loouis.github.io/skills/water-pool-sunlight/) · [Install this skill](https://loouis.github.io/skills/install/#water-pool-sunlight) · [How I made it](https://loouis.github.io/skills/made/pool-sunlight/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2120095370118312398)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Switch between the floor and ray views. Follow one bright patch up through the w
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill water-pool-sunlight
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/water-pool-sunlight`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $water-pool-sunlight to give this Blender pool scene sunlight on the floor a
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
