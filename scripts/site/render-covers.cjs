@@ -109,18 +109,6 @@ async function render(page,s) {
   fs.writeFileSync(s.image,Buffer.from(large,'base64'));
   fs.writeFileSync(s.image.replace(/\.jpg$/,'.webp'),Buffer.from(small,'base64'));
 }
-async function hero(page) {
-  const picks = ['ice-shard-menu','water-pool-sunlight','gsap-transition-figure-eight',
-    'blender-face-rigging','fabric-hover','blender-polished-chrome',
-    'scroll-card-stack','water-product-splash','gooey-section-taffy'];
-  const images = picks.map(id=>{
-    const file=cards.find(c=>c.id===id).image;
-    return '<img src="data:image/jpeg;base64,'+fs.readFileSync(file).toString('base64')+'">';
-  });
-  await page.setContent(wrapper('<div style="display:grid;background:#faf9f5;grid-template-columns:repeat(3,1fr);gap:5px;height:720px;overflow:hidden"><style>img{height:237px;width:100%;object-fit:cover}</style>'+images.join('')+'</div>'));
-  await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
-  await page.screenshot({path:path.join(ROOT,'assets/skills-preview.jpg'),type:'jpeg',quality:90});
-}
 (async()=>{
   const browser = await chromium.launch({executablePath:process.env.CHROME_PATH,channel:process.env.CHROME_PATH?undefined:'chrome',args:['--enable-unsafe-swiftshader']});
   try {
@@ -129,10 +117,6 @@ async function hero(page) {
     for(const s of queue) {
       const p = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'reduce'});
       try { await render(p,s); console.log('cover',s.id); } finally { await p.close(); }
-    }
-    if(cards.filter(c=>!c.branch).every(c=>fs.existsSync(c.image))) {
-      const p=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
-      await hero(p);
     }
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

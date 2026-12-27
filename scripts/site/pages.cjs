@@ -13,27 +13,42 @@ const paths={
   link:'M10 13a4.6 4.6 0 0 0 6.4 0l3.1-3.1a4.6 4.6 0 0 0-6.4-6.4L11 5.6M14 11a4.6 4.6 0 0 0-6.4 0l-3.1 3.1a4.6 4.6 0 0 0 6.4 6.4l2.1-2.1',
 };
 const icon = (id,w=16) => `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`;
-const symbol = `<svg viewBox="0 0 40 40" aria-hidden="true" width="36" height="36"><rect x="0" y="0" width="40" height="40" rx="11" fill="#204bee"/><path d="M6 16Q12 8 20 15T34 14M6 26Q12 18 20 25T34 24" fill="none" stroke="white" stroke-linecap="round" stroke-width="3.5"/></svg>`;
+// The two counters mirror the double o in Loouis, even at favicon size.
+const symbol = `<svg viewBox="0 0 40 40" aria-hidden="true" width="28" height="28"><g fill="none" stroke="#ff0090" stroke-width="6"><ellipse cx="12" cy="21" rx="8" ry="12" transform="rotate(17 12 21)"/><ellipse cx="28" cy="19" rx="8" ry="12" transform="rotate(17 28 19)"/></g></svg>`;
 const ext = (url,text,css='') => `<a class="out ${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text} ${icon('up',14)}</a>`;
-const footer = (root, end) => `<footer class="frame foot"><a href="${root}${end}" class="credit">${symbol} loouis / skills</a>
+const footer = (root,end) => `<footer class="frame foot"><a href="${root}${end}" class="credit">${symbol} Loouis</a>
   <div>${ext(author.portfolio,'Portfolio')} ${ext('https://x.com/'+author.handle,'X')} ${ext(author.profile,'Follow on GitHub')}</div></footer>`;
 const nav = (root,end,page) => [
   ['', 'Skills', ['index','detail']], ['made/', 'How I made it', ['made','article-page']],
   ['compare/', 'Compare', ['compare']], ['collections/', 'Collections', ['collections','guide-page']],
   ['install/', 'Install', ['install']]
-].map(([path,label,pages])=>`<a href="${root}${path}${end}"${pages.includes(page)?' aria-current="'+(page==='index'||page==='install'?'page':'location')+'"':''}>${label}</a>`).join('');
+].map(([path,label,pages])=>`<a href="${root}${path}${end}"${pages.includes(page)?' aria-current="'+(pages[0]===page?'page':'location')+'"':''}>${label}</a>`).join('');
 const maker = () => `<aside class="maker" aria-label="About the designer">
-  <div><h2>Hi, I’m Louis.</h2>
-  <p>I do UI/UX, web design and motion design. When something takes me a while to figure out, I turn it into a skill you can use.</p></div>
-  <div>${ext(author.profile,'Follow me on GitHub','btn primary')} ${ext(author.portfolio,'My portfolio','btn source')}</div>
+  <div><h2>Made by <a href="${author.portfolio}">Louis Smith${icon('up',35)}</a></h2>
+  <p>I design interfaces and websites, and make things move. When something takes me a while to figure out, I turn it into a skill you can use.</p></div>
+  <div>${ext(author.profile,'Follow on GitHub','btn primary')} ${ext(author.portfolio,'My portfolio','btn source')}</div>
 </aside>`;
 const common = ({root, end, metadata, body, page, styles=[], scripts=[], preload=[]})=>`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+{
+  const root=document.documentElement;
+  // Reserve the toolbar while the deferred scripts arrive. A failed script
+  // still leaves the ordinary navigation and catalogue at DOMContentLoaded.
+  root.classList.add('preparing');
+  document.addEventListener('DOMContentLoaded',()=>root.classList.remove('preparing'),{once:true});
+  try{
+    const theme=localStorage.getItem('loouis-scheme');
+    if(theme==='light'||theme==='dark')root.dataset.theme=theme;
+  }catch{}
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${metadata}${preload.map(image=>'\n<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="'+root+'assets/'+image+'">').join('')}
 <link rel="icon" type="image/svg+xml" href="${root}assets/mark.svg">
+<link rel="stylesheet" href="${root}assets/type.css">
 <link rel="stylesheet" href="${root}assets/gallery.css">
 ${styles.map(css=>`<link rel="stylesheet" href="${root}assets/${css}.css">`).join('\n')}
 ${page==='index'?`<script src="${root}assets/search.js" defer></script>`:''}
@@ -42,9 +57,14 @@ ${scripts.map(js=>`<script src="${root}assets/${js}.js" defer></script>`).join('
 </head>
 <body class="${page}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="frame header"><a class="brand" href="${root}${end}" aria-label="loouis skills home">${symbol} <span>loouis <span class="slash">/</span> skills</span></a>
-<nav aria-label="Main" class="main-links">${nav(root,end,page)}</nav>
-<div class="header-side">${ext(author.portfolio,'Portfolio','folio')} ${ext(REPO,'GitHub','github')}</div></header>
+<header class="frame header">
+ <a class="brand" href="${root}${end}" aria-label="Loouis skills home">Loouis</a>
+ <nav aria-label="Main" class="main-links" id="sections">${nav(root,end,page)}</nav>
+ <div class="header-side">${ext(author.portfolio,'Portfolio','folio')} ${ext(REPO,'GitHub','github')}
+  <button class="tone js" type="button" title="Switch colour scheme" aria-label="Use dark colours" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <button type="button" class="menu js" aria-expanded="false" aria-controls="sections">Menu</button>
+ </div>
+</header>
 <main class="frame" id="main">${body}${page==='missing'?'':maker()}</main>
 ${footer(root,end)}
 <dialog id="viewer" aria-labelledby="demo-title">
@@ -63,13 +83,13 @@ function picture(s,root,large=false,eager=false) {
 const shortCategory = s=>s.kind.replace(/ Skills$/,'').replace(/^3D /,'');
 const example = (s, label='On X')=> s.post?ext(xURL(s.post.post),label,'original'):'';
 const demo = (s,url,label,css='')=>`<a class="demo ${css}" href="${url}" data-demo="${esc(s.info.name)}" aria-label="${esc(label)} for ${esc(s.info.name)}">${icon('play',13)} ${esc(label)}</a>`;
-function card(s,root,end,eager=false,anchor=false) {
+function card(s,root,end,eager=false,anchor=false,code='') {
   const link=root+s.id+'/', detail=link+end;
   const action=s.demo ? demo(s,link+'demo/'+end,'Demo') : `<a href="${s.guide}" class="read" aria-label="Guide for ${esc(s.info.name)}">${icon('book',14)} Guide</a>`;
   return `<article class="tile" data-id="${s.id}"${root?'':s.motion?` data-motion="${s.motion}"`:stills(s)} ${anchor?'id="'+s.slug+'"':''}>
-   <a class="tile-link" href="${detail}" aria-label="${esc(s.info.name)} · ${esc(shortCategory(s))}">
+   <a class="tile-link" href="${detail}" aria-label="${code?'['+code+'] ':''}${esc(s.info.name)} · ${esc(shortCategory(s))}">
     <div class="tile-art">${picture(s,root,false,eager)}<span class="more" aria-hidden="true">${icon('right',21)}</span></div>
-    <h3>${esc(s.info.name)}</h3>
+    ${code?`<span class="tile-id">[${code}] </span>`:''}<h3>${esc(s.info.name)}</h3>
    </a>
    <div class="tile-line"><span>${esc(shortCategory(s))}</span>${example(s)}${action}</div>
   </article>`;
@@ -80,25 +100,36 @@ function listing(cards, end) {
   const first=new Set();
   const rows=(array)=>array.map((s,i)=>{
     const anchor=!first.has(s.slug);first.add(s.slug);
-    return card(s,'',end,!s.branch && (i===0?'first':i<3),anchor);
+    return card(s,'',end,!s.branch && (i===0?'first':i<3),anchor,(s.branch?'B':'S')+String(i+1).padStart(2,'0'));
   }).join('\n');
   const live=cards.filter(s=>!s.branch), extra=cards.filter(s=>s.branch);
   const data=cards.map(searchRecord);
   const filter=(k,name,n)=>`<button type="button" data-group="${k}" aria-pressed="${k==='all'}">${name}<span>${n}</span></button>`;
   const toggler=(id,txt)=>`<button type="button" id="${id}" aria-pressed="false"><i aria-hidden="true">${icon('done',12)}</i>${txt}</button>`;
-  return common({root:'./',end,page:'index',styles:['motion','stills'],scripts:['motion','stills'],metadata:libraryMeta(cards),body:`
-  <div class="mast">
-    <div><h1>Design skills <em>for AI agents.</em></h1>
-    <p>UI/UX, web design and motion design. Free for Codex and Claude Code.</p></div>
-    <div class="search-stack js"><div class="finder" role="search">${icon('search',22)}<input id="q" type="search" name="q" spellcheck="false" autocomplete="off" placeholder="What are you trying to make?" maxlength="220" aria-keyshortcuts="/" aria-label="Search by task, skill, tool or X post link"><kbd>/</kbd><button type="button" id="clear" aria-label="Clear search" hidden>${icon('close',18)}</button></div>
-    <div class="hint">Try <button type="button" data-query="I want a glass menu">a glass menu</button><button type="button" data-query="Stack cards as I scroll">stacking cards</button><button type="button" data-query="Sunlight through a pool">pool light</button></div></div>
+  const view = (id,name,shape)=>`<button type="button" data-layout="${id}" aria-pressed="${id==='gallery'}" aria-label="${name} view" title="${name} view"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="${shape}"/></svg> <span>${name}</span></button>`;
+  return common({root:'./',end,page:'index',styles:['motion','stills'],scripts:['motion','stills','loops'],metadata:libraryMeta(cards),preload:live.slice(0,1).map(c=>c.cover.replace(/^assets\//,'').replace(/\.jpg$/,'.webp')),body:`
+  <div class="opening">
+    <h1><span aria-hidden="true">S<span class="kern">k</span>ills</span><span class="sr">Skills for UI/UX, web and motion design</span><sup aria-hidden="true">[${cards.length}]</sup></h1>
+    <div class="loops" aria-hidden="true"><img src="assets/loops.webp" srcset="assets/loops-small.webp 480w, assets/loops.webp 1400w" sizes="(max-width: 760px) 40vw, (max-width: 1000px) 27vw, 560px" fetchpriority="low" width="1400" height="700" alt=""><canvas data-loops></canvas></div>
+    <div class="intro">
+      <p>I turn my UI/UX, web and motion design work into free skills for Codex and Claude Code.</p>
+      <div class="search-stack js">
+        <div class="finder" role="search">${icon('search',20)}<input id="q" type="search" name="q" spellcheck="false" autocomplete="off" placeholder="Search skills" maxlength="220" aria-keyshortcuts="/" aria-label="Search by task, skill, tool or X post link"><kbd>/</kbd><button type="button" id="clear" aria-label="Clear search" hidden>${icon('close',18)}</button></div>
+        <div class="hint" hidden>Try <button type="button" data-query="I want a glass menu">a glass menu</button><button type="button" data-query="Stack cards as I scroll">stacking cards</button><button type="button" data-query="Sunlight through a pool">pool light</button></div>
+      </div>
+    </div>
   </div>
   <div class="tools js">
     <div class="topics" role="group" aria-label="Filter by type">
-    ${filter('all','All',cards.length)}
-    ${Object.entries(groups).map(([k,n])=>{const total=cards.filter(s=>s.group===k).length;return total?filter(k,k==='3d'?'Blender':n,total):''}).join('')}
-    </div><div class="refine" role="group" aria-label="Filter by availability">
+      ${filter('all','All',cards.length)}
+      ${Object.entries(groups).map(([k,n])=>{const total=cards.filter(s=>s.group===k).length;return total?filter(k,k==='3d'?'Blender':n,total):''}).join('')}
+    </div>
+    <div class="refine" role="group" aria-label="Filter by availability">
       ${toggler('demos','Demos')}${toggler('onx','On X')}${extra.length?toggler('extra','Branch previews'):''}
+    </div>
+    <div class="layout" role="group" aria-label="Layout">
+      ${view('gallery','Grid','M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z')}
+      ${view('index','Index','M1 2h18v2H1zm0 7h18v2H1zm0 7h18v2H1z')}
     </div>
   </div>
   <div class="feedback" hidden><div><span id="result" role="status" aria-live="polite"></span><a class="match-collection" hidden></a></div><button id="reset" type="button">Reset filters</button></div>

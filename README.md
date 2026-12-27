@@ -1,8 +1,8 @@
-# Design skills for AI agents
+<a href="https://loouis.github.io/skills/"><img src="assets/skills-preview.jpg" width="100%" alt="Loouis Skills for UI/UX, web and motion design in Codex and Claude Code"></a>
 
 Free UI/UX, web design and motion design skills for Codex and Claude Code, from glass menus and GSAP transitions to water in Blender.
 
-**[Browse the gallery](https://loouis.github.io/skills/)** · [Compare effects](https://loouis.github.io/skills/compare/) · [How I made it](https://loouis.github.io/skills/made/) · [Install skills](https://loouis.github.io/skills/install/)
+**[Browse the gallery](https://loouis.github.io/skills/)** · [Skill index](https://loouis.github.io/skills/#layout=index) · [Compare effects](https://loouis.github.io/skills/compare/) · [How I made it](https://loouis.github.io/skills/made/) · [Install skills](https://loouis.github.io/skills/install/)
 
 <table>
 <tr>
@@ -12,9 +12,9 @@ Free UI/UX, web design and motion design skills for Codex and Claude Code, from 
 </tr>
 </table>
 
-I’m [Louis](https://loouis.co). When I work out how to make something, I share the tricky bits here. Try a demo, open the prompt or see [the original work on X](https://loouis.github.io/skills/#posts=1).
+I’m [Louis](https://loouis.co). I design websites and interfaces and make things move. When I work out how to get a glass edge to catch the light or a stack of cards to move just right, I share the technique here. [See the original work on X](https://loouis.github.io/skills/#posts=1).
 
-## Current library
+# Design skills for AI agents
 
 <!-- library:start -->
 **34 skills** · [Browse by image](https://loouis.github.io/skills/) · [Explore collections](https://loouis.github.io/skills/collections/) · [All demos and prompts](DEMOS.md)

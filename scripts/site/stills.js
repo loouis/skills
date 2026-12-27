@@ -92,9 +92,18 @@
       }
       button.removeAttribute('aria-busy');
       frame?.remove();
+      if (!slide && document.body.classList.contains('as-index')) {
+        // A comparison can return to the cover as a labelled step. Give
+        // the wide index that same picture, while keeping one accessible alt.
+        const source=poster.querySelector('img');
+        slide=new Image();
+        slide.className='index-copy';slide.alt='';
+        slide.src=source.currentSrc || source.src;
+      }
       if (slide) {
         art.insertBefore(slide,art.querySelector('.more'));
-        poster.setAttribute('aria-hidden','true');
+        if(url)poster.setAttribute('aria-hidden','true');
+        else poster.removeAttribute('aria-hidden');
       } else poster.removeAttribute('aria-hidden');
       frame = slide;
       index = n;
@@ -138,6 +147,7 @@
       show(e.key==='ArrowRight' ? next : previous);
     });
   }
+  document.addEventListener('layoutchange',close);
   document.addEventListener('keydown',e => { if (e.key==='Escape') close(); });
   document.addEventListener('pointerdown',e => {
     const owner = active || pending;

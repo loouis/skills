@@ -139,6 +139,17 @@ function checkSite(out, cards, more=require('./site/features.cjs').features(card
   }
   for(const p of more)check(p,false,true);
   const html=read('index.html');
+  assert.deepEqual(webpSize(file('assets/loops.webp')),{w:1400,h:700},'double o poster');
+  assert.deepEqual(webpSize(file('assets/loops-small.webp')),{w:480,h:240},'mobile poster');
+  assert.ok(html.includes('data-loops') && html.includes('assets/loops.js'),'interactive double o');
+  for(const layout of ['gallery','index'])assert.ok(html.includes('data-layout="'+layout+'"'),layout+' option');
+  const codes=Array.from(html.matchAll(/class="tile-id">\[([SB]\d+)\]/g),m=>m[1]);
+  assert.equal(codes.length,cards.length,'skill labels');
+  assert.equal(new Set(codes).size,codes.length,'each project needs a distinct label');
+  assert.equal(codes.filter(key=>key.startsWith('S')).length,members.length,'public skill labels');
+  const fonts=read('assets/type.css');
+  assert.equal(fonts.match(/@font-face/g)?.length,3,'font faces');
+  assert.ok(!/https?:|file:|\/Volumes\/|\/Users\//.test(fonts),'font sources must be portable');
   for(const s of cards) {
     const asset='assets/motion/'+s.id+'.mp4';
     const tag=html.match(new RegExp('<article class="tile" data-id="'+s.id+'"[^>]*>'))?.[0];

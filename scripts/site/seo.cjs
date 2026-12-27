@@ -41,7 +41,7 @@ function libraryMeta(skills) {
   const image=site+'assets/skills-preview.jpg';
   const list = { '@type':'ItemList', numberOfItems:listed.length,
     itemListElement:listed.map((s,i)=>({ '@type':'ListItem',position:i+1,name:s.info.name,url:s.url })) };
-  return meta({title, description, url:site, image, alt:'Glass navigation, Blender lighting, a dragon face rig, poster art and animated page edges',
+  return meta({title, description, url:site, image, alt:'Loouis Skills for Codex and Claude Code, with two sculpted pink chrome loops',
     schema:graph(website,{ '@type':'CollectionPage', name:title, description, url:site, image, isPartOf:{'@id':website['@id']},mainEntity:list })});
 }
 function skillMeta(s, demo=false) {
@@ -76,21 +76,21 @@ function demoLinks(s, end) {
     'blender-screen-water':':root{--dim:#596760}',
     'vector-masking':':root{--muted:#576560}'
   })[s.id]||'';
-  const css = `<style id="skill-navigation">
+  const css = `<link rel="stylesheet" href="../../assets/type.css">
+<style id="skill-navigation">
 ${readability}
 #skill-links{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  box-sizing:border-box;width:100%;background:#fafaf7;border-bottom:1px solid #d9dbd8;
-  padding:0 clamp(14px,4vw,56px);color:#17191a;font:500 14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  box-sizing:border-box;width:100%;background:#fdfbf7;border-bottom:1px solid #cfcec8;
+  padding:0 14px;color:#101010;font:500 15px/1.25 "Matter","Helvetica Neue",Arial,sans-serif;font-feature-settings:"ss01" 1;
   letter-spacing:-.01em;text-align:left;text-transform:none}
 #skill-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;
   text-decoration:none;color:inherit;background:transparent}
-#skill-links a:first-child{color:#1946e8}
+#skill-links a:first-child{color:#ab005f}
 #skill-links a:last-child{flex:none}
 #skill-links a:nth-child(2){margin-left:auto;margin-right:16px}
 @media(max-width:540px){#skill-links a:nth-child(2){display:none}}
-@media(max-width:390px){#skill-links{font-size:12px}}
 #skill-links a:hover,#skill-links a:focus-visible{text-decoration:underline;text-underline-offset:3px}
-#skill-links a:focus-visible{outline:2px solid #1946e8;outline-offset:-2px}
+#skill-links a:focus-visible{outline:2px solid #ab005f;outline-offset:-2px}
 html.skill-embedded #skill-links{display:none}
 @media(max-width:400px){#skill-links{font-size:13px}}
 ${s.topic==='page-transitions'?`@media(max-width:460px){

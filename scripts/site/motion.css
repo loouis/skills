@@ -1,4 +1,4 @@
-/* The hit area stays 44px. A smaller disk leaves room for the artwork. */
+/* The hit area stays 44px. A smaller mark leaves room for the artwork. */
 .tile[data-motion] .tile-link:is(:hover,:focus-visible) img{transform:none}
 .motion-clip{
   position:absolute;inset:0;display:block;width:100%;height:100%;
@@ -8,11 +8,11 @@
 .motion-toggle{
   position:absolute;z-index:1;left:6px;top:6px;width:44px;height:44px;
   display:grid;place-items:center;isolation:isolate;color:white;
-  background:transparent;border-radius:50%
+  background:transparent;
 }
 .motion-toggle::before{
-  content:"";position:absolute;inset:5px;z-index:-1;
-  border-radius:50%;background:#111317cf;box-shadow:0 0 0 1px #fff4
+  content:"";position:absolute;inset:6px;z-index:-1;
+  background:#101010d9;
 }
 .motion-toggle:is(:hover,:focus-visible)::before{background:#111317}
 .motion-toggle:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 3px #111317}

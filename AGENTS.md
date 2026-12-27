@@ -5,7 +5,7 @@ Louis's agent skills, published at https://github.com/loouis/skills. **This repo
 The GitHub About description is the README's opening line, word for word. GitHub shows it in the page title (`loouis/skills: …`), so it is the title search results show; change both together with `gh repo edit loouis/skills --description "…"`. The repository has 20 topics (GitHub's maximum) for search; keep them matched to what the library covers with `gh repo edit --add-topic`/`--remove-topic`.
 
 ## Website
-A push to `main` deploys [the gallery](https://loouis.github.io/skills/) through `.github/workflows/pages.yml`. Read [the gallery guide](scripts/site/README.md) before changing covers, page copy, search, X links or the Pages build. Use the same editorial record for GitHub and the skill page. Keep unmerged examples out of the production build and sitemap. Portable demos may load their own files or pinned CDN files.
+A push to `main` deploys [the gallery](https://loouis.github.io/skills/) through `.github/workflows/pages.yml`. Read [the gallery guide](scripts/site/README.md) before changing covers, page copy, search, X links or the Pages build. Use the same editorial record for GitHub and the skill page. Keep unmerged examples out of the production build and sitemap. Portable demos may load their own files or pinned CDN files. Keep licensed Matter webfonts and private proofs out of Git. Read the [identity notes](scripts/site/README.md#loouis-identity) before changing the masthead, typography or sharing artwork.
 
 ## What to do here
 - Add new skills under `skills/<group>/<category>/`, for example `skills/ui/sections/`.

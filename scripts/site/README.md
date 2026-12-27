@@ -31,9 +31,39 @@ node scripts/build-site.cjs
 node scripts/serve-site.cjs
 ```
 
-The cover renderer writes one 1280 × 720 JPEG for GitHub and shared links and one 768 × 432 WebP for the grid. It refreshes `assets/skills-preview.jpg` from nine featured covers. Omitting the name rebuilds all covers. The gallery generator also quotes ambiguous YAML descriptions on import, including those from generated families.
+The cover renderer writes one 1280 × 720 JPEG for GitHub and shared links and one 768 × 432 WebP for the grid. Omitting the name rebuilds all project covers. The gallery banner has a separate renderer. The gallery generator also quotes ambiguous YAML descriptions on import, including those from generated families.
 
 Visit [the local build](http://localhost:4317/skills/). Check a phone width and a desktop width, keyboard navigation, reduced motion, the prompt for each agent and opening and closing a demo. The catalog and ordinary links work with JavaScript disabled. Full GSAP playback needs the pinned CDN. Frame inspection works offline.
+
+## Loouis identity
+
+The site follows the device colour scheme until a visitor chooses light or dark. Keep the page background warm white or near black, with #ff0090 on large letters and indicators. Use the higher-contrast link token for small text. Matter Medium 500 sets titles, Matter Regular 400 carries descriptions and Matter Mono Medium 500 marks IDs and keyboard shortcuts. Use the `ss01` alternate and keep the optical space after the k in Skills. The normal public build uses installed typefaces and a system fallback.
+
+On a wide screen, lay out the work in groups of three across 14 columns with 14 px gaps. Give the first project six columns and the others four each. Reverse that rhythm on the next row. Keep all 16:9 compositions uncropped. At 1000 px use two projects per row, then one at 620 px. Index and gallery share links, filters and order. A project code marks the catalogue position before filtering. Keep `S` for main and `B` for review studies. A link such as `#area=motion&layout=index` opens the index with a filter.
+
+[loops.js](loops.js) draws two original swept surfaces using WebGL 2. A nearby pointer starts rendering. The spring stops scheduling frames at rest. A 2:1 transparent poster is the primary content on touch, low data, reduced motion and devices without WebGL. Keep both ends of the gesture within the frame. When you change the large poster, rebuild the small one with `node scripts/site/render-small-assets.cjs loops` and inspect the transition into live rendering.
+
+### Private proofs and artwork
+
+Keep licensed fonts outside the repository. To preview Matter, set `SKILLS_FONT_DIR` for the build command to an external directory containing `matter-400.woff2`, `matter-500.woff2` and `matter-mono-500.woff2`. Use the webfonts for a host only when the font licence covers it. The Pages workflow has no font directory configured.
+
+```sh
+# Private web proof. Serve this build locally over HTTP.
+SKILLS_FONT_DIR="$FONT_DIR" node scripts/build-site.cjs "$PROOF"
+
+# Review with explicit filenames and embedded fonts for offline use.
+SKILLS_FONT_DIR="$FONT_DIR" node scripts/build-site.cjs "$REVIEW" --review "$SAMPLES"
+
+# Refresh the 1280 × 720 JPEG for the README and gallery metadata.
+SKILLS_FONT_DIR="$FONT_DIR" node scripts/site/render-identity.cjs
+
+# Inspect that image and a 1280 × 640 GitHub sharing card outside Git.
+SKILLS_FONT_DIR="$FONT_DIR" node scripts/site/render-identity.cjs "$ARTWORK"
+```
+
+Use fresh output folders. Keep both proof directories private. The HTML proof embeds its fonts in `assets/type.css`. The HTTP build places WOFF2 in its output. Only the rasterised JPEG and the original loop artwork belong in the repository. The GitHub sharing image is applied separately after approval. The identity renderer needs local Chrome and `playwright-core`.
+
+Check the first and last filtered index rows, opening the mobile menu, resetting search, keyboard playback, still labels, a direct index link, navigation without JavaScript and the fallback fonts. Verify both themes at phone, tablet and desktop widths.
 
 ## Gallery cards
 

@@ -9,6 +9,13 @@ const {features}=require('./features.cjs');
 const {library}=require('./library.cjs');
 const {sitemap}=require('./seo.cjs');
 
+const {typography}=require('./type.cjs');
+const fallback=typography(null,{fontDir:null});
+assert.equal(fallback.match(/@font-face/g)?.length,3);
+assert.ok(!fallback.includes('url('),'A fresh checkout must not request private webfonts');
+assert.throws(()=>typography(null,{fontDir:null,required:true}),/SKILLS_FONT_DIR/);
+assert.throws(()=>typography(null,{fontDir:__dirname,inline:true}),/outside the repository/);
+
 const main=collection();
 const review=process.argv[2]==='--review'?collection(process.argv[3]):main;
 const sets=review===main?[main]:[main,review];

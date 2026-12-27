@@ -55,7 +55,18 @@
           clock.scrollY+=delta(current++);
           tick();
         }
-        controller.seams[0].draw();
+        const seam=controller.seams[0];
+        seam.draw();
+        // A fractional CSS scale can reveal the DOM boundary underneath
+        // transparent pixels. Back only that narrow strip, behind the curve.
+        const {ctx,w,h,upper,color}=seam;
+        ctx.save();
+        ctx.globalCompositeOperation='destination-over';
+        ctx.fillStyle=upper;
+        ctx.fillRect(0,h/2-4,w,4);
+        ctx.fillStyle=color;
+        ctx.fillRect(0,h/2,w,4);
+        ctx.restore();
       },
       destroy(){observer.disconnect();controller.destroy();scene.remove()}
     };
@@ -64,7 +75,7 @@
     stage.innerHTML='<div class="type-poster"><span>Index</span><span>Work</span></div><div class="ink-layer"></div>';
     const art=stage.firstElementChild;
     const shape=HandDrawn.getShape(key);
-    const painter=HandDrawn.createPainter(stage.lastElementChild,{shape,color:'#203fec'});
+    const painter=HandDrawn.createPainter(stage.lastElementChild,{shape,color:'#fdfbf7'});
     return {
       paint(f){
         const t=f/rate;

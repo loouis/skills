@@ -2,12 +2,12 @@
 .making {
   --mk-space:clamp(36px,4.3vw,72px);
   --mk-gutter:clamp(32px,5.7vw,100px);
-  --mk-image:clamp(12px,1.2vw,19px);
+  --mk-image:0;
   --mk-size:clamp(17px,1.34vw,21px);
 }
 .making p {text-wrap:pretty}
 .making h1 {font-size:clamp(48px,5.16vw,88px);line-height:1;letter-spacing:-.059em}
-.making h1 em {font:italic 1.06em/.98 "Times New Roman",Times,serif;letter-spacing:-.048em;color:var(--blue)}
+.making h1 em{font:inherit;letter-spacing:inherit;color:var(--pink)}
 .making h2 {font-size:clamp(29px,2.65vw,44px);letter-spacing:-.052em;line-height:1.1}
 .making h3 {font-size:clamp(23px,1.9vw,32px);letter-spacing:-.043em;line-height:1.2}
 .mk-top,.mk-top>div,.mk-tools,.mk-link,.mk-prompt button {display:flex;align-items:center}
@@ -16,10 +16,10 @@
 .mk-tools {gap:6px 20px;flex-wrap:wrap;margin-top:20px;font-size:15px}
 .mk-link,.mk-jumps a,.mk-prompt button {min-height:42px;font-weight:500;gap:7px;line-height:1.25}
 .mk-link {display:inline-flex}
-.mk-link:hover,.mk-prompt button:hover,.mk-jumps a:hover {color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.mk-link:hover,.mk-prompt button:hover,.mk-jumps a:hover {color:var(--link);text-decoration:underline;text-underline-offset:4px}
 .mk-link svg {flex-shrink:0}
-.mk-primary {background:var(--blue);border-radius:2em;color:var(--base);min-height:48px;padding:12px 22px;gap:10px}
-.mk-primary:hover {background:var(--ink);color:var(--paper);text-decoration:none}
+.mk-primary {background:var(--ink);color:var(--paper);min-height:48px;padding:12px 22px;gap:10px}
+.mk-primary:hover {background:var(--pink);color:#090909;text-decoration:none}
 .mk-lead,.mk-notes,.mk-try,.mk-split {
   display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:var(--mk-gutter);align-items:center;
 }
@@ -27,16 +27,16 @@
 .mk-intro>p {max-width:42ch;margin-top:22px;color:var(--dim);font-size:clamp(18px,1.57vw,25px);line-height:1.4;letter-spacing:-.025em}
 .mk-intro>.mk-tools {margin-top:26px}
 .mk-intro .mk-jumps {border-top:1px solid var(--line);padding-top:10px;margin-top:20px;gap:0 18px;font-size:14px}
-.mk-jumps a {display:flex;align-items:center;color:var(--blue)}
+.mk-jumps a {display:flex;align-items:center;color:var(--link)}
 .mk-notes,.mk-try,.mk-split,.mk-rest {border-top:1px solid var(--line);padding-block:var(--mk-space)}
 .mk-notes,.mk-try,.mk-split {align-items:start}
 .mk-notes {grid-template-columns:repeat(2,minmax(0,1fr))}
 .mk-notes p,.mk-open>p,.mk-copy>p,.mk-contact p {font-size:var(--mk-size);line-height:1.55;letter-spacing:-.017em;color:var(--dim);margin-top:15px;max-width:58ch}
 .mk-try,.mk-rest {padding-bottom:0}
 .mk-try .mk-tools,.mk-copy .mk-tools {margin-top:12px}
-.mk-prompt {background:var(--wash);border-radius:var(--mk-image);padding:clamp(19px,2vw,28px);font-size:clamp(16px,1.22vw,19px);line-height:1.48;letter-spacing:-.013em;overflow-wrap:anywhere}
+.mk-prompt {background:var(--soft);border-radius:var(--mk-image);padding:clamp(19px,2vw,28px);font-size:clamp(16px,1.22vw,19px);line-height:1.48;letter-spacing:-.013em;overflow-wrap:anywhere}
 .mk-prompt p {user-select:all}
-.mk-prompt button {color:var(--blue);font-size:14px;margin:7px 0 -9px}
+.mk-prompt button {color:var(--link);font-size:14px;margin:7px 0 -9px}
 .mk-copy .mk-prompt {margin-top:14px}
 .mk-split {grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);row-gap:0}
 .mk-split .mk-views {grid-area:1 / 2 / 3 / 3;position:sticky;top:var(--mk-space)}
@@ -44,7 +44,7 @@
 .mk-contact img {background:var(--soft);border-radius:var(--mk-image)}
 .mk-contact section>a {display:block}
 .mk-contact h3 {margin-top:12px}
-.mk-contact h3 .mk-link {font-weight:600}
+.mk-contact h3 .mk-link {font-weight:500}
 .mk-contact h3 .mk-link svg {width:20px;height:20px}
 .mk-contact p {margin-top:4px;font-size:clamp(16px,1.17vw,19px)}
 .mk-contact .mk-tools {margin-top:9px;font-size:14px}
@@ -64,9 +64,9 @@
   min-height:46px;margin-top:6px;line-height:1.15;font-size:15px;font-weight:500;
   color:var(--dim);border-bottom:2px solid var(--line);text-align:center;
 }
-.mk-views label:hover {color:var(--blue)}
-.mk-pick:checked+label {color:var(--blue);border-color:currentColor}
-.mk-pick:focus-visible+label {outline:3px solid var(--blue);outline-offset:2px}
+.mk-views label:hover {color:var(--link)}
+.mk-pick:checked+label {color:var(--link);border-color:currentColor}
+.mk-pick:focus-visible+label {outline:3px solid var(--link);outline-offset:2px}
 .mk-ice {
   position:relative;isolation:isolate;min-height:338px;
   background:radial-gradient(ellipse at 70% 15%,#27505a,#0b232d 88%);color:#edfaff;
@@ -80,7 +80,7 @@
 .mk-ice nav {position:absolute;top:13%;left:50%;transform:translateX(-56%);--ice-width:clamp(190px,16vw,266px);--ice-type-size:clamp(21px,1.7vw,28px)}
 .mk-ice ice-shard[data-ice-ready] summary::after {content:none}
 .mk-ice ice-shard[data-ice-ready] details {font:inherit}
-.mk-ice ice-shard:not([data-ice-ready]) {display:block;min-width:174px;padding:0 18px 12px;background:#092336d9;border-radius:12px}
+.mk-ice ice-shard:not([data-ice-ready]) {display:block;min-width:174px;padding:0 18px 12px;background:#092336d9;}
 .mk-ice ice-shard:not([data-ice-ready]) ul {list-style:none;padding:0}
 .mk-ice ice-shard:not([data-ice-ready]) a {display:block;padding:10px 0}
 .mk-ice ice-shard:not([data-ice-ready]) a:hover {text-decoration:underline}

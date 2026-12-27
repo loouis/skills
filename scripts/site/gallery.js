@@ -5,6 +5,49 @@
   const all = sel=>[...document.querySelectorAll(sel)];
   const press = (button,value)=>button?.setAttribute('aria-pressed',String(value));
   const active = button=>button?.getAttribute('aria-pressed')==='true';
+  const theme=one('.tone'),system=matchMedia('(prefers-color-scheme: dark)'),html=document.documentElement;
+  const scheme=()=>html.dataset.theme || (system.matches?'dark':'light');
+  function indicate(){
+    press(theme,scheme()==='dark');
+    theme.title='Switch to '+(scheme()==='dark'?'light':'dark')+' colours';
+  }
+  if(theme){
+    indicate();
+    theme.addEventListener('click',()=>{
+      const next=scheme()==='dark'?'light':'dark';
+      html.dataset.theme=next;
+      try{localStorage.setItem('loouis-scheme',next)}catch{}
+      indicate();
+    });
+    system.addEventListener('change',indicate);
+    window.addEventListener('pageshow',()=>{
+      try{
+        const saved=localStorage.getItem('loouis-scheme');
+        if(saved==='light'||saved==='dark')html.dataset.theme=saved;
+      }catch{}
+      indicate();
+    });
+  }
+  const menu=one('.menu');
+  if (menu){
+    const opened=()=>menu.getAttribute('aria-expanded')==='true';
+    function show(open){
+      menu.setAttribute('aria-expanded',String(open));
+      menu.textContent=open?'Close':'Menu';
+      one('#sections').classList.toggle('visible',open);
+    }
+    menu.onclick=()=>{
+      show(!opened());
+      if(opened())one('#sections a')?.focus({preventScroll:true});
+    };
+    document.addEventListener('keydown',e=>{
+      if (opened()&&e.key==='Escape'){show(false);menu.focus()}
+    });
+    document.addEventListener('click',e=>{
+      if (opened()&&!e.target.closest('header'))show(false);
+    });
+  }
+
   const modal = one('#viewer');
 
   // A demo loads only when requested. Removing the frame stops its timeline
@@ -117,6 +160,27 @@
     const nodes=new Map(all('.tile').map(n=>[n.dataset.id,n]));
     const collections=all('.collection');
     const toggles={demo:one('#demos'),posts:one('#onx'),branch:one('#extra')};
+    const layouts=all('[data-layout]');
+    const isIndex=()=>document.body.classList.contains('as-index');
+    function layout(index){
+      if(isIndex()!==index)document.dispatchEvent(new Event('layoutchange'));
+      document.body.classList.toggle('as-index',index);
+      for(const button of layouts)press(button,(button.dataset.layout==='index')===index);
+    }
+    for(const button of layouts)button.onclick=()=>{
+      layout(button.dataset.layout==='index');
+      render();
+    };
+    // Suggestions appear on focus and remain available while moving through them.
+    const stack=one('.search-stack'),hint=one('.hint');
+    let suggest=false;
+    stack.addEventListener('focusin',()=>{suggest=true;hint.hidden=!!input.value});
+    stack.addEventListener('focusout',e=>{
+      if (!stack.contains(e.relatedTarget)){suggest=false;hint.hidden=true}
+    });
+    // Safari doesn't move focus to a pressed button on macOS.
+    hint.addEventListener('mousedown',e=>e.preventDefault());
+    input.addEventListener('pointerdown',()=>{suggest=true;hint.hidden=!!input.value});
     const groups=all('[data-group]');
     const find=window.SkillFinder(data);
     const paths=JSON.parse(one('#paths').textContent);
@@ -155,8 +219,7 @@
       const first=found[0];
       const n=found.length;
       one('#result').textContent=n+(n===1?' skill':' skills')+(category&&first?' in '+first.section:'')+(raw&&first?' · Best match is '+first.title:'');
-      one('.hint').style.visibility=raw?'hidden':'visible';
-      one('.hint').inert=!!raw;
+      hint.hidden=!suggest||!!input.value;
       const phrase=raw.toLowerCase().replace(/-/g,' ');
       const topic=paths.find(p=>phrase.includes(p.name.toLowerCase())||phrase.includes(p.query));
       collectionLink.hidden=!(topic&&first);
@@ -167,6 +230,7 @@
       if(group!=='all')params.set('area',group);
       for(const [key,btn] of Object.entries(toggles)) if(active(btn))params.set(key,'1');
       if(category)params.set('category',category);
+      if(isIndex())params.set('layout','index');
       const next=new URL(location.href);
       next.hash=params.toString();
       if(next.href!==location.href)history.replaceState(null,'',next.href);
@@ -174,6 +238,7 @@
     function read(){
       const h=location.hash.slice(1), args=new URLSearchParams(h);
       if(h==='main')return;
+      layout(args.get('layout')==='index');
       clean();
       if(groups.some(btn=>btn.dataset.group===args.get('area')))group=args.get('area');
       if(data.some(s=>s.category===h))category=h;
@@ -187,11 +252,13 @@
     Object.values(toggles).forEach(btn=>{if(btn)btn.onclick=()=>{press(btn,!active(btn));render()}});
     all('[data-query]').forEach(btn=>btn.onclick=()=>search(btn.dataset.query));
     one('#clear').onclick=()=>{input.value='';render();input.focus()};
-    one('#reset').onclick=()=>search();
+    one('#reset').onclick=()=>{
+      clean();suggest=false;render();groups[0].focus({preventScroll:true});
+    };
     input.oninput=()=>render();
     input.addEventListener('keydown',e=>{
       if(e.key==='Enter'&&!e.isComposing) {e.preventDefault();one('.tile:not([hidden]) .tile-link')?.click()}
-      if(e.key==='Escape'){e.preventDefault();input.value='';render()}
+      if(e.key==='Escape'){e.preventDefault();input.value='';suggest=false;render()}
     });
     window.addEventListener('hashchange',read);
     document.addEventListener('keydown',e=>{

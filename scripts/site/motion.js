@@ -93,6 +93,7 @@
       if (current?.card === card) stop(); else start();
     });
   }
+  document.addEventListener('layoutchange',stop);
   document.addEventListener('keydown',e => { if (e.key === 'Escape') stop(); });
   document.addEventListener('pointerdown',e => {
     const owner = current || pending;
