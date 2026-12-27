@@ -1,6 +1,6 @@
 ---
 name: gooey-section-goo
-description: Rebuilds the 'Goo' gooey section edge from Louis's motion labs (gooey-sections.html, tab 2): a tight, sticky pull whose flanks sink slightly before rejoining the flat line. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the goo edge, 'the goo one' or the sticky goo, or for gooey sections tab 2, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. This is the default feel: also use it when someone asks for a gooey, goo, liquid, blobby or melting section edge, divider or transition without naming a variant. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Goo' gooey section edge from Louis's motion labs (gooey-sections.html, tab 2): a tight, sticky pull whose flanks sink slightly before rejoining the flat line. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the goo edge, 'the goo one' or the sticky goo, or for gooey sections tab 2, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. This is the default feel: also use it when someone asks for a gooey, goo, liquid, blobby or melting section edge, divider or transition without naming a variant. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Goo
