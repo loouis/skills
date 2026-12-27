@@ -6,7 +6,7 @@ Render a coastal interior in Blender with soft daylight, warm timber and quiet s
 
 [![A brass tap over pale stone with oak cabinets in soft natural light](../../../../assets/covers/coastal-interior-render.jpg)](https://loouis.github.io/skills/coastal-interior-render/demo/)
 
-[Open demo](https://loouis.github.io/skills/coastal-interior-render/demo/) · [Skill page](https://loouis.github.io/skills/coastal-interior-render/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/coastal-interior-render/demo/) · [Skill page](https://loouis.github.io/skills/coastal-interior-render/) · [Install this skill](https://loouis.github.io/skills/install/#coastal-interior-render) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Compare the grain direction on adjacent panels. Check the narrow shadow below th
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill coastal-interior-render
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/coastal-interior-render`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $coastal-interior-render to build an editable premium coastal kitchen and li
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
