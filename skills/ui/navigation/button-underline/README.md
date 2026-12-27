@@ -6,7 +6,7 @@ Add a CSS underline that sweeps under a link or appears on hover. Pair it with a
 
 [![A large underlined View work link with a diagonal arrow on a dark background](../../../../assets/covers/button-underline.jpg)](https://loouis.github.io/skills/button-underline/demo/)
 
-[Open demo](https://loouis.github.io/skills/button-underline/demo/) · [Skill page](https://loouis.github.io/skills/button-underline/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/button-underline/demo/) · [Skill page](https://loouis.github.io/skills/button-underline/) · [Install this skill](https://loouis.github.io/skills/install/#button-underline) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Hold the pointer over the arrow, then move it back across the text. The line sho
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill button-underline
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/button-underline`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $button-underline to add an eased underline to a text link, with an optional
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
