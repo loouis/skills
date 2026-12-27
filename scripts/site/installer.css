@@ -7,6 +7,12 @@
   --ip-pad:clamp(20px,2vw,34px);
   --ip-edge:color-mix(in srgb,var(--ink) 24%,var(--paper));
 }
+/* The picker is built from the embedded catalogue. Keep manual setup
+   below it while the browser fetches JS. No space is reserved without JS. */
+@media (scripting:enabled){
+  [data-installer]:empty{min-height:100vh}
+  [data-installer]:empty::before{content:"Loading skills…";color:var(--dim);padding-top:1em}
+}
 [data-installer] :is(button,label){touch-action:manipulation}
 .ip-picker,.ip-side,.ip-options,.ip-caption{min-width:0}
 .ip-tools,.ip-side{position:sticky}
@@ -58,7 +64,7 @@
   padding:10px;
   transition:background-color .15s;
 }
-.ip-row img{width:21%;flex-shrink:0;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--soft)}
+.ip-row .ip-art{width:21%;flex-shrink:0;aspect-ratio:16/9;border-radius:8px;background:var(--soft) url("installer-grid.webp") no-repeat}
 .ip-caption{flex:1;overflow-wrap:anywhere}
 .ip-caption strong{font-size:clamp(18px,1.45vw,23px);line-height:1.2;letter-spacing:-.038em;display:block}
 .ip-caption .ip-kind{display:none}
@@ -128,7 +134,7 @@
 }
 @media(max-width:1150px){
   .ip-filters button{font-size:14px;padding-inline:12px;gap:6px}
-  .ip-row img{width:24%}
+  .ip-row .ip-art{width:24%}
 }
 @media(max-width:1000px){
   .ip-actions{column-gap:7px}
@@ -164,7 +170,7 @@
   .ip-filters button{min-height:38px;font-size:14px;padding-inline:11px}
   .ip-bulk{font-size:13px}
   .ip-row{margin:5px -8px;padding:8px;gap:12px;min-height:78px}
-  .ip-row img{width:26%}
+  .ip-row .ip-art{width:26%}
   .ip-caption strong{font-size:17px}
   .ip-caption .ip-kind{display:block;font-size:13px;line-height:1.38}
   .ip-caption .ip-summary{display:none}

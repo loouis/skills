@@ -27,12 +27,12 @@ const maker = () => `<aside class="maker" aria-label="About the designer">
   <p>I do UI/UX, web design and motion design. When something takes me a while to figure out, I turn it into a skill you can use.</p></div>
   <div>${ext(author.profile,'Follow me on GitHub','btn primary')} ${ext(author.portfolio,'My portfolio','btn source')}</div>
 </aside>`;
-const common = ({root, end, metadata, body, page, styles=[], scripts=[]})=>`<!doctype html>
+const common = ({root, end, metadata, body, page, styles=[], scripts=[], preload=[]})=>`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${metadata}
+${metadata}${preload.map(image=>'\n<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="'+root+'assets/'+image+'">').join('')}
 <link rel="icon" type="image/svg+xml" href="${root}assets/mark.svg">
 <link rel="stylesheet" href="${root}assets/gallery.css">
 ${styles.map(css=>`<link rel="stylesheet" href="${root}assets/${css}.css">`).join('\n')}

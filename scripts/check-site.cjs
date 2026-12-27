@@ -126,6 +126,12 @@ function checkSite(out, cards, more=require('./site/features.cjs').features(card
     }
   }
   assert.deepEqual(jpegSize(file('assets/skills-preview.jpg')),{w:1280,h:720},'gallery preview');
+  const {columns,ids}=require('../assets/installer-grid.json');
+  assert.deepEqual([...ids].sort(),members.map(s=>s.id).sort(),'rebuild the installer covers');
+  assert.deepEqual(webpSize(file('assets/installer-grid.webp')),{w:320*columns,h:180*Math.ceil(ids.length/columns)},'installer cover sheet');
+  for(const name of ['ice-pane.webp','ice-lit.webp','ice-rest.webp','fell-italic.ttf','LICENSE.txt']){
+    assert.ok(fs.statSync(file('assets/chapters/'+name)).size>0,'article asset '+name);
+  }
   check(null);
   for(const s of cards) {
     check(s);

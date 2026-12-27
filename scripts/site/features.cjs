@@ -51,9 +51,14 @@ function guide(g,index,end) {
 
 function install(cards,end){
   const main=cards.filter(s=>!s.branch);
+  const {columns,ids}=require('../../assets/installer-grid.json');
+  const rows=Math.ceil(ids.length/columns);
   const data=main.map(s=>{
     const record=searchRecord(s);
-    return {...record,name:record.title,kind:record.section,groupId:s.group,group:s.groupLabel,cover:'../'+s.cover.replace(/\.jpg$/,'.webp')};
+    const at=ids.indexOf(s.id);
+    if(at<0)throw Error('Rebuild installer thumbnails for '+s.id);
+    const tile=[columns,rows,at%columns,Math.floor(at/columns)];
+    return {...record,name:record.title,kind:record.section,groupId:s.group,group:s.groupLabel,tile};
   });
   const example=main[0];
   return {slug:'install',page:'install',title:'Install design skills for Codex and Claude Code',
@@ -81,7 +86,12 @@ const articleTitles={
 };
 function features(cards,end) {
   const index=new Map(cards.map(s=>[s.id,s]));
-  const projects=stories(cards,end).map(p=>({...p,metaTitle:articleTitles[p.slug],slug:'made/'+p.slug,page:'article-page',type:'Article',styles:['stories'],scripts:['stories']}));
+  const projects=stories(cards,end).map(p=>{
+    const ice=p.slug==='ice-shard-menu';
+    const files=ice?['chapters/article']:['stories'];
+    const preload=ice?['pane','lit','rest'].map(id=>'chapters/ice-'+id+'.webp'):[];
+    return {...p,metaTitle:articleTitles[p.slug],slug:'made/'+p.slug,page:'article-page',type:'Article',styles:files,scripts:files,preload};
+  });
   const sets=guides.filter(g=>g.steps.every(([id])=>index.has(id))).map(g=>guide(g,index,end));
   return [
     install(cards,end),compare(cards,end),

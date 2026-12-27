@@ -87,18 +87,19 @@
   let group = 'All', shown = [], timer;
 
   // Keep each checkbox mounted while filtering, including any checked ones.
-  const rows = skills.map(({id,name,cover,summary,group,kind}, i) => {
+  const rows = skills.map(({id,name,tile,summary,group,kind}, i) => {
     const row = document.createElement('label');
     row.className = 'ip-item';
     row.innerHTML = `<input type="checkbox" aria-labelledby="ip-name-${i}" aria-describedby="ip-summary-${i}">
       <span class="ip-row">
-        <img width="224" height="126" alt="" decoding="async">
+        <span class="ip-art" aria-hidden="true"></span>
         <span class="ip-caption"><strong id="ip-name-${i}"></strong><span class="ip-kind" aria-hidden="true"></span><span class="ip-summary" id="ip-summary-${i}"></span></span>
         <span class="ip-tick">${check}</span>
       </span>`;
-    const image = row.querySelector('img');
-    if (i > 4) image.loading = 'lazy';
-    image.src = cover;
+    const image = row.querySelector('.ip-art');
+    const [cols, lines, x, y] = tile;
+    image.style.backgroundSize = (100*cols)+'% '+(100*lines)+'%';
+    image.style.backgroundPosition = (100*x/Math.max(1,cols-1))+'% '+(100*y/Math.max(1,lines-1))+'%';
     row.querySelector('strong').textContent = name;
     row.querySelector('.ip-kind').textContent = kind ? group + ' · ' + kind : group;
     row.querySelector('.ip-summary').textContent = summary;

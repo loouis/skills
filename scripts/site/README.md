@@ -21,6 +21,7 @@ node scripts/build-previews.cjs ice-shard-menu
 
 # When the artwork or render changes
 node scripts/site/render-covers.cjs ice-shard-menu
+node scripts/site/render-small-assets.cjs install
 
 # After any skill or page change
 node scripts/build-gallery.cjs
@@ -47,6 +48,12 @@ node scripts/site/render-motion.cjs "$CAPTURE" scroll-card-stack
 Check the silent excerpt against its source, including the first and final frames, the aspect ratio and playback speed. Put only the approved MP4 in `assets/motion/<skill-id>.mp4`. The normal build copies it. No video encoding runs on Pages.
 
 For paired stills, list the views in [stills.cjs](stills.cjs). Each view has a short label, a local demo file and an accessible description. Omit the file and description to reuse the cover. Check small screens for cropped subjects and overlapping labels. The build validates these paths.
+
+## Small screens
+
+The installer uses one WebP sheet with a 320 × 180 cell for each main cover. Its ID map keeps the correct cell beside each skill after filtering. After adding a skill or changing a cover, run `node scripts/site/render-small-assets.cjs install` with Chrome and `playwright-core`. Commit the sheet and its JSON map together.
+
+After changing the chapter menu labels or source textures, run `node scripts/site/render-small-assets.cjs ice` with `cwebp` and `hb-subset` on the path. It takes the exact characters used in the article from the original font and resizes the three textures for that view. Check the font licence in [the menu assets](../../assets/chapters/README.md). Compare the article and original demo on a phone and a desktop. Open Chapters with the keyboard and follow all three links.
 
 ## Navigation and installations
 

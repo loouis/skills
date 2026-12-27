@@ -30,6 +30,21 @@ fs.rmSync(out,{recursive:true,force:true});
 write(marker,'');
 for (const asset of ['gallery.css','gallery.js','features.css','search.js','compare.css','compare.js','installer.css','installer.js','stories.css','stories.js','motion.css','motion.js','stills.css','stills.js']) copy(path.join(__dirname,'site',asset),'assets/'+asset);
 copy(path.join(ROOT,'assets/skills-preview.jpg'),'assets/skills-preview.jpg');
+copy(path.join(ROOT,'assets/installer-grid.webp'),'assets/installer-grid.webp');
+// The article and full demo use the same component. Bundling the article
+// alongside its small textures leaves the full-resolution package intact.
+const component=path.join(live.find(s=>s.id==='ice-shard-menu').dir,'assets/ice-shard');
+for(const name of ['ice-pane.webp','ice-lit.webp','ice-rest.webp','fell-italic.ttf']){
+  const dest='assets/chapters/'+name;
+  copy(path.join(ROOT,dest),dest);
+}
+write('assets/chapters/LICENSE.txt','The Fell italic font in this folder is a subset for the article menu. The original licence follows.\n\n'+
+  fs.readFileSync(path.join(component,'OFL.txt'),'utf8'));
+for(const ext of ['css','js']){
+  const code=fs.readFileSync(path.join(component,'ice-shard.'+ext),'utf8');
+  const article=fs.readFileSync(path.join(__dirname,'site','stories.'+ext),'utf8');
+  write('assets/chapters/article.'+ext,code+'\n'+article);
+}
 write('assets/mark.svg',symbol.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
 for (const s of cards) {
   const rel='assets/motion/'+s.id+'.mp4';
