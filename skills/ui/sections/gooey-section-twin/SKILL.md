@@ -1,6 +1,6 @@
 ---
 name: gooey-section-twin
-description: Rebuilds the 'Twin' gooey section edge from Louis's motion labs (gooey-sections.html, tab 6): the main pull with a smaller sympathetic blob rising beside it. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the twin goo or twin edge, or wants a section edge with two blobs or a double bulge, or for gooey sections tab 6, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Twin' gooey section edge from Louis's motion labs (gooey-sections.html, tab 6): the main pull with a smaller sympathetic blob rising beside it. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the twin goo or twin edge, or wants a section edge with two blobs or a double bulge, or for gooey sections tab 6, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Twin
