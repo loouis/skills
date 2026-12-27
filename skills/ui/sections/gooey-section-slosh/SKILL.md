@@ -1,6 +1,6 @@
 ---
 name: gooey-section-slosh
-description: Rebuilds the 'Slosh' gooey section edge from Louis's motion labs (gooey-sections.html, tab 8): a liquid lean: the edge rises on one side of the cursor and dips on the other, like water tilting. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the slosh goo or slosh edge, or wants a section edge that tilts, leans or sloshes like liquid, or for gooey sections tab 8, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Slosh' gooey section edge from Louis's motion labs (gooey-sections.html, tab 8): a liquid lean: the edge rises on one side of the cursor and dips on the other, like water tilting. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the slosh goo or slosh edge, or wants a section edge that tilts, leans or sloshes like liquid, or for gooey sections tab 8, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Slosh
