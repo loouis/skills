@@ -31,7 +31,7 @@ node scripts/build-site.cjs
 node scripts/serve-site.cjs
 ```
 
-The cover renderer writes one 1280 × 720 JPEG for GitHub and shared links and one 768 × 432 WebP for the grid. Omitting the name rebuilds all project covers. The gallery banner has a separate renderer. The gallery generator also quotes ambiguous YAML descriptions on import, including those from generated families.
+The cover renderer writes one 1280 × 720 JPEG for GitHub and shared links and one 768 × 432 WebP for the grid. Omitting the name rebuilds all project covers. Link previews have a separate renderer. The gallery generator also quotes ambiguous YAML descriptions on import, including those from generated families.
 
 Visit [the local build](http://localhost:4317/skills/). Check a phone width and a desktop width, keyboard navigation, reduced motion, the prompt for each agent and opening and closing a demo. The catalog and ordinary links work with JavaScript disabled. Full GSAP playback needs the pinned CDN. Frame inspection works offline.
 
@@ -54,14 +54,14 @@ SKILLS_FONT_DIR="$FONT_DIR" node scripts/build-site.cjs "$PROOF"
 # Review with explicit filenames and embedded fonts for offline use.
 SKILLS_FONT_DIR="$FONT_DIR" node scripts/build-site.cjs "$REVIEW" --review "$SAMPLES"
 
-# Refresh the 1280 × 720 JPEG for the README and gallery metadata.
-SKILLS_FONT_DIR="$FONT_DIR" node scripts/site/render-identity.cjs
+# Use the black profile artwork for the gallery link preview only.
+SKILLS_PROFILE_ART="$PROFILE_PNG" node scripts/site/render-identity.cjs
 
 # Inspect that image and a 1280 × 640 GitHub sharing card outside Git.
-SKILLS_FONT_DIR="$FONT_DIR" node scripts/site/render-identity.cjs "$ARTWORK"
+SKILLS_PROFILE_ART="$PROFILE_PNG" node scripts/site/render-identity.cjs "$ARTWORK"
 ```
 
-Use fresh output folders. Keep both proof directories private. The HTML proof embeds its fonts in `assets/type.css`. The HTTP build places WOFF2 in its output. The README and sharing image use the silver cursor and pink trail from the profile. [The cursor renderer](cursor-art.cjs) draws the resting pose with WebGL 2 when exporting the two JPEGs. Keep both ends of the trail inside the type margins. The gallery masthead uses its own interactive artwork. Commit only the 1280 × 720 output and its source. Apply the 1280 × 640 GitHub sharing image separately after approval. The renderer needs local Chrome with WebGL 2 and `playwright-core`.
+Use fresh output folders. Keep both proof directories private. The HTML proof embeds its fonts in `assets/type.css`. The HTTP build places WOFF2 in its output. The root README starts with the description, navigation and three examples. Keep it free of a header image. The black “View my skills” artwork belongs to the profile. Link previews fit the same 1800 × 600 profile PNG on black. If the artwork is unavailable, omit `SKILLS_PROFILE_ART` and set `SKILLS_FONT_DIR` to draw the cursor with WebGL 2 and local Matter. The renderer needs Chrome and `playwright-core`. Only the 1280 × 720 link image belongs in the gallery build. Apply the separate 1280 × 640 sharing card only after approval.
 
 Check the first and last filtered index rows, opening the mobile menu, resetting search, keyboard playback, still labels, a direct index link, navigation without JavaScript and the fallback fonts. Verify both themes at phone, tablet and desktop widths.
 

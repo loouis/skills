@@ -1,5 +1,3 @@
-<a href="https://loouis.github.io/skills/"><img src="assets/skills-preview.jpg" width="100%" alt="Loouis Skills for UI/UX, web and motion design in Codex and Claude Code"></a>
-
 Free UI/UX, web design and motion design skills for Codex and Claude Code, from glass menus and GSAP transitions to water in Blender.
 
 **[Browse the gallery](https://loouis.github.io/skills/)** · [Skill index](https://loouis.github.io/skills/#layout=index) · [Compare effects](https://loouis.github.io/skills/compare/) · [How I made it](https://loouis.github.io/skills/made/) · [Install skills](https://loouis.github.io/skills/install/)

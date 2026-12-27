@@ -1,6 +1,6 @@
 'use strict';
 
-// A static render of the profile's chrome pointer for the README and sharing card.
+// A static render of the profile's chrome pointer for link previews.
 // This function runs in Chrome during export. The finished images need no WebGL.
 module.exports=function drawCursor(){
   function cursorModel(size){
@@ -109,64 +109,55 @@ module.exports=function drawCursor(){
    return surface;
   }
 
-  // The artwork is laid out in a 584 x 300 region of the 1280 px card.
-  // Render the same pointer as the profile's opening frame at four times
-  // the target resolution to keep its bevel and small outlines sharp.
-  const canvas=document.createElement('canvas');
+  // The profile artwork is 1800 × 600. Fit it inside each sharing card without cropping.
+  const canvas=document.querySelector('#cursor');
   const ctx=canvas.getContext('2d');
-  const density=4, width=584, height=300;
-  canvas.width=width*density;
-  canvas.height=height*density;
-  ctx.scale(density,density);
-  const metal=cursorModel(1280);
+  canvas.width=1800;
+  canvas.height=600;
+  const metal=cursorModel(1600);
+  ctx.fillStyle='#101010';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
 
+  const points=[[0,1.035],[.713,-.445],[.154,-.30],[.154,-.993],[-.154,-.993],[-.154,-.30],[-.713,-.445]];
   const path=new Path2D();
-  const points=[[0,1.035],[.713,-.445],[.154,-.3],[.154,-.993],[-.154,-.993],[-.154,-.3],[-.713,-.445]];
-  for(const [i,[x,y]] of points.entries()){
-    if(i===0)path.moveTo(x,-y);
-    else path.lineTo(x,-y);
-  }
+  points.forEach(([x,y],i)=>i?path.lineTo(x,-y):path.moveTo(x,-y));
   path.closePath();
-  const sampleCount=26;
-  const paper=getComputedStyle(document.body).backgroundColor;
-  // Farthest outline first. A paper-coloured fill hides the previous tip.
-  for(let i=0;i<sampleCount;i++){
-    const t=(i/sampleCount)**.94;
-    const scale=(23+185*t)*.458;
-    const x=569-501*t;
-    const y=150+55*Math.sin((t*2.17-.22)*Math.PI)*(1-.64*t);
+  const count=26;
+  for(let i=0;i<count;i++){
+    const k=(i/count)**.94;
+    const size=23+185*k;
+    const x=1660-1315*k;
+    const y=300+125*Math.sin((k*2.17-.22)*Math.PI)*(1-.64*k);
     ctx.save();
     ctx.translate(x,y);
-    ctx.rotate(-.48+.335*Math.sin(t*Math.PI*2-.15));
-    ctx.scale(scale,scale);
+    ctx.rotate(-.48+.335*Math.sin(k*6.283-.15));
+    ctx.scale(size,size);
     ctx.lineJoin='round';
-    ctx.lineWidth=.16+5/scale;
+    ctx.lineWidth=.16+8/size;
     ctx.strokeStyle='#ff0090';
     ctx.stroke(path);
-    ctx.fillStyle=ctx.strokeStyle=paper;
     ctx.fill(path);
     ctx.lineWidth=.16;
+    ctx.strokeStyle=ctx.fillStyle;
     ctx.stroke(path);
     ctx.restore();
   }
   ctx.imageSmoothingQuality='high';
-  ctx.drawImage(metal,-84.3,2.1,293.12,293.12);
-  // A missing model or clipped outline should fail the render.
-  const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-  let metalPixels=0,trailPixels=0;
-  for(let i=0;i<rgba.length;i+=4){
-    if(!rgba[i+3])continue;
-    const x=(i/4)%canvas.width,y=Math.floor(i/4/canvas.width);
-    if(x===0||x===canvas.width-1||y===0||y===canvas.height-1)throw Error('Cursor is clipped');
-    if(x<120*density&&rgba[i]<110&&rgba[i+1]<110&&rgba[i+2]<110)metalPixels++;
-    if(x>200*density&&rgba[i]>220&&rgba[i+1]<60&&rgba[i+2]>90)trailPixels++;
-  }
-  if(metalPixels<500*density**2||trailPixels<2500*density**2)throw Error('Missing chrome or trail');
+  ctx.drawImage(metal,10,-20,640,640);
 
-  const target=document.querySelector('#cursor');
-  target.width=width;
-  target.height=height;
-  const output=target.getContext('2d');
-  output.imageSmoothingQuality='high';
-  output.drawImage(canvas,0,0,width,height);
+  ctx.font='500 92px Matter, Arial, sans-serif';
+  ctx.letterSpacing='-3.6px';
+  ctx.wordSpacing='4px';
+  ctx.textAlign='right';
+  ctx.fillStyle='#fdfbf7';
+  ctx.fillText('View my skills',1579,137);
+  ctx.beginPath();
+  ctx.lineWidth=7.7;
+  ctx.strokeStyle='#ff0090';
+  ctx.moveTo(1612,136);
+  ctx.lineTo(1672,76);
+  ctx.moveTo(1612,76);
+  ctx.lineTo(1672,76);
+  ctx.lineTo(1672,136);
+  ctx.stroke();
 }

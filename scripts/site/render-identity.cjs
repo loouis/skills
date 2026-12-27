@@ -1,52 +1,44 @@
-// node scripts/site/render-identity.cjs [output directory]
-// Render both aspect ratios using the licensed local typefaces. The JPEGs
-// contain the artwork and pixels only. No font resources go into Git.
+// The Skills README has no banner. This renderer only makes link previews.
+// Use SKILLS_PROFILE_ART to share the original profile PNG, or render the
+// artwork from source using the licensed local Matter font files.
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright-core');
 const {ROOT}=require('../lib.cjs');
 const {typography}=require('./type.cjs');
-const out=process.argv[2]&&path.resolve(process.argv[2]);
-const sheet=typography(null,{inline:true,required:true});
 const drawCursor=require('./cursor-art.cjs');
-const art=`<!doctype html>
-<html lang="en"><meta charset="utf-8">
+const out=process.argv[2]&&path.resolve(process.argv[2]);
+const original=process.env.SKILLS_PROFILE_ART;
+const sheet=original?'':typography(null,{inline:true,required:true});
+const source=original?'data:image/png;base64,'+fs.readFileSync(original).toString('base64'):'';
+const art=`<!doctype html><html lang="en"><meta charset="utf-8">
 <style>
 ${sheet}
-*{box-sizing:border-box}
-body{margin:0;display:grid;grid-template-rows:94px 1fr 94px;
-  background:#fdfbf7;color:#101010;width:100vw;height:100vh;padding:20px 42px;
-  font:400 34px/1 Matter;letter-spacing:-.041em;font-feature-settings:"ss01" 1}
-header,footer,main{display:flex;align-items:center;justify-content:space-between}
-header{border-bottom:1.5px solid #101010}
-strong{font-size:51px;letter-spacing:-.06em;font-weight:500}
-code{font:500 25px/1 "Matter Mono";letter-spacing:-.035em}
-h1{font:500 294px/.9 Matter;letter-spacing:-.057em;margin:0 0 0 -.027em}
-h1 span{padding-right:.032em}
-#cursor{display:block;width:584px;height:300px;flex:none}
-footer{border-top:1.5px solid #101010}
-@media(min-height:700px){body{padding-block:39px;grid-template-rows:105px 1fr 105px}}
+body{margin:0;display:grid;place-items:center;height:100vh;background:#101010}
+#cursor{display:block;width:100%;height:auto}
 </style>
-<header><strong>Loouis</strong><code>[github.com/loouis/skills]</code></header>
-<main><h1>S<span>k</span>ills</h1><canvas id="cursor" aria-hidden="true"></canvas></main>
-<footer><span>UI/UX, web &amp; motion design</span><span>Codex &amp; Claude Code</span></footer>
+${source?'<img id="cursor" src="'+source+'" alt="View my skills">':'<canvas id="cursor" width="1800" height="600"></canvas>'}
 </html>`;
 async function render(){
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,channel:process.env.CHROME_PATH?undefined:'chrome',args:['--disable-background-networking']});
   try {
     for(const height of (out?[720,640]:[720])){
-      const page=await browser.newPage({viewport:{width:1280,height},deviceScaleFactor:1});
+      const page=await browser.newPage({viewport:{width:1280,height},deviceScaleFactor:1,offline:true});
       await page.setContent(art);
-      await page.evaluate(drawCursor);
+      if(!source){
+        await page.evaluate(async()=>{
+          const faces=await document.fonts.load('500 92px Matter');
+          if(!faces.length)throw Error('Missing Matter Medium');
+        });
+        await page.evaluate(drawCursor);
+      }
       const valid=await page.evaluate(async()=>{
-        await document.fonts.ready;
-        const title=document.querySelector('h1').getBoundingClientRect();
-        const art=document.querySelector('#cursor').getBoundingClientRect();
-        return [...document.fonts].every(face=>face.status==='loaded') &&
-          document.body.scrollWidth===1280 && document.body.scrollHeight===innerHeight &&
-          title.right < art.left && art.right<=1238 && art.top>=document.querySelector('header').getBoundingClientRect().bottom &&
-          art.bottom<=document.querySelector('footer').getBoundingClientRect().top;
+        const el=document.querySelector('#cursor');
+        if(el.tagName==='IMG')await el.decode();
+        const r=el.getBoundingClientRect();
+        return (el.naturalWidth||el.width)===1800 && (el.naturalHeight||el.height)===600 &&
+          r.width===1280 && r.y>0 && Math.abs(r.top-(innerHeight-r.bottom))<1;
       });
-      if(!valid)throw Error('Check Matter and the headline fit');
+      if(!valid)throw Error('Expected full 1800 × 600 profile art centred on black.');
       // Keep colour at full resolution. Chroma subsampling blurs thin pink lines.
       const png=await page.screenshot({type:'png'});
       const jpg=await page.evaluate(async src=>{
