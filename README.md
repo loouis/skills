@@ -6,9 +6,8 @@ Free UI/UX, web design and motion design skills for Codex and Claude Code, from 
 
 <table>
 <tr>
-<td width="33%"><a href="https://loouis.github.io/skills/ice-shard-menu/"><img src="assets/covers/ice-shard-menu.jpg" alt="A glass chapter menu with light along the ice"><br><strong>Ice Shard Menu</strong></a><br>UI/UX design</td>
-<td width="33%"><a href="https://loouis.github.io/skills/scroll-card-stack/"><img src="assets/covers/scroll-card-stack.jpg" alt="Five numbered cards overlap in a fan"><br><strong>Scroll Card Stack</strong></a><br>Motion design</td>
-<td width="33%"><a href="https://loouis.github.io/skills/water-pool-sunlight/"><img src="assets/covers/water-pool-sunlight.jpg" alt="Shafts of sunlight meet bright ripples on a tiled pool floor"><br><strong>Pool Sunlight</strong></a><br>Blender lighting</td>
+<td width="50%"><a href="https://loouis.github.io/skills/scroll-card-stack/"><img src="assets/covers/scroll-card-stack.jpg" alt="Five numbered cards overlap in a fan"><br><strong>Scroll Card Stack</strong></a><br>Motion design</td>
+<td width="50%"><a href="https://loouis.github.io/skills/water-pool-sunlight/"><img src="assets/covers/water-pool-sunlight.jpg" alt="Shafts of sunlight meet bright ripples on a tiled pool floor"><br><strong>Pool Sunlight</strong></a><br>Blender lighting</td>
 </tr>
 </table>
 
