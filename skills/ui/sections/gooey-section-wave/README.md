@@ -6,7 +6,7 @@ Use a wide, soft wave to connect two sections of a web page. The crest spreads w
 
 [![A broad rolling wave with a smooth shoulder trailing to the right](../../../../assets/covers/gooey-section-wave.jpg)](https://loouis.github.io/skills/gooey-section-wave/demo/)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-wave/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-wave/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gooey-section-wave/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-wave/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-wave) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-wave) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Compare a gentle scroll with a quick flick. The base of the wave broadens as its
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gooey-section-wave
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gooey-section-wave`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gooey-section-wave to add the wave gooey edge between the sections of this 
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
