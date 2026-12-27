@@ -6,7 +6,7 @@ Give a web page a heavy liquid boundary that rises gently under scroll pressure 
 
 [![A wide amber pool drooping through a series of closely spaced contours](../../../../assets/covers/gooey-section-honey.jpg)](https://loouis.github.io/skills/gooey-section-honey/demo/)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-honey/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-honey/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gooey-section-honey/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-honey/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-honey) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-honey) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Give the page a steady pull, then let go. Follow the broad shoulder as it falls.
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gooey-section-honey
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gooey-section-honey`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gooey-section-honey to add the honey gooey edge between the sections of thi
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
