@@ -6,7 +6,7 @@ Turn a creative brief into a short film with Remotion or GSAP. Plan the shots, m
 
 [![A film timeline with three framed views of a green ring, edit points and a waveform](../../../../assets/covers/motion-director-film.jpg)](SKILL.md)
 
-[Skill page](https://loouis.github.io/skills/motion-director-film/) · [SKILL.md](SKILL.md)
+[Skill page](https://loouis.github.io/skills/motion-director-film/) · [Install this skill](https://loouis.github.io/skills/install/#motion-director-film) · [SKILL.md](SKILL.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Start with three frames that establish the product, reveal a detail and return t
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill motion-director-film
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/motion-director-film`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $motion-director-film to make a finished short film from this brief: plan it
 ---
 
 [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
