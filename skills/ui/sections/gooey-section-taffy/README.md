@@ -6,7 +6,7 @@ Stretch a liquid edge between website sections as you scroll. Let go to see a si
 
 [![A long rounded pull and the shallow return of a soft liquid divider](../../../../assets/covers/gooey-section-taffy.jpg)](https://loouis.github.io/skills/gooey-section-taffy/demo/)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-taffy/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-taffy/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gooey-section-taffy/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-taffy/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-taffy) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-taffy) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Pull steadily, then stop. The edge follows your scroll smoothly until release, w
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gooey-section-taffy
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gooey-section-taffy`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gooey-section-taffy to add the taffy gooey edge between the sections of thi
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
