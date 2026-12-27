@@ -6,7 +6,7 @@ Animate a clear stream filling a glass in Blender. Match the rising level to the
 
 [![A narrow stream enters a clear glass and sends air bubbles down through the water](../../../../assets/covers/water-pouring.jpg)](https://loouis.github.io/skills/water-pouring/demo/)
 
-[Open demo](https://loouis.github.io/skills/water-pouring/demo/) · [Skill page](https://loouis.github.io/skills/water-pouring/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/water-pouring/demo/) · [Skill page](https://loouis.github.io/skills/water-pouring/) · [Install this skill](https://loouis.github.io/skills/install/#water-pouring) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Watch the start and finish at low speed. The glass begins dry, the surface rises
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill water-pouring
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/water-pouring`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $water-pouring to render a continuous Blender pour into a glass from empty t
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
