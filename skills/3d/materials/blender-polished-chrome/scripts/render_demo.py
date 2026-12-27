@@ -90,6 +90,8 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
+    # The study is public. Keep the path to its working scene out of image metadata.
+    scene.render.use_stamp_filename = False
     configure_device(scene, args.device)
     scene.unit_settings.system = 'METRIC'
     scene.unit_settings.scale_length = 1

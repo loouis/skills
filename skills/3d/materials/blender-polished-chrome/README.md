@@ -6,7 +6,7 @@ Light mirror-polished metal in Blender with reflection cards. Compare satin, low
 
 [![A chrome cylinder and polished ring reflecting long strips of studio light](../../../../assets/covers/blender-polished-chrome.jpg)](https://loouis.github.io/skills/blender-polished-chrome/demo/)
 
-[Open demo](https://loouis.github.io/skills/blender-polished-chrome/demo/) · [Skill page](https://loouis.github.io/skills/blender-polished-chrome/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2117897618688971070)
+[Open demo](https://loouis.github.io/skills/blender-polished-chrome/demo/) · [Skill page](https://loouis.github.io/skills/blender-polished-chrome/) · [Install this skill](https://loouis.github.io/skills/install/#blender-polished-chrome) · [How I made it](https://loouis.github.io/skills/made/polished-chrome/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2117897618688971070)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Start with the most reflective material and follow the stripe around the ring. A
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill blender-polished-chrome
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/blender-polished-chrome`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $blender-polished-chrome to refine this Blender scene into convincing mirror
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
