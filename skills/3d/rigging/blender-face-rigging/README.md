@@ -6,7 +6,7 @@ Rig expressive faces in Blender with shape keys and drivers. Scrub a character s
 
 [![A green dragon glancing aside, blinking and grinning in three frames](../../../../assets/covers/blender-face-rigging.jpg)](https://loouis.github.io/skills/blender-face-rigging/demo/)
 
-[Open demo](https://loouis.github.io/skills/blender-face-rigging/demo/) · [Skill page](https://loouis.github.io/skills/blender-face-rigging/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/blender-face-rigging/demo/) · [Skill page](https://loouis.github.io/skills/blender-face-rigging/) · [Install this skill](https://loouis.github.io/skills/install/#blender-face-rigging) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Watch frames 7 to 13. The eyes reach their target before the head finishes turni
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill blender-face-rigging
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/blender-face-rigging`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $blender-face-rigging to inspect this character, fit or refine the controls,
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
