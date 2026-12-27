@@ -6,7 +6,7 @@ Use a handwritten flourish as a GSAP route transition. A long stroke sweeps up, 
 
 [![A single handwritten stroke looping over its path and sweeping out to the right](../../../../assets/covers/gsap-transition-signature-loop.jpg)](https://loouis.github.io/skills/gsap-transition-signature-loop/demo/)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-signature-loop/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-signature-loop/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gsap-transition-signature-loop/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-signature-loop/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-signature-loop) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-signature-loop) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Follow the rising stroke into the small upper turn. Compare its crossover with t
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gsap-transition-signature-loop
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gsap-transition-signature-loop`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gsap-transition-signature-loop to add the Signature Loop page transition to
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
