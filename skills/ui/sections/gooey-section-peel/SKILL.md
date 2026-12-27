@@ -1,6 +1,6 @@
 ---
 name: gooey-section-peel
-description: Rebuilds the 'Peel' gooey section edge from Louis's motion labs (gooey-sections.html, tab 9): it drains fast from full stretch, then the last of it peels off slowly. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the peel goo or peel edge, or wants a section edge that lets go fast then lingers with a slow tail, or for gooey sections tab 9, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Peel' gooey section edge from Louis's motion labs (gooey-sections.html, tab 9): it drains fast from full stretch, then the last of it peels off slowly. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the peel goo or peel edge, or wants a section edge that lets go fast then lingers with a slow tail, or for gooey sections tab 9, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Peel
