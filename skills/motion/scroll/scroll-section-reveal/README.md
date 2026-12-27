@@ -6,7 +6,7 @@ Reveal the next section beneath a moving edge with scroll-driven CSS and a JavaS
 
 [![Acid yellow and blue panels meet across the oversized type of a radio schedule](../../../../assets/covers/scroll-section-reveal.jpg)](https://loouis.github.io/skills/scroll-section-reveal/demo/)
 
-[Open demo](https://loouis.github.io/skills/scroll-section-reveal/demo/) · [Skill page](https://loouis.github.io/skills/scroll-section-reveal/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/scroll-section-reveal/demo/) · [Skill page](https://loouis.github.io/skills/scroll-section-reveal/) · [Install this skill](https://loouis.github.io/skills/install/#scroll-section-reveal) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Move the boundary across the big type and stop. The text in the lower panel shou
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill scroll-section-reveal
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/scroll-section-reveal`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $scroll-section-reveal to reveal the next section beneath the previous one a
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
