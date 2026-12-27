@@ -6,7 +6,7 @@ Trace a loose figure eight over a page with GSAP. Expand both loops until the sc
 
 [![A hand-drawn ribbon looping into a sideways figure eight](../../../../assets/covers/gsap-transition-figure-eight.jpg)](https://loouis.github.io/skills/gsap-transition-figure-eight/demo/)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-figure-eight/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-figure-eight/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gsap-transition-figure-eight/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-figure-eight/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-figure-eight) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-figure-eight) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Watch the second pass through the centre. The two open pockets should close befo
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gsap-transition-figure-eight
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gsap-transition-figure-eight`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gsap-transition-figure-eight to add the Figure Eight page transition to thi
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
