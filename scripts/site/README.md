@@ -117,7 +117,7 @@ The generator writes a static title, description, canonical URL, social image an
 
 Keep task language and spelling variants in [search.js](search.js). Add representative phrases to [test-site.cjs](test-site.cjs), then try a real skill ID, a display name and a verified post URL in the gallery. Check that a matching collection is helpful and that no matches can be reset.
 
-Public links use the URLs in [lib.cjs](../lib.cjs). Change the portfolio address in [collection.cjs](collection.cjs) and the root README if it moves. Share a skill’s GitHub folder. Local previews can also carry search state, such as `#q=pool+caustics` and `#posts=1`.
+Public links use the URLs in [lib.cjs](../lib.cjs). The optional portfolio address in [collection.cjs](collection.cjs) is blank. Keep portfolio links out of the profile and library while it is paused. Share a skill’s GitHub folder. Local previews can also carry search state, such as `#q=pool+caustics` and `#posts=1`.
 
 The GitHub menu still and the two-effect comparison image are generated from the menu demo and transition curves. To refresh them, run `node scripts/site/render-covers.cjs ice-shard-menu gooey-section-taffy`. Inspect the two skill covers it also renders before committing.
 

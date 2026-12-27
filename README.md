@@ -72,4 +72,4 @@ Open your project in Codex and try `Use $ice-shard-menu to build a glass navigat
 
 [Local installation](CONTRIBUTING.md#local-installation) · [Screenshots](SCREENSHOTS.md) · [Contributing](CONTRIBUTING.md) · [MIT licence](LICENSE)
 
-**[Follow me on GitHub](https://github.com/loouis)** for new skills and breakdowns. [Portfolio](https://loouis.co) · [X](https://x.com/loouis___)
+**[Follow me on GitHub](https://github.com/loouis)** for new skills and breakdowns. [X](https://x.com/loouis___)

@@ -3,7 +3,7 @@ const { SITE } = require('../lib.cjs');
 const { author, xURL, esc, json } = require('./collection.cjs');
 const site = SITE + '/';
 const name = 'loouis / skills';
-const person = { '@type': 'Person', name:author.name, url:author.portfolio, sameAs:[author.profile,'https://x.com/'+author.handle] };
+const person = { '@type': 'Person', name:author.name, url:author.profile, sameAs:[author.portfolio,'https://x.com/'+author.handle].filter(Boolean) };
 const website = { '@type':'WebSite', '@id':site+'#website', name, url:site, author:person };
 const graph = (...items) => `<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':items})}</script>`;
 

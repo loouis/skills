@@ -73,6 +73,8 @@ _Updated 2026-12-27._
 
 ## Current
 
+- Portfolio links are paused on GitHub. Keep the website field, both READMEs and the gallery setting clear until the link is requested again.
+
 - 35 skills are on main. The website is a separate local preview. Pages is unpublished, its workflow is disabled and pushes no longer deploy. Keep the surf studies on their branch and private reviews outside the repository.
 
 - Active `water-product-splash` refinement now records one-time evaluated-mesh reuse versus repeated subdivision memory, manifold-versus-optical-boundary checks, bounded trail reconstruction, preservation of accidentally removed closed pieces, and a depth twist for a stiff root fold. Two local visual gates hold in full-quality checks, while the receiving project's upper plume remains below its target. New branch-field lessons distinguish smooth boundary weights from a natural silhouette and preserve detached droplet shapes. All21 library skills validate; matching Codex references are synchronized. Generic demo/helpers and private source assets remain unchanged; no whole-image, user or motion approval.

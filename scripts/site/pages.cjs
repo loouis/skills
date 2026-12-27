@@ -28,17 +28,18 @@ const paths={
 };
 const icon = (id,w=16) => `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`;
 const ext = (url,text,css='') => `<a class="out ${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text} ${icon('up',14)}</a>`;
+const portfolioLink = (label,css) => author.portfolio ? ext(author.portfolio,label,css) : '';
 const footer = (root,end) => `<footer class="frame foot"><a href="${root}${end}" class="credit">Loouis</a>
-  <div>${ext(author.portfolio,'Portfolio')} ${ext('https://x.com/'+author.handle,'X')} ${ext(author.profile,'Follow on GitHub')}</div></footer>`;
+  <div>${portfolioLink('Portfolio')} ${ext('https://x.com/'+author.handle,'X')} ${ext(author.profile,'Follow on GitHub')}</div></footer>`;
 const nav = (root,end,page) => [
   ['', 'Skills', ['index','detail']], ['made/', 'How I made it', ['made','article-page']],
   ['compare/', 'Compare', ['compare']], ['collections/', 'Collections', ['collections','guide-page']],
   ['install/', 'Install', ['install']]
 ].map(([path,label,pages])=>`<a href="${root}${path}${end}"${pages.includes(page)?' aria-current="'+(pages[0]===page?'page':'location')+'"':''}>${label}</a>`).join('');
 const maker = () => `<aside class="maker" aria-label="About the designer">
-  <div><h2>Made by <a href="${author.portfolio}">Louis Smith${icon('up',35)}</a></h2>
+  <div><h2>Made by <a href="${author.portfolio || author.profile}">Louis Smith${icon('up',35)}</a></h2>
   <p>I design interfaces and websites, and make things move. When something takes me a while to figure out, I turn it into a skill you can use.</p></div>
-  <div>${ext(author.profile,'Follow on GitHub','btn primary')} ${ext(author.portfolio,'My portfolio','btn source')}</div>
+  <div>${ext(author.profile,'Follow on GitHub','btn primary')} ${portfolioLink('My portfolio','btn source')}</div>
 </aside>`;
 const common = ({root, end, metadata, body, page, styles=[], scripts=[], preload=[]})=>`<!doctype html>
 <html lang="en">
@@ -72,7 +73,7 @@ ${scripts.map(js=>`<script src="${root}assets/${js}.js" defer></script>`).join('
 <header class="frame header">
  <a class="brand" href="${root}${end}" aria-label="Loouis skills home">Loouis</a>
  <nav aria-label="Main" class="main-links" id="sections">${nav(root,end,page)}</nav>
- <div class="header-side">${ext(author.portfolio,'Portfolio','folio')} ${ext(REPO,'GitHub','github')}
+ <div class="header-side">${portfolioLink('Portfolio','folio')} ${ext(REPO,'GitHub','github')}
   <button class="tone js" type="button" title="Switch colour scheme" aria-label="Use dark colours" aria-pressed="false"><span aria-hidden="true"></span></button>
   <button type="button" class="menu js" aria-expanded="false" aria-controls="sections">Menu</button>
  </div>
@@ -82,7 +83,7 @@ ${footer(root,end)}
 <dialog id="viewer" aria-labelledby="demo-title">
  <div class="demo-top"><strong id="demo-title"></strong><a id="full" target="_blank" rel="noopener" aria-label="Open full demo in a new tab">Full demo ${icon('up')}</a><button type="button" id="close" aria-label="Close preview" autofocus>${icon('close',20)}</button></div>
  <div id="stage"></div>
- <div class="byline"><span>Made by <a href="${author.portfolio}" target="_blank" rel="noopener">Louis Smith</a></span>${ext(author.profile,'Follow on GitHub')}</div>
+ <div class="byline"><span>Made by <a href="${author.portfolio || author.profile}" target="_blank" rel="noopener">Louis Smith</a></span>${ext(author.profile,'Follow on GitHub')}</div>
 </dialog>
 </body>
 </html>\n`;

@@ -16,7 +16,7 @@ for (const project of Object.values(posts)) {
   }
 }
 
-const author = { name: 'Louis Smith', profile: 'https://github.com/loouis', portfolio: 'https://loouis.co', handle: 'loouis___' };
+const author = { name: 'Louis Smith', profile: 'https://github.com/loouis', portfolio: '', handle: 'loouis___' };
 const xURL = post => 'https://x.com/' + author.handle + '/status/' + post;
 const json = obj => JSON.stringify(obj).replace(/</g, '\\u003c');
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
