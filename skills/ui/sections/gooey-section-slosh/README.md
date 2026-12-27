@@ -6,7 +6,7 @@ Make one side of a section boundary rise as the other dips. A change in scroll d
 
 [![One side of a liquid boundary lifting while the other falls](../../../../assets/covers/gooey-section-slosh.jpg)](https://loouis.github.io/skills/gooey-section-slosh/demo/)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-slosh/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-slosh/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gooey-section-slosh/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-slosh/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-slosh) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-slosh) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Keep the pointer near the middle and reverse the scroll. Watch the shoulders tra
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gooey-section-slosh
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gooey-section-slosh`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gooey-section-slosh to add the slosh gooey edge between the sections of thi
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
