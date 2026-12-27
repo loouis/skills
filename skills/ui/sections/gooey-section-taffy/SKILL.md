@@ -1,6 +1,6 @@
 ---
 name: gooey-section-taffy
-description: Rebuilds the 'Taffy' gooey section edge from Louis's motion labs (gooey-sections.html, tab 3): it stretches smoothly while you scroll; let go and it drops, overshoots past flat, comes back and gives one small wobble. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the taffy goo or taffy edge, or wants a scroll-driven section edge that stretches and then snaps back with a single wobble, or for gooey sections tab 3, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Taffy' gooey section edge from Louis's motion labs (gooey-sections.html, tab 3): it stretches smoothly while you scroll; let go and it drops, overshoots past flat, comes back and gives one small wobble. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the taffy goo or taffy edge, or wants a scroll-driven section edge that stretches and then snaps back with a single wobble, or for gooey sections tab 3, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Taffy
