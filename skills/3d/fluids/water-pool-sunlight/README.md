@@ -4,7 +4,7 @@
 
 Light a swimming pool in Blender with one moving map for rippled caustics on the floor and shafts of sunlight through the water.
 
-[![Aqua pool tiles patterned with sunlight beneath pale diagonal rays](../../../../assets/covers/water-pool-sunlight.jpg)](https://loouis.github.io/skills/water-pool-sunlight/demo/)
+<a href="https://loouis.github.io/skills/water-pool-sunlight/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../../../../assets/covers/water-pool-sunlight.jpg"><img src="../../../../assets/featured/water-pool-sunlight.gif" alt="Aqua pool tiles patterned with sunlight beneath pale diagonal rays"></picture></a>
 
 [Open demo](https://loouis.github.io/skills/water-pool-sunlight/demo/) · [Skill page](https://loouis.github.io/skills/water-pool-sunlight/) · [Install this skill](https://loouis.github.io/skills/install/#water-pool-sunlight) · [How I made it](https://loouis.github.io/skills/made/pool-sunlight/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2120095370118312398)
 

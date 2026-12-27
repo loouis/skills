@@ -34,6 +34,20 @@ node scripts/serve-site.cjs
 
 The GitHub README and the individual skill guides use GIFs from `assets/featured/`. Each preview links to its demo. The `picture` source selects a still for reduced motion. The menu and poster demos play in turn. Scroll Card Stack uses the live scroll position, with larger titles and the key colours from the cover. Run the GIF command before regenerating the guides. The gallery keeps its MP4 previews and still comparisons.
 
+### Pool Sunlight GIF
+
+This preview animates the existing Blender pool. The shafts and the tile highlights use the same 66 light maps. The camera and tile geometry stay fixed. Use a fresh scratch directory outside the repository, Python with NumPy, Blender and FFmpeg.
+
+```sh
+python3 scripts/site/render-pool-loop.py "$WORK" --jobs 4
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/site/render-pool-loop.py -- "$WORK" --range 1 67
+python3 scripts/site/render-pool-loop.py "$WORK" --encode
+```
+
+Add `--cpu` after the frame numbers for CPU rendering. Compare frame 67 with frame 1 before accepting the loop. The GIF uses frames 1–66 at 20 fps, so the join has no extra hold. Review it at phone and desktop widths. Copy only `water-pool-sunlight.gif` from the work folder to `assets/featured/`, then run `node scripts/build-gallery.cjs`. Keep the original demo’s three views for comparing the lighting passes.
+
+### Static covers
+
 The cover renderer writes one 1280 × 720 JPEG for GitHub and shared links and one 768 × 432 WebP for the grid. Omitting the name rebuilds all project covers. Link previews have a separate renderer. The gallery generator also quotes ambiguous YAML descriptions on import, including those from generated families.
 
 Visit [the local build](http://localhost:4317/skills/). Check a phone width and a desktop width, keyboard navigation, reduced motion, the prompt for each agent and opening and closing a demo. The catalog and ordinary links work with JavaScript disabled. Full GSAP playback needs the pinned CDN. Frame inspection works offline.

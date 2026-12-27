@@ -4,7 +4,7 @@ _Updated 2026-12-27._
 
 ## Completed
 
-- The Ice Shard Menu demo and article share a blue cave background. The menu, Curved Deck and Scroll Card Stack README previews link to their demos, loop automatically and offer still images for reduced motion. The scroll GIF uses the five real labels and indicators on the pinned stage.
+- All four featured README images link to the demos and have reduced motion stills. Ice Shard Menu uses the blue cave. Curved Deck and Scroll Card Stack show live demo interactions. The Pool Sunlight GIF uses 66 new Cycles frames from the existing demo, with shared maps for the rays and floor light. See the [render commands](scripts/site/README.md#pool-sunlight-gif).
 
 - Added [Curved Deck](skills/3d/threejs/threejs-curved-deck/) and the Three.js filter. The demo uses five original posters, an offline Three.js build, touch, keyboard, reduced motion and a 2D fallback. Fabric Hover remains native WebGL 2. Featured README examples give Demo, Code and Prompt their own row. The mobile filters keep a single row of labels.
 - Verified 35 skills, 82 release pages and 99 private review pages. Checked 172 prompt choices across 43 examples, all 51 comparison pairs, agent selection and all four featured routes. Tested Curved Deck at 14 viewport sizes, including touch, quick reversals, wraparound, keyboard and fallback paths. The gallery and installer now include the Three.js example.

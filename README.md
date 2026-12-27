@@ -31,7 +31,7 @@ Free UI/UX, web design and motion design skills for Codex and Claude Code, from 
 <td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/scroll-card-stack/#use" title="Scroll Card Stack · Prompt">Prompt</a></td>
 </tr>
 <tr>
-<td colspan="3" width="50%" align="center"><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/"><img width="385" src="assets/covers/water-pool-sunlight.jpg" alt="Compare shafts of sunlight and ripples on pool tiles"></a></td>
+<td colspan="3" width="50%" align="center"><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/covers/water-pool-sunlight.jpg"><img width="385" src="assets/featured/water-pool-sunlight.gif" alt="Sunbeams shift with the ripples of light on the tiled pool floor"></picture></a></td>
 <td colspan="3" width="50%"><strong><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/">Pool Sunlight</a></strong><br>Pool caustics and rays in Blender.</td>
 </tr>
 <tr>
