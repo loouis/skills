@@ -6,7 +6,7 @@ Study refraction in Blender Cycles with a clear droplet, an air cavity and folde
 
 [![A clear bead of water and an air pocket bending the same pale studio light](../../../../assets/covers/water-optics-clear-studio.jpg)](https://loouis.github.io/skills/water-optics-clear-studio/demo/)
 
-[Open demo](https://loouis.github.io/skills/water-optics-clear-studio/demo/) · [Skill page](https://loouis.github.io/skills/water-optics-clear-studio/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/water-optics-clear-studio/demo/) · [Skill page](https://loouis.github.io/skills/water-optics-clear-studio/) · [Install this skill](https://loouis.github.io/skills/install/#water-optics-clear-studio) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Compare the same background through a droplet and a pocket of air. Follow the di
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill water-optics-clear-studio
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/water-optics-clear-studio`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $water-optics-clear-studio to refine this Blender water scene against my ref
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
