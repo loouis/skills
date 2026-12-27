@@ -32,8 +32,6 @@ My favourite and latest skills for UI/UX, web design, motion design, Three.js an
 </tr>
 </table>
 
-I’m [Louis](https://loouis.co). When I work out how to get a glass edge to catch the light or a stack of cards to move just right, I share the technique here.
-
 ## All skills
 
 <!-- library:start -->
