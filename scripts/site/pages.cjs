@@ -1,0 +1,164 @@
+const {REPO}=require('../lib.cjs');
+const {esc, json, author, xURL, groups}=require('./collection.cjs');
+const {libraryMeta, skillMeta, meta}=require('./seo.cjs');
+
+// Inline icons keep the pages legible offline and at any zoom.
+const paths={
+  up:'M5 19 19 5M5 5h14v14', right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',
+  close:'M5 5l14 14M5 19 19 5', search:'M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0',
+  copy:'M8 8h12v13H8zM16 4V3H3v13h1', done:'M4 13l5 5 11-12',
+  play:'M6 3 20 12 6 21Z', book:'M4 3h16v18H4zM8 3v18',
+  link:'M10 13a4.6 4.6 0 0 0 6.4 0l3.1-3.1a4.6 4.6 0 0 0-6.4-6.4L11 5.6M14 11a4.6 4.6 0 0 0-6.4 0l-3.1 3.1a4.6 4.6 0 0 0 6.4 6.4l2.1-2.1',
+};
+const icon = (id,w=16) => `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`;
+const symbol = `<svg viewBox="0 0 40 40" aria-hidden="true" width="36" height="36"><rect x="0" y="0" width="40" height="40" rx="11" fill="#204bee"/><path d="M6 16Q12 8 20 15T34 14M6 26Q12 18 20 25T34 24" fill="none" stroke="white" stroke-linecap="round" stroke-width="3.5"/></svg>`;
+const ext = (url,text,css='') => `<a class="out ${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text} ${icon('up',14)}</a>`;
+const footer = (root, end) => `<footer class="frame foot"><a href="${root}${end}" class="credit">${symbol} loouis / skills</a>
+  <div>${ext(author.portfolio,'Portfolio')} ${ext('https://x.com/'+author.handle,'X')} ${ext(author.profile,'Follow on GitHub')}</div></footer>`;
+const common = ({root, end, metadata, body, page})=>`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${metadata}
+<link rel="icon" type="image/svg+xml" href="${root}assets/mark.svg">
+<link rel="stylesheet" href="${root}assets/gallery.css">
+<script src="${root}assets/gallery.js" defer></script>
+</head>
+<body class="${page}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="frame header"><a class="brand" href="${root}${end}" aria-label="loouis skills home">${symbol} <span>loouis <span class="slash">/</span> skills</span></a>
+<nav aria-label="Main">${ext(author.portfolio,'Portfolio','folio')} ${ext(author.profile,'By Louis','by')} ${ext(REPO,'GitHub','github')}</nav></header>
+<main class="frame" id="main">${body}</main>
+${footer(root,end)}
+<dialog id="viewer" aria-labelledby="demo-title">
+ <div class="demo-top"><strong id="demo-title"></strong><a id="full" target="_blank" rel="noopener" aria-label="Open full demo in a new tab">Full demo ${icon('up')}</a><button type="button" id="close" aria-label="Close preview" autofocus>${icon('close',20)}</button></div>
+ <div id="stage"></div>
+</dialog>
+</body>
+</html>\n`;
+
+function picture(s,root,large=false,eager=false) {
+  const jpeg=root+s.cover, small=jpeg.replace(/\.jpg$/,'.webp');
+  // Small art for cards, up to 1280 x 720 in the viewer.
+  return `<picture><source type="image/webp" ${large?'media="(max-width: 480px)" ':''}srcset="${small}"><img src="${jpeg}" width="1280" height="720" alt="${esc(s.info.alt)}" ${eager?'loading="eager"':'loading="lazy"'} ${large||eager==='first'?'fetchpriority="high"':'decoding="async"'}></picture>`;
+}
+const shortCategory = s=>s.kind.replace(/ Skills$/,'').replace(/^3D /,'');
+const example = (s, label='On X')=> s.post?ext(xURL(s.post.post),label,'original'):'';
+const demo = (s,url,label,css='')=>`<a class="demo ${css}" href="${url}" data-demo="${esc(s.info.name)}" aria-label="${esc(label)} for ${esc(s.info.name)}">${icon('play',13)} ${esc(label)}</a>`;
+function card(s,root,end,eager=false,anchor=false) {
+  const link=root+s.id+'/', detail=link+end;
+  const action=s.demo ? demo(s,link+'demo/'+end,'Demo') : `<a href="${s.guide}" class="read" aria-label="Guide for ${esc(s.info.name)}">${icon('book',14)} Guide</a>`;
+  return `<article class="tile" data-id="${s.id}" ${anchor?'id="'+s.slug+'"':''}>
+   <a class="tile-link" href="${detail}" aria-label="${esc(s.info.name)} · ${esc(shortCategory(s))}">
+    <div class="tile-art">${picture(s,root,false,eager)}<span class="more" aria-hidden="true">${icon('right',21)}</span></div>
+    <h3>${esc(s.info.name)}</h3>
+   </a>
+   <div class="tile-line"><span>${esc(shortCategory(s))}</span>${example(s)}${action}</div>
+  </article>`;
+}
+function listing(cards, end) {
+  const first=new Set();
+  const rows=(array)=>array.map((s,i)=>{
+    const anchor=!first.has(s.slug);first.add(s.slug);
+    return card(s,'',end,!s.branch && (i===0?'first':i<3),anchor);
+  }).join('\n');
+  const live=cards.filter(s=>!s.branch), extra=cards.filter(s=>s.branch);
+  const data=cards.map(s=>({id:s.id,title:s.info.name,display:s.display,group:s.group,category:s.slug,section:shortCategory(s),headline:s.info.title,
+    summary:s.info.summary,keys:s.info.search,tags:s.tags,branch:s.branch,demo:!!s.demo,post:s.post?.post,thread:s.post?.breakdown}));
+  const filter=(k,name,n)=>`<button type="button" data-group="${k}" aria-pressed="${k==='all'}">${name}<span>${n}</span></button>`;
+  const toggler=(id,txt)=>`<button type="button" id="${id}" aria-pressed="false"><i aria-hidden="true">${icon('done',12)}</i>${txt}</button>`;
+  return common({root:'./',end,page:'index',metadata:libraryMeta(cards),body:`
+  <div class="mast">
+    <div><h1>Creative skills <em>for AI agents.</em></h1>
+    <p>Web design, motion and Blender. Try the demos, then use the skills in Codex or Claude Code.</p></div>
+    <div class="finder js" role="search">${icon('search',22)}<input id="q" type="search" name="q" spellcheck="false" autocomplete="off" placeholder="Search skills or paste an X link" aria-keyshortcuts="/" aria-label="Search by task, skill, tool or X post link"><kbd>/</kbd><button type="button" id="clear" aria-label="Clear search" hidden>${icon('close',18)}</button></div>
+  </div>
+  <div class="tools js">
+    <div class="topics" role="group" aria-label="Filter by type">
+    ${filter('all','All',cards.length)}
+    ${Object.entries(groups).map(([k,n])=>{const total=cards.filter(s=>s.group===k).length;return total?filter(k,k==='3d'?'Blender':n,total):''}).join('')}
+    </div><div class="refine" role="group" aria-label="Filter by availability">
+      ${toggler('demos','Demos')}${toggler('onx','On X')}${extra.length?toggler('extra','Branch previews'):''}
+    </div>
+  </div>
+  <div class="feedback" hidden><span id="result" role="status" aria-live="polite"></span><button id="reset" type="button">Reset filters</button></div>
+  <section id="main-grid" class="collection">
+    <h2 class="sr">Skills on main</h2>
+    <div class="grid">${rows(live)}</div>
+  </section>
+  ${extra.length?`<section class="collection" id="branch-grid">
+    <div class="divider"><h2>Branch previews</h2><p>These studies are on separate GitHub branches and aren’t part of the live gallery.</p></div>
+    <div class="grid">${rows(extra)}</div>
+  </section>`:''}
+  <section class="empty" hidden><h2>No matching skills</h2><p>Try a shorter search or remove a filter.</p>
+   <div><button data-query="glass menu">Glass menu</button><button data-query="pool caustics">Pool caustics</button><button data-query="page transition">Page transition</button></div>
+  </section>
+  <script id="catalog" type="application/json">${json(data)}</script>`});
+}
+
+function skillPage(s, scope, end) {
+  const {info,source,guide}=s;
+  const i=scope.indexOf(s);
+  const neighbor = step=>{
+    const dest=scope[(i+step+scope.length)%scope.length];
+    const label=(step===1?'Next':'Previous')+' skill, '+dest.info.name;
+    return `<a class="neighbor" href="../${dest.id}/${end}" aria-label="${esc(label)}" title="${esc(label)}">${icon(step===1?'right':'left',18)}</a>`;
+  };
+  const plainPrompt=s.ui.default_prompt;
+  const task=plainPrompt.replace('Use $'+s.id,'').trim().replace(/^to /,'').replace(/^for the water transitions/,'Create the water transitions');
+  const claude='/'+s.id+' '+task.replace(/^[a-z]/,ch=>ch.toUpperCase());
+  const action = s.demo ? demo(s,'demo/'+end,'Open demo','btn primary') : ext(guide,'Read guide','btn primary');
+  const title = esc(info.name);
+  const cover=picture(s,'../',true,true);
+  const portrait = s.demo
+    ? `<a class="cover" href="demo/${end}" data-demo="${title}" aria-label="Try the ${title} demo">${cover}</a>`
+    : `<a class="cover" href="${guide}" aria-label="Read the ${title} guide">${cover}</a>`;
+  const shareLabel=s.branch?'Copy GitHub link':'Copy link';
+  const share=`<button type="button" id="share" class="js" data-url="${esc(s.branch?source:s.url)}" aria-label="${shareLabel}" title="${shareLabel}">
+      ${icon('link',16)}<span aria-live="polite">${shareLabel}</span></button>`;
+  const views=s.demo&&s.preview?`<div class="switch views js" role="group" aria-label="Preview image">
+     <button type="button" data-view="art" aria-pressed="true">Cover</button>
+     <button type="button" data-view="frame" data-frame="demo/preview.jpg" data-alt="${title} demo screenshot" aria-pressed="false">Demo frame</button>
+   </div>`:'';
+  const install = s.branch
+    ? `Open the ${ext(source,'skill folder')} on <code>${s.branch}</code>. Copy the entire <code>${s.id}</code> directory from that branch into the project’s skills folder.`
+    : `Copy the complete ${ext(source,'skill folder')} into the project’s skills directory. Include the references, scripts and assets.`;
+  const step=`<div class="prompt">
+          <div class="agent-row"><h2>Use this skill</h2><div class="switch js" role="group" aria-label="Prompt format"><button type="button" data-agent="codex" aria-pressed="true">Codex</button><button type="button" data-agent="claude" aria-pressed="false">Claude Code</button></div></div>
+          <div class="prompt-text"><p id="codex">${esc(plainPrompt)}</p><p id="claude" hidden>${esc(claude)}</p>
+          <button type="button" id="copy" class="js">${icon('copy',16)}<span aria-live="polite">Copy prompt</span></button></div>
+          <details><summary>Installation</summary><p>${install} Use <code>.agents/skills/</code> for Codex or <code>.claude/skills/</code> for Claude Code. Open the project and try the prompt above.</p>
+          ${s.demo?ext(guide,'Read SKILL.md')+' '+ext(REPO+'/blob/'+(s.branch||'main')+'/'+s.rel+'/demo/PROMPT.md','Demo notes'):''}
+          </details>
+        </div>`;
+  return common({root:'../',end,page:'detail',metadata:skillMeta(s),body:`
+    <div class="pathrow"><nav class="crumbs" aria-label="Breadcrumb"><a class="back" href="../${end}">${icon('left',16)} All skills</a><span>/</span><a href="../${end}#${s.slug}">${esc(shortCategory(s))}</a></nav>
+     <div class="neighbors">${share}<span class="number">${String(i+1).padStart(2,'0')} <i>/</i> ${String(scope.length).padStart(2,'0')}</span> ${neighbor(-1)}${neighbor(1)}</div>
+    </div>
+    <article class="study">
+     <figure>
+       ${portrait}
+       <figcaption><span>${esc(info.tip)}</span>${views} ${s.demo?ext('demo/'+end,'Full demo','full'):ext(guide,'SKILL.md')}</figcaption>
+     </figure>
+     <div class="story">
+       <div class="category">${esc(s.groupLabel)}<span></span>${esc(shortCategory(s))}${s.branch?' <mark>Branch preview</mark>':''}</div>
+       <h1>${title}</h1>
+       <p class="summary">${esc(info.summary)}</p>
+       <div class="actions">${action} ${ext(source,'GitHub','btn source')} ${example(s,'View on X')}</div>
+       ${step}
+     </div>
+     <div class="notes">
+        <h2>What to look for</h2>
+        <p>${esc(info.lesson)}</p>
+        ${s.post?.breakdown?`<div class="post">${ext(xURL(s.post.breakdown),'Seven surf skills explained on X')}</div>`:''}
+        <ul aria-label="Topics">${s.tags.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+     </div>
+    </article>
+    <section class="related"><div class="divider"><h2>Try next</h2><a class="back" href="../${end}">All skills ${icon('right')}</a></div>
+      <div class="grid">${s.related.map(o=>card(o,'../',end)).join('')}</div>
+    </section>`});
+}
+const notFound = ()=>common({root:'/skills/',end:'',page:'missing',metadata:meta({title:'Page not found · loouis / skills',description:'Find the full collection of web, motion and Blender skills.',unlisted:true}),
+ body:'<h1>Page not found</h1><p>The skill may have moved. <a href="/skills/">Browse the library</a>.</p>'});
+module.exports={listing,skillPage,notFound,symbol};

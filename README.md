@@ -4,7 +4,11 @@ Agent skills for web designers and 3D builders using [Claude Code](https://claud
 
 **Browse the skills and live demos at [loouis.github.io/skills](https://loouis.github.io/skills/).**
 
-![Gooey section edges: nine liquid scroll effects between page sections](assets/skills-preview.jpg)
+[![Glass navigation, underwater light, a dragon face rig, type posters, chrome, scroll cards, water splashes and transition curves](assets/skills-preview.jpg)](https://loouis.github.io/skills/)
+
+Try [a glass menu](https://loouis.github.io/skills/ice-shard-menu/), [sunlight through pool water](https://loouis.github.io/skills/water-pool-sunlight/) or [a stack of cards that follows the scroll](https://loouis.github.io/skills/scroll-card-stack/). Search the gallery by task, skill name or a linked X post.
+
+[Louis Smith](https://loouis.co) · [Work on X](https://x.com/loouis___) · [Skills with an original post](https://loouis.github.io/skills/#posts=1)
 
 The section and page-transition skills rebuild effects from Louis's motion labs, with the original engine, a working demo and parity checks. Vector masking skills package geometry and masking methods with original studies. The 3D skills package material and lighting workflows, tested helpers and original Blender-rendered studies.
 
@@ -109,7 +113,7 @@ Conventions:
 - `SKILL.md` is what the agent loads and follows. Keep it under about 500 lines and procedural: steps, defaults, guardrails.
 - The `description` says what the skill does and when to use it. That is what an agent reads to decide.
 - `REFERENCES.md` is links only.
-- Each skill folder has a generated `README.md`, the page GitHub shows when you open the folder. Its title and tags come from `scripts/skill-pages.json`; run `node scripts/build-gallery.cjs` after changing a skill.
+- Each skill folder has a generated `README.md`, the page GitHub shows when you open the folder. The gallery and GitHub page share the copy in `scripts/skill-pages.json` and the images in `assets/covers/`. Run `node scripts/build-gallery.cjs` after changing a skill.
 - Skill names are unique across categories, because Claude Code installs them side by side.
 
 ---
@@ -253,17 +257,16 @@ ln -s "$PWD/skills/ui/sections/gooey-section-taffy" ~/.claude/skills/
 
 1. Pick a group and category under `skills/`, such as `skills/ui/sections/`, or create one with a `README.md` (copy `skills/ui/sections/README.md`).
 2. Create `skills/<group>/<category>/<skill-name>/SKILL.md`, then add `agents/openai.yaml` and, if it has sources, `REFERENCES.md`.
-3. For a visual skill, add `demo/index.html` and `demo/PROMPT.md`, then render the preview:
+3. Give the skill a name, search title, summary, lesson, image description, demo tip, tags, search terms and two related skills in `scripts/skill-pages.json`. For an original X post, add its status ID to `scripts/site/posts.json`.
+4. For a visual skill, add `demo/index.html` and `demo/PROMPT.md`. Capture the demo with `node scripts/build-previews.cjs <skill-name>` using Puppeteer. A demo may define `window.__demoPose()` to set the frame.
+5. Compose a cover in `scripts/site/render-covers.cjs`. Render it with `playwright-core` and Chrome, then rebuild the library.
    ```bash
-   node scripts/build-previews.cjs <skill-name>
-   ```
-   A demo can define `window.__demoPose()` to set up the frame worth capturing.
-4. Refresh the lists and check the contract:
-   ```bash
+   node scripts/site/render-covers.cjs <skill-name>
    node scripts/build-gallery.cjs
    node scripts/validate-skills.cjs
+   node scripts/build-site.cjs
    ```
-5. Commit: small commits, one skill each, `Add <skill-name> skill` or `Update <skill-name> skill`. Run `python3 install.py` only when local Claude Code installation is wanted; publishing does not require it.
+6. Review the gallery with `node scripts/serve-site.cjs`. Keep each skill in its own commit, named `Add <skill-name> skill` or `Update <skill-name> skill`. Run `python3 install.py` only for a local Claude Code installation.
 
 ---
 

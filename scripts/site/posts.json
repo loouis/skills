@@ -1,0 +1,39 @@
+{
+  "ice": {
+    "post": "2130576262183964734",
+    "skills": [
+      "ice-shard-menu"
+    ]
+  },
+  "pool": {
+    "post": "2120095370118312398",
+    "skills": [
+      "water-pool-sunlight"
+    ]
+  },
+  "tap": {
+    "post": "2117897618688971070",
+    "skills": [
+      "blender-polished-chrome"
+    ]
+  },
+  "bike": {
+    "post": "2131336546087514294",
+    "skills": [
+      "bmx-trick-analysis"
+    ]
+  },
+  "surf": {
+    "post": "2136560326590308774",
+    "breakdown": "2136952873636528299",
+    "skills": [
+      "blender-barrel-wave",
+      "blender-ocean-water",
+      "blender-underwater-barrel",
+      "blender-wave-spray",
+      "blender-surfboard-wake",
+      "blender-waterline-camera",
+      "blender-surf-riding"
+    ]
+  }
+}

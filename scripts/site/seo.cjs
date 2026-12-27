@@ -1,0 +1,136 @@
+// Destination pages, images and schema all describe the same visible example.
+const { SITE } = require('../lib.cjs');
+const { author, xURL, esc, json } = require('./collection.cjs');
+const site = SITE + '/';
+const name = 'loouis / skills';
+const person = { '@type': 'Person', name:author.name, url:author.portfolio, sameAs:[author.profile,'https://x.com/'+author.handle] };
+const website = { '@type':'WebSite', '@id':site+'#website', name, url:site, author:person };
+const graph = (...items) => `<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':items})}</script>`;
+
+function meta({title, description, url, image, alt, schema, unlisted=false}) {
+  const social = !unlisted && image;
+  return [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}">`,
+    `<meta name="robots" content="${unlisted?'noindex, follow':'max-image-preview:large'}">`,
+    !unlisted && `<link rel="canonical" href="${esc(url)}">`,
+    !unlisted && `<link rel="sitemap" type="application/xml" href="${site}sitemap.xml">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="${name}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
+    !unlisted && `<meta property="og:url" content="${esc(url)}">`,
+    social && `<meta property="og:image" content="${image}">`,
+    social && '<meta property="og:image:type" content="image/jpeg">',
+    social && '<meta property="og:image:width" content="1280">',
+    social && '<meta property="og:image:height" content="720">',
+    social && `<meta property="og:image:alt" content="${esc(alt)}">`,
+    `<meta name="twitter:card" content="${social?'summary_large_image':'summary'}">`,
+    `<meta name="twitter:creator" content="@${author.handle}">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(description)}">`,
+    social && `<meta name="twitter:image" content="${image}">`,
+    social && `<meta name="twitter:image:alt" content="${esc(alt)}">`,
+    !unlisted && schema
+  ].filter(Boolean).join('\n');
+}
+function libraryMeta(skills) {
+  const listed=skills.filter(s=>!s.branch);
+  const title='Creative skills for AI agents · Blender, motion and web design';
+  const description='Explore design skills for Codex and Claude Code. Try interactive web effects, study Blender renders and copy a prompt for your next project.';
+  const image=site+'assets/skills-preview.jpg';
+  const list = { '@type':'ItemList', numberOfItems:listed.length,
+    itemListElement:listed.map((s,i)=>({ '@type':'ListItem',position:i+1,name:s.info.name,url:s.url })) };
+  return meta({title, description, url:site, image, alt:'Glass navigation, Blender lighting, a dragon face rig, poster art and animated page edges',
+    schema:graph(website,{ '@type':'CollectionPage', name:title, description, url:site, image, isPartOf:{'@id':website['@id']},mainEntity:list })});
+}
+function skillMeta(s, demo=false) {
+  const { info }=s, image=site+s.cover, url=s.url+(demo?'demo/':'');
+  const title=demo ? info.name+' demo · '+info.title.split(' · ').at(-1) : info.title;
+  const description=demo ? `Try the ${info.name} demo. ${info.tip}` : info.summary;
+  const trail=[['Skills',site],[info.name,s.url]];
+  if(demo) trail.push(['Demo',url]);
+  const breadcrumb={'@type':'BreadcrumbList','@id':url+'#path',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))};
+  const subject={ '@type':demo?'WebPage':'LearningResource',name:info.name+(demo?' demo':''),headline:title,description,url,image,
+    author:person,inLanguage:'en',isPartOf:demo?{'@type':'WebPage',url:s.url,name:info.name}:website,
+    keywords:s.tags.join(', '), ...(demo ? {breadcrumb:{'@id':breadcrumb['@id']}} : {
+      learningResourceType:'Guide',teaches:info.summary,
+      ...(s.post?{citation:xURL(s.post.post)}:{}),
+      ...(s.demo ? {hasPart:{'@type':'WebPage',name:info.name+' demo',url:s.url+'demo/'}}:{}),
+      isBasedOn:s.guide
+    }) };
+  return meta({title,description,url,image,alt:demo?'Illustration for '+info.name+'. '+info.alt:info.alt,
+    schema:graph(subject,breadcrumb),unlisted:!!s.branch});
+}
+
+// Provide a route back to the skill for visitors arriving at a demo from
+// search. The modal already has a close button and keeps the original canvas.
+function demoLinks(s, end) {
+  const bar = `<div id="skill-links" role="navigation" aria-label="Skill links">
+  <a href="../${end}"><span aria-hidden="true">←</span> ${esc(s.info.name)} skill</a>
+  <a href="../../${end}">All skills</a>
+</div>`;
+  const css = `<style id="skill-navigation">
+#skill-links{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-sizing:border-box;width:100%;background:#fafaf7;border-bottom:1px solid #d9dbd8;
+  padding:0 clamp(14px,4vw,56px);color:#17191a;font:500 14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.01em;text-align:left;text-transform:none}
+#skill-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  text-decoration:none;color:inherit;background:transparent}
+#skill-links a:first-child{color:#1946e8}
+#skill-links a:last-child{flex:none}
+#skill-links a:hover,#skill-links a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+#skill-links a:focus-visible{outline:2px solid #1946e8;outline-offset:-2px}
+html.skill-embedded #skill-links{display:none}
+@media(max-width:400px){#skill-links{font-size:13px}}
+${s.topic==='page-transitions'?`@media(max-width:460px){
+  main nav[aria-label="Transition variant"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main nav[aria-label="Transition variant"] button{min-height:52px;gap:7px;padding:8px}
+  main nav[aria-label="Transition variant"] svg{width:35px}
+}`:''}
+</style>
+<script>if(self!==top)document.documentElement.classList.add('skill-embedded')</script>`;
+  return {bar,css};
+}
+
+// Work on the built copy only. Several portable demos intentionally rely on
+// HTML's implicit head and body. Keep the original UI and scripts intact.
+function demoHTML(s,html,end='') {
+  if (!/<head\b/i.test(html)) {
+    if (!/<main\b/i.test(html) || /<body\b/i.test(html)) throw Error('Review implicit head in '+s.id);
+    html=html.replace(/<html\b[^>]*>/i,'$&\n<head>').replace(/<main\b/i,'</head>\n<body>\n<main');
+    if(!/<\/body>/i.test(html)) html=/<\/html>/i.test(html)?html.replace(/<\/html>/i,'</body>\n</html>'):html+'\n</body>\n</html>\n';
+  }
+  if(!/<\/head>/i.test(html)) throw Error('No head boundary in '+s.id);
+  html=html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i, head=>head
+    .replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi,'')
+    .replace(/<meta\b(?=[^>]*(?:name|property)=["'](?:description|robots|og:[^"']+|twitter:[^"']+)["'])[^>]*>/gi,'')
+    .replace(/<link\b(?=[^>]*rel=["'](?:canonical|sitemap)["'])[^>]*>/gi,'')
+    .replace(/<\/head>/i,()=>skillMeta(s,true)+'\n</head>'));
+  // Keep the original heading's dimensions and expose the demo title to AT.
+  if (s.id==='scroll-card-stack' && !/<h1\b/i.test(html)) {
+    html=html.replace('class="before"><b>Scroll card stack</b>','class="before"><h1 style="margin:0;font:inherit"><b>Scroll card stack</b></h1>');
+  }
+  const {bar,css} = demoLinks(s,end);
+  html=html.replace(/<\/head>/i,()=>css+'\n</head>')
+    .replace(/<body\b[^>]*>/i,tag=>tag+'\n'+bar);
+  // The dialog already places its close button first. File previews block
+  // a second autofocus request inside the frame.
+  if(s.id==='fabric-hover')html=html.replace('<button id="close" autofocus>','<button id="close">');
+  return html;
+}
+function sitemap(skills) {
+  const row=(url,image)=>'  <url><loc>'+esc(url)+'</loc>'+
+    (image?'<image:image><image:loc>'+esc(site+image)+'</image:loc></image:image>':'')+'</url>';
+  const rows=[row(site)];
+  for(const s of skills.filter(s=>!s.branch)) {
+    rows.push(row(s.url,s.cover));
+    if(s.demo)rows.push(row(s.url+'demo/'));
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${rows.join('\n')}
+</urlset>\n`;
+}
+module.exports={ libraryMeta, skillMeta, demoHTML, meta, sitemap };

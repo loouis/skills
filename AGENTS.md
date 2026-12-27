@@ -5,7 +5,7 @@ Louis's agent skills, published at https://github.com/loouis/skills. **This repo
 The GitHub About description is the README's opening line, word for word. GitHub shows it in the page title (`loouis/skills: …`), so it is the title search results show; change both together with `gh repo edit loouis/skills --description "…"`. The repository has 20 topics (GitHub's maximum) for search; keep them matched to what the library covers with `gh repo edit --add-topic`/`--remove-topic`.
 
 ## Website
-https://loouis.github.io/skills/ is the repository's homepage. `.github/workflows/pages.yml` validates, runs `build-site.cjs` and deploys on every push to `main`, so a push also publishes the site. It has a home page, one page per skill at `/<skill-name>/` (title and tags from `scripts/skill-pages.json`, plus description, canonical link, Open Graph image and structured data) and a copy of each skill folder beside it, so each demo runs live at `/<skill-name>/demo/`. Demos must only load files inside their own skill folder or pinned CDN files. The README landing pages, DEMOS.md and the gallery link to the live demos.
+A push to `main` deploys [the gallery](https://loouis.github.io/skills/) through `.github/workflows/pages.yml`. Read [the gallery guide](scripts/site/README.md) before changing covers, page copy, search, X links or the Pages build. Use the same editorial record for GitHub and the skill page. Keep unmerged examples out of the production build and sitemap. Portable demos may load their own files or pinned CDN files.
 
 ## What to do here
 - Add new skills under `skills/<group>/<category>/`, for example `skills/ui/sections/`.
@@ -19,14 +19,15 @@ https://loouis.github.io/skills/ is the repository's homepage. `.github/workflow
 - Commits here use GitHub's no-reply address for `loouis`, set automatically by `~/.gitconfig` for any `github.com/loouis/...` remote, so Louis's email stays out of the public history. Don't add a per-repo `user.email`.
 
 ## Folder contract
-See README.md → "Repo structure". In short: `skills/<group>/<category>/<skill-name>/` with `SKILL.md` (frontmatter `name` = folder name, a `description` that says what and when), `agents/openai.yaml` (`display_name`, `short_description`, `default_prompt` invoking `$<skill-name>`), `REFERENCES.md` (links only), and optional `assets/`, `references/`, `scripts/`, `demo/` (`index.html`, `PROMPT.md`, `preview.jpg` at 1280×720). Every group and category has a `README.md`; the category skills tables, the group category lists and the root README's library list are generated between `<!-- skills:… -->`, `<!-- categories:… -->` and `<!-- library:… -->` markers. Each skill folder also gets a generated `README.md` landing page (the page GitHub shows for the folder, so it is what search engines index): its search title (under 80 characters, name first, then the plain search phrase) and tags come from `scripts/skill-pages.json`. Add an entry there for every new skill; the validator fails without one or when the page is stale. Never hand-edit a skill's `README.md`.
+See README.md → "Repo structure". In short: `skills/<group>/<category>/<skill-name>/` with `SKILL.md` (frontmatter `name` = folder name, a `description` that says what and when), `agents/openai.yaml` (`display_name`, `short_description`, `default_prompt` invoking `$<skill-name>`), `REFERENCES.md` (links only), and optional `assets/`, `references/`, `scripts/`, `demo/` (`index.html`, `PROMPT.md`, `preview.jpg` at 1280×720). Every group and category has a `README.md`; the category skills tables, the group category lists and the root README's library list are generated between `<!-- skills:… -->`, `<!-- categories:… -->` and `<!-- library:… -->` markers. Each skill also has a generated GitHub landing page. Edit the record in `scripts/skill-pages.json` and the cover source, then regenerate. Never hand-edit a skill's `README.md`.
 
 ## Commands
 - `python3 install.py` — link every skill into `~/.claude/skills/` (`--dry-run` to preview).
-- `node scripts/build-previews.cjs [skill-name…]` — render `demo/preview.jpg` and `assets/skills-preview.jpg` (needs puppeteer; `NODE_PATH` may point at an existing install).
+- `node scripts/build-previews.cjs [skill-name…]` renders the actual demo screenshot using Puppeteer.
+- `node scripts/site/render-covers.cjs [skill-name…]` renders gallery and social images using Chrome and `playwright-core`.
 - `node scripts/build-gallery.cjs` — regenerate DEMOS.md, SCREENSHOTS.md/.html, the generated README lists and every skill's landing page.
 - `node scripts/validate-skills.cjs` — check every skill against the contract. Run before committing.
-- `node scripts/build-site.cjs [out-dir]` — build the website into `_site/` (not committed); `node scripts/serve-site.cjs` previews it at http://localhost:4317/ (also under `/skills/`).
+- `node scripts/build-site.cjs [out-dir]` builds and checks the website, including internal links and the image sitemap. Preview with `node scripts/serve-site.cjs` at http://localhost:4317/skills/.
 
 ## Prototypes
 - User-requested motion studies can live under `prototypes/<name>/` while their behavior is being reviewed. These are not installed skills and are excluded from generated library lists. Each prototype documents its local preview command and the remaining work before skill packaging.

@@ -5,19 +5,7 @@ const { ROOT, SKILLS, listSkills, categories, skillPages, needsQuotes } = requir
 const skills = listSkills(), pages = skillPages(), failures = [];
 const fail = (where, msg) => failures.push(`${where}: ${msg}`);
 
-function jpegSize(file) {
-  const d = fs.readFileSync(file); let o = 2;
-  if (d[0] !== 0xff || d[1] !== 0xd8) return null;
-  while (o + 8 < d.length) {
-    if (d[o] !== 0xff) { o++; continue; }
-    while (d[o] === 0xff) o++;
-    const m = d[o++]; if (m === 0xd9 || m === 0xda) break;
-    const len = d.readUInt16BE(o);
-    if ([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].includes(m)) return { w: d.readUInt16BE(o + 5), h: d.readUInt16BE(o + 3) };
-    o += len;
-  }
-  return null;
-}
+const { jpegSize, webpSize } = require('./site/image-size.cjs');
 
 const seen = new Map();
 for (const s of skills) {
@@ -50,12 +38,30 @@ for (const s of skills) {
     const p = path.join(s.dir, 'demo/preview.jpg');
     if (fs.existsSync(p)) { const z = jpegSize(p); if (!z || z.w !== 1280 || z.h !== 720) fail(at, `demo/preview.jpg is ${z ? z.w + 'x' + z.h : 'not a JPEG'}, expected 1280x720`); }
   }
-  // landing page: a search title and tags in scripts/skill-pages.json, rendered into README.md
+  // Editorial fields and the generated GitHub preview must stay in sync.
   const page = pages[s.name];
   if (!page || !page.title || !Array.isArray(page.tags) || !page.tags.length) fail(at, 'needs a title and tags in scripts/skill-pages.json');
   else if (page.title.length > 80) fail(at, `skill-pages.json title is ${page.title.length} chars (keep it under 80 so search results show it)`);
+  if (page) {
+    for (const field of ['name','summary','lesson','alt','tip','search']) {
+      if (typeof page[field] !== 'string' || !page[field].trim()) fail(at, 'needs '+field+' in scripts/skill-pages.json');
+    }
+    if (!Array.isArray(page.related) || new Set(page.related).size !== 2 ||
+        page.related.length !== 2 || page.related.some(id => id === s.name || !skills.some(s => s.name === id))) {
+      fail(at, 'choose two different related skills in the current checkout');
+    }
+    const jpg = path.join(ROOT, 'assets', 'covers', s.name + '.jpg');
+    const webp = jpg.replace(/\.jpg$/, '.webp');
+    const size = fs.existsSync(jpg) && jpegSize(jpg);
+    const thumb = fs.existsSync(webp) && webpSize(webp);
+    if (!size || size.w !== 1280 || size.h !== 720 || !thumb || thumb.w !== 768 || thumb.h !== 432) fail(at,'missing or invalid cover pair (run node scripts/site/render-covers.cjs)');
+  }
   const landing = path.join(s.dir, 'README.md');
-  if (!fs.existsSync(landing) || !fs.readFileSync(landing, 'utf8').includes(page ? `# ${page.title}\n` : '\0')) fail(at, 'README.md landing page is missing or out of date (run node scripts/build-gallery.cjs)');
+  const md = fs.existsSync(landing) ? fs.readFileSync(landing, 'utf8') : '';
+  if (!page || [`# ${page.title}\n`, page.summary, page.lesson, `![${page.alt}]`,
+      `/assets/covers/${s.name}.jpg`, s.ui.default_prompt].some(part => !md.includes(part))) {
+    fail(at, 'README.md landing page is missing or out of date (run node scripts/build-gallery.cjs)');
+  }
   // public hygiene
   for (const f of fs.readdirSync(s.dir, { recursive: true })) {
     const full = path.join(s.dir, f);

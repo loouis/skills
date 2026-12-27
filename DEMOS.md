@@ -1,11 +1,11 @@
 # Skill Demos
 
-Every visual skill has a portable demo, a rendered preview and the exact prompt to recreate or remix it.
+[Browse the preview gallery](https://loouis.github.io/skills/) or use the index below to find the standalone demos, original screenshots and prompts.
 
 ## Folder contract
 
 ```text
-skills/<category>/<skill-name>/
+skills/<group>/<category>/<skill-name>/
   demo/
     index.html     # standalone page: inline CSS, relative paths, no build step
     PROMPT.md      # minimal, recreation and remix prompts
@@ -19,7 +19,7 @@ A demo may load the skill's own files from `../assets/`, so the skill folder sta
 Open `demo/index.html` straight in a browser, or serve the skill folder:
 
 ```bash
-python3 -m http.server 4173 -d skills/<category>/<skill-name>
+python3 -m http.server 4173 -d skills/<group>/<category>/<skill-name>
 ```
 
 Then visit http://localhost:4173/demo/.
@@ -28,8 +28,10 @@ Then visit http://localhost:4173/demo/.
 
 ```bash
 node scripts/build-previews.cjs      # render demo/preview.jpg (needs puppeteer)
+node scripts/site/render-covers.cjs  # gallery and social images (playwright-core and Chrome)
 node scripts/build-gallery.cjs       # this file, SCREENSHOTS.md/.html, README lists
 node scripts/validate-skills.cjs     # check every skill against the folder contract
+node scripts/build-site.cjs          # build the site and check links and metadata
 ```
 
 ## Library coverage

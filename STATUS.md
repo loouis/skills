@@ -1,8 +1,11 @@
 # STATUS
 
-_Updated 2026-12-21._
+_Updated 2026-12-27._
 
 ## Completed
+
+- [Gallery and search](scripts/site/README.md) now share 34 covers, summaries and original examples across GitHub and the website. The production build checks 67 indexable URLs and 34 sitemap images. A local review can include eight extra examples. All 39 demos opened from the review, and 19 test searches returned the expected first result. Local Lighthouse SEO checks scored 100 on all 67 pages.
+- The Skills CLI lists all 34 packages after quoting 12 YAML descriptions. The text and lesson bodies are unchanged. Keep the packaging step after regenerating skill families.
 
 - [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) now offers Colour, White (fading divider) and Border (constant 1 px divider) in the same Matter demo. Open `demo/index.html#border`. CSS view timelines drive translation and opacity where supported. The JavaScript fallback matches the original curve. Checked both paths, reversal, keyboard, reduced motion, controls, short sections and 320–1711 px layouts. Two headless Chrome wheel traces per white variant at 1280 × 900 (720 px down and back) recorded no paint events or script callbacks during the gesture. Profile again in the receiving project. All 34 library checks and the local site build passed.
 
@@ -60,6 +63,8 @@ _Updated 2026-12-21._
 - Existing library: nine generated gooey-section skills, six GSAP transitions, two masking skills and the polished-metal skill. Previous source-parity, masking browser and material-preservation checks remain recorded in their packages/history.
 
 ## Current
+
+- The new gallery is on `codex/skill-previews`. Keep branch-only examples out of the Pages deployment. Original screenshots remain available under **Demo frame**. Run the check in [the gallery guide](scripts/site/README.md) before publishing or adding a skill.
 
 - Active `water-product-splash` refinement now records one-time evaluated-mesh reuse versus repeated subdivision memory, manifold-versus-optical-boundary checks, bounded trail reconstruction, preservation of accidentally removed closed pieces, and a depth twist for a stiff root fold. Two local visual gates hold in full-quality checks, while the receiving project's upper plume remains below its target. New branch-field lessons distinguish smooth boundary weights from a natural silhouette and preserve detached droplet shapes. All21 library skills validate; matching Codex references are synchronized. Generic demo/helpers and private source assets remain unchanged; no whole-image, user or motion approval.
 

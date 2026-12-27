@@ -1,353 +1,377 @@
 {
-  "blender-face-rigging": {
-    "title": "Blender Face Rigging · Facial animation with shape keys and drivers",
-    "tags": ["Blender", "facial rigging", "shape keys", "eyelid controls", "jaw animation", "corrective shapes", "Python"]
-  },
-  "button-underline": {
-    "title": "Button Underline · Animated CSS underlines for links and buttons",
-    "tags": ["CSS", "hover animation", "text link", "button", "optional icon", "keyboard focus", "React"]
-  },
-  "editorial-web-design": {
-    "title": "Editorial Web Design · Responsive layouts, typography and spacing",
-    "tags": ["editorial design", "layout", "typography", "responsive grids", "art direction", "motion"],
-    "localLinksOnly": true
-  },
-  "fabric-hover": {
-    "title": "Fabric Hover · WebGL cloth animation for image and video grids",
-    "tags": ["WebGL 2", "cloth simulation", "hover animation", "image gallery", "video", "pointer interaction", "JavaScript"]
-  },
   "ice-shard-menu": {
-    "title": "Ice Shard Menu · Interactive ice buttons and glass dropdown navigation",
-    "tags": ["ice button", "dropdown menu", "SVG", "glass refraction", "web animation", "accessible navigation"]
-  },
-  "bmx-trick-analysis": {
-    "title": "BMX Trick Analysis · Study rider style and animate BMX tricks",
-    "tags": ["BMX", "rider style", "trick analysis", "character animation", "video analysis", "Three.js", "Blender"]
-  },
-  "blender-polished-chrome": {
-    "title": "Blender Polished Chrome: realistic chrome and mirror-polished metal",
-    "tags": [
-      "Blender",
-      "Cycles",
-      "chrome material",
-      "polished metal",
-      "stainless steel",
-      "reflections",
-      "product rendering"
-    ]
-  },
-  "blender-screen-water": {
-    "title": "Blender Screen Water: FLIP water sheet and bubbles for tall displays",
-    "tags": [
-      "Blender",
-      "Cycles",
-      "FLIP fluid simulation",
-      "water sheet",
-      "bubbles",
-      "tall screen displays",
-      "seamless loop"
-    ]
-  },
-  "branching-rosette": {
-    "title": "Branching Rosette · Model and light coral-like forms in Blender",
-    "tags": ["Blender", "Cycles", "organic modelling", "branching forms", "coral-like", "reference matching", "macro lighting"]
-  },
-  "coastal-interior-render": {
-    "title": "Coastal Interior Render: photoreal Blender interiors in natural daylight",
-    "tags": [
-      "Blender",
-      "Cycles",
-      "interior rendering",
-      "architectural visualization",
-      "archviz",
-      "photorealism",
-      "daylight"
-    ]
-  },
-  "gooey-section-drift": {
-    "title": "Gooey section edge: Drift, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gooey-section-elastic": {
-    "title": "Gooey section edge: Elastic, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gooey-section-goo": {
-    "title": "Gooey section edge: Goo, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gooey-section-honey": {
-    "title": "Gooey section edge: Honey, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gooey-section-peel": {
-    "title": "Gooey section edge: Peel, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gooey-section-slosh": {
-    "title": "Gooey section edge: Slosh, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gooey-section-taffy": {
-    "title": "Gooey section edge: Taffy, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gooey-section-twin": {
-    "title": "Gooey section edge: Twin, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gooey-section-wave": {
-    "title": "Gooey section edge: Wave, a liquid scroll effect between page sections",
-    "tags": [
-      "gooey effect",
-      "scroll animation",
-      "liquid section divider",
-      "canvas",
-      "Webflow",
-      "React",
-      "Next.js"
-    ]
-  },
-  "gsap-transition-diagonal-tide": {
-    "title": "Diagonal Tide: hand-drawn GSAP page transition for websites",
-    "tags": [
-      "GSAP",
-      "page transitions",
-      "route transitions",
-      "SVG",
-      "web animation",
-      "Astro",
-      "Barba.js"
-    ]
-  },
-  "gsap-transition-double-swell": {
-    "title": "Double Swell: hand-drawn GSAP page transition for websites",
-    "tags": [
-      "GSAP",
-      "page transitions",
-      "route transitions",
-      "SVG",
-      "web animation",
-      "Astro",
-      "Barba.js"
-    ]
-  },
-  "gsap-transition-figure-eight": {
-    "title": "Figure Eight: hand-drawn GSAP page transition for websites",
-    "tags": [
-      "GSAP",
-      "page transitions",
-      "route transitions",
-      "SVG",
-      "web animation",
-      "Astro",
-      "Barba.js"
-    ]
-  },
-  "gsap-transition-signature-loop": {
-    "title": "Signature Loop: hand-drawn GSAP page transition for websites",
-    "tags": [
-      "GSAP",
-      "page transitions",
-      "route transitions",
-      "SVG",
-      "web animation",
-      "Astro",
-      "Barba.js"
-    ]
-  },
-  "gsap-transition-suite": {
-    "title": "Suite: hand-drawn GSAP page transition for websites",
-    "tags": [
-      "GSAP",
-      "page transitions",
-      "route transitions",
-      "SVG",
-      "web animation",
-      "Astro",
-      "Barba.js"
-    ]
-  },
-  "gsap-transition-wide-tide": {
-    "title": "Wide Tide: hand-drawn GSAP page transition for websites",
-    "tags": [
-      "GSAP",
-      "page transitions",
-      "route transitions",
-      "SVG",
-      "web animation",
-      "Astro",
-      "Barba.js"
-    ]
-  },
-  "logo-mask-motion": {
-    "title": "Logo Mask Motion: animate a line logo with masks and land on the artwork",
-    "tags": [
-      "logo animation",
-      "SVG animation",
-      "masking",
-      "motion design",
-      "monogram",
-      "Lottie",
-      "After Effects"
-    ]
-  },
-  "motion-director-film": {
-    "title": "Motion Director Film: product films and showreels made in code",
-    "tags": [
-      "Remotion",
-      "GSAP",
-      "motion design",
-      "product video",
-      "showreel",
-      "explainer video",
-      "ffmpeg"
-    ]
+    "title": "Ice Shard Menu · A glass dropdown with refracted edges",
+    "tags": ["ice button", "dropdown menu", "SVG", "glass refraction", "web animation", "accessible navigation"],
+    "name": "Ice Shard Menu",
+    "summary": "Build an accessible glass dropdown with faceted ice buttons, moving highlights and a seam that opens into the menu.",
+    "lesson": "Open Chapters, then move the pointer along the edge of the ice. The light follows the cut surface while the lettering holds still. Try the same menu with Tab, Enter and Escape.",
+    "alt": "A blue glass chapter menu suspended over fine underwater contour lines",
+    "tip": "Open Chapters and follow the light along the edge.",
+    "search": "glass menu frosted dropdown nav navigation navbar ice transparent header buttons frozen glassmorphism liquid glassy button shard glassmorphic iceberg cave shell skull ship papers",
+    "related": ["fabric-hover", "button-underline"]
   },
   "scroll-card-stack": {
-    "title": "Scroll Card Stack: sticky stacking cards with text that follows the scroll",
-    "tags": [
-      "scroll animation",
-      "sticky section",
-      "stacking cards",
-      "scroll-driven",
-      "CSS position sticky",
-      "vanilla JavaScript",
-      "Lenis"
-    ]
-  },
-  "scroll-section-reveal": {
-    "title": "Scroll Section Reveal: masked parallax between page sections",
-    "tags": [
-      "scroll animation",
-      "section reveal",
-      "parallax",
-      "scroll-driven",
-      "overflow clip",
-      "vanilla JavaScript"
-    ]
-  },
-  "vector-masking": {
-    "title": "Vector Masking: clean masks for overlapping vector logos and illustrations",
-    "tags": [
-      "SVG",
-      "vector masks",
-      "logo design",
-      "illustration",
-      "Figma",
-      "motion design"
-    ]
-  },
-  "water-optics-clear-studio": {
-    "title": "Water Optics · Clear Studio: clear water and droplets on products in Blender",
-    "tags": [
-      "Blender",
-      "Cycles",
-      "clear water",
-      "water droplets",
-      "refraction",
-      "ripples",
-      "product rendering"
-    ]
+    "title": "Scroll Card Stack · Sticky cards with synced text",
+    "tags": ["scroll animation", "sticky section", "stacking cards", "scroll-driven", "CSS position sticky", "vanilla JavaScript", "Lenis"],
+    "name": "Scroll Card Stack",
+    "summary": "Pin a stack of cards and move the heading, colour and button with each card as the reader scrolls forwards or back.",
+    "lesson": "Stop halfway through a change. The incoming card and its label should be halfway in together. Reverse the scroll before the next card lands to catch any text that runs on its own timer.",
+    "alt": "Five overlapping coloured cards with a different geometric symbol on each",
+    "tip": "Scroll slowly and reverse halfway through a card.",
+    "search": "stack cards on scroll sticky scrolling move moving pinned swipe deck stacked overlap card stacking",
+    "related": ["scroll-section-reveal", "gsap-transition-wide-tide"]
   },
   "water-pool-sunlight": {
-    "title": "Water Pool · Sunlight: pool caustics and underwater sun rays in Blender",
-    "tags": [
-      "Blender",
-      "Cycles",
-      "caustics",
-      "god rays",
-      "light shafts",
-      "underwater",
-      "swimming pool",
-      "seamless loop"
-    ]
+    "title": "Pool Sunlight · Underwater caustics in Blender Cycles",
+    "tags": ["Blender", "Cycles", "caustics", "god rays", "light shafts", "underwater", "swimming pool", "seamless loop"],
+    "name": "Pool Sunlight",
+    "summary": "Light a swimming pool in Blender with one moving map for rippled caustics on the floor and shafts of sunlight through the water.",
+    "lesson": "Switch between the floor and ray views. Follow one bright patch up through the water, then bring both passes back. They should point to the same opening in the moving surface.",
+    "alt": "Aqua pool tiles patterned with sunlight beneath pale diagonal rays",
+    "tip": "Compare the floor, the rays and both passes together.",
+    "search": "pool caustics light underwater rays sunlight through water swimming floor net of shadows volumetric ripples ray caustic learns float floats floating swimmer donut floatie",
+    "related": ["water-optics-clear-studio", "water-pouring"]
+  },
+  "fabric-hover": {
+    "title": "Fabric Hover · WebGL cloth effects for image grids",
+    "tags": ["WebGL 2", "cloth simulation", "hover animation", "image gallery", "video", "pointer interaction", "JavaScript"],
+    "name": "Fabric Hover",
+    "summary": "Make still images and video ripple together like fabric in a WebGL gallery. Compare silk, canvas, pleats and a flag in motion.",
+    "lesson": "Move across the space between two posters. The wave should carry into the next panel, but the gap should stay clear. Change the fabric, then let the gallery settle.",
+    "alt": "A cobalt record sleeve with white rings beside a red print of twisting black discs",
+    "tip": "Sweep across the prints and change the fabric.",
+    "search": "cloth hover ripple image photo textile distortion fabric gallery cursor waving flag material mouse effect wobble",
+    "related": ["ice-shard-menu", "scroll-section-reveal"]
+  },
+  "blender-face-rigging": {
+    "title": "Face Rigging · Blender shape keys and facial animation",
+    "tags": ["Blender", "facial rigging", "shape keys", "eyelid controls", "jaw animation", "corrective shapes", "Python"],
+    "name": "Face Rigging",
+    "summary": "Rig expressive faces in Blender with shape keys and drivers. Scrub a character study to compare eye aim, eyelid contact and jaw motion.",
+    "lesson": "Watch frames 7 to 13. The eyes reach their target before the head finishes turning. Then look at the blink from the side to check that the eyelid stays on the eye.",
+    "alt": "A green dragon glancing aside, blinking and grinning in three frames",
+    "tip": "Scrub the glance, blink and smile one at a time.",
+    "search": "face rig eyelid facial controls blink lips mouth jaw eye eyes expression eyebrows shape keys dragon character rigging animation smile",
+    "related": ["bmx-trick-analysis", "motion-director-film"]
+  },
+  "gooey-section-taffy": {
+    "title": "Taffy · A stretchy scroll edge with one soft bounce",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Taffy",
+    "summary": "Stretch a liquid edge between website sections as you scroll. Let go to see a single soft overshoot before it settles.",
+    "lesson": "Pull steadily, then stop. The edge follows your scroll smoothly until release, when a spring takes over. Watch it pass the resting line once on the way down.",
+    "alt": "A long rounded pull and the shallow return of a soft liquid divider",
+    "tip": "Pull steadily, let go and watch it bounce.",
+    "search": "wobble stretchy snap spring rebound goo divider liquid scroll gooey edge section wave transition wavy blob separator",
+    "related": ["gooey-section-elastic", "gooey-section-wave"]
+  },
+  "logo-mask-motion": {
+    "title": "Logo Mask Motion · Animate an SVG logo in pieces",
+    "tags": ["logo animation", "SVG animation", "masking", "motion design", "monogram", "Lottie", "After Effects"],
+    "name": "Logo Mask Motion",
+    "summary": "Animate a line logo with one mask per moving piece. Build the reveal in stages and finish on the exact outline of the original mark.",
+    "lesson": "Pause as the petals fan out. Hidden strokes should stay behind the front petal until the gap opens. Compare the final frame with the source, especially at the tips.",
+    "alt": "Five outlined petals spreading from a closed bud into a finished logo",
+    "tip": "Play the reveal, then inspect the mask for one petal.",
+    "search": "logo reveal animate draw line drawing stroke on motion write tracing animation svg path mark linework",
+    "related": ["vector-masking", "gsap-transition-signature-loop"]
   },
   "water-pouring": {
-    "title": "Water Pouring · Animate a glass filling with water in Blender",
-    "tags": [
-      "Blender",
-      "Cycles",
-      "water pouring",
-      "bubble animation",
-      "waterline",
-      "product rendering"
-    ]
+    "title": "Water Pouring · Fill a glass in Blender Cycles",
+    "tags": ["Blender", "Cycles", "water pouring", "bubble animation", "waterline", "product rendering"],
+    "name": "Water Pouring",
+    "summary": "Animate a clear stream filling a glass in Blender. Match the rising level to the pour, then follow the bubbles as they reach the surface.",
+    "lesson": "Watch the start and finish at low speed. The glass begins dry, the surface rises during the pour and the last bubble breaks after the stream has gone. Check the side view against the close-up.",
+    "alt": "A narrow stream enters a clear glass and sends air bubbles down through the water",
+    "tip": "Compare the full pour with the slow surface detail.",
+    "search": "drip drop dripping liquid pouring pour fill glass rising bubbles air pop flowing water splashing stream fizz",
+    "related": ["water-product-splash", "blender-screen-water"]
+  },
+  "gsap-transition-wide-tide": {
+    "title": "Wide Tide · A horizontal GSAP page wipe",
+    "tags": ["GSAP", "page transitions", "route transitions", "SVG", "web animation", "Astro", "Barba.js"],
+    "name": "Wide Tide",
+    "summary": "Create a wide GSAP page transition with long horizontal passes and turns outside the viewport. Compare desktop and portrait coverage.",
+    "lesson": "Track the edge where the stroke leaves the screen. Its rounded end should disappear past the side before the return pass comes in. Check the changeover with the portrait view beside it.",
+    "alt": "A broad ribbon sweeping across three horizontal passes with turns at the edges",
+    "tip": "Watch the turns move beyond the viewport.",
+    "search": "ink wipe horizontal transition wide sweep route flowing change pages page animation hand drawn svg",
+    "related": ["gsap-transition-diagonal-tide", "scroll-section-reveal"]
+  },
+  "scroll-section-reveal": {
+    "title": "Scroll Section Reveal · Masked parallax for web pages",
+    "tags": ["scroll animation", "section reveal", "parallax", "scroll-driven", "overflow clip", "vanilla JavaScript"],
+    "name": "Scroll Section Reveal",
+    "summary": "Reveal the next section beneath a moving edge with scroll-driven CSS and a JavaScript fallback. Compare three divider styles.",
+    "lesson": "Move the boundary across the big type and stop. The text in the lower panel should slip into view without moving the top panel. Reverse direction to see how the thin rule tracks the edge.",
+    "alt": "Acid yellow and blue panels meet across the oversized type of a radio schedule",
+    "tip": "Scroll through the divider, then switch its style.",
+    "search": "reveal next section on scroll pinned content overlay overlap parallax typography wipe",
+    "related": ["scroll-card-stack", "gooey-section-wave"]
+  },
+  "blender-polished-chrome": {
+    "title": "Polished Chrome · Mirror reflections in Blender",
+    "tags": ["Blender", "Cycles", "chrome material", "polished metal", "stainless steel", "reflections", "product rendering"],
+    "name": "Polished Chrome",
+    "summary": "Light mirror-polished metal in Blender with reflection cards. Compare satin, low roughness and controlled chrome on the same objects.",
+    "lesson": "Start with the most reflective material and follow the stripe around the ring. Add the reflection cards. A long dark band beside a bright one gives the curve a readable edge.",
+    "alt": "A chrome cylinder and polished ring reflecting long strips of studio light",
+    "tip": "Switch on the reflection cards and follow the dark band.",
+    "search": "shiny metal chrome mirror reflective steel silver jewellery metallic polish cylinder tap black taps kitchen faucet finishes",
+    "related": ["water-optics-clear-studio", "coastal-interior-render"]
+  },
+  "editorial-web-design": {
+    "title": "Editorial Web Design · Responsive type and layout",
+    "tags": ["editorial design", "layout", "typography", "responsive grids", "art direction", "motion"],
+    "localLinksOnly": true,
+    "name": "Editorial Web Design",
+    "summary": "Compose a responsive editorial page with a consistent type scale and spacing. Try an overlay, a masthead and an inset layout with the same art.",
+    "lesson": "Compare how much of the arch is visible in each composition. Shrink the window until the heading breaks across two lines. Look for a clear path from the image to the opening sentence.",
+    "alt": "A serif headline over a sunlit terracotta arch and a long courtyard shadow",
+    "tip": "Switch the composition without changing the copy.",
+    "search": "magazine type layout editorial website design landing page responsive spacing grid hierarchy font web",
+    "related": ["fabric-hover", "button-underline"]
+  },
+  "blender-screen-water": {
+    "title": "Screen Water · Loop a Blender FLIP waterfall for displays",
+    "tags": ["Blender", "Cycles", "FLIP fluid simulation", "water sheet", "bubbles", "tall screen displays", "seamless loop"],
+    "name": "Screen Water",
+    "summary": "Prepare a looping sheet of water for a tall screen in Blender. Study transparent folds, bright rims and bubble clusters against black.",
+    "lesson": "Compare the two lighting setups at the narrowest folds. The centre of the water should stay dark enough to separate the rim from the bubbles. This is a material study on a shaped surface. The full FLIP bake runs separately.",
+    "alt": "Two narrow curtains of water with silver edges on a black background",
+    "tip": "Compare the two lighting setups on a folded water sheet.",
+    "search": "glass clear flip sheet screen water bubbles clustered transparent seamless looping tall display falling waterfall",
+    "related": ["water-pouring", "water-optics-clear-studio"]
+  },
+  "button-underline": {
+    "title": "Button Underline · Animated CSS links and arrows",
+    "tags": ["CSS", "hover animation", "text link", "button", "optional icon", "keyboard focus", "React"],
+    "name": "Button Underline",
+    "summary": "Add a CSS underline that sweeps under a link or appears on hover. Pair it with an arrow and keep focus visible for keyboard navigation.",
+    "lesson": "Hold the pointer over the arrow, then move it back across the text. The line should stay active across both. Tab to the next link and compare the resting and hover-only versions.",
+    "alt": "A large underlined View work link with a diagonal arrow on a dark background",
+    "tip": "Hover the links, then use Tab to compare keyboard focus.",
+    "search": "line hover link underline anchor text button arrow icon focus pointer css",
+    "related": ["ice-shard-menu", "editorial-web-design"]
   },
   "water-product-splash": {
-    "title": "Water · Product Splash: product water splash renders in Blender",
-    "tags": [
-      "Blender",
-      "Cycles",
-      "water splash",
-      "liquid simulation",
-      "droplets",
-      "product CGI",
-      "product rendering"
-    ]
+    "title": "Product Splash · Sculpt water around a product in Blender",
+    "tags": ["Blender", "Cycles", "water splash", "liquid simulation", "droplets", "product CGI", "product rendering"],
+    "name": "Product Splash",
+    "summary": "Shape a suspended water splash around a product in Blender. Separate the broad sheet, thin folded edges and droplets under studio lighting.",
+    "lesson": "Hide the labels and trace the outline of the product through the water. Restore them to see how the sheet changes direction at contact. This is an optical study of a single pose.",
+    "alt": "A folded ribbon of clear water wraps around a red cylinder on deep blue",
+    "tip": "Toggle the annotations to see the water on its own.",
+    "search": "water splash product frozen liquid drink can bottle rim droplets splashing advertising branding packshot",
+    "related": ["water-pouring", "water-optics-clear-studio"]
+  },
+  "vector-masking": {
+    "title": "Vector Masking · Clean overlaps in SVG artwork",
+    "tags": ["SVG", "vector masks", "logo design", "illustration", "Figma", "motion design"],
+    "name": "Vector Masking",
+    "summary": "Build precise SVG masks for overlapping shapes. Keep the source paths whole while clipping hidden strokes and controlling the final gap.",
+    "lesson": "Look at the vertical edge where the two outer pieces slide behind the centre. Open the mask view to check the cutout. A clean overlap keeps a single line weight through the join.",
+    "alt": "Two rounded outlined blocks sliding behind a contrasting centre panel",
+    "tip": "Inspect the cutout, then compare the finished join.",
+    "search": "svg cut out mask path clipping logo gaps illustration interlocking letter vector clip cutout",
+    "related": ["logo-mask-motion", "gsap-transition-signature-loop"]
+  },
+  "motion-director-film": {
+    "title": "Motion Director Film · Plan a product film in code",
+    "tags": ["Remotion", "GSAP", "motion design", "product video", "showreel", "explainer video", "ffmpeg"],
+    "name": "Motion Director Film",
+    "summary": "Turn a creative brief into a short film with Remotion or GSAP. Plan the shots, map cuts to a timeline and review the final sequence.",
+    "lesson": "Start with three frames that establish the product, reveal a detail and return to the full shape. Mark the cuts on one timeline. Watch the transitions at normal speed before refining individual frames.",
+    "alt": "A film timeline with three framed views of a green ring, edit points and a waveform",
+    "tip": "Start with the brief and the timing plan.",
+    "search": "product video film movie trailer show reel animation edit storyboard demo remotion explainer motion direction",
+    "related": ["logo-mask-motion", "bmx-trick-analysis"]
+  },
+  "coastal-interior-render": {
+    "title": "Coastal Interiors · Natural daylight in Blender Cycles",
+    "tags": ["Blender", "Cycles", "interior rendering", "architectural visualization", "archviz", "photorealism", "daylight"],
+    "name": "Coastal Interiors",
+    "summary": "Render a coastal interior in Blender with soft daylight, warm timber and quiet stone. Study the joinery at room scale and in close-up.",
+    "lesson": "Compare the grain direction on adjacent panels. Check the narrow shadow below the stone top and how the tap meets the work surface. The sample isolates the joinery and light in one corner.",
+    "alt": "A brass tap over pale stone with oak cabinets in soft natural light",
+    "tip": "Compare the wide view with the material detail.",
+    "search": "room lighting house kitchen furniture home apartment architectural render warm beach interior design natural light living daylight",
+    "related": ["blender-polished-chrome", "water-pool-sunlight"]
+  },
+  "water-optics-clear-studio": {
+    "title": "Clear Water Optics · Droplet refraction in Blender",
+    "tags": ["Blender", "Cycles", "clear water", "water droplets", "refraction", "ripples", "product rendering"],
+    "name": "Clear Water Optics",
+    "summary": "Study refraction in Blender Cycles with a clear droplet, an air cavity and folded water. Control the highlights where water meets a surface.",
+    "lesson": "Compare the same background through a droplet and a pocket of air. Follow the direction of the bend near the rim. Toggle the raw render to check which small features survive denoising.",
+    "alt": "A clear bead of water and an air pocket bending the same pale studio light",
+    "tip": "Compare the droplet with the air pocket.",
+    "search": "glass refraction clear water wet droplets optics folded reflections surface studio tabletop product liquid macro drops",
+    "related": ["water-product-splash", "water-pool-sunlight"]
+  },
+  "branching-rosette": {
+    "title": "Branching Rosette · Model organic coral in Blender",
+    "tags": ["Blender", "Cycles", "organic modelling", "branching forms", "coral-like", "reference matching", "macro lighting"],
+    "name": "Branching Rosette",
+    "summary": "Rebuild a branching coral form from a photo or a short turn in Blender. Compare the editable stem guides with a fused, lit surface.",
+    "lesson": "Follow a single fork from its base to its tips. Match the spacing in the guide view before adding thickness. Check the silhouette again once the narrow stems join into a single surface.",
+    "alt": "Fine amber branches beside their fused teal coral form with golden tips",
+    "tip": "Follow the same fork from guide to finished surface.",
+    "search": "grow organic branches coral plant rosette branching sculpture tree forks marine growth",
+    "related": ["coastal-interior-render", "blender-polished-chrome"]
+  },
+  "bmx-trick-analysis": {
+    "title": "BMX Trick Analysis · Rider animation from video",
+    "tags": ["BMX", "rider style", "trick analysis", "character animation", "video analysis", "Three.js", "Blender"],
+    "name": "BMX Trick Analysis",
+    "summary": "Break down a BMX trick frame by frame. Compare rider posture, bike rotation and landing timing with the movement in your game.",
+    "lesson": "Mark the last frame on the ramp, the top of the jump and the first tyre contact. Track the shoulders separately from the front axle. The bike can start to come back under the rider before the torso straightens.",
+    "alt": "Side view of a BMX bike in the air with wheel positions marked along the jump",
+    "tip": "Read the guide with a short riding clip to hand.",
+    "search": "bike bmx rider reference video motion sports trick riding physics character pose animation game bicycle jumps tiny planet world backflip",
+    "related": ["blender-face-rigging", "motion-director-film"]
+  },
+  "gooey-section-drift": {
+    "title": "Drift · A travelling liquid edge on scroll",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Drift",
+    "summary": "Move the crest of a liquid section divider sideways as the visitor scrolls. Reverse the direction to send it back across the page.",
+    "lesson": "Keep the pointer still and scroll down. The crest should travel to the right while the edge is stretched. Scroll back up to send it left. Once the edge relaxes, the next crest waits near your pointer.",
+    "alt": "Successive curves show the crest of the page divider moving to the right",
+    "tip": "Scroll both ways with the pointer still.",
+    "search": "lateral drifting sideways wave crest liquid divider scroll gooey edge section transition wavy goo blob separator",
+    "related": ["gooey-section-wave", "gooey-section-slosh"]
+  },
+  "gooey-section-elastic": {
+    "title": "Elastic · A springy scroll divider with overshoot",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Elastic",
+    "summary": "Build a spring-driven divider that overshoots its target, bounces back and settles between two sections as you scroll.",
+    "lesson": "Make a short, sharp scroll and release it. The edge can overshoot even while you are pulling. Watch the first rebound, then the smaller return. Compare it with the quieter release in Taffy.",
+    "alt": "A bright spring-shaped boundary with contour lines on either side of its resting point",
+    "tip": "Make a short flick and watch the rebound.",
+    "search": "rubber spring bounce stretch overshoot rebound elastic liquid divider scroll gooey edge section wave transition wavy goo blob separator",
+    "related": ["gooey-section-taffy", "gooey-section-peel"]
+  },
+  "gooey-section-goo": {
+    "title": "Goo · A sticky liquid divider for scrolling pages",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Goo",
+    "summary": "Pull up a tight peak between two web sections with a little dip on either side. Scroll speed drives the height of the effect.",
+    "lesson": "Put the pointer just off centre and nudge the page. Look at the shallow troughs beside the peak. They hold the pull in one place even as the middle rises.",
+    "alt": "A narrow liquid crest with a small dip on each side",
+    "tip": "Place the pointer off centre and scroll.",
+    "search": "slime goo blob bulge sticky centre center tight pull liquid divider scroll gooey edge section wave transition wavy separator",
+    "related": ["gooey-section-taffy", "gooey-section-twin"]
+  },
+  "gooey-section-honey": {
+    "title": "Honey · A slow, viscous scroll effect for section edges",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Honey",
+    "summary": "Give a web page a heavy liquid boundary that rises gently under scroll pressure and slowly droops back into a straight divider.",
+    "lesson": "Give the page a steady pull, then let go. Follow the broad shoulder as it falls. The long release is the point of this version. Compare its final few pixels of motion with Peel.",
+    "alt": "A wide amber pool drooping through a series of closely spaced contours",
+    "tip": "Release the scroll and follow the slow return.",
+    "search": "drip slow heavy molasses honey thick droop liquid divider scroll gooey edge section wave transition wavy goo blob separator",
+    "related": ["gooey-section-goo", "gooey-section-peel"]
+  },
+  "gooey-section-peel": {
+    "title": "Peel · A liquid scroll edge with a slow trailing pull",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Peel",
+    "summary": "Create a two-stage release between scrolling sections. The stretched edge drains quickly at first and holds a small tail before settling.",
+    "lesson": "Scroll far enough to make a pronounced pull. Compare how quickly the first half of the height disappears with the time the last little peak takes to flatten.",
+    "alt": "A descending liquid edge drawn in stages from a long pull to a shallow tail",
+    "tip": "Scroll fast, stop and watch the final few pixels.",
+    "search": "peeling drain slow tail fast release liquid divider scroll gooey edge section wave transition wavy goo blob separator",
+    "related": ["gooey-section-taffy", "gooey-section-elastic"]
+  },
+  "gooey-section-slosh": {
+    "title": "Slosh · A tilting liquid divider on scroll",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Slosh",
+    "summary": "Make one side of a section boundary rise as the other dips. A change in scroll direction reverses the tilt across the page.",
+    "lesson": "Keep the pointer near the middle and reverse the scroll. Watch the shoulders trade places around the same central point. This is the clearest way to see the difference from a single crest.",
+    "alt": "One side of a liquid boundary lifting while the other falls",
+    "tip": "Change direction halfway through a tilt.",
+    "search": "asymmetric lean tilt one side sloshing sideways liquid divider scroll gooey edge section wave transition wavy goo blob separator",
+    "related": ["gooey-section-drift", "gooey-section-wave"]
+  },
+  "gooey-section-twin": {
+    "title": "Twin · A double crest between scrolling sections",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Twin",
+    "summary": "Add two linked bulges to a scroll-driven section edge. A smaller crest follows the main pull along the same continuous surface.",
+    "lesson": "Start just to the left of centre to leave space for the smaller crest. Follow the saddle between the two as the edge rises. Both belong to the same boundary.",
+    "alt": "A tall liquid bulge and a second smaller crest sharing one edge",
+    "tip": "Pull from the left to see the smaller crest.",
+    "search": "double two blob bumps twin small big liquid divider scroll gooey edge section wave transition wavy goo separator",
+    "related": ["gooey-section-goo", "gooey-section-drift"]
+  },
+  "gooey-section-wave": {
+    "title": "Wave · A broad rolling divider on scroll",
+    "tags": ["gooey effect", "scroll animation", "liquid section divider", "canvas", "Webflow", "React", "Next.js"],
+    "name": "Wave",
+    "summary": "Use a wide, soft wave to connect two sections of a web page. The crest spreads with scroll speed and eases back to a level edge.",
+    "lesson": "Compare a gentle scroll with a quick flick. The base of the wave broadens as its height increases. A soft shoulder beside the crest keeps the silhouette slightly asymmetric.",
+    "alt": "A broad rolling wave with a smooth shoulder trailing to the right",
+    "tip": "Compare a gentle scroll with a quick flick.",
+    "search": "wave shape rolling curve smooth gentle soft wide waves liquid divider scroll gooey edge section transition wavy goo blob separator",
+    "related": ["gooey-section-drift", "gooey-section-slosh"]
+  },
+  "gsap-transition-diagonal-tide": {
+    "title": "Diagonal Tide · A slanted GSAP page transition",
+    "tags": ["GSAP", "page transitions", "route transitions", "SVG", "web animation", "Astro", "Barba.js"],
+    "name": "Diagonal Tide",
+    "summary": "Draw a rising diagonal stroke across the viewport, expand it over a route change and reveal the next page along the same curve.",
+    "lesson": "Follow the leading edge from the lower left. At the thickest point, check the opposite corners in both the desktop and portrait views. Neither should expose the next page early.",
+    "alt": "A thick diagonal brush stroke with two sweeping bends",
+    "tip": "Check the diagonal against the corners of both screens.",
+    "search": "diagonal tilt slanted corner sweep change pages page animation route wipe ink transition hand drawn svg",
+    "related": ["gsap-transition-wide-tide", "gsap-transition-double-swell"]
+  },
+  "gsap-transition-double-swell": {
+    "title": "Double Swell · A two-crest GSAP page wipe",
+    "tags": ["GSAP", "page transitions", "route transitions", "SVG", "web animation", "Astro", "Barba.js"],
+    "name": "Double Swell",
+    "summary": "Transition between pages with a single GSAP stroke that climbs twice. Time the route change for the moment both waves fill the view.",
+    "lesson": "Track the low turn between the two crests. The stroke should flow through it without stopping. Check the gap underneath the second crest just before the content switches.",
+    "alt": "A continuous ribbon rising into two high arches separated by a low turn",
+    "tip": "Follow the low turn between the two waves.",
+    "search": "two waves swells twin arc change pages page animation route wipe ink transition hand drawn svg",
+    "related": ["gsap-transition-wide-tide", "gsap-transition-figure-eight"]
+  },
+  "gsap-transition-figure-eight": {
+    "title": "Figure Eight · A looping GSAP page transition",
+    "tags": ["GSAP", "page transitions", "route transitions", "SVG", "web animation", "Astro", "Barba.js"],
+    "name": "Figure Eight",
+    "summary": "Trace a loose figure eight over a page with GSAP. Expand both loops until the screen is covered, swap the content and draw away.",
+    "lesson": "Watch the second pass through the centre. The two open pockets should close before the page changes. Slow the demo to check where the last patch of the old page disappears.",
+    "alt": "A hand-drawn ribbon looping into a sideways figure eight",
+    "tip": "Follow the crossing at the centre of the loops.",
+    "search": "infinity 8 crossover shape loop change pages page animation route wipe ink transition hand drawn svg",
+    "related": ["gsap-transition-signature-loop", "gsap-transition-suite"]
+  },
+  "gsap-transition-signature-loop": {
+    "title": "Signature Loop · A handwritten GSAP transition",
+    "tags": ["GSAP", "page transitions", "route transitions", "SVG", "web animation", "Astro", "Barba.js"],
+    "name": "Signature Loop",
+    "summary": "Use a handwritten flourish as a GSAP route transition. A long stroke sweeps up, folds over itself and carries the next page into view.",
+    "lesson": "Follow the rising stroke into the small upper turn. Compare its crossover with the more even loops of Figure Eight. The last flourish carries the line out through the side.",
+    "alt": "A single handwritten stroke looping over its path and sweeping out to the right",
+    "tip": "Watch the small upper loop and the long exit.",
+    "search": "signature loop handwriting swirl flourish change pages page animation route wipe ink transition hand drawn svg",
+    "related": ["logo-mask-motion", "gsap-transition-figure-eight"]
+  },
+  "gsap-transition-suite": {
+    "title": "Suite · A sweeping S-curve transition in GSAP",
+    "tags": ["GSAP", "page transitions", "route transitions", "SVG", "web animation", "Astro", "Barba.js"],
+    "name": "Suite",
+    "summary": "Add a hand-drawn S-shaped page wipe with GSAP. Start with the Tidal sweep path and compare it with five other transition shapes.",
+    "lesson": "Watch the stroke start above the fold and wind down the page. Change to Wide Tide without changing the timing. Its turns move out of sight, so a larger part of the motion runs sideways.",
+    "alt": "An S-shaped brush stroke bending from the top to the bottom of a page",
+    "tip": "Compare the default sweep with Wide Tide.",
+    "search": "tidal suite arc covering wave fill change pages page animation route wipe ink transition hand drawn svg",
+    "related": ["gsap-transition-wide-tide", "gsap-transition-double-swell"]
   }
 }
