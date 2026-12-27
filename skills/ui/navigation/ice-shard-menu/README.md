@@ -6,7 +6,7 @@ Build an accessible glass dropdown with faceted ice buttons, moving highlights a
 
 [![A blue glass chapter menu suspended over fine underwater contour lines](../../../../assets/covers/ice-shard-menu.jpg)](https://loouis.github.io/skills/ice-shard-menu/demo/)
 
-[Open demo](https://loouis.github.io/skills/ice-shard-menu/demo/) · [Skill page](https://loouis.github.io/skills/ice-shard-menu/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2130576262183964734)
+[Open demo](https://loouis.github.io/skills/ice-shard-menu/demo/) · [Skill page](https://loouis.github.io/skills/ice-shard-menu/) · [Install this skill](https://loouis.github.io/skills/install/#ice-shard-menu) · [How I made it](https://loouis.github.io/skills/made/ice-shard-menu/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md) · [Original on X](https://x.com/loouis___/status/2130576262183964734)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Open Chapters, then move the pointer along the edge of the ice. The light follow
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill ice-shard-menu
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/ice-shard-menu`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $ice-shard-menu to add the ice button and rising-seam dropdown to my site.
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
