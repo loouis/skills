@@ -37,7 +37,7 @@ function meta({title, description, url, image, alt, schema, unlisted=false, type
 function libraryMeta(skills) {
   const listed=skills.filter(s=>!s.branch);
   const title='UI/UX, web and motion design skills for Codex and Claude Code';
-  const description='Explore free design skills by Louis Smith. Try interactive UI demos, compare motion effects and follow Blender projects from the finished work to the prompt.';
+  const description='Explore Louis Smith’s free design skills. Try interactive UI and Three.js demos, compare motion effects and follow Blender projects from the result to the prompt.';
   const image=site+'assets/skills-preview.jpg';
   const list = { '@type':'ItemList', numberOfItems:listed.length,
     itemListElement:listed.map((s,i)=>({ '@type':'ListItem',position:i+1,name:s.info.name,url:s.url })) };

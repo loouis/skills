@@ -24,12 +24,14 @@ const sets=review===main?[main]:[main,review];
 const samples=[
   ['glass menu','ice-shard-menu'],['sticky cards','scroll-card-stack'],
   ['pool caustics','water-pool-sunlight'],['logo reveal','logo-mask-motion'],
-  ['3D interaction','fabric-hover'],['3d web','fabric-hover'],['WebGL shader','fabric-hover'],['WebGL 2','fabric-hover'],
+  ['3D interaction','fabric-hover'],['3d web','threejs-curved-deck'],['BMX planet','bmx-trick-analysis'],['WebGL shader','fabric-hover'],['WebGL 2','fabric-hover'],
   ['cloth hover','fabric-hover'],['liquid divider','gooey-section-taffy'],
   ['water pouring','water-pouring'],['face rig','blender-face-rigging'],
   ['chrome','blender-polished-chrome'],['product video','motion-director-film'],
   ['ink wipe','gsap-transition-wide-tide'],['iceberg button','ice-shard-menu'],
   ['black and chrome tap','blender-polished-chrome'],['tiny planet','bmx-trick-analysis'],
+  ['curved deck','threejs-curved-deck'],['poster carousel','threejs-curved-deck'],
+  ['Three.js carousel','threejs-curved-deck'],['bent cards','threejs-curved-deck'],
   ['learns to float','water-pool-sunlight'],['I want a glass nav','ice-shard-menu'],
   ['glsas menu','ice-shard-menu'],['a sticky list of cards','scroll-card-stack'],
   ['a portfolio hero with editorial typography','editorial-web-design'],
@@ -66,7 +68,9 @@ function testSearch(cards){
   }
   assert.equal(ids('liquid dividers').length,9);
   assert.equal(ids('gsap transitions').length,6);
-  for(const term of ['Three.js','threejs'])assert(!ids(term).includes('bmx-trick-analysis'));
+  for(const term of ['Three.js','threejs','three js'])assert.deepEqual(ids(term),['threejs-curved-deck']);
+  assert(!ids('Blender').includes('threejs-curved-deck'));
+  assert(ids('3d web').includes('fabric-hover'));
   const records=cards.map(searchRecord);
   const motion=records.filter(s=>s.areas.includes('motion'));
   assert.equal(motion.filter(s=>s.category==='ui-page-transitions').length,6);
@@ -79,7 +83,7 @@ function testSearch(cards){
   }
   assert.equal(new Set(cards.map(s=>s.info.adapt)).size,cards.length);
   assert.deepEqual(ids('creative coding for Claude Code'),ids('creative coding for Codex'));
-  assert.equal(ids('creative coding').length,4);
+  assert.equal(ids('creative coding').length,5);
   assert.equal(ids('How I made it').length,cards.filter(c=>c.post).length);
   assert.deepEqual(ids('zzzzzz'),[]);
   assert.deepEqual(ids('https://example.com/ice-shard-menu'),[]);

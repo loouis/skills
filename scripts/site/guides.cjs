@@ -26,11 +26,12 @@ const guides=[
     ]},
   {id:'creative-coding',label:'Creative coding',title:'Creative coding skills for Claude Code and Codex',
     focus:['Start with','one interaction.'],
-    description:'Use Codex or Claude Code to make a ripple on a poster, a liquid scroll divider or a hand-drawn route change. Test each effect in a working example.',
+    description:'Try a curved Three.js gallery, a rippling poster, a liquid divider and hand-drawn transitions. Adapt an interaction with Codex or Claude Code.',
     lead:'Try the demo before you install the skill. Pick one detail you want to keep, like the delay after you stop scrolling. Give the agent a real page and ask it to preserve that detail at phone and desktop widths.',
     prompt:'Add a liquid divider to one section of my site. Keep the existing layout, let me compare two versions and use a straight edge for reduced motion.',
     next:['compare','Try the liquid dividers'],
     steps:[
+      ['threejs-curved-deck','Bend a deck of posters','Drag once slowly, then flick. Watch the bend change direction and trail the motion as the next poster comes to rest.'],
       ['fabric-hover','Move a poster like fabric','Move off the image quickly. Look for a clean return to rest and check that the texture stays attached to the poster.'],
       ['gooey-section-taffy','Connect two sections','Scroll quickly and let go. Watch the slight rebound. Compare it with the heavier release in Honey.'],
       ['gsap-transition-wide-tide','Hide a page swap','The ink needs to cover every edge before the route changes. Check the exact frame of the swap on a portrait screen.'],

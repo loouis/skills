@@ -21,6 +21,7 @@ node scripts/build-previews.cjs ice-shard-menu
 
 # When the artwork or render changes
 node scripts/site/render-covers.cjs ice-shard-menu
+node scripts/site/render-readme-gifs.cjs
 node scripts/site/render-small-assets.cjs install
 
 # After any skill or page change
@@ -30,6 +31,8 @@ node scripts/site/test-site.cjs
 node scripts/build-site.cjs
 node scripts/serve-site.cjs
 ```
+
+The GitHub README and the individual Ice Shard Menu and Curved Deck guides use staggered GIFs from the actual demos in `assets/featured/`. Their `picture` tags select a still when reduced motion is enabled. Run the GIF command before regenerating the guides. The site uses the lighter MP4 previews and static covers.
 
 The cover renderer writes one 1280 × 720 JPEG for GitHub and shared links and one 768 × 432 WebP for the grid. Omitting the name rebuilds all project covers. Link previews have a separate renderer. The gallery generator also quotes ambiguous YAML descriptions on import, including those from generated families.
 
@@ -61,7 +64,7 @@ SKILLS_PROFILE_ART="$PROFILE_PNG" node scripts/site/render-identity.cjs
 SKILLS_PROFILE_ART="$PROFILE_PNG" node scripts/site/render-identity.cjs "$ARTWORK"
 ```
 
-Use fresh output folders. Keep both proof directories private. The HTML proof embeds its fonts in `assets/type.css`. The HTTP build places WOFF2 in its output. The root README starts with the description, navigation and three examples. Keep it free of a header image. The black “View my skills” artwork belongs to the profile. Link previews fit the same 1800 × 600 profile PNG on black. If the artwork is unavailable, omit `SKILLS_PROFILE_ART` and set `SKILLS_FONT_DIR` to draw the cursor with WebGL 2 and local Matter. The renderer needs Chrome and `playwright-core`. Only the 1280 × 720 link image belongs in the gallery build. Apply the separate 1280 × 640 sharing card only after approval.
+Use fresh output folders. Keep both proof directories private. The HTML proof embeds its fonts in `assets/type.css`. The HTTP build places WOFF2 in its output. The root README starts with the description, navigation and four examples. Use a separate row for Demo, Code and Prompt across the full table width. Check the 320 px and 390 px layouts. Keep it free of a header image. The black “View my skills” artwork belongs to the profile. Link previews fit the same 1800 × 600 profile PNG on black. If the artwork is unavailable, omit `SKILLS_PROFILE_ART` and set `SKILLS_FONT_DIR` to draw the cursor with WebGL 2 and local Matter. The renderer needs Chrome and `playwright-core`. Only the 1280 × 720 link image belongs in the gallery build. Apply the separate 1280 × 640 sharing card only after approval.
 
 Check the first and last filtered index rows, opening the mobile menu, resetting search, keyboard playback, still labels, a direct index link, navigation without JavaScript and the fallback fonts. Verify both themes at phone, tablet and desktop widths.
 
@@ -100,7 +103,7 @@ Keep task language and spelling variants in [search.js](search.js). Add represen
 
 Public links use the URLs in [lib.cjs](../lib.cjs). Change the portfolio address in [collection.cjs](collection.cjs) and the root README if it moves. Share a skill’s Pages URL for its dedicated artwork. Example URLs can also carry search state, such as `#q=pool+caustics` and `#posts=1`.
 
-The GitHub menu close-up and the two-effect comparison image are generated from the menu demo and transition curves. To refresh them, run `node scripts/site/render-covers.cjs ice-shard-menu gooey-section-taffy`. Inspect the two skill covers it also renders before committing.
+The GitHub menu still and the two-effect comparison image are generated from the menu demo and transition curves. To refresh them, run `node scripts/site/render-covers.cjs ice-shard-menu gooey-section-taffy`. Inspect the two skill covers it also renders before committing.
 
 The comparison starts on a still. **Copy pair link** shares the chosen effects. Play or scrub to switch to **Copy frame link**. That button pauses playback and includes the 60 Hz frame number and playback speed in the fragment, for example `#gsap-transition-figure-eight,gsap-transition-signature-loop&frame=26&speed=0.25`.
 

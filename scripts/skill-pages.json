@@ -11,6 +11,18 @@
     "search": "glass menu frosted dropdown nav navigation navbar ice transparent header buttons frozen glassmorphism liquid glassy button shard glassmorphic iceberg cave shell skull ship papers crystal ui refraction translucent floating drawer hamburger opening control",
     "related": ["fabric-hover", "button-underline"]
   },
+  "threejs-curved-deck": {
+    "title": "Curved Deck · A Three.js poster carousel that bends on drag",
+    "tags": ["Three.js", "poster carousel", "vertex shader", "WebGL", "drag", "gallery", "momentum"],
+    "name": "Curved Deck",
+    "summary": "Swipe through a set of posters in Three.js. The faster you drag, the more the paper bends. Let go and it settles into place.",
+    "lesson": "I adapted this from a gallery I built in Three.js. Drag slowly, then flick the posters back the other way. The bend follows your hand and relaxes just after the poster stops.",
+    "alt": "A curved pink and black poster sits between two prints that turn away at the edges of a Three.js carousel.",
+    "tip": "Swipe to bend the posters or use the arrow keys to step through them.",
+    "adapt": "Keep my gallery, captions and links. Curve the cards as I drag and snap to one poster on release. Check a quick reversal, a phone swipe and reduced motion.",
+    "search": "threejs three js 3d web creative coding curved deck poster carousel bent cards endless loop portfolio horizontal scroll drag gallery ribbon paper vertex shader deformation textures webgl",
+    "related": ["scroll-card-stack", "fabric-hover"]
+  },
   "scroll-card-stack": {
     "title": "Scroll Card Stack · Sticky cards with synced text",
     "tags": ["scroll animation", "sticky section", "stacking cards", "scroll-driven", "CSS position sticky", "vanilla JavaScript", "Lenis"],

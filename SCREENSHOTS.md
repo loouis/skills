@@ -2,7 +2,7 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 32
+- Captured demos: 33
 - Format: JPEG
 
 ## 3d/fluids (5)
@@ -86,6 +86,16 @@ Build, animate and repair expressive character faces in Blender. Use for AI-assi
 [Open the live demo](https://loouis.github.io/skills/blender-face-rigging/demo/) · [Skill](skills/3d/rigging/blender-face-rigging) · [Prompt](skills/3d/rigging/blender-face-rigging/demo/PROMPT.md)
 
 ![Blender Face Rigging: Fit facial controls and animate coordinated expressions](skills/3d/rigging/blender-face-rigging/demo/preview.jpg)
+
+## 3d/threejs (1)
+
+### threejs-curved-deck
+
+Use when building a Three.js poster carousel or a horizontally draggable portfolio gallery with a curved ribbon, velocity-driven paper bends, touch input, keyboard navigation and snap-to-card motion.
+
+[Open the live demo](https://loouis.github.io/skills/threejs-curved-deck/demo/) · [Skill](skills/3d/threejs/threejs-curved-deck) · [Prompt](skills/3d/threejs/threejs-curved-deck/demo/PROMPT.md)
+
+![Curved Deck: Build a Three.js poster carousel that bends on drag](skills/3d/threejs/threejs-curved-deck/demo/preview.jpg)
 
 ## motion/film (0)
 

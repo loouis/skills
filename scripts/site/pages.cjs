@@ -109,9 +109,9 @@ function card(s,root,end,eager=false,anchor=false,code='') {
   </article>`;
 }
 // Gallery filters can overlap. Keep the installer's directory and source paths unique.
-const areas = s=>s.group==='ui' && ['sections','page-transitions','interactions'].includes(s.topic)
+const areas = s=>s.topic==='threejs' ? ['threejs'] : s.group==='ui' && ['sections','page-transitions','interactions'].includes(s.topic)
   ? ['ui','motion'] : [s.group];
-const searchRecord = s=>({areas:areas(s),collections:guides.filter(g=>g.steps.some(([id])=>id===s.id)).map(g=>g.label),id:s.id,title:s.info.name,display:s.display,group:s.group,category:s.slug,section:shortCategory(s),headline:s.info.title,
+const searchRecord = s=>({areas:areas(s),collections:guides.filter(g=>g.steps.some(([id])=>id===s.id)).map(g=>g.label),id:s.id,title:s.info.name,display:s.display,group:s.topic==='threejs'?'threejs':s.group,category:s.slug,section:shortCategory(s),headline:s.info.title,
     summary:s.info.summary,keys:s.info.search,tags:s.tags,branch:s.branch,demo:!!s.demo,post:s.post?.post,thread:s.post?.breakdown});
 function listing(cards, end) {
   const first=new Set();
@@ -142,7 +142,7 @@ function listing(cards, end) {
       ${Object.entries(groups).map(([k,n])=>{const total=data.filter(s=>s.areas.includes(k)).length;return total?filter(k,k==='3d'?'Blender':n,total):''}).join('')}
     </div>
     <div class="refine" role="group" aria-label="Filter by availability">
-      ${toggler('demos','Demos')}${toggler('onx','On X')}${extra.length?toggler('extra','Branch previews'):''}
+      ${toggler('demos','Demos')}${toggler('onx','On X')}${extra.length?toggler('extra','Branches'):''}
     </div>
     <div class="layout" role="group" aria-label="Layout">
       ${view('gallery','Grid','M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z')}
@@ -153,7 +153,6 @@ function listing(cards, end) {
     <a class="match-collection" hidden></a>
     <a id="compare-wipes" href="compare/${end}#gsap" hidden>Compare six GSAP transitions ${icon('right',15)}</a>
     <a id="compare-edges" href="compare/${end}#liquid" hidden>Compare nine liquid dividers ${icon('right',15)}</a>
-    <a id="webgl-study" href="fabric-hover/${end}" hidden>Fabric Hover · native WebGL 2 ${icon('right',15)}</a>
     <a id="surf-study" hidden><span></span> ${icon('up',14)}</a>
     <a id="surf-guide" data-posts="${posts.surf.post},${posts.surf.breakdown}" href="${surfGuide}" hidden>All 7 surf studies on GitHub ${icon('up',14)}</a>
   </div><button id="reset" type="button">Reset filters</button></div>

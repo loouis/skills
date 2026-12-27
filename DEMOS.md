@@ -36,13 +36,14 @@ node scripts/build-site.cjs          # build the site and check links and metada
 
 ## Library coverage
 
-- Total: 34
-- With demos: 32
+- Total: 35
+- With demos: 33
 - 3d/fluids: 5
 - 3d/interiors: 1
 - 3d/materials: 1
 - 3d/organic-forms: 1
 - 3d/rigging: 1
+- 3d/threejs: 1
 - motion/film: 1
 - motion/logo: 1
 - motion/scroll: 2
@@ -67,6 +68,7 @@ node scripts/build-site.cjs          # build the site and check links and metada
 | blender-polished-chrome | 3d/materials | [Open](https://loouis.github.io/skills/blender-polished-chrome/demo/) | [HTML](skills/3d/materials/blender-polished-chrome/demo/index.html) | [Preview](skills/3d/materials/blender-polished-chrome/demo/preview.jpg) | [Prompt](skills/3d/materials/blender-polished-chrome/demo/PROMPT.md) |
 | branching-rosette | 3d/organic-forms | [Open](https://loouis.github.io/skills/branching-rosette/demo/) | [HTML](skills/3d/organic-forms/branching-rosette/demo/index.html) | [Preview](skills/3d/organic-forms/branching-rosette/demo/preview.jpg) | [Prompt](skills/3d/organic-forms/branching-rosette/demo/PROMPT.md) |
 | blender-face-rigging | 3d/rigging | [Open](https://loouis.github.io/skills/blender-face-rigging/demo/) | [HTML](skills/3d/rigging/blender-face-rigging/demo/index.html) | [Preview](skills/3d/rigging/blender-face-rigging/demo/preview.jpg) | [Prompt](skills/3d/rigging/blender-face-rigging/demo/PROMPT.md) |
+| threejs-curved-deck | 3d/threejs | [Open](https://loouis.github.io/skills/threejs-curved-deck/demo/) | [HTML](skills/3d/threejs/threejs-curved-deck/demo/index.html) | [Preview](skills/3d/threejs/threejs-curved-deck/demo/preview.jpg) | [Prompt](skills/3d/threejs/threejs-curved-deck/demo/PROMPT.md) |
 | logo-mask-motion | motion/logo | [Open](https://loouis.github.io/skills/logo-mask-motion/demo/) | [HTML](skills/motion/logo/logo-mask-motion/demo/index.html) | [Preview](skills/motion/logo/logo-mask-motion/demo/preview.jpg) | [Prompt](skills/motion/logo/logo-mask-motion/demo/PROMPT.md) |
 | scroll-card-stack | motion/scroll | [Open](https://loouis.github.io/skills/scroll-card-stack/demo/) | [HTML](skills/motion/scroll/scroll-card-stack/demo/index.html) | [Preview](skills/motion/scroll/scroll-card-stack/demo/preview.jpg) | [Prompt](skills/motion/scroll/scroll-card-stack/demo/PROMPT.md) |
 | scroll-section-reveal | motion/scroll | [Open](https://loouis.github.io/skills/scroll-section-reveal/demo/) | [HTML](skills/motion/scroll/scroll-section-reveal/demo/index.html) | [Preview](skills/motion/scroll/scroll-section-reveal/demo/preview.jpg) | [Prompt](skills/motion/scroll/scroll-section-reveal/demo/PROMPT.md) |

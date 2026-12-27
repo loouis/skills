@@ -249,13 +249,11 @@
         study.href=related.href;
         study.querySelector('span').textContent=related.name;
       }
-      const relatedWebGL=/\bthree[. -]?js\b/i.test(raw);
-      one('#webgl-study').hidden=!relatedWebGL;
       const motion=group==='motion'||/^motion( design)?$/i.test(raw.trim());
       const has=type=>found.some(s=>s.category===type);
       one('#compare-wipes').hidden=!(motion||/gsap|transition|wipe/i.test(raw)||category==='ui-page-transitions')||!has('ui-page-transitions');
       one('#compare-edges').hidden=!(motion||/liquid|gooey|divider/i.test(raw)||category==='ui-sections')||!has('ui-sections');
-      one('.empty').hidden=found.length>0||!surf.hidden||relatedWebGL;
+      one('.empty').hidden=found.length>0||!surf.hidden;
       one('#clear').hidden=!input.value;
       one('.finder kbd').hidden=!!input.value;
       one('.feedback').hidden=!filtering;
@@ -263,7 +261,6 @@
       const n=found.length;
       one('#result').textContent=n+(n===1?' skill':' skills')+(category&&first?' in '+first.section:'')+(raw&&first?' · Best match is '+first.title:'');
       if(!surf.hidden)one('#result').textContent=n?n+' skills · Separate surf branch':'Separate surf branch';
-      if(!n&&relatedWebGL)one('#result').textContent='No matching Three.js demo';
       hint.hidden=!suggest||!!input.value;
       const phrase=raw.toLowerCase().replace(/-/g,' ');
       const topic=paths.find(p=>phrase.includes(p.name.toLowerCase())||phrase.includes(p.query));

@@ -7,8 +7,9 @@ const buckets=[
   ['Motion design','Time your scroll effects, logos, films and character movement.','collections/motion-design/',s=>s.group==='motion'],
   ['Liquid scroll dividers','Choose how a section edge pulls, wobbles and settles.','compare/#liquid',s=>s.topic==='sections'],
   ['GSAP page transitions','Compare hand-drawn SVG wipes at the exact frame of a page change.','compare/#gsap',s=>s.topic==='page-transitions'],
+  ['Three.js','Build a poster carousel that bends as you swipe.','#area=threejs',s=>s.topic==='threejs'],
   ['Blender water','Study liquid, optics, bubbles, product splashes and underwater lighting.','collections/blender-water-simulation/',s=>s.group==='3d'&&s.topic==='fluids'],
-  ['3D and Blender','Light chrome and interiors, rig a face or build a branching form.','#area=3d',s=>s.group==='3d'&&s.topic!=='fluids'],
+  ['3D and Blender','Light chrome and interiors, rig a face or build a branching form.','#area=3d',s=>s.group==='3d'&&!['fluids','threejs'].includes(s.topic)],
   ['Games','Test arcs, timing and landings.','#area=gaming',s=>s.group==='gaming']
 ];
 

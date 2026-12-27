@@ -4,16 +4,40 @@ Free UI/UX, web design and motion design skills for Codex and Claude Code, from 
 
 <table>
 <tr>
-<td width="41%" align="center"><a href="https://loouis.github.io/skills/ice-shard-menu/demo/"><img width="308" src="assets/featured/ice-shard-menu.jpg" alt="Try the glass menu with ice edges"></a></td>
-<td width="500"><strong><a href="https://loouis.github.io/skills/ice-shard-menu/demo/">Ice Shard Menu</a></strong><br>A dropdown that catches the light.<br><a href="https://loouis.github.io/skills/ice-shard-menu/demo/">Demo</a> · <a href="skills/ui/navigation/ice-shard-menu/" title="Open Ice Shard Menu on GitHub">Code</a> · <a href="https://loouis.github.io/skills/ice-shard-menu/#use">Prompt</a></td>
+<td colspan="3" width="50%" align="center"><a href="https://loouis.github.io/skills/ice-shard-menu/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/featured/ice-shard-menu.jpg"><img width="385" src="assets/featured/ice-shard-menu.gif" alt="Open and close the glass chapter menu over a blue cave"></picture></a></td>
+<td colspan="3" width="50%"><strong><a href="https://loouis.github.io/skills/ice-shard-menu/demo/">Ice Shard Menu</a></strong><br>A dropdown that catches the light.</td>
 </tr>
 <tr>
-<td width="41%" align="center"><a href="https://loouis.github.io/skills/scroll-card-stack/demo/"><img width="308" src="assets/covers/scroll-card-stack.jpg" alt="Try five cards that stack as you scroll"></a></td>
-<td width="500"><strong><a href="https://loouis.github.io/skills/scroll-card-stack/demo/">Scroll Card Stack</a></strong><br>Sticky cards with synced text.<br><a href="https://loouis.github.io/skills/scroll-card-stack/demo/">Demo</a> · <a href="skills/motion/scroll/scroll-card-stack/" title="Open Scroll Card Stack on GitHub">Code</a> · <a href="https://loouis.github.io/skills/scroll-card-stack/#use">Prompt</a></td>
+<td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/ice-shard-menu/demo/" title="Ice Shard Menu · Demo">Demo</a></td>
+<td colspan="2" width="34%" align="center"><a href="skills/ui/navigation/ice-shard-menu/" title="Ice Shard Menu · Code">Code</a></td>
+<td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/ice-shard-menu/#use" title="Ice Shard Menu · Prompt">Prompt</a></td>
 </tr>
 <tr>
-<td width="41%" align="center"><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/"><img width="308" src="assets/covers/water-pool-sunlight.jpg" alt="Compare shafts of sunlight and ripples on pool tiles"></a></td>
-<td width="500"><strong><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/">Pool Sunlight</a></strong><br>Pool caustics and rays in Blender.<br><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/">Demo</a> · <a href="skills/3d/fluids/water-pool-sunlight/" title="Open Pool Sunlight on GitHub">Code</a> · <a href="https://loouis.github.io/skills/water-pool-sunlight/#use">Prompt</a></td>
+<td colspan="3" width="50%" align="center"><a href="https://loouis.github.io/skills/threejs-curved-deck/demo/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/covers/threejs-curved-deck.jpg"><img width="385" src="assets/featured/threejs-curved-deck.gif" alt="Drag a curved set of posters in Three.js"></picture></a></td>
+<td colspan="3" width="50%"><strong><a href="https://loouis.github.io/skills/threejs-curved-deck/demo/">Curved Deck</a></strong><br>Swipe through a Three.js gallery.</td>
+</tr>
+<tr>
+<td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/threejs-curved-deck/demo/" title="Curved Deck · Demo">Demo</a></td>
+<td colspan="2" width="34%" align="center"><a href="skills/3d/threejs/threejs-curved-deck/" title="Curved Deck · Code">Code</a></td>
+<td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/threejs-curved-deck/#use" title="Curved Deck · Prompt">Prompt</a></td>
+</tr>
+<tr>
+<td colspan="3" width="50%" align="center"><a href="https://loouis.github.io/skills/scroll-card-stack/demo/"><img width="385" src="assets/covers/scroll-card-stack.jpg" alt="Try five cards that stack as you scroll"></a></td>
+<td colspan="3" width="50%"><strong><a href="https://loouis.github.io/skills/scroll-card-stack/demo/">Scroll Card Stack</a></strong><br>Sticky cards with synced text.</td>
+</tr>
+<tr>
+<td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/scroll-card-stack/demo/" title="Scroll Card Stack · Demo">Demo</a></td>
+<td colspan="2" width="34%" align="center"><a href="skills/motion/scroll/scroll-card-stack/" title="Scroll Card Stack · Code">Code</a></td>
+<td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/scroll-card-stack/#use" title="Scroll Card Stack · Prompt">Prompt</a></td>
+</tr>
+<tr>
+<td colspan="3" width="50%" align="center"><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/"><img width="385" src="assets/covers/water-pool-sunlight.jpg" alt="Compare shafts of sunlight and ripples on pool tiles"></a></td>
+<td colspan="3" width="50%"><strong><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/">Pool Sunlight</a></strong><br>Pool caustics and rays in Blender.</td>
+</tr>
+<tr>
+<td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/water-pool-sunlight/demo/" title="Pool Sunlight · Demo">Demo</a></td>
+<td colspan="2" width="34%" align="center"><a href="skills/3d/fluids/water-pool-sunlight/" title="Pool Sunlight · Code">Code</a></td>
+<td colspan="2" width="33%" align="center"><a href="https://loouis.github.io/skills/water-pool-sunlight/#use" title="Pool Sunlight · Prompt">Prompt</a></td>
 </tr>
 </table>
 
@@ -24,7 +48,7 @@ I’m [Louis](https://loouis.co). When I work out how to get a glass edge to cat
 # Design skills for AI agents
 
 <!-- library:start -->
-**34 skills** · [Compare effects](https://loouis.github.io/skills/compare/) · [Explore collections](https://loouis.github.io/skills/collections/) · [All demos and prompts](DEMOS.md)
+**35 skills** · [Compare effects](https://loouis.github.io/skills/compare/) · [Explore collections](https://loouis.github.io/skills/collections/) · [All demos and prompts](DEMOS.md)
 
 **[UI/UX and web design](https://loouis.github.io/skills/collections/ui-ux-web-design/)**<br>
 [Ice Shard Menu](skills/ui/navigation/ice-shard-menu/) · [Fabric Hover (WebGL 2)](skills/ui/interactions/fabric-hover/) · [Editorial Web Design](skills/ui/layout/editorial-web-design/) · [Button Underline](skills/ui/navigation/button-underline/) · [Vector Masking](skills/ui/masking/vector-masking/)
@@ -38,6 +62,9 @@ I’m [Louis](https://loouis.co). When I work out how to get a glass edge to cat
 
 **[GSAP page transitions](https://loouis.github.io/skills/compare/#gsap)**<br>
 [Wide Tide](skills/ui/page-transitions/gsap-transition-wide-tide/) · [Diagonal Tide](skills/ui/page-transitions/gsap-transition-diagonal-tide/) · [Double Swell](skills/ui/page-transitions/gsap-transition-double-swell/) · [Figure Eight](skills/ui/page-transitions/gsap-transition-figure-eight/) · [Signature Loop](skills/ui/page-transitions/gsap-transition-signature-loop/) · [Suite](skills/ui/page-transitions/gsap-transition-suite/)
+
+**[Three.js](https://loouis.github.io/skills/#area=threejs)**<br>
+[Curved Deck](skills/3d/threejs/threejs-curved-deck/)
 
 **[Blender water](https://loouis.github.io/skills/collections/blender-water-simulation/)**<br>
 [Pool Sunlight](skills/3d/fluids/water-pool-sunlight/) · [Water Pouring](skills/3d/fluids/water-pouring/) · [Screen Water](skills/3d/fluids/blender-screen-water/) · [Product Splash](skills/3d/fluids/water-product-splash/) · [Clear Water Optics](skills/3d/fluids/water-optics-clear-studio/)

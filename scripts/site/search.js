@@ -29,7 +29,7 @@
   const split=s=>[...new Set(s.split(' ').filter(w=>w&&!common.has(w)).map(stem))];
   const index=items.map(s=>{
     const fields=[s.id,s.title,s.display,s.headline,s.tags.join(' '),s.keys+' '+(s.collections||[]).join(' ')+(s.post?' x post':''),s.summary,
-      s.section+' '+s.group+' '+(s.group==='3d'?'Blender':s.group==='ui'?'web design interface':s.group==='gaming'?'games':'motion design')].map(norm);
+      s.section+' '+s.group+' '+(s.group==='threejs'?'three js interactive graphics':s.group==='3d'?'Blender':s.group==='ui'?'web design interface':s.group==='gaming'?'games':'motion design')].map(norm);
     const tokens=fields.map(f=>f.split(' ').map(stem));
     return {item:s, fields, tokens, section:split(norm(s.section)).join(' ')};
   });

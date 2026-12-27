@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curved Deck · Three.js</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#111;background:#f7f6f1;font:400 16px/1.25 Matter,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"ss01" 1}
+body,h1,p{margin:0}
+main{--edge:clamp(18px,4.8vw,76px);position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100svh;min-height:430px;background:radial-gradient(ellipse 95% 76% at 52% 26%,#fffefa 10%,#f4f3ed 83%,#eeede8)}
+html:not(.skill-embedded) body:has(#skill-links) main{height:calc(100svh - 45px)}
+main header,main footer,main nav{display:flex;align-items:center;justify-content:space-between}
+main header{padding:clamp(20px,4.7vh,50px) var(--edge) 0;gap:16px}
+h1{font-size:clamp(36px,5vw,84px);font-weight:500;letter-spacing:-.053em;line-height:1.08}
+#hint{font-size:clamp(16px,1.45vw,24px);letter-spacing:-.03em;line-height:1.3}
+canvas{display:block;width:100%;height:100%;min-height:0;cursor:grab;touch-action:pan-y pinch-zoom;outline-offset:-5px;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas.held{cursor:grabbing}
+main footer{margin:0 var(--edge);border-top:1px solid #24242150;padding:clamp(12px,2.6vh,28px) 0 max(clamp(19px,4.5vh,46px),env(safe-area-inset-bottom));gap:8px}
+.caption{display:flex;align-items:baseline;gap:clamp(14px,2.6vw,38px);font-size:clamp(22px,2.5vw,45px);letter-spacing:-.05em;font-weight:500}
+.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#counter{font:400 clamp(13px,1.07vw,18px)/1 "Matter Mono",ui-monospace,monospace;letter-spacing:-.04em}
+main nav{gap:10px}
+button{display:grid;width:clamp(48px,4.4vw,72px);aspect-ratio:1;place-items:center;border:1px solid #181818;border-radius:50%;cursor:pointer;color:inherit;background:none;touch-action:manipulation}
+button:active{transform:scale(.96)}
+@media(hover:hover){button:hover{background:#111;color:white}}
+button svg{width:56%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,canvas:focus-visible{outline:3px solid #164ec7}
+@media(max-width:760px){
+  main header{display:block}
+  h1{font-size:clamp(36px,10.9vw,64px)}
+  #hint{margin-top:9px}
+}
+@media(max-height:525px) and (min-width:540px){
+  main{min-height:280px}
+  main header{display:flex;padding-top:12px}
+  h1{font-size:32px}#hint{font-size:15px;margin-top:0}
+  main footer{padding:8px 0 10px}
+  button{width:44px}
+}
+html[data-cover] main{display:block;height:100svh;min-height:0}
+html[data-cover] main :is(header,footer){display:none}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Curved Deck</h1><p id="hint">Drag the posters or use the arrows.</p></header>
+<canvas tabindex="0" aria-label="Poster carousel. Use the left and right arrow keys." aria-describedby="hint announcement">Five graphic posters in a curved gallery.</canvas>
+<footer>
+<div class="caption" aria-hidden="true"><span id="counter">01 / 05</span><span id="label">Swell</span></div>
+<span class="sr-only" id="announcement" role="status" aria-atomic="true"></span>
+<nav aria-label="Poster controls">
+<button type="button" aria-label="Previous poster"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12H2M11 3l-9 9 9 9"/></svg></button>
+<button type="button" aria-label="Next poster"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20M13 3l9 9-9 9"/></svg></button>
+</nav>
+</footer>
+</main>
+<script src="../assets/three.min.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/surface.js"></script>
+<script src="../assets/deck.js"></script>
+<script src="prints.js"></script>
+<script src="controls.js"></script>
+</body>
+</html>

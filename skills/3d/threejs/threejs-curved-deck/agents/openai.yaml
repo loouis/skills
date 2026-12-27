@@ -1,0 +1,4 @@
+interface:
+  display_name: "Curved Deck"
+  short_description: "Build a Three.js poster carousel that bends on drag"
+  default_prompt: "Use $threejs-curved-deck to turn my portfolio into a swipeable Three.js gallery with curved posters."

@@ -61,7 +61,7 @@ function install(cards,end){
     const at=ids.indexOf(s.id);
     if(at<0)throw Error('Rebuild installer thumbnails for '+s.id);
     const tile=[columns,rows,at%columns,Math.floor(at/columns)];
-    return {...record,name:record.title,kind:record.section,groupId:s.group,group:s.groupLabel,tile};
+    return {...record,name:record.title,kind:record.section,groupId:record.group,group:s.topic==='threejs'?'Three.js':s.groupLabel,tile};
   });
   const example=main[0];
   return {slug:'install',page:'install',title:'Install design skills for Codex and Claude Code',

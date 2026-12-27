@@ -52,6 +52,13 @@
       ]
     },
     {
+      "title": "Three.js",
+      "description": "Build a poster carousel that bends as you swipe.",
+      "skills": [
+        "threejs-curved-deck"
+      ]
+    },
+    {
       "title": "Blender water",
       "description": "Study liquid, optics, bubbles, product splashes and underwater lighting.",
       "skills": [

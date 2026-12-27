@@ -101,7 +101,7 @@
     image.style.backgroundSize = (100*cols)+'% '+(100*lines)+'%';
     image.style.backgroundPosition = (100*x/Math.max(1,cols-1))+'% '+(100*y/Math.max(1,lines-1))+'%';
     row.querySelector('strong').textContent = name;
-    row.querySelector('.ip-kind').textContent = kind ? group + ' · ' + kind : group;
+    row.querySelector('.ip-kind').textContent = kind && kind !== group ? group + ' · ' + kind : group;
     row.querySelector('.ip-summary').textContent = summary;
     const box = row.querySelector('input');
     box.value = id;
