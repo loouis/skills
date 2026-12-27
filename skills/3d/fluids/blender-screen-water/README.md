@@ -6,7 +6,7 @@ Prepare a looping sheet of water for a tall screen in Blender. Study transparent
 
 [![Two narrow curtains of water with silver edges on a black background](../../../../assets/covers/blender-screen-water.jpg)](https://loouis.github.io/skills/blender-screen-water/demo/)
 
-[Open demo](https://loouis.github.io/skills/blender-screen-water/demo/) · [Skill page](https://loouis.github.io/skills/blender-screen-water/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/blender-screen-water/demo/) · [Skill page](https://loouis.github.io/skills/blender-screen-water/) · [Install this skill](https://loouis.github.io/skills/install/#blender-screen-water) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Compare the two lighting setups at the narrowest folds. The centre of the water 
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill blender-screen-water
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/blender-screen-water`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $blender-screen-water to create a clear descending water sheet with clustere
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
