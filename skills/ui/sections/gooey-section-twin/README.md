@@ -6,7 +6,7 @@ Add two linked bulges to a scroll-driven section edge. A smaller crest follows t
 
 [![A tall liquid bulge and a second smaller crest sharing one edge](../../../../assets/covers/gooey-section-twin.jpg)](https://loouis.github.io/skills/gooey-section-twin/demo/)
 
-[Open demo](https://loouis.github.io/skills/gooey-section-twin/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-twin/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gooey-section-twin/demo/) · [Skill page](https://loouis.github.io/skills/gooey-section-twin/) · [Install this skill](https://loouis.github.io/skills/install/#gooey-section-twin) · [Compare effects](https://loouis.github.io/skills/compare/#gooey-section-twin) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Start just to the left of centre to leave space for the smaller crest. Follow th
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gooey-section-twin
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gooey-section-twin`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gooey-section-twin to add the twin gooey edge between the sections of this 
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
