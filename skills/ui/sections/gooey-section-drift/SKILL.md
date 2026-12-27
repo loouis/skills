@@ -1,6 +1,6 @@
 ---
 name: gooey-section-drift
-description: Rebuilds the 'Drift' gooey section edge from Louis's motion labs (gooey-sections.html, tab 7): the crest surfs sideways along the edge in the direction you scroll. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the drift goo or drift edge, or wants a section edge whose bulge travels or surfs sideways as you scroll, or for gooey sections tab 7, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly.
+description: "Rebuilds the 'Drift' gooey section edge from Louis's motion labs (gooey-sections.html, tab 7): the crest surfs sideways along the edge in the direction you scroll. The boundary between two page sections acts like a liquid surface driven by scroll speed. Use this skill whenever the user asks for the drift goo or drift edge, or wants a section edge whose bulge travels or surfs sideways as you scroll, or for gooey sections tab 7, on a plain HTML page, a Webflow site or a React/Next.js app, even if they only name the feel. It ships a verified 1:1 port of the lab engine, so the result matches the lab exactly."
 ---
 
 # Gooey section edge: Drift
