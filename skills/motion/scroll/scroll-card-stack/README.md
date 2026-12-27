@@ -6,7 +6,7 @@ Pin a stack of cards and move the heading, colour and button with each card as t
 
 [![Five overlapping coloured cards with a different geometric symbol on each](../../../../assets/covers/scroll-card-stack.jpg)](https://loouis.github.io/skills/scroll-card-stack/demo/)
 
-[Open demo](https://loouis.github.io/skills/scroll-card-stack/demo/) · [Skill page](https://loouis.github.io/skills/scroll-card-stack/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/scroll-card-stack/demo/) · [Skill page](https://loouis.github.io/skills/scroll-card-stack/) · [Install this skill](https://loouis.github.io/skills/install/#scroll-card-stack) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Stop halfway through a change. The incoming card and its label should be halfway
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill scroll-card-stack
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/scroll-card-stack`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $scroll-card-stack to build a section where the cards stack up as you scroll
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
