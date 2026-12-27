@@ -108,6 +108,37 @@ async function render(page,s) {
   },'data:image/png;base64,'+png.toString('base64'));
   fs.writeFileSync(s.image,Buffer.from(large,'base64'));
   fs.writeFileSync(s.image.replace(/\.jpg$/,'.webp'),Buffer.from(small,'base64'));
+  // The compact README row needs the glass to hold up at phone size.
+  // Frame the trigger and first option in the actual demo, leaving the full
+  // four-chapter composition for the gallery and individual skill page.
+  if(s.id==='ice-shard-menu'){
+    await page.setViewportSize({width:720,height:405});
+    await page.addStyleTag({content:`
+      main,figure{width:720px!important;min-height:405px!important;height:405px!important}
+      nav{top:3px!important;left:74px!important;transform:scale(2.55)!important}
+      nav .tap-hint{display:none!important}
+      nav .ice-leaf{left:-22.4px!important;--ice-inset:30%!important}
+      nav .ice-leaf li:nth-child(n+2){visibility:hidden}
+      nav ice-shard{--ice-width:224px;--ice-type-size:25px}
+      figure .chart{transform:scale(1.8) translateX(-9%)}
+    `});
+    const first=page.locator('nav .ice-leaf a').first();
+    await first.hover({position:{x:28,y:37}});
+    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))});
+    const out=path.join(ROOT,'assets','featured');
+    fs.mkdirSync(out,{recursive:true});
+    await page.screenshot({type:'jpeg',quality:90,path:path.join(out,'ice-shard-menu.jpg'),animations:'disabled'});
+  }
+}
+async function renderPair(page) {
+  // Compose from the engines' curves. The same link preview represents
+  // both comparison modes, even when a link opens at a particular frame.
+  const panel=async id=>{
+    const art=await graphic(cards.find(s=>s.id===id));
+    return '<div style="overflow:hidden;width:640px;height:720px"><div style="width:1280px;transform:translateX(-25%)">'+art+'</div></div>';
+  };
+  await page.setContent(wrapper('<div style="display:flex">'+await panel('gooey-section-taffy')+await panel('gsap-transition-figure-eight')+'</div>'));
+  await page.screenshot({path:path.join(ROOT,'assets','compare.jpg'),type:'jpeg',quality:90});
 }
 (async()=>{
   const browser = await chromium.launch({executablePath:process.env.CHROME_PATH,channel:process.env.CHROME_PATH?undefined:'chrome',args:['--enable-unsafe-swiftshader']});
@@ -116,7 +147,11 @@ async function render(page,s) {
     for(const arg of args) if(!queue.some(s=>s.id===arg)) throw Error('Unknown skill '+arg);
     for(const s of queue) {
       const p = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'reduce'});
-      try { await render(p,s); console.log('cover',s.id); } finally { await p.close(); }
+      try {
+        await render(p,s);
+        if(s.id==='gooey-section-taffy' || (s.id==='gsap-transition-figure-eight' && !queue.some(c=>c.id==='gooey-section-taffy')))await renderPair(p);
+        console.log('cover',s.id);
+      } finally { await p.close(); }
     }
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

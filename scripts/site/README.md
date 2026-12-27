@@ -4,7 +4,7 @@ The gallery, GitHub skill pages and shared links use the same cover and the same
 
 ## Add a skill
 
-1. Add a record to [skill-pages.json](../skill-pages.json). Its position sets the default browsing order. Keep the exact installable name as the key. Write a short display name, a search title under 80 characters, and a summary describing the result and tool. Give the reader a specific detail to inspect in `lesson` and a short action in `tip`.
+1. Add a record to [skill-pages.json](../skill-pages.json). Its position sets the default browsing order. Keep the exact installable name as the key. Write a short display name, a search title under 80 characters, and a summary describing the result and tool. Give the reader a specific detail to inspect in `lesson`, a short action in `tip` and an `adapt` example for their existing project. Name what to preserve and a concrete check. Both the GitHub page and the Codex and Claude Code prompt choices use that example.
 2. Describe what is visible in `alt`. Supply accurate tags, everyday terms in `search` and two distinct `related` skill IDs. Check a broad search and an exact name. The current format is illustrated by `ice-shard-menu`.
 3. When a skill has an original public example, add the verified X status ID as a string in [posts.json](posts.json). One post can credit several skills. Use `breakdown` for the follow-up. Check both links while signed out.
 4. Choose a 16:9 composition in [render-covers.cjs](render-covers.cjs). Use an existing render, an isolated view of the demo or an illustration in [artwork.cjs](artwork.cjs). Keep the subject readable on a phone. Preserve the real demo screenshot for the **Demo frame** control.
@@ -39,7 +39,7 @@ Visit [the local build](http://localhost:4317/skills/). Check a phone width and 
 
 The site follows the device colour scheme until a visitor chooses light or dark. Keep the page background warm white or near black, with #ff0090 on large letters and indicators. Use the higher-contrast link token for small text. Matter Medium 500 sets titles, Matter Regular 400 carries descriptions and Matter Mono Medium 500 marks IDs and keyboard shortcuts. Use the `ss01` alternate and keep the optical space after the k in Skills. The normal public build uses installed typefaces and a system fallback.
 
-On a wide screen, lay out the work in groups of three across 14 columns with 14 px gaps. Give the first project six columns and the others four each. Reverse that rhythm on the next row. Keep all 16:9 compositions uncropped. At 1000 px use two projects per row, then one at 620 px. Index and gallery share links, filters and order. A project code marks the catalogue position before filtering. Keep `S` for main and `B` for review studies. A link such as `#area=motion&layout=index` opens the index with a filter.
+On a wide screen, lay out the work in groups of three across 14 columns with 14 px gaps. Give the first project six columns and the others four each. Reverse that rhythm on the next row. Keep all 16:9 compositions uncropped. At 1000 px use two projects per row, then one at 620 px. Index and gallery share links, filters and order. A project code marks the catalogue position before filtering. Keep `S` for main and `B` for review studies. A link such as `#area=motion&layout=index` opens the index with a filter. Motion also shows GSAP wipes, liquid dividers and browser interactions from UI/UX. Source folders and installer groups stay unique. The separate surf guide on GitHub is linked from Blender water and relevant searches. Keep branch files and URLs out of the main sitemap. Use `#use` or `#existing` on a skill page to jump to the corresponding prompt. The comparison tool copies the two selected skill IDs in the URL.
 
 [loops.js](loops.js) draws two original swept surfaces using WebGL 2. A nearby pointer starts rendering. The spring stops scheduling frames at rest. A 2:1 transparent poster is the primary content on touch, low data, reduced motion and devices without WebGL. Keep both ends of the gesture within the frame. When you change the large poster, rebuild the small one with `node scripts/site/render-small-assets.cjs loops` and inspect the transition into live rendering.
 
@@ -90,7 +90,7 @@ After changing the chapter menu labels or source textures, run `node scripts/sit
 - [library.cjs](library.cjs) generates the root README groups and `skills.sh.json` together. Every main skill belongs to exactly one group. The package paths and identifiers stay stable.
 - [guides.cjs](guides.cjs) describes project collections. [stories.cjs](stories.cjs) pairs original work with demonstrations. Check links, measurements, captions and image descriptions against the underlying study. Keep the distinction between an original project and an illustrative example clear.
 - [compare.cjs](compare.cjs) and [compare.js](compare.js) use the actual divider and SVG engines with the same clock for each side. Test `compare/#liquid` and `compare/#gsap`, first play, seeking, replay and the two-skill command.
-- [installer.js](installer.js) limits selection to current main skill identifiers. Test project and global scope for each agent and both. Check that copying only places text on the clipboard. A local `npx skills add . --list` check can confirm package discovery without installing the skills.
+- [installer.js](installer.js) limits selection to current main skill identifiers. Test project and global scope for each agent and both. Both install links on a skill honour the active prompt format. The installer accepts `&agent=claude-code` and `&agent=both` after the skill IDs in the fragment. The default is Codex. Check that copying only places text on the clipboard. A local `npx skills add . --list` check can confirm package discovery without installing the skills.
 
 ## Search and sharing
 
@@ -99,6 +99,10 @@ The generator writes a static title, description, canonical URL, social image an
 Keep task language and spelling variants in [search.js](search.js). Add representative phrases to [test-site.cjs](test-site.cjs), then try a real skill ID, a display name and a verified post URL in the gallery. Check that a matching collection is helpful and that no matches can be reset.
 
 Public links use the URLs in [lib.cjs](../lib.cjs). Change the portfolio address in [collection.cjs](collection.cjs) and the root README if it moves. Share a skill’s Pages URL for its dedicated artwork. Example URLs can also carry search state, such as `#q=pool+caustics` and `#posts=1`.
+
+The GitHub menu close-up and the two-effect comparison image are generated from the menu demo and transition curves. To refresh them, run `node scripts/site/render-covers.cjs ice-shard-menu gooey-section-taffy`. Inspect the two skill covers it also renders before committing.
+
+The comparison starts on a still. **Copy pair link** shares the chosen effects. Play or scrub to switch to **Copy frame link**. That button pauses playback and includes the 60 Hz frame number and playback speed in the fragment, for example `#gsap-transition-figure-eight,gsap-transition-signature-loop&frame=26&speed=0.25`.
 
 ## Review separate branches locally
 

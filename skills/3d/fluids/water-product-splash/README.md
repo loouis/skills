@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/water-product-splash`. O
 Use $water-product-splash to reconstruct a suspended product splash, review each pass, and save newly demonstrated lessons.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $water-product-splash. Use a duplicate of my product scene. Keep the approved hero angle and label clear. Block the splash around the base and check the contact silhouette before simulating the droplets.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/water-product-splash/#existing)
+
+</details>
+
 ## Try next
 
 - [Water Pouring](../water-pouring/) · Animate a clear stream filling a glass in Blender. Match the rising level to the pour, then follow the bubbles as they reach the surface.

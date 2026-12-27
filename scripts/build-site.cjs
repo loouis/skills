@@ -31,7 +31,7 @@ write(marker,'');
 write('assets/type.css',require('./site/type.cjs').typography(write,{inline:!!extra}));
 
 for (const asset of ['gallery.css','gallery.js','loops.js','features.css','search.js','compare.css','compare.js','installer.css','installer.js','stories.css','stories.js','motion.css','motion.js','stills.css','stills.js']) copy(path.join(__dirname,'site',asset),'assets/'+asset);
-for(const name of ['loops.webp','loops-small.webp'])copy(path.join(ROOT,'assets',name),'assets/'+name);
+for(const name of ['loops.webp','loops-small.webp','compare.jpg'])copy(path.join(ROOT,'assets',name),'assets/'+name);
 copy(path.join(ROOT,'assets/skills-preview.jpg'),'assets/skills-preview.jpg');
 copy(path.join(ROOT,'assets/installer-grid.webp'),'assets/installer-grid.webp');
 // The article and full demo use the same component. Bundling the article

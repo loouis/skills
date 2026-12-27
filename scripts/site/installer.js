@@ -117,8 +117,11 @@
     return {id, group, row, box};
   });
   const byID = new Map(rows.map(item => [item.id, item]));
+  // Keep interactive UI work available under Motion, just as in the gallery.
+  const matchesGroup = (s, name) => name === 'All' || s.group === name ||
+    (name === 'Motion' && s.areas.includes('motion'));
   for (const name of new Set(['All', 'UI/UX', 'Motion', '3D', 'Games', ...skills.map(s => s.group)])) {
-    const total = name === 'All' ? skills.length : skills.filter(s => s.group === name).length;
+    const total = skills.filter(s => matchesGroup(s, name)).length;
     if (!total) continue;
     const button = document.createElement('button');
     button.type = 'button';
@@ -135,7 +138,7 @@
     const picker = find('.ip-picker');
     const scrolled = picker.getBoundingClientRect().top < 0;
     shown = search(input.value.trim()).items.map(item => byID.get(item.id))
-      .filter(item => group === 'All' || item.group === group);
+      .filter(item => matchesGroup(catalog.get(item.id), group));
     const results = new Set(shown);
     for (const item of rows) item.row.hidden = !results.has(item);
     const list = find('#ip-list');
@@ -211,7 +214,15 @@
       ? 'Run in your terminal to use these skills across all projects.'
       : 'Run in a terminal from your project folder. Choose Project if prompted.') + ' Requires Node.js 22.20 or later.';
   }
-  panel.onchange = command;
+  // Only known radio values can change the selected agent. The default stays local.
+  function saveSelection() {
+    const url = new URL(location.href);
+    const tool = find('[name=ip-agent]:checked').value;
+    const suffix = tool === 'codex' ? '' : '&agent=' + (tool === 'claude-code' ? 'claude-code' : 'both');
+    url.hash = [...selected].join(',') + suffix;
+    try { history.replaceState(history.state, '', url); } catch { /* Some local viewers restrict URL changes. */ }
+  }
+  panel.onchange = () => { command(); saveSelection(); };
   copy.onclick = async () => {
     const text = code.textContent;
     if (!text) return;
@@ -277,11 +288,7 @@
     bar.hidden = !total;
     find('.ip-bar span').textContent = total + ' selected';
     command();
-    if (save) {
-      const url = new URL(location.href);
-      url.hash = [...selected].join(',');
-      try { history.replaceState(history.state, '', url); } catch { /* Some local viewers restrict URL changes. */ }
-    }
+    if (save) saveSelection();
   }
   reset.onclick = () => {
     selected.clear();
@@ -292,7 +299,11 @@
   function read() {
     if (['#main','#manual'].includes(location.hash)) { update(false); return; }
     selected.clear();
-    for (const part of location.hash.slice(1).split(',')) {
+    const [ids, ...fields] = location.hash.slice(1).split('&');
+    const agent = new URLSearchParams(fields.join('&')).get('agent');
+    const tool = agent === 'claude-code' ? 'claude-code' : agent === 'both' ? 'codex claude-code' : 'codex';
+    find('[name=ip-agent][value="' + tool + '"]').checked = true;
+    for (const part of ids.split(',')) {
       try {
         const id = decodeURIComponent(part);
         if (catalog.has(id)) selected.add(id);

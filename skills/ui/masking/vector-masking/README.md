@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/vector-masking`. Other a
 Use $vector-masking to build accurate masks for these vector pieces, preserving whole shapes, clean joins and the original artwork.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $vector-masking. Clean up the cutouts in my existing SVG. Preserve the silhouette, fills and viewBox. Inspect joins at icon size and at 4×, including the transparent gaps.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/vector-masking/#existing)
+
+</details>
+
 ## Try next
 
 - [Logo Mask Motion](../../../motion/logo/logo-mask-motion/) · Animate a line logo with one mask per moving piece. Build the reveal in stages and finish on the exact outline of the original mark.

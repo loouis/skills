@@ -10,7 +10,7 @@ Build an accessible glass dropdown with faceted ice buttons, moving highlights a
 
 ## What to look for
 
-Open Chapters, then move the pointer along the edge of the ice. The light follows the cut surface while the lettering holds still. Try the same menu with Tab, Enter and Escape.
+Tap Chapters to close the menu, then tap again to reopen it. Move a pointer along the cut edge to see the light follow while the words stay still. Try Tab, Enter and Escape with a keyboard.
 
 ## Try it
 
@@ -22,11 +22,23 @@ npx skills add loouis/skills --skill ice-shard-menu
 
 To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
+For a manual install, copy the [root MIT licence](https://github.com/loouis/skills/blob/main/LICENSE) into the skill folder as `LICENSE`. Keep the [font licence](assets/ice-shard/OFL.txt) beside the font.
+
 In Codex, try this prompt. In Claude Code, start with `/ice-shard-menu`. Other agents can follow [the guide](SKILL.md).
 
 ```text
 Use $ice-shard-menu to add the ice button and rising-seam dropdown to my site.
 ```
+
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $ice-shard-menu. Restyle the existing chapter menu as cut glass. Keep the current links, labels and type. Check that a tap reopens it, Escape returns focus and long chapter titles fit on a phone.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/ice-shard-menu/#existing)
+
+</details>
 
 ## Try next
 

@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/water-pool-sunlight`. Ot
 Use $water-pool-sunlight to give this Blender pool scene sunlight on the floor and sun rays through the water, matched to my reference, with the light placed where the picture needs it.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $water-pool-sunlight. Light the pool in a copy of my Blender scene. Keep the camera and tiles. Drive floor caustics and rays from one moving map, then show both passes separately at the same frame.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/water-pool-sunlight/#existing)
+
+</details>
+
 ## Try next
 
 - [Clear Water Optics](../water-optics-clear-studio/) · Study refraction in Blender Cycles with a clear droplet, an air cavity and folded water. Control the highlights where water meets a surface.

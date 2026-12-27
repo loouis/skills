@@ -1,7 +1,21 @@
 const {REPO}=require('../lib.cjs');
+const {surfGuide}=require('./library.cjs');
 const {guides}=require('./guides.cjs');
 const {stills}=require('./stills.cjs');
-const {esc, json, author, xURL, groups}=require('./collection.cjs');
+const {esc, json, author, xURL, groups, posts}=require('./collection.cjs');
+// The main collection may link to the published branch without importing its packages.
+const surfHints={
+  'Waterline Camera':['wet lens','wet camera','water transitions on the camera','water on the lens','wet glass'],
+  'Underwater Barrel':['underwater tube','inside the wave','light through the lip'],
+  'Surfboard Wake':['fin bubbles','board wake','back of the board','rail bubbles'],
+  'Wave Spray':['spray off the lip','crest spray','wave mist'],
+  'Ocean Water':['ocean colour','ocean color','ocean shader'],
+  'Surf Riding':['tube riding','surfer stance','surf exit'],
+  'Barrel Wave':['breaking wave','peeling wave','wave barrel','wave roll','wave lip']
+};
+const surfRefs=Object.values(require('./branch-notes.json')).filter(s=>s.branch==='3d/ocean-waves').map(s=>({
+  name:s.name,href:REPO+'/tree/'+s.branch+'/'+s.folder+'/',terms:surfHints[s.name]||[]
+}));
 const {libraryMeta, skillMeta, meta}=require('./seo.cjs');
 
 // Inline icons keep the pages legible offline and at any zoom.
@@ -94,7 +108,10 @@ function card(s,root,end,eager=false,anchor=false,code='') {
    <div class="tile-line"><span>${esc(shortCategory(s))}</span>${example(s)}${action}</div>
   </article>`;
 }
-const searchRecord = s=>({collections:guides.filter(g=>g.steps.some(([id])=>id===s.id)).map(g=>g.label),id:s.id,title:s.info.name,display:s.display,group:s.group,category:s.slug,section:shortCategory(s),headline:s.info.title,
+// Gallery filters can overlap. Keep the installer's directory and source paths unique.
+const areas = s=>s.group==='ui' && ['sections','page-transitions','interactions'].includes(s.topic)
+  ? ['ui','motion'] : [s.group];
+const searchRecord = s=>({areas:areas(s),collections:guides.filter(g=>g.steps.some(([id])=>id===s.id)).map(g=>g.label),id:s.id,title:s.info.name,display:s.display,group:s.group,category:s.slug,section:shortCategory(s),headline:s.info.title,
     summary:s.info.summary,keys:s.info.search,tags:s.tags,branch:s.branch,demo:!!s.demo,post:s.post?.post,thread:s.post?.breakdown});
 function listing(cards, end) {
   const first=new Set();
@@ -122,7 +139,7 @@ function listing(cards, end) {
   <div class="tools js">
     <div class="topics" role="group" aria-label="Filter by type">
       ${filter('all','All',cards.length)}
-      ${Object.entries(groups).map(([k,n])=>{const total=cards.filter(s=>s.group===k).length;return total?filter(k,k==='3d'?'Blender':n,total):''}).join('')}
+      ${Object.entries(groups).map(([k,n])=>{const total=data.filter(s=>s.areas.includes(k)).length;return total?filter(k,k==='3d'?'Blender':n,total):''}).join('')}
     </div>
     <div class="refine" role="group" aria-label="Filter by availability">
       ${toggler('demos','Demos')}${toggler('onx','On X')}${extra.length?toggler('extra','Branch previews'):''}
@@ -132,7 +149,14 @@ function listing(cards, end) {
       ${view('index','Index','M1 2h18v2H1zm0 7h18v2H1zm0 7h18v2H1z')}
     </div>
   </div>
-  <div class="feedback" hidden><div><span id="result" role="status" aria-live="polite"></span><a class="match-collection" hidden></a></div><button id="reset" type="button">Reset filters</button></div>
+  <div class="feedback" hidden><div class="matches"><span id="result" role="status" aria-live="polite"></span>
+    <a class="match-collection" hidden></a>
+    <a id="compare-wipes" href="compare/${end}#gsap" hidden>Compare six GSAP transitions ${icon('right',15)}</a>
+    <a id="compare-edges" href="compare/${end}#liquid" hidden>Compare nine liquid dividers ${icon('right',15)}</a>
+    <a id="webgl-study" href="fabric-hover/${end}" hidden>Fabric Hover · native WebGL 2 ${icon('right',15)}</a>
+    <a id="surf-study" hidden><span></span> ${icon('up',14)}</a>
+    <a id="surf-guide" data-posts="${posts.surf.post},${posts.surf.breakdown}" href="${surfGuide}" hidden>All 7 surf studies on GitHub ${icon('up',14)}</a>
+  </div><button id="reset" type="button">Reset filters</button></div>
   <section id="main-grid" class="collection">
     <h2 class="sr">Skills on main</h2>
     <div class="grid">${rows(live)}</div>
@@ -146,6 +170,7 @@ function listing(cards, end) {
   </section>
   <div class="discover"><a href="made/${end}">How I made it ${icon('right',20)}<span>See a finished project and the skills behind it.</span></a><a href="compare/${end}">Compare effects ${icon('right',20)}<span>Test two dividers or page transitions together.</span></a><a href="collections/${end}">Browse collections ${icon('right',20)}<span>Pick a project and work through it step by step.</span></a></div>
   <script id="paths" type="application/json">${json(guides.filter(g=>g.steps.every(([id])=>cards.some(c=>c.id===id))).map(g=>({name:g.label,query:g.id.replaceAll('-',' '),url:'collections/'+g.id+'/'+end})))}</script>
+  <script id="surf-links" type="application/json">${json(extra.length?[]:surfRefs)}</script>
   <script id="catalog" type="application/json">${json(data)}</script>`});
 }
 
@@ -158,6 +183,7 @@ function skillPage(s, scope, end, extras=[]) {
     return `<a class="neighbor" href="../${dest.id}/${end}" aria-label="${esc(label)}" title="${esc(label)}">${icon(step===1?'right':'left',18)}</a>`;
   };
   const plainPrompt=s.ui.default_prompt;
+  const projectPrompt='Use $'+s.id+'. '+info.adapt;
   const task=plainPrompt.replace('Use $'+s.id,'').trim().replace(/^to /,'').replace(/^for the water transitions/,'Create the water transitions');
   const claude='/'+s.id+' '+task.replace(/^[a-z]/,ch=>ch.toUpperCase());
   const action = s.demo ? demo(s,'demo/'+end,'Open demo','btn primary') : ext(guide,'Read guide','btn primary');
@@ -183,11 +209,19 @@ function skillPage(s, scope, end, extras=[]) {
   const install = s.branch
     ? `Open the ${ext(source,'skill folder')} on <code>${s.branch}</code>. Copy the entire <code>${s.id}</code> directory from that branch into the project’s skills folder.`
     : `Copy the complete ${ext(source,'skill folder')} into the project’s skills directory. Include the references, scripts and assets.`;
-  const step=`<div class="prompt">
+  const step=`<div class="prompt" id="use">
           <div class="agent-row"><h2>Use this skill</h2><div class="switch js" role="group" aria-label="Prompt format"><button type="button" data-agent="codex" aria-pressed="true">Codex</button><button type="button" data-agent="claude" aria-pressed="false">Claude Code</button></div></div>
+          <div class="use-case js" role="group" aria-label="Project type">
+           <button type="button" aria-pressed="true" data-project="first">Quick start</button>
+           <button type="button" id="existing" aria-pressed="false" data-project="existing">Existing project</button>
+          </div>
           <div class="prompt-text"><p id="codex">${esc(plainPrompt)}</p><p id="claude" hidden>${esc(claude)}</p>
-          <button type="button" id="copy" class="js">${icon('copy',16)}<span aria-live="polite">Copy prompt</span></button></div>
+          <p id="codex-existing" hidden>${esc(projectPrompt)}</p><p id="claude-existing" hidden>${esc('/'+s.id+' '+info.adapt)}</p>
+          <div class="prompt-actions"><button type="button" id="copy" class="js">${icon('copy',16)}<span aria-live="polite">Copy prompt</span></button>
+            ${s.branch?'':`<a href="../install/${end}#${s.id}">Install this skill ${icon('right',14)}</a>`}</div></div>
+          <noscript><h3>Existing project</h3><p>${esc(projectPrompt)}</p></noscript>
           <details><summary>Manual installation</summary><p>${install} Use <code>.agents/skills/</code> for Codex or <code>.claude/skills/</code> for Claude Code. Open the project and try the prompt above.</p>
+          ${s.id==='ice-shard-menu'?`<p>For a manual install, copy the ${ext(REPO+'/blob/main/LICENSE','root MIT licence')} into the skill folder as <code>LICENSE</code>. Keep the ${ext(REPO+'/blob/main/'+s.rel+'/assets/ice-shard/OFL.txt','font licence')} beside the font.</p>`:''}
           ${s.demo?ext(guide,'Read SKILL.md')+' '+ext(REPO+'/blob/'+(s.branch||'main')+'/'+s.rel+'/demo/PROMPT.md','Demo notes'):''}
           </details>
         </div>`;

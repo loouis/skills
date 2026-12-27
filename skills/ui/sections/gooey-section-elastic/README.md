@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-elastic`. 
 Use $gooey-section-elastic to add the elastic gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-elastic. Give the divider above my footer a short elastic return. Keep the footer links clickable and show how the edge settles after a flick on a phone.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-elastic/#existing)
+
+</details>
+
 ## Try next
 
 - [Taffy](../gooey-section-taffy/) · Stretch a liquid edge between website sections as you scroll. Let go to see a single soft overshoot before it settles.

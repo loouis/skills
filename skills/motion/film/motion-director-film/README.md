@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/motion-director-film`. O
 Use $motion-director-film to make a finished short film from this brief: plan it, build it in code on one timeline, score it, and run critic passes until it clears the quality bar.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $motion-director-film. Plan a tighter cut of my current reel using only the supplied shots. Preserve the format and end card. Give me a timecoded shot list and flag missing coverage before rendering.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/motion-director-film/#existing)
+
+</details>
+
 ## Try next
 
 - [Logo Mask Motion](../../logo/logo-mask-motion/) · Animate a line logo with one mask per moving piece. Build the reveal in stages and finish on the exact outline of the original mark.

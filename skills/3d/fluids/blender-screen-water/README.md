@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/blender-screen-water`. O
 Use $blender-screen-water to create a clear descending water sheet with clustered bubbles, dark depth and a forward partial repeat.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $blender-screen-water. Stage a water sheet over a copy of my locked shot. Keep the framing, duration and frame rate. Show the wet and dry frames together and mark any proxy geometry before the fluid bake.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/blender-screen-water/#existing)
+
+</details>
+
 ## Try next
 
 - [Water Pouring](../water-pouring/) · Animate a clear stream filling a glass in Blender. Match the rising level to the pour, then follow the bubbles as they reach the surface.

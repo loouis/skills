@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gsap-transition-double-s
 Use $gsap-transition-double-swell to add the Double Swell page transition to this site.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gsap-transition-double-swell. Join the two existing case studies with a double sweep. Check the trough for exposed text at the swap and keep navigation immediate for reduced motion.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-double-swell/#existing)
+
+</details>
+
 ## Try next
 
 - [Wide Tide](../gsap-transition-wide-tide/) · Create a wide GSAP page transition with long horizontal passes and turns outside the viewport. Compare desktop and portrait coverage.

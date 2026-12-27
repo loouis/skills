@@ -18,6 +18,8 @@
 .choice-line a{font-size:15px;line-height:38px;flex:none;gap:7px}
 .compare-stage{position:relative;width:100%;aspect-ratio:2/1;overflow:hidden;isolation:isolate;background:var(--pink)}
 .compare-stage>div{position:absolute;inset:0}
+/* A full-coverage wipe should still show the edges of both previews. */
+.compare-stage:has(.ink-layer){outline:1px solid var(--line)}
 .seam-preview{width:1152px;height:576px;transform-origin:top left}
 .seam-preview>div{display:flex;justify-content:space-between;position:relative;align-items:flex-start;width:100%;height:50%;font-size:40px;padding:40px 52px;line-height:1}
 .seam-preview .above{color:#0a0a0a;background:var(--pink)}
@@ -48,6 +50,10 @@
 .play-notes{justify-content:space-between;gap:16px}
 .play-notes p{font-size:16px;color:var(--dim);max-width:69ch;text-wrap:pretty}
 .play-notes .btn{flex:none}
+.pair-actions{display:flex;align-items:center;gap:18px;flex:none;flex-wrap:wrap}
+.pair-actions #share{margin:0;min-height:44px;height:auto;width:auto;gap:6px;border:0}
+.pair-actions #share span{position:static;clip-path:none;width:auto;height:auto;overflow:visible;padding:0;color:inherit;background:none}
+@media(max-width:480px){.pair-actions{gap:4px 14px}.pair-actions .btn{padding-inline:12px}}
 .effect-list{margin-top:54px}
 .effect-list section{align-items:baseline;padding:21px 0;gap:18px;border-top:1px solid var(--line)}
 .effect-list h2{font-size:21px;letter-spacing:-.035em;min-width:210px}

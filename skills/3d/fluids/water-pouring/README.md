@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/water-pouring`. Other ag
 Use $water-pouring to render a continuous Blender pour into a glass from empty through the last bubble pop.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $water-pouring. Use a copy of my glass and jug scene. Keep the camera and pour timing. Match the water level to the incoming stream and show a low-resolution test before a full bake.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/water-pouring/#existing)
+
+</details>
+
 ## Try next
 
 - [Product Splash](../water-product-splash/) · Shape a suspended water splash around a product in Blender. Separate the broad sheet, thin folded edges and droplets under studio lighting.

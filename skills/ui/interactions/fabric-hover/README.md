@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/fabric-hover`. Other age
 Use $fabric-hover to make this image and video grid ripple like one piece of cloth, preserve the gutters and test that the renderer sleeps at rest.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $fabric-hover. Add a cloth ripple to my existing project grid. Keep the gaps, media crops and links. Compare silk and canvas. Check the static layout with touch, reduced motion and WebGL disabled.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/fabric-hover/#existing)
+
+</details>
+
 ## Try next
 
 - [Ice Shard Menu](../../navigation/ice-shard-menu/) · Build an accessible glass dropdown with faceted ice buttons, moving highlights and a seam that opens into the menu.

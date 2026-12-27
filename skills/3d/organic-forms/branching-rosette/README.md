@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/branching-rosette`. Othe
 Use $branching-rosette to reconstruct this organic form in Blender and compare its forks and highlights across the turn.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $branching-rosette. Refine one fork of my existing coral mesh against my reference. Preserve its root and silhouette. Check the join from a second angle before extending the rest of the branches.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/branching-rosette/#existing)
+
+</details>
+
 ## Try next
 
 - [Coastal Interiors](../../interiors/coastal-interior-render/) · Render a coastal interior in Blender with soft daylight, warm timber and quiet stone. Study the joinery at room scale and in close-up.

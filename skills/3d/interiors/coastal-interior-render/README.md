@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/coastal-interior-render`
 Use $coastal-interior-render to build an editable premium coastal kitchen and living room with warm timber, quiet stone, natural daylight and a fully reviewed render.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $coastal-interior-render. Relight my existing interior for soft coastal daylight in a separate scene. Keep the architecture and camera. Compare the wide view with a close-up of the timber and fabric.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/coastal-interior-render/#existing)
+
+</details>
+
 ## Try next
 
 - [Polished Chrome](../../materials/blender-polished-chrome/) · Light mirror-polished metal in Blender with reflection cards. Compare satin, low roughness and controlled chrome on the same objects.

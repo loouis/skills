@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/blender-polished-chrome`
 Use $blender-polished-chrome to refine this Blender scene into convincing mirror-polished metal while preserving its material identity and geometry.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $blender-polished-chrome. Keep my product geometry and camera. In a duplicate scene, shape the studio reflections so the chrome edge reads against the background. Show the same view with the reflection cards on and off.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/blender-polished-chrome/#existing)
+
+</details>
+
 ## Try next
 
 - [Clear Water Optics](../../fluids/water-optics-clear-studio/) · Study refraction in Blender Cycles with a clear droplet, an air cavity and folded water. Control the highlights where water meets a surface.

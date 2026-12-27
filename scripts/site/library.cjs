@@ -1,6 +1,7 @@
 // One set of reader-facing groups for GitHub and skills.sh. The skill
 // folders stay where the package manager and existing links expect them.
-const {SITE}=require('../lib.cjs');
+const {SITE,REPO}=require('../lib.cjs');
+const surfGuide=REPO+'/blob/3d/ocean-waves/skills/3d/fluids/README.md#surf-shots';
 const buckets=[
   ['UI/UX and web design','Build responsive layouts, navigation, hover effects and SVG masks.','collections/ui-ux-web-design/',s=>s.group==='ui'&&!['sections','page-transitions'].includes(s.topic)],
   ['Motion design','Time your scroll effects, logos, films and character movement.','collections/motion-design/',s=>s.group==='motion'],
@@ -22,13 +23,16 @@ function library(cards) {
       if(used.has(id))throw Error('Duplicate group for '+id);
       used.add(id);
     }
-    const links=group.map(s=>`[${s.info.name}](${s.rel}/)`).join(' · ');
-    lines.push(`**[${title}](${SITE}/${url})**<br>`,links,'');
+    const links=group.map(s=>`[${s.info.name}${s.id==='fabric-hover'?' (WebGL 2)':''}](${s.rel}/)`).join(' · ');
+    lines.push(`**[${title}](${SITE}/${url})**<br>`,links);
+    if(title==='Motion design')lines.push(`<br>[Compare six GSAP transitions](${SITE}/compare/#gsap) · [Compare nine liquid dividers](${SITE}/compare/#liquid)`);
+    if(title==='Blender water'&&!skills.includes('blender-barrel-wave'))lines.push(`<br>[Surf shots · seven Blender studies](${surfGuide}) on a separate branch`);
+    lines.push('');
   }
   for(const c of cards)if(!used.has(c.id))throw Error('Choose a library group for '+c.id);
   return {
-    index:[`**${cards.length} skills** · [Browse by image](${SITE}/) · [Explore collections](${SITE}/collections/) · [All demos and prompts](DEMOS.md)`,'',...lines].join('\n'),
+    index:[`**${cards.length} skills** · [Compare effects](${SITE}/compare/) · [Explore collections](${SITE}/collections/) · [All demos and prompts](DEMOS.md)`,'',...lines].join('\n'),
     config:{$schema:'https://skills.sh/schemas/skills.sh.schema.json',notGrouped:'bottom',groupings}
   };
 }
-module.exports={library};
+module.exports={library,surfGuide};

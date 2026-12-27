@@ -43,7 +43,7 @@ for (const s of skills) {
   if (!page || !page.title || !Array.isArray(page.tags) || !page.tags.length) fail(at, 'needs a title and tags in scripts/skill-pages.json');
   else if (page.title.length > 80) fail(at, `skill-pages.json title is ${page.title.length} chars (keep it under 80 so search results show it)`);
   if (page) {
-    for (const field of ['name','summary','lesson','alt','tip','search']) {
+    for (const field of ['name','summary','lesson','alt','tip','adapt','search']) {
       if (typeof page[field] !== 'string' || !page[field].trim()) fail(at, 'needs '+field+' in scripts/skill-pages.json');
     }
     if (!Array.isArray(page.related) || new Set(page.related).size !== 2 ||
@@ -58,7 +58,7 @@ for (const s of skills) {
   }
   const landing = path.join(s.dir, 'README.md');
   const md = fs.existsSync(landing) ? fs.readFileSync(landing, 'utf8') : '';
-  if (!page || [`# ${page.title}\n`, page.summary, page.lesson, `![${page.alt}]`,
+  if (!page || [`# ${page.title}\n`, page.summary, page.lesson, page.adapt, `![${page.alt}]`,
       `/assets/covers/${s.name}.jpg`, `npx skills add loouis/skills --skill ${s.name}`, s.ui.default_prompt].some(part => !md.includes(part))) {
     fail(at, 'README.md landing page is missing or out of date (run node scripts/build-gallery.cjs)');
   }

@@ -66,8 +66,12 @@ for (const s of cards) {
     'Run this in a project folder and choose your agent when prompted.', '',
     '```sh', `npx skills add loouis/skills --skill ${s.id}`, '```', '',
     'To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.', '',
+    ...(s.id==='ice-shard-menu'?[`For a manual install, copy the [root MIT licence](https://github.com/loouis/skills/blob/main/LICENSE) into the skill folder as \`LICENSE\`. Keep the [font licence](assets/ice-shard/OFL.txt) beside the font.`, '']:[]),
     `In Codex, try this prompt. In Claude Code, start with \`/${s.id}\`. Other agents can follow [the guide](SKILL.md).`, '',
     '```text', s.ui.default_prompt, '```', '',
+    '<details><summary>Adapt this to an existing project</summary>', '',
+    '```text', `Use $${s.id}. ${page.adapt}`, '```', '',
+    ...(page.localLinksOnly?[]:[`[Copy the Codex or Claude Code prompt](${s.url}#existing)`, '']), '</details>', '',
     '## Try next', '', ...more, '',
     '---', '', docs.join(' · '), '',
     '[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.', ''

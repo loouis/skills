@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-drift`. Ot
 Use $gooey-section-drift to add the drift gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-drift. Add a drifting boundary between the two existing case studies. Preserve the scroll height. Check that it follows a slow reversal without pointer input.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-drift/#existing)
+
+</details>
+
 ## Try next
 
 - [Wave](../gooey-section-wave/) · Use a wide, soft wave to connect two sections of a web page. The crest spreads with scroll speed and eases back to a level edge.

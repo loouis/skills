@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-twin`. Oth
 Use $gooey-section-twin to add the twin gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-twin. Add two offset crests to my project divider. Keep the titles clear and both colours unchanged. Test both sides of the divider and the narrowest phone layout.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-twin/#existing)
+
+</details>
+
 ## Try next
 
 - [Goo](../gooey-section-goo/) · Pull up a tight peak between two web sections with a little dip on either side. Scroll speed drives the height of the effect.

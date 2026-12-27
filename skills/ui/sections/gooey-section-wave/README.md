@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-wave`. Oth
 Use $gooey-section-wave to add the wave gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-wave. Connect my existing sections with a wave that responds to scroll speed. Keep the content positions fixed and compare a gentle scroll with a flick and reduced motion.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-wave/#existing)
+
+</details>
+
 ## Try next
 
 - [Drift](../gooey-section-drift/) · Move the crest of a liquid section divider sideways as the visitor scrolls. Reverse the direction to send it back across the page.

@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/bmx-trick-analysis`. Oth
 Use $bmx-trick-analysis to study the trick in this clip and compare it with our rider’s animation.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $bmx-trick-analysis. Compare my current jump animation with the supplied riding clip. Align takeoff and landing, mark the biggest pose mismatch and suggest one timing change that keeps the wheel path intact.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/bmx-trick-analysis/#existing)
+
+</details>
+
 ## Try next
 
 - [Face Rigging](../../../3d/rigging/blender-face-rigging/) · Rig expressive faces in Blender with shape keys and drivers. Scrub a character study to compare eye aim, eyelid contact and jaw motion.

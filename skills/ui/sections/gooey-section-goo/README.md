@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-goo`. Othe
 Use $gooey-section-goo to add the goo gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-goo. Let the boundary below my hero react to the pointer. Retain the current colours and links. Check an off-centre drag, touch scrolling and a still reduced-motion fallback.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-goo/#existing)
+
+</details>
+
 ## Try next
 
 - [Taffy](../gooey-section-taffy/) · Stretch a liquid edge between website sections as you scroll. Let go to see a single soft overshoot before it settles.

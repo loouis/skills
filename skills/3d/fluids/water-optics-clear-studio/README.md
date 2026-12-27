@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/water-optics-clear-studi
 Use $water-optics-clear-studio to refine this Blender water scene against my reference, preserving the product and scoring native contact, reflection and open-water details separately.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $water-optics-clear-studio. Test the clear droplets in a copy of my product shot. Keep the label and lights fixed. Compare the glass edge, air pocket and contact shadow at the same magnification.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/water-optics-clear-studio/#existing)
+
+</details>
+
 ## Try next
 
 - [Product Splash](../water-product-splash/) · Shape a suspended water splash around a product in Blender. Separate the broad sheet, thin folded edges and droplets under studio lighting.

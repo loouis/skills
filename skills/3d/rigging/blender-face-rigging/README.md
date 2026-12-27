@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/blender-face-rigging`. O
 Use $blender-face-rigging to inspect this character, fit or refine the controls, animate coordinated expressions and verify the saved rig.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $blender-face-rigging. Test the blink on a duplicate of my character. Preserve the existing keys and drivers. Check the closed lid from the side and flag any intersections before changing the rig.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/blender-face-rigging/#existing)
+
+</details>
+
 ## Try next
 
 - [BMX Trick Analysis](../../../motion/sports/bmx-trick-analysis/) · Break down a BMX trick frame by frame. Compare rider posture, bike rotation and landing timing with the movement in your game.

@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/logo-mask-motion`. Other
 Use $logo-mask-motion to animate the pieces of this outlined logo moving apart and landing back on the artwork exactly, using one mask per piece.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $logo-mask-motion. Animate a copy of my SVG mark in stroke order. Keep its viewBox and colours. Check the overlaps halfway through, then compare the last frame with the original at 100% zoom.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/logo-mask-motion/#existing)
+
+</details>
+
 ## Try next
 
 - [Vector Masking](../../../ui/masking/vector-masking/) · Build precise SVG masks for overlapping shapes. Keep the source paths whole while clipping hidden strokes and controlling the final gap.

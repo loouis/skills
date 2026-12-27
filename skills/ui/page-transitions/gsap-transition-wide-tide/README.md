@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gsap-transition-wide-tid
 Use $gsap-transition-wide-tide to add the Wide Tide page transition to this site.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gsap-transition-wide-tide. Use a broad wipe between my project list and detail view. Keep the current router. Swap pages only under full cover and test focus and Back navigation.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-wide-tide/#existing)
+
+</details>
+
 ## Try next
 
 - [Diagonal Tide](../gsap-transition-diagonal-tide/) · Draw a rising diagonal stroke across the viewport, expand it over a route change and reveal the next page along the same curve.

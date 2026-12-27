@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-honey`. Ot
 Use $gooey-section-honey to add the honey gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-honey. Give the edge below my project grid a slow, viscous return. Keep the type still. Check the final settling motion and make sure the footer remains reachable.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-honey/#existing)
+
+</details>
+
 ## Try next
 
 - [Goo](../gooey-section-goo/) · Pull up a tight peak between two web sections with a little dip on either side. Scroll speed drives the height of the effect.

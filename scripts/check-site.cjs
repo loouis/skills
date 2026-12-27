@@ -125,6 +125,7 @@ function checkSite(out, cards, more=require('./site/features.cjs').features(card
       assert.equal((html.match(/<article class="tile"/g)||[]).length,cards.length,'static skill links');
     }
   }
+  assert.deepEqual(jpegSize(file('assets/compare.jpg')),{w:1280,h:720},'comparison preview');
   assert.deepEqual(jpegSize(file('assets/skills-preview.jpg')),{w:1280,h:720},'gallery preview');
   const {columns,ids}=require('../assets/installer-grid.json');
   assert.deepEqual([...ids].sort(),members.map(s=>s.id).sort(),'rebuild the installer covers');

@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-slosh`. Ot
 Use $gooey-section-slosh to add the slosh gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-slosh. Let the edge between my two colour sections tilt as I scroll. Preserve the existing layout. Reverse halfway through the tilt and check that it settles cleanly.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-slosh/#existing)
+
+</details>
+
 ## Try next
 
 - [Drift](../gooey-section-drift/) · Move the crest of a liquid section divider sideways as the visitor scrolls. Reverse the direction to send it back across the page.

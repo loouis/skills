@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gsap-transition-figure-e
 Use $gsap-transition-figure-eight to add the Figure Eight page transition to this site.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gsap-transition-figure-eight. Use a figure-eight wipe on my project links. Preserve the current URLs. Check the centre crossing at quarter speed and test two quick clicks.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-figure-eight/#existing)
+
+</details>
+
 ## Try next
 
 - [Signature Loop](../gsap-transition-signature-loop/) · Use a handwritten flourish as a GSAP route transition. A long stroke sweeps up, folds over itself and carries the next page into view.

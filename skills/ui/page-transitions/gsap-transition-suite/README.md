@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gsap-transition-suite`. 
 Use $gsap-transition-suite to add the Suite page transition to this site.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gsap-transition-suite. Compare Wide Tide and Signature Loop on the same route in my site. Reuse the existing links and router. Check the swap frame and give reduced-motion visitors a direct transition.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-suite/#existing)
+
+</details>
+
 ## Try next
 
 - [Wide Tide](../gsap-transition-wide-tide/) · Create a wide GSAP page transition with long horizontal passes and turns outside the viewport. Compare desktop and portrait coverage.

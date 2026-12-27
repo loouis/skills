@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/scroll-section-reveal`. 
 Use $scroll-section-reveal to reveal the next section beneath the previous one as I scroll. Keep my existing layout and typography.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $scroll-section-reveal. Reveal the next project beneath the current one as I scroll. Reuse the existing sections and spacing. Check a short section, reverse scrolling and the reduced-motion view on mobile.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/scroll-section-reveal/#existing)
+
+</details>
+
 ## Try next
 
 - [Scroll Card Stack](../scroll-card-stack/) · Pin a stack of cards and move the heading, colour and button with each card as the reader scrolls forwards or back.

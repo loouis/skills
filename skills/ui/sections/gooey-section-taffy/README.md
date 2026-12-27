@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-taffy`. Ot
 Use $gooey-section-taffy to add the taffy gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-taffy. Join my intro and work sections with a stretchy edge. Keep both backgrounds intact. Check the rebound after a fast scroll and use a straight edge for reduced motion.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-taffy/#existing)
+
+</details>
+
 ## Try next
 
 - [Elastic](../gooey-section-elastic/) · Build a spring-driven divider that overshoots its target, bounces back and settles between two sections as you scroll.

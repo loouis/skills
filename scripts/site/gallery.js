@@ -100,11 +100,11 @@
         let saved=false;
         try{saved=document.execCommand('copy')}catch {}
         field.remove();share.focus({preventScroll:true});
-        if(!saved){window.prompt(original,value);return}
+        if(!saved){window.prompt(share.dataset.label||original,value);return}
       }
       label.textContent='Copied ✓';share.classList.add('copied');
       clearTimeout(timeout);
-      timeout=setTimeout(()=>{label.textContent=original;share.classList.remove('copied')},1800);
+      timeout=setTimeout(()=>{label.textContent=share.dataset.label||original;share.classList.remove('copied')},1800);
     };
   }
   const viewButtons=all('[data-view]');
@@ -131,13 +131,35 @@
     let timeout;
     const message=copy.querySelector('span');
     function reset(){clearTimeout(timeout);message.textContent='Copy prompt'}
-    for (const option of all('[data-agent]')) option.onclick=()=>{
-      for (const item of all('[data-agent]')) {
-        press(item,item===option);
-        document.getElementById(item.dataset.agent).hidden=item!==option;
+    const agents=all('[data-agent]'), projects=all('[data-project]');
+    let agent='codex',context='first';
+    function updatePrompt(){
+      if(!agents.length)return; // Collection pages have a single prompt.
+      agents.forEach(item=>press(item,item.dataset.agent===agent));
+      projects.forEach(item=>press(item,item.dataset.project===context));
+      for(const link of all('.install-link, .prompt-actions a')){
+        const base=link.getAttribute('href').split('&agent=')[0];
+        const target=base+(agent==='claude'?'&agent=claude-code':'');
+        if(target!==link.getAttribute('href'))link.setAttribute('href',target);
       }
+      const id=agent+(context==='existing'?'-existing':'');
+      all('.prompt-text p').forEach(p=>p.hidden=p.id!==id);
       reset();
-    };
+    }
+    agents.forEach(button=>button.onclick=()=>{agent=button.dataset.agent;updatePrompt()});
+    projects.forEach(button=>button.onclick=()=>{
+      context=button.dataset.project;
+      updatePrompt();
+      const url=new URL(location.href);
+      url.hash=context==='existing'?'existing':'use';
+      history.replaceState(null,'',url.href);
+    });
+    function readPrompt(){
+      context=location.hash==='#existing'?'existing':'first';
+      updatePrompt();
+    }
+    readPrompt();
+    window.addEventListener('hashchange',readPrompt);
     copy.onclick=async()=>{
       const target=one('.prompt-text p:not([hidden])');
       const text=target.textContent;
@@ -157,6 +179,7 @@
   const input=one('#q');
   if(input) {
     const data=JSON.parse(one('#catalog').textContent);
+    const surfLinks=JSON.parse(one('#surf-links').textContent);
     const nodes=new Map(all('.tile').map(n=>[n.dataset.id,n]));
     const collections=all('.collection');
     const toggles={demo:one('#demos'),posts:one('#onx'),branch:one('#extra')};
@@ -194,7 +217,7 @@
       const raw=input.value.trim(), {items,post:id}=find(raw);
       const filtering=!!(raw||group!=='all'||category||Object.values(toggles).some(active));
       groups.forEach(button=>press(button,group===button.dataset.group&&!category));
-      const found=items.filter(s=>(group==='all'||s.group===group)&&(!category||s.category===category)
+      const found=items.filter(s=>(group==='all'||s.areas.includes(group))&&(!category||s.category===category)
         &&(!active(toggles.demo)||s.demo)&&(!active(toggles.branch)||s.branch)&&(!active(toggles.posts)||s.post));
       const visible=new Set(found.map(s=>s.id));
       // A branch study can be the most relevant result in a local review.
@@ -212,17 +235,39 @@
           for(const s of matches)grid.append(nodes.get(s.id));
         }
       }
-      one('.empty').hidden=found.length>0;
+      // Remote guides are signposts only. They are never added to the install list.
+      const surf=one('#surf-guide'), study=one('#surf-study');
+      const surfQuery=surf.dataset.posts.split(',').includes(id)||/\b(surf(?:ing|er|board)?|barrels?|waterline|ocean|wet lens|fin bubbles|wave spray|peeling waves?|breaking waves?|board wake|water on (?:the )?lens|water transitions? on (?:the )?camera|wet camera|wave lip|wave roll|tube riding|bubbles? (?:coming )?out (?:the )?back|underwater tube)\b/i.test(raw);
+      const normalized=raw.toLowerCase().replace(/[-_]+/g,' ').trim();
+      const named=surfLinks.find(link=>normalized.includes(link.name.toLowerCase()));
+      const keyed=surfLinks.find(link=>link.terms.some(phrase=>normalized.includes(phrase)));
+      const related=named||keyed;
+      const showSurf=(group==='3d'&&!raw&&!category)||surfQuery||related||category==='3d-fluids';
+      surf.hidden=!showSurf||!['all','3d'].includes(group)||!!one('#extra');
+      study.hidden=surf.hidden||!related;
+      if(!study.hidden){
+        study.href=related.href;
+        study.querySelector('span').textContent=related.name;
+      }
+      const relatedWebGL=/\bthree[. -]?js\b/i.test(raw);
+      one('#webgl-study').hidden=!relatedWebGL;
+      const motion=group==='motion'||/^motion( design)?$/i.test(raw.trim());
+      const has=type=>found.some(s=>s.category===type);
+      one('#compare-wipes').hidden=!(motion||/gsap|transition|wipe/i.test(raw)||category==='ui-page-transitions')||!has('ui-page-transitions');
+      one('#compare-edges').hidden=!(motion||/liquid|gooey|divider/i.test(raw)||category==='ui-sections')||!has('ui-sections');
+      one('.empty').hidden=found.length>0||!surf.hidden||relatedWebGL;
       one('#clear').hidden=!input.value;
       one('.finder kbd').hidden=!!input.value;
       one('.feedback').hidden=!filtering;
       const first=found[0];
       const n=found.length;
       one('#result').textContent=n+(n===1?' skill':' skills')+(category&&first?' in '+first.section:'')+(raw&&first?' · Best match is '+first.title:'');
+      if(!surf.hidden)one('#result').textContent=n?n+' skills · Separate surf branch':'Separate surf branch';
+      if(!n&&relatedWebGL)one('#result').textContent='No matching Three.js demo';
       hint.hidden=!suggest||!!input.value;
       const phrase=raw.toLowerCase().replace(/-/g,' ');
       const topic=paths.find(p=>phrase.includes(p.name.toLowerCase())||phrase.includes(p.query));
-      collectionLink.hidden=!(topic&&first);
+      collectionLink.hidden=!(topic&&first)||!one('#compare-wipes').hidden||!one('#compare-edges').hidden;
       if(topic&&first){collectionLink.href=topic.url;collectionLink.textContent='Open collection →'}
       if(!update)return;
       const params=new URLSearchParams();
@@ -257,7 +302,12 @@
     };
     input.oninput=()=>render();
     input.addEventListener('keydown',e=>{
-      if(e.key==='Enter'&&!e.isComposing) {e.preventDefault();one('.tile:not([hidden]) .tile-link')?.click()}
+      if(e.key==='Enter'&&!e.isComposing) {
+        e.preventDefault();
+        const matchedSurf=one('#surf-study:not([hidden]),#surf-guide:not([hidden])');
+        const match=(input.value.trim()&&matchedSurf)||one('.tile:not([hidden]) .tile-link')||one('.matches a:not([hidden])');
+        match?.click();
+      }
       if(e.key==='Escape'){e.preventDefault();input.value='';suggest=false;render()}
     });
     window.addEventListener('hashchange',read);

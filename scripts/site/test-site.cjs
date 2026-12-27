@@ -9,6 +9,8 @@ const {features}=require('./features.cjs');
 const {library}=require('./library.cjs');
 const {sitemap}=require('./seo.cjs');
 
+const {jpegSize}=require('./image-size.cjs');
+assert.deepEqual(jpegSize(path.resolve(__dirname,'../../assets/featured/ice-shard-menu.jpg')),{w:720,h:405},'GitHub menu preview');
 const {typography}=require('./type.cjs');
 const fallback=typography(null,{fontDir:null});
 assert.equal(fallback.match(/@font-face/g)?.length,3);
@@ -22,6 +24,7 @@ const sets=review===main?[main]:[main,review];
 const samples=[
   ['glass menu','ice-shard-menu'],['sticky cards','scroll-card-stack'],
   ['pool caustics','water-pool-sunlight'],['logo reveal','logo-mask-motion'],
+  ['3D interaction','fabric-hover'],['3d web','fabric-hover'],['WebGL shader','fabric-hover'],['WebGL 2','fabric-hover'],
   ['cloth hover','fabric-hover'],['liquid divider','gooey-section-taffy'],
   ['water pouring','water-pouring'],['face rig','blender-face-rigging'],
   ['chrome','blender-polished-chrome'],['product video','motion-director-film'],
@@ -63,6 +66,18 @@ function testSearch(cards){
   }
   assert.equal(ids('liquid dividers').length,9);
   assert.equal(ids('gsap transitions').length,6);
+  for(const term of ['Three.js','threejs'])assert(!ids(term).includes('bmx-trick-analysis'));
+  const records=cards.map(searchRecord);
+  const motion=records.filter(s=>s.areas.includes('motion'));
+  assert.equal(motion.filter(s=>s.category==='ui-page-transitions').length,6);
+  assert.equal(motion.filter(s=>s.category==='ui-sections').length,9);
+  assert.deepEqual(ids('motion design'),motion.map(s=>s.id));
+  assert.equal(ids('surf').length,cards.filter(s=>s.branch==='3d/ocean-waves').length);
+  for(const s of cards){
+    const text=s.info.adapt;
+    assert(typeof text==='string'&&text.length>=75&&text.length<=240,s.id+' needs a short existing-project prompt');
+  }
+  assert.equal(new Set(cards.map(s=>s.info.adapt)).size,cards.length);
   assert.deepEqual(ids('creative coding for Claude Code'),ids('creative coding for Codex'));
   assert.equal(ids('creative coding').length,4);
   assert.equal(ids('How I made it').length,cards.filter(c=>c.post).length);

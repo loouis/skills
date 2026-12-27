@@ -4,9 +4,10 @@
     "tags": ["ice button", "dropdown menu", "SVG", "glass refraction", "web animation", "accessible navigation"],
     "name": "Ice Shard Menu",
     "summary": "Build an accessible glass dropdown with faceted ice buttons, moving highlights and a seam that opens into the menu.",
-    "lesson": "Open Chapters, then move the pointer along the edge of the ice. The light follows the cut surface while the lettering holds still. Try the same menu with Tab, Enter and Escape.",
+    "lesson": "Tap Chapters to close the menu, then tap again to reopen it. Move a pointer along the cut edge to see the light follow while the words stay still. Try Tab, Enter and Escape with a keyboard.",
     "alt": "A blue glass chapter menu suspended over fine underwater contour lines",
-    "tip": "Open Chapters and follow the light along the edge.",
+    "tip": "Tap Chapters to close and reopen the menu.",
+    "adapt": "Restyle the existing chapter menu as cut glass. Keep the current links, labels and type. Check that a tap reopens it, Escape returns focus and long chapter titles fit on a phone.",
     "search": "glass menu frosted dropdown nav navigation navbar ice transparent header buttons frozen glassmorphism liquid glassy button shard glassmorphic iceberg cave shell skull ship papers crystal ui refraction translucent floating drawer hamburger opening control",
     "related": ["fabric-hover", "button-underline"]
   },
@@ -18,6 +19,7 @@
     "lesson": "Stop halfway through a change. The incoming card and its label should be halfway in together. Reverse the scroll before the next card lands to catch any text that runs on its own timer.",
     "alt": "Five overlapping coloured cards with a different geometric symbol on each",
     "tip": "Scroll slowly and reverse halfway through a card.",
+    "adapt": "Make our five service cards stack as I scroll. Keep the copy, links and design tokens. Check the labels when I scroll backwards and keep a readable list for reduced motion.",
     "search": "stack cards on scroll sticky scrolling move moving pinned swipe deck stacked overlap card stacking portfolio pile stickers panels",
     "related": ["scroll-section-reveal", "gsap-transition-wide-tide"]
   },
@@ -29,6 +31,7 @@
     "lesson": "Switch between the floor and ray views. Follow one bright patch up through the water, then bring both passes back. They should point to the same opening in the moving surface.",
     "alt": "Aqua pool tiles patterned with sunlight beneath pale diagonal rays",
     "tip": "Compare the floor, the rays and both passes together.",
+    "adapt": "Light the pool in a copy of my Blender scene. Keep the camera and tiles. Drive floor caustics and rays from one moving map, then show both passes separately at the same frame.",
     "search": "pool caustics light underwater rays sunlight through water swimming floor net of shadows volumetric ripples ray caustic learns float floats floating swimmer donut floatie dancing bright reflection tiled tiles bottom beam beams tropical",
     "related": ["water-optics-clear-studio", "water-pouring"]
   },
@@ -40,7 +43,8 @@
     "lesson": "Move across the space between two posters. The wave should carry into the next panel, but the gap should stay clear. Change the fabric, then let the gallery settle.",
     "alt": "A cobalt record sleeve with white rings beside a red print of twisting black discs",
     "tip": "Sweep across the prints and change the fabric.",
-    "search": "cloth hover ripple image photo textile distortion fabric gallery cursor waving flag material mouse effect wobble bend bends wind poster",
+    "adapt": "Add a cloth ripple to my existing project grid. Keep the gaps, media crops and links. Compare silk and canvas. Check the static layout with touch, reduced motion and WebGL disabled.",
+    "search": "cloth hover ripple image photo textile distortion fabric gallery cursor waving flag material mouse effect wobble bend bends wind poster 3d web browser interactive interaction WebGL2 shader GLSL GPU mesh canvas deformation displacement",
     "related": ["ice-shard-menu", "scroll-section-reveal"]
   },
   "blender-face-rigging": {
@@ -51,6 +55,7 @@
     "lesson": "Watch frames 7 to 13. The eyes reach their target before the head finishes turning. Then look at the blink from the side to check that the eyelid stays on the eye.",
     "alt": "A green dragon glancing aside, blinking and grinning in three frames",
     "tip": "Scrub the glance, blink and smile one at a time.",
+    "adapt": "Test the blink on a duplicate of my character. Preserve the existing keys and drivers. Check the closed lid from the side and flag any intersections before changing the rig.",
     "search": "face rig eyelid facial controls blink lips mouth jaw eye eyes expression eyebrows shape keys dragon character rigging animation smile cartoon blinks eyebrow movements",
     "related": ["bmx-trick-analysis", "motion-director-film"]
   },
@@ -62,6 +67,7 @@
     "lesson": "Pull steadily, then stop. The edge follows your scroll smoothly until release, when a spring takes over. Watch it pass the resting line once on the way down.",
     "alt": "A long rounded pull and the shallow return of a soft liquid divider",
     "tip": "Pull steadily, let go and watch it bounce.",
+    "adapt": "Join my intro and work sections with a stretchy edge. Keep both backgrounds intact. Check the rebound after a fast scroll and use a straight edge for reduced motion.",
     "search": "wobble stretchy snap spring rebound goo divider liquid scroll gooey edge section wave transition wavy blob separator page bend stretch sticky",
     "related": ["gooey-section-elastic", "gooey-section-wave"]
   },
@@ -73,6 +79,7 @@
     "lesson": "Pause as the petals fan out. Hidden strokes should stay behind the front petal until the gap opens. Compare the final frame with the source, especially at the tips.",
     "alt": "Five outlined petals spreading from a closed bud into a finished logo",
     "tip": "Play the reveal, then inspect the mask for one petal.",
+    "adapt": "Animate a copy of my SVG mark in stroke order. Keep its viewBox and colours. Check the overlaps halfway through, then compare the last frame with the original at 100% zoom.",
     "search": "logo reveal animate draw line drawing stroke on motion write tracing animation svg path mark linework draws itself handwriting mask trim paths",
     "related": ["vector-masking", "gsap-transition-signature-loop"]
   },
@@ -84,6 +91,7 @@
     "lesson": "Watch the start and finish at low speed. The glass begins dry, the surface rises during the pour and the last bubble breaks after the stream has gone. Check the side view against the close-up.",
     "alt": "A narrow stream enters a clear glass and sends air bubbles down through the water",
     "tip": "Compare the full pour with the slow surface detail.",
+    "adapt": "Use a copy of my glass and jug scene. Keep the camera and pour timing. Match the water level to the incoming stream and show a low-resolution test before a full bake.",
     "search": "drip drop dripping liquid pouring pour fill glass rising bubbles air pop flowing water splashing stream fizz bottle thin",
     "related": ["water-product-splash", "blender-screen-water"]
   },
@@ -95,6 +103,7 @@
     "lesson": "Track the edge where the stroke leaves the screen. Its rounded end should disappear past the side before the return pass comes in. Check the changeover with the portrait view beside it.",
     "alt": "A broad ribbon sweeping across three horizontal passes with turns at the edges",
     "tip": "Watch the turns move beyond the viewport.",
+    "adapt": "Use a broad wipe between my project list and detail view. Keep the current router. Swap pages only under full cover and test focus and Back navigation.",
     "search": "ink wipe horizontal transition wide sweep route flowing change pages page animation hand drawn svg",
     "related": ["gsap-transition-diagonal-tide", "scroll-section-reveal"]
   },
@@ -106,6 +115,7 @@
     "lesson": "Move the boundary across the big type and stop. The text in the lower panel should slip into view without moving the top panel. Reverse direction to see how the thin rule tracks the edge.",
     "alt": "Acid yellow and blue panels meet across the oversized type of a radio schedule",
     "tip": "Scroll through the divider, then switch its style.",
+    "adapt": "Reveal the next project beneath the current one as I scroll. Reuse the existing sections and spacing. Check a short section, reverse scrolling and the reduced-motion view on mobile.",
     "search": "reveal next section on scroll pinned content overlay overlap parallax typography wipe fade fading opacity edge page",
     "related": ["scroll-card-stack", "gooey-section-wave"]
   },
@@ -117,6 +127,7 @@
     "lesson": "Start with the most reflective material and follow the stripe around the ring. Add the reflection cards. A long dark band beside a bright one gives the curve a readable edge.",
     "alt": "A chrome cylinder and polished ring reflecting long strips of studio light",
     "tip": "Switch on the reflection cards and follow the dark band.",
+    "adapt": "Keep my product geometry and camera. In a duplicate scene, shape the studio reflections so the chrome edge reads against the background. Show the same view with the reflection cards on and off.",
     "search": "shiny metal chrome mirror reflective steel silver jewellery metallic polish cylinder tap black taps kitchen faucet finishes",
     "related": ["water-optics-clear-studio", "coastal-interior-render"]
   },
@@ -129,6 +140,7 @@
     "lesson": "Compare how much of the arch is visible in each composition. Shrink the window until the heading breaks across two lines. Look for a clear path from the image to the opening sentence.",
     "alt": "A serif headline over a sunlit terracotta arch and a long courtyard shadow",
     "tip": "Switch the composition without changing the copy.",
+    "adapt": "Refine the grid and type scale on my work page. Keep all project names, images and links. Test the longest title and compare the first screen at 390 and 1440 pixels.",
     "search": "magazine type layout editorial website design landing page responsive spacing grid hierarchy font web typography minimalist portfolio hero ui ux",
     "related": ["fabric-hover", "button-underline"]
   },
@@ -140,6 +152,7 @@
     "lesson": "Compare the two lighting setups at the narrowest folds. The centre of the water should stay dark enough to separate the rim from the bubbles. This is a material study on a shaped surface. The full FLIP bake runs separately.",
     "alt": "Two narrow curtains of water with silver edges on a black background",
     "tip": "Compare the two lighting setups on a folded water sheet.",
+    "adapt": "Stage a water sheet over a copy of my locked shot. Keep the framing, duration and frame rate. Show the wet and dry frames together and mark any proxy geometry before the fluid bake.",
     "search": "glass clear flip sheet screen water bubbles clustered transparent seamless looping tall display falling waterfall simulation bake surface solver",
     "related": ["water-pouring", "water-optics-clear-studio"]
   },
@@ -151,6 +164,7 @@
     "lesson": "Hold the pointer over the arrow, then move it back across the text. The line should stay active across both. Tab to the next link and compare the resting and hover-only versions.",
     "alt": "A large underlined View work link with a diagonal arrow on a dark background",
     "tip": "Hover the links, then use Tab to compare keyboard focus.",
+    "adapt": "Apply the underline to existing text links in my site header. Keep the hit areas and baseline fixed. Check focus, the active page and reduced motion with a keyboard.",
     "search": "line hover link underline anchor text button arrow icon focus pointer css microinteraction animated links navigation",
     "related": ["ice-shard-menu", "editorial-web-design"]
   },
@@ -162,6 +176,7 @@
     "lesson": "Hide the labels and trace the outline of the product through the water. Restore them to see how the sheet changes direction at contact. This is an optical study of a single pose.",
     "alt": "A folded ribbon of clear water wraps around a red cylinder on deep blue",
     "tip": "Toggle the annotations to see the water on its own.",
+    "adapt": "Use a duplicate of my product scene. Keep the approved hero angle and label clear. Block the splash around the base and check the contact silhouette before simulating the droplets.",
     "search": "water splash product frozen liquid drink can bottle rim droplets splashing advertising branding packshot drinks splashes droplet",
     "related": ["water-pouring", "water-optics-clear-studio"]
   },
@@ -173,6 +188,7 @@
     "lesson": "Look at the vertical edge where the two outer pieces slide behind the centre. Open the mask view to check the cutout. A clean overlap keeps a single line weight through the join.",
     "alt": "Two rounded outlined blocks sliding behind a contrasting centre panel",
     "tip": "Inspect the cutout, then compare the finished join.",
+    "adapt": "Clean up the cutouts in my existing SVG. Preserve the silhouette, fills and viewBox. Inspect joins at icon size and at 4×, including the transparent gaps.",
     "search": "svg cut out mask path clipping logo gaps illustration interlocking letter vector clip cutout",
     "related": ["logo-mask-motion", "gsap-transition-signature-loop"]
   },
@@ -184,6 +200,7 @@
     "lesson": "Start with three frames that establish the product, reveal a detail and return to the full shape. Mark the cuts on one timeline. Watch the transitions at normal speed before refining individual frames.",
     "alt": "A film timeline with three framed views of a green ring, edit points and a waveform",
     "tip": "Start with the brief and the timing plan.",
+    "adapt": "Plan a tighter cut of my current reel using only the supplied shots. Preserve the format and end card. Give me a timecoded shot list and flag missing coverage before rendering.",
     "search": "product video film movie trailer show reel animation edit storyboard demo remotion explainer motion direction portfolio showreel editing cut launch",
     "related": ["logo-mask-motion", "bmx-trick-analysis"]
   },
@@ -195,6 +212,7 @@
     "lesson": "Compare the grain direction on adjacent panels. Check the narrow shadow below the stone top and how the tap meets the work surface. The sample isolates the joinery and light in one corner.",
     "alt": "A brass tap over pale stone with oak cabinets in soft natural light",
     "tip": "Compare the wide view with the material detail.",
+    "adapt": "Relight my existing interior for soft coastal daylight in a separate scene. Keep the architecture and camera. Compare the wide view with a close-up of the timber and fabric.",
     "search": "room lighting house kitchen furniture home apartment architectural render warm beach interior design natural light living daylight photoreal archviz realistic sun airy",
     "related": ["blender-polished-chrome", "water-pool-sunlight"]
   },
@@ -206,6 +224,7 @@
     "lesson": "Compare the same background through a droplet and a pocket of air. Follow the direction of the bend near the rim. Toggle the raw render to check which small features survive denoising.",
     "alt": "A clear bead of water and an air pocket bending the same pale studio light",
     "tip": "Compare the droplet with the air pocket.",
+    "adapt": "Test the clear droplets in a copy of my product shot. Keep the label and lights fixed. Compare the glass edge, air pocket and contact shadow at the same magnification.",
     "search": "glass refraction clear water wet droplets optics folded reflections surface studio tabletop product liquid macro drops",
     "related": ["water-product-splash", "water-pool-sunlight"]
   },
@@ -217,17 +236,19 @@
     "lesson": "Follow a single fork from its base to its tips. Match the spacing in the guide view before adding thickness. Check the silhouette again once the narrow stems join into a single surface.",
     "alt": "Fine amber branches beside their fused teal coral form with golden tips",
     "tip": "Follow the same fork from guide to finished surface.",
+    "adapt": "Refine one fork of my existing coral mesh against my reference. Preserve its root and silhouette. Check the join from a second angle before extending the rest of the branches.",
     "search": "grow organic branches coral plant rosette branching sculpture tree forks marine growth",
     "related": ["coastal-interior-render", "blender-polished-chrome"]
   },
   "bmx-trick-analysis": {
     "title": "BMX Trick Analysis · Rider animation from video",
-    "tags": ["BMX", "rider style", "trick analysis", "character animation", "video analysis", "Three.js", "Blender"],
+    "tags": ["BMX", "rider style", "trick analysis", "character animation", "video analysis", "Blender"],
     "name": "BMX Trick Analysis",
     "summary": "Break down a BMX trick frame by frame. Compare rider posture, bike rotation and landing timing with the movement in your game.",
     "lesson": "Mark the last frame on the ramp, the top of the jump and the first tyre contact. Track the shoulders separately from the front axle. The bike can start to come back under the rider before the torso straightens.",
     "alt": "Side view of a BMX bike in the air with wheel positions marked along the jump",
     "tip": "Read the guide with a short riding clip to hand.",
+    "adapt": "Compare my current jump animation with the supplied riding clip. Align takeoff and landing, mark the biggest pose mismatch and suggest one timing change that keeps the wheel path intact.",
     "search": "bike bmx rider reference video motion sports trick riding physics character pose animation game bicycle jumps tiny planet world backflip",
     "related": ["blender-face-rigging", "motion-director-film"]
   },
@@ -239,6 +260,7 @@
     "lesson": "Keep the pointer still and scroll down. The crest should travel to the right while the edge is stretched. Scroll back up to send it left. Once the edge relaxes, the next crest waits near your pointer.",
     "alt": "Successive curves show the crest of the page divider moving to the right",
     "tip": "Scroll both ways with the pointer still.",
+    "adapt": "Add a drifting boundary between the two existing case studies. Preserve the scroll height. Check that it follows a slow reversal without pointer input.",
     "search": "lateral drifting sideways wave crest liquid divider scroll gooey edge section transition wavy goo blob separator",
     "related": ["gooey-section-wave", "gooey-section-slosh"]
   },
@@ -250,6 +272,7 @@
     "lesson": "Make a short, sharp scroll and release it. The edge can overshoot even while you are pulling. Watch the first rebound, then the smaller return. Compare it with the quieter release in Taffy.",
     "alt": "A bright spring-shaped boundary with contour lines on either side of its resting point",
     "tip": "Make a short flick and watch the rebound.",
+    "adapt": "Give the divider above my footer a short elastic return. Keep the footer links clickable and show how the edge settles after a flick on a phone.",
     "search": "rubber spring bounce stretch overshoot rebound elastic liquid divider scroll gooey edge section wave transition wavy goo blob separator",
     "related": ["gooey-section-taffy", "gooey-section-peel"]
   },
@@ -261,6 +284,7 @@
     "lesson": "Put the pointer just off centre and nudge the page. Look at the shallow troughs beside the peak. They hold the pull in one place even as the middle rises.",
     "alt": "A narrow liquid crest with a small dip on each side",
     "tip": "Place the pointer off centre and scroll.",
+    "adapt": "Let the boundary below my hero react to the pointer. Retain the current colours and links. Check an off-centre drag, touch scrolling and a still reduced-motion fallback.",
     "search": "slime goo blob bulge sticky centre center tight pull liquid divider scroll gooey edge section wave transition wavy separator",
     "related": ["gooey-section-taffy", "gooey-section-twin"]
   },
@@ -272,6 +296,7 @@
     "lesson": "Give the page a steady pull, then let go. Follow the broad shoulder as it falls. The long release is the point of this version. Compare its final few pixels of motion with Peel.",
     "alt": "A wide amber pool drooping through a series of closely spaced contours",
     "tip": "Release the scroll and follow the slow return.",
+    "adapt": "Give the edge below my project grid a slow, viscous return. Keep the type still. Check the final settling motion and make sure the footer remains reachable.",
     "search": "drip slow heavy molasses honey thick droop liquid divider scroll gooey edge section wave transition wavy goo blob separator",
     "related": ["gooey-section-goo", "gooey-section-peel"]
   },
@@ -283,6 +308,7 @@
     "lesson": "Scroll far enough to make a pronounced pull. Compare how quickly the first half of the height disappears with the time the last little peak takes to flatten.",
     "alt": "A descending liquid edge drawn in stages from a long pull to a shallow tail",
     "tip": "Scroll fast, stop and watch the final few pixels.",
+    "adapt": "Add a peeling edge to the end of my existing case study. Keep the image crop fixed and check that no sliver remains after a quick stop.",
     "search": "peeling drain slow tail fast release liquid divider scroll gooey edge section wave transition wavy goo blob separator",
     "related": ["gooey-section-taffy", "gooey-section-elastic"]
   },
@@ -294,6 +320,7 @@
     "lesson": "Keep the pointer near the middle and reverse the scroll. Watch the shoulders trade places around the same central point. This is the clearest way to see the difference from a single crest.",
     "alt": "One side of a liquid boundary lifting while the other falls",
     "tip": "Change direction halfway through a tilt.",
+    "adapt": "Let the edge between my two colour sections tilt as I scroll. Preserve the existing layout. Reverse halfway through the tilt and check that it settles cleanly.",
     "search": "asymmetric lean tilt one side sloshing sideways liquid divider scroll gooey edge section wave transition wavy goo blob separator",
     "related": ["gooey-section-drift", "gooey-section-wave"]
   },
@@ -305,6 +332,7 @@
     "lesson": "Start just to the left of centre to leave space for the smaller crest. Follow the saddle between the two as the edge rises. Both belong to the same boundary.",
     "alt": "A tall liquid bulge and a second smaller crest sharing one edge",
     "tip": "Pull from the left to see the smaller crest.",
+    "adapt": "Add two offset crests to my project divider. Keep the titles clear and both colours unchanged. Test both sides of the divider and the narrowest phone layout.",
     "search": "double two blob bumps twin small big liquid divider scroll gooey edge section wave transition wavy goo separator",
     "related": ["gooey-section-goo", "gooey-section-drift"]
   },
@@ -316,6 +344,7 @@
     "lesson": "Compare a gentle scroll with a quick flick. The base of the wave broadens as its height increases. A soft shoulder beside the crest keeps the silhouette slightly asymmetric.",
     "alt": "A broad rolling wave with a smooth shoulder trailing to the right",
     "tip": "Compare a gentle scroll with a quick flick.",
+    "adapt": "Connect my existing sections with a wave that responds to scroll speed. Keep the content positions fixed and compare a gentle scroll with a flick and reduced motion.",
     "search": "wave shape rolling curve smooth gentle soft wide waves liquid divider scroll gooey edge section transition wavy goo blob separator",
     "related": ["gooey-section-drift", "gooey-section-slosh"]
   },
@@ -327,6 +356,7 @@
     "lesson": "Follow the leading edge from the lower left. At the thickest point, check the opposite corners in both the desktop and portrait views. Neither should expose the next page early.",
     "alt": "A thick diagonal brush stroke with two sweeping bends",
     "tip": "Check the diagonal against the corners of both screens.",
+    "adapt": "Add the diagonal wipe to my existing route transition. Keep the brand colour. Check all four corners at the content swap on desktop and portrait screens.",
     "search": "diagonal tilt slanted corner sweep change pages page animation route wipe ink transition hand drawn svg",
     "related": ["gsap-transition-wide-tide", "gsap-transition-double-swell"]
   },
@@ -338,6 +368,7 @@
     "lesson": "Track the low turn between the two crests. The stroke should flow through it without stopping. Check the gap underneath the second crest just before the content switches.",
     "alt": "A continuous ribbon rising into two high arches separated by a low turn",
     "tip": "Follow the low turn between the two waves.",
+    "adapt": "Join the two existing case studies with a double sweep. Check the trough for exposed text at the swap and keep navigation immediate for reduced motion.",
     "search": "two waves swells twin arc change pages page animation route wipe ink transition hand drawn svg",
     "related": ["gsap-transition-wide-tide", "gsap-transition-figure-eight"]
   },
@@ -349,6 +380,7 @@
     "lesson": "Watch the second pass through the centre. The two open pockets should close before the page changes. Slow the demo to check where the last patch of the old page disappears.",
     "alt": "A hand-drawn ribbon looping into a sideways figure eight",
     "tip": "Follow the crossing at the centre of the loops.",
+    "adapt": "Use a figure-eight wipe on my project links. Preserve the current URLs. Check the centre crossing at quarter speed and test two quick clicks.",
     "search": "infinity 8 crossover shape loop change pages page animation route wipe ink transition hand drawn svg",
     "related": ["gsap-transition-signature-loop", "gsap-transition-suite"]
   },
@@ -360,6 +392,7 @@
     "lesson": "Follow the rising stroke into the small upper turn. Compare its crossover with the more even loops of Figure Eight. The last flourish carries the line out through the side.",
     "alt": "A single handwritten stroke looping over its path and sweeping out to the right",
     "tip": "Watch the small upper loop and the long exit.",
+    "adapt": "Use the signature loop between my index and detail pages. Keep the existing page loader. Check the top loop on a narrow phone and restore focus to the new title.",
     "search": "signature loop handwriting swirl flourish change pages page animation route wipe ink transition hand drawn svg",
     "related": ["logo-mask-motion", "gsap-transition-figure-eight"]
   },
@@ -371,6 +404,7 @@
     "lesson": "Watch the stroke start above the fold and wind down the page. Change to Wide Tide without changing the timing. Its turns move out of sight, so a larger part of the motion runs sideways.",
     "alt": "An S-shaped brush stroke bending from the top to the bottom of a page",
     "tip": "Compare the default sweep with Wide Tide.",
+    "adapt": "Compare Wide Tide and Signature Loop on the same route in my site. Reuse the existing links and router. Check the swap frame and give reduced-motion visitors a direct transition.",
     "search": "tidal suite arc covering wave fill change pages page animation route wipe ink transition hand drawn svg",
     "related": ["gsap-transition-wide-tide", "gsap-transition-double-swell"]
   }

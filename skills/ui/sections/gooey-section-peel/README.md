@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gooey-section-peel`. Oth
 Use $gooey-section-peel to add the peel gooey edge between the sections of this page.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gooey-section-peel. Add a peeling edge to the end of my existing case study. Keep the image crop fixed and check that no sliver remains after a quick stop.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gooey-section-peel/#existing)
+
+</details>
+
 ## Try next
 
 - [Taffy](../gooey-section-taffy/) · Stretch a liquid edge between website sections as you scroll. Let go to see a single soft overshoot before it settles.

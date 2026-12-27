@@ -1,5 +1,6 @@
 // Both sides of each comparison use the same engine and the same input.
 const {esc,json}=require('./collection.cjs');
+const {SITE}=require('../lib.cjs');
 const {icon}=require('./pages.cjs');
 const families=[
   {id:'liquid',label:'Liquid dividers',topic:'sections',second:'gooey-section-slosh'},
@@ -27,7 +28,7 @@ function compare(cards,end) {
   return {
     slug:'compare',page:'compare',title:'Compare liquid dividers and GSAP page transitions',
     description:'Play nine scroll dividers and six hand-drawn transitions in pairs. Slow them down and scrub the same frames to see how each shape changes.',
-    cover:first.cover,alt:first.info.alt,styles:['compare'],
+    cover:'assets/compare.jpg',alt:'A pink Taffy divider and a violet Figure Eight GSAP transition, side by side.',styles:['compare'],
     scripts:['../'+first.id+'/assets/gooey-section','../'+choices[1].variants[0].id+'/assets/hand-drawn','compare'],
     ids,type:'WebPage',
     body:`<div class="mast">
@@ -46,7 +47,10 @@ function compare(cards,end) {
         <label class="rate"><span class="sr">Speed</span><select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></label>
       </div>
       <div class="play-notes"><p id="technique"></p>
-        <a class="btn source" id="install-pair">Install both ${icon('right',16)}</a>
+        <div class="pair-actions">
+          <button id="share" type="button" data-base="${SITE}/compare/" aria-label="Copy link to this pair">${icon('link',16)}<span aria-live="polite">Copy pair link</span></button>
+          <a class="btn source" id="install-pair">Install both ${icon('right',16)}</a>
+        </div>
       </div>
       <span class="sr" id="pair-state" role="status"></span>
       <script type="application/json" id="families">${json(choices)}</script>

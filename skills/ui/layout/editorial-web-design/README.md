@@ -28,6 +28,14 @@ In Codex, try this prompt. In Claude Code, start with `/editorial-web-design`. O
 Use $editorial-web-design to compare original page compositions with the same copy and imagery, then test the chosen layout at desktop and phone widths.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $editorial-web-design. Refine the grid and type scale on my work page. Keep all project names, images and links. Test the longest title and compare the first screen at 390 and 1440 pixels.
+```
+
+</details>
+
 ## Try next
 
 - [Fabric Hover](../../interactions/fabric-hover/) · Make still images and video ripple together like fabric in a WebGL gallery. Compare silk, canvas, pleats and a flag in motion.

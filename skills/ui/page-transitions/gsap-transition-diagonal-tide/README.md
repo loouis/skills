@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gsap-transition-diagonal
 Use $gsap-transition-diagonal-tide to add the Diagonal Tide page transition to this site.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gsap-transition-diagonal-tide. Add the diagonal wipe to my existing route transition. Keep the brand colour. Check all four corners at the content swap on desktop and portrait screens.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-diagonal-tide/#existing)
+
+</details>
+
 ## Try next
 
 - [Wide Tide](../gsap-transition-wide-tide/) · Create a wide GSAP page transition with long horizontal passes and turns outside the viewport. Compare desktop and portrait coverage.

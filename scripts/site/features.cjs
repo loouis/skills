@@ -2,6 +2,7 @@ const {esc,json}=require('./collection.cjs');
 const {common,ext,icon,picture,searchRecord}=require('./pages.cjs');
 const {featureMeta}=require('./seo.cjs');
 const {stories}=require('./stories.cjs');
+const {surfGuide}=require('./library.cjs');
 const {guides}=require('./guides.cjs');
 const {compare}=require('./compare.cjs');
 
@@ -29,6 +30,8 @@ function guide(g,index,end) {
      <div class="route-hero"><div class="mast"><div>
        <h1>${esc(g.focus[0])} <em>${esc(g.focus[1])}</em></h1>
        <p>${esc(g.lead)}</p>${buttons}
+       ${g.id==='blender-water-simulation'?`<p>${ext(surfGuide,'Seven surf studies on a separate GitHub branch','back')}</p>`:''}
+       ${g.id==='motion-design'?`<p>${link('../../compare/'+end+'#gsap','Compare six GSAP transitions','back')}</p>`:''}
      </div></div><a class="route-art" href="../../${hero.id}/${end}">${picture(hero,'../../',true,true)}<span>${esc(hero.info.name)} ${icon('right')}</span></a></div>
      <div class="guide-layout">
        <div class="sequence">

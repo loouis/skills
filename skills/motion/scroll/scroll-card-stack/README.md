@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/scroll-card-stack`. Othe
 Use $scroll-card-stack to build a section where the cards stack up as you scroll and each item's name, line and button move with the scroll position.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $scroll-card-stack. Make our five service cards stack as I scroll. Keep the copy, links and design tokens. Check the labels when I scroll backwards and keep a readable list for reduced motion.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/scroll-card-stack/#existing)
+
+</details>
+
 ## Try next
 
 - [Scroll Section Reveal](../scroll-section-reveal/) · Reveal the next section beneath a moving edge with scroll-driven CSS and a JavaScript fallback. Compare three divider styles.

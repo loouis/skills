@@ -94,10 +94,32 @@
     seek.setAttribute('aria-valuetext',seconds+' seconds of '+(duration/rate)+' seconds');
     one('#moment').textContent=seconds+'s';
   }
+  const share=one('#share');
+  function updateLink() {
+    const ids=sides.map(s=>s.select.value).join(',');
+    const label=previewStill?'Copy pair link':'Copy frame link';
+    const url=share.dataset.base+'#'+ids+(previewStill?'':'&frame='+frame+'&speed='+speed.value);
+    if(share.dataset.url===url)return;
+    share.dataset.url=url;
+    share.dataset.label=label;
+    share.setAttribute('aria-label',label);
+    share.querySelector('span').textContent=label;
+    share.classList.remove('copied');
+  }
+  function syncFrame() {
+    if(previewStill||location.hash==='#main')return;
+    const url=new URL(location.href);
+    url.hash=new URL(share.dataset.url).hash;
+    if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+  }
+  // Pause before the shared clipboard handler reads the link.
+  share.addEventListener('click',()=>{if(request)stop();updateLink()},true);
   function status(playing) {
     const label=playing?'Pause':frame===duration?'Replay':'Play';
     one('#play-label').textContent=label;
     play.classList.toggle('playing',playing);
+    updateLink();
+    if(!playing)syncFrame();
   }
   function stop() {
     cancelAnimationFrame(request);
@@ -164,9 +186,18 @@
   }
   function load(){
     if (location.hash==='#main' && family) return;
-    const [a,b]=location.hash.slice(1).split(',');
+    const [pair,...fields]=location.hash.slice(1).split('&');
+    const [a,b]=pair.split(',');
+    const params=new URLSearchParams(fields.join('&'));
     const target=families.find(f=>f.id===a || f.variants.some(v=>v.id===a))||families[0];
     selectFamily(target,a,b);
+    const pos=params.get('frame');
+    if(pos!==null&&/^\d+$/.test(pos)) {
+      previewStill=false;
+      if(['0.25','0.5','1'].includes(params.get('speed')))speed.value=params.get('speed');
+      render(Number(pos));
+      status(false);
+    }
   }
   for(const s of sides)s.select.onchange=()=>mount(true);
   for(const button of all('[data-family]'))button.onclick=()=>{
@@ -176,7 +207,11 @@
   play.onclick=()=>request?stop():playFromHere();
   one('#rewind').onclick=()=>{stop();previewStill=false;render(0);status(false)};
   seek.oninput=()=>{stop();previewStill=false;render(Number(seek.value));status(false)};
-  speed.onchange=()=>{if(request){first=frame;start=performance.now()}};
+  speed.onchange=()=>{
+    if(request){first=frame;start=performance.now()}
+    updateLink();
+    if(!request)syncFrame();
+  };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   window.addEventListener('pagehide',stop);
   window.addEventListener('hashchange',load);

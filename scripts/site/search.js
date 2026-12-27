@@ -5,6 +5,7 @@
 })(typeof window==='object'?window:null, function SkillFinder(items) {
   'use strict';
   const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/\bthree[ .-]?js\b/g,'three js').replace(/\bweb[ -]?gl(?:\s*2)?\b/g,'webgl')
     .replace(/\bgoey\b/g,'gooey').replace(/\bcaustiks\b/g,'caustics')
     .replace(/\b(?:show[\s-]?reel|demo[\s-]?reel)\b/g,'reel')
     .replace(/\bsurf[ -]board/g,'surfboard').replace(/webdesign/g,'web design').replace(/\buiux\b/g,'ui')
@@ -55,6 +56,9 @@
     const query=norm(raw.slice(0,220));
     if(!query || /^(?:codex|claude(?: code)?|agent skills?|ai agents?)$/.test(query))return {items};
     if(/^(how (?:i|you) made (?:it|this)|case studies|breakdowns?|stories|originals?|on x|x posts?)$/.test(query))return {items:items.filter(s=>s.post)};
+    if(/^(motion|motion design)$/.test(query))return {items:items.filter(s=>s.areas.includes('motion'))};
+    // “Surf” is a subject. It must not match “surface” in unrelated material tests.
+    if(/^(surf|surfing|surf shots|surf film)$/.test(query))return {items:items.filter(s=>/\b(surf|surfing)\b/i.test(s.keys))};
     const terms=split(query),plans=terms.map(plan);
     const phrases=[110,99,90,66,61,58,33,20];
     function score({fields,tokens,section}) {
@@ -67,7 +71,7 @@
         known+=Number(present);
         tokens.forEach((field,i)=>{
           if(field.includes(word))best=Math.max(best,weights[i]);
-          else if(starts&&field.some(v=>v.startsWith(word)))best=Math.max(best,weights[i]*.46);
+          else if(word!=='surf'&&starts&&field.some(v=>v.startsWith(word)))best=Math.max(best,weights[i]*.46);
           else if(similar.length&&field.some(v=>similar.includes(v)))best=Math.max(best,weights[i]*.42);
         });
         if(!best&&['camera','lens','surfboard','fin'].includes(word))return 0;

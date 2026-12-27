@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/gsap-transition-signatur
 Use $gsap-transition-signature-loop to add the Signature Loop page transition to this site.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $gsap-transition-signature-loop. Use the signature loop between my index and detail pages. Keep the existing page loader. Check the top loop on a narrow phone and restore focus to the new title.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/gsap-transition-signature-loop/#existing)
+
+</details>
+
 ## Try next
 
 - [Logo Mask Motion](../../../motion/logo/logo-mask-motion/) · Animate a line logo with one mask per moving piece. Build the reveal in stages and finish on the exact outline of the original mark.

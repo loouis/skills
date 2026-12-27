@@ -28,6 +28,16 @@ In Codex, try this prompt. In Claude Code, start with `/button-underline`. Other
 Use $button-underline to add an eased underline to a text link, with an optional arrow and a choice of resting or hover-only lines.
 ```
 
+<details><summary>Adapt this to an existing project</summary>
+
+```text
+Use $button-underline. Apply the underline to existing text links in my site header. Keep the hit areas and baseline fixed. Check focus, the active page and reduced motion with a keyboard.
+```
+
+[Copy the Codex or Claude Code prompt](https://loouis.github.io/skills/button-underline/#existing)
+
+</details>
+
 ## Try next
 
 - [Ice Shard Menu](../ice-shard-menu/) · Build an accessible glass dropdown with faceted ice buttons, moving highlights and a seam that opens into the menu.
