@@ -6,7 +6,7 @@ Transition between pages with a single GSAP stroke that climbs twice. Time the r
 
 [![A continuous ribbon rising into two high arches separated by a low turn](../../../../assets/covers/gsap-transition-double-swell.jpg)](https://loouis.github.io/skills/gsap-transition-double-swell/demo/)
 
-[Open demo](https://loouis.github.io/skills/gsap-transition-double-swell/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-double-swell/) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
+[Open demo](https://loouis.github.io/skills/gsap-transition-double-swell/demo/) · [Skill page](https://loouis.github.io/skills/gsap-transition-double-swell/) · [Install this skill](https://loouis.github.io/skills/install/#gsap-transition-double-swell) · [Compare effects](https://loouis.github.io/skills/compare/#gsap-transition-double-swell) · [SKILL.md](SKILL.md) · [Demo prompt](demo/PROMPT.md)
 
 ## What to look for
 
@@ -14,7 +14,13 @@ Track the low turn between the two crests. The stroke should flow through it wit
 
 ## Try it
 
-Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+Run this in a project folder and choose your agent when prompted.
+
+```sh
+npx skills add loouis/skills --skill gsap-transition-double-swell
+```
+
+To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
 
 In Codex, try this prompt. In Claude Code, start with `/gsap-transition-double-swell`. Other agents can follow [the guide](SKILL.md).
 
@@ -30,3 +36,5 @@ Use $gsap-transition-double-swell to add the Double Swell page transition to thi
 ---
 
 [Demo source](demo/index.html) · [References](REFERENCES.md) · [All skills](../../../../README.md)
+
+[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.
