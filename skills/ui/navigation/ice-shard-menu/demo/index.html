@@ -24,6 +24,11 @@ p{margin:.3em 0;max-width:43ch;color:#c7dad5}
 section small{color:#a8c6be}
 footer{padding:22px clamp(20px,6vw,90px);border-top:1px solid #779d9a55}
 @media(max-width:660px){figure{min-height:620px;padding:28px 20px}nav{top:205px;right:25px}section{display:block}#notes ice-shard{margin-top:12px}}
+.tap-hint{display:none}
+@media(max-width:660px),(pointer:coarse){
+  .tap-hint:not([hidden]){display:block;position:absolute;right:0;bottom:calc(100% + 6px);width:max-content;max-width:calc(100vw - 50px);margin:0;color:#e6f7ff;font:13px/1.35 system-ui,sans-serif;text-shadow:0 1px 5px #0c2532}
+}
+@media(min-width:661px) and (pointer:coarse){.tap-hint:not([hidden]){right:0;bottom:100%}}
 </style></head><body>
 <header><b>Pelagic Atlas</b><span>Oceanography</span></header>
 <main><figure>
@@ -71,9 +76,15 @@ footer{padding:22px clamp(20px,6vw,90px);border-top:1px solid #779d9a55}
 </g>
 </svg>
 <h1>Pelagic <em>Atlas</em></h1>
-<nav aria-label="Atlas chapters"><ice-shard><details open><summary>Chapters</summary><ul>
+<nav aria-label="Atlas chapters"><span class="tap-hint" aria-hidden="true">Tap Chapters to close or reopen ↓</span><ice-shard><details open><summary>Chapters</summary><ul>
 <li><a href="#shelf">The shelf</a></li><li><a href="#slope">The slope</a></li><li><a href="#basin">The basin</a></li><li><a href="#notes">Field notes</a></li>
 </ul></details></ice-shard></nav>
+<script>
+  const chapters = document.querySelector('nav ice-shard');
+  chapters.addEventListener('click', () => {
+    document.querySelector('.tap-hint').hidden = true;
+  }, {once:true});
+</script>
 <figcaption>Bathymetric study &nbsp; / &nbsp; Relative depth contours</figcaption>
 </figure>
 <section id="shelf"><div><small>01 / Continental margin</small><h2>The shelf</h2></div><p>The shelf is the submerged edge of a continent. Widely spaced contours mark its gentle gradient.</p></section>
