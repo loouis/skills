@@ -3,7 +3,7 @@
 const fs=require('node:fs'), path=require('node:path');
 const { ROOT }=require('./lib.cjs');
 const { collection }=require('./site/collection.cjs');
-const { listing, skillPage, notFound, symbol }=require('./site/pages.cjs');
+const { listing, skillPage, notFound }=require('./site/pages.cjs');
 const { demoHTML, sitemap }=require('./site/seo.cjs');
 const { features,featurePage }=require('./site/features.cjs');
 
@@ -30,8 +30,8 @@ fs.rmSync(out,{recursive:true,force:true});
 write(marker,'');
 write('assets/type.css',require('./site/type.cjs').typography(write,{inline:!!extra}));
 
-for (const asset of ['gallery.css','gallery.js','loops.js','features.css','search.js','compare.css','compare.js','installer.css','installer.js','stories.css','stories.js','motion.css','motion.js','stills.css','stills.js']) copy(path.join(__dirname,'site',asset),'assets/'+asset);
-for(const name of ['loops.webp','loops-small.webp','compare.jpg'])copy(path.join(ROOT,'assets',name),'assets/'+name);
+for (const asset of ['gallery.css','gallery.js','features.css','search.js','compare.css','compare.js','installer.css','installer.js','stories.css','stories.js','motion.css','motion.js','stills.css','stills.js']) copy(path.join(__dirname,'site',asset),'assets/'+asset);
+copy(path.join(ROOT,'assets/compare.jpg'),'assets/compare.jpg');
 copy(path.join(ROOT,'assets/skills-preview.jpg'),'assets/skills-preview.jpg');
 copy(path.join(ROOT,'assets/installer-grid.webp'),'assets/installer-grid.webp');
 // The article and full demo use the same component. Bundling the article
@@ -48,7 +48,6 @@ for(const ext of ['css','js']){
   const article=fs.readFileSync(path.join(__dirname,'site','stories.'+ext),'utf8');
   write('assets/chapters/article.'+ext,code+'\n'+article);
 }
-write('assets/mark.svg',symbol.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
 for (const s of cards) {
   const rel='assets/motion/'+s.id+'.mp4';
   const movie=path.join(s.branch?extra:ROOT,rel);

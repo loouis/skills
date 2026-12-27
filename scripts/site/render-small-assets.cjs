@@ -1,4 +1,4 @@
-// node scripts/site/render-small-assets.cjs [install|ice|loops]
+// node scripts/site/render-small-assets.cjs [install|ice]
 // Only needed when covers, menu labels or source textures change.
 // The Pages build consumes the checked-in, web-sized assets directly.
 const fs=require('node:fs');
@@ -61,12 +61,7 @@ function ice() {
 
 (async()=>{
   const choice=process.argv[2];
-  if(choice && !['install','ice','loops'].includes(choice))throw Error('Expected install, ice or loops');
-  if(!choice||choice==='loops'){
-    execFileSync('cwebp',['-quiet','-q','90','-m','6','-resize','480','240',
-      path.join(output,'loops.webp'),'-o',path.join(output,'loops-small.webp')]);
-    console.log('Prepared 480px loop poster.');
-  }
+  if(choice && !['install','ice'].includes(choice))throw Error('Expected install or ice');
   if(!choice||choice==='install')await installer();
   if(!choice||choice==='ice')ice();
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -27,10 +27,8 @@ const paths={
   link:'M10 13a4.6 4.6 0 0 0 6.4 0l3.1-3.1a4.6 4.6 0 0 0-6.4-6.4L11 5.6M14 11a4.6 4.6 0 0 0-6.4 0l-3.1 3.1a4.6 4.6 0 0 0 6.4 6.4l2.1-2.1',
 };
 const icon = (id,w=16) => `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`;
-// The two counters mirror the double o in Loouis, even at favicon size.
-const symbol = `<svg viewBox="0 0 40 40" aria-hidden="true" width="28" height="28"><g fill="none" stroke="#ff0090" stroke-width="6"><ellipse cx="12" cy="21" rx="8" ry="12" transform="rotate(17 12 21)"/><ellipse cx="28" cy="19" rx="8" ry="12" transform="rotate(17 28 19)"/></g></svg>`;
 const ext = (url,text,css='') => `<a class="out ${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text} ${icon('up',14)}</a>`;
-const footer = (root,end) => `<footer class="frame foot"><a href="${root}${end}" class="credit">${symbol} Loouis</a>
+const footer = (root,end) => `<footer class="frame foot"><a href="${root}${end}" class="credit">Loouis</a>
   <div>${ext(author.portfolio,'Portfolio')} ${ext('https://x.com/'+author.handle,'X')} ${ext(author.profile,'Follow on GitHub')}</div></footer>`;
 const nav = (root,end,page) => [
   ['', 'Skills', ['index','detail']], ['made/', 'How I made it', ['made','article-page']],
@@ -61,7 +59,7 @@ const common = ({root, end, metadata, body, page, styles=[], scripts=[], preload
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${metadata}${preload.map(image=>'\n<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="'+root+'assets/'+image+'">').join('')}
-<link rel="icon" type="image/svg+xml" href="${root}assets/mark.svg">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="${root}assets/type.css">
 <link rel="stylesheet" href="${root}assets/gallery.css">
 ${styles.map(css=>`<link rel="stylesheet" href="${root}assets/${css}.css">`).join('\n')}
@@ -124,10 +122,9 @@ function listing(cards, end) {
   const filter=(k,name,n)=>`<button type="button" data-group="${k}" aria-pressed="${k==='all'}">${name}<span>${n}</span></button>`;
   const toggler=(id,txt)=>`<button type="button" id="${id}" aria-pressed="false"><i aria-hidden="true">${icon('done',12)}</i>${txt}</button>`;
   const view = (id,name,shape)=>`<button type="button" data-layout="${id}" aria-pressed="${id==='gallery'}" aria-label="${name} view" title="${name} view"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="${shape}"/></svg> <span>${name}</span></button>`;
-  return common({root:'./',end,page:'index',styles:['motion','stills'],scripts:['motion','stills','loops'],metadata:libraryMeta(cards),preload:live.slice(0,1).map(c=>c.cover.replace(/^assets\//,'').replace(/\.jpg$/,'.webp')),body:`
+  return common({root:'./',end,page:'index',styles:['motion','stills'],scripts:['motion','stills'],metadata:libraryMeta(cards),preload:live.slice(0,1).map(c=>c.cover.replace(/^assets\//,'').replace(/\.jpg$/,'.webp')),body:`
   <div class="opening">
     <h1><span aria-hidden="true">S<span class="kern">k</span>ills</span><span class="sr">Skills for UI/UX, web and motion design</span><sup aria-hidden="true">[${cards.length}]</sup></h1>
-    <div class="loops" aria-hidden="true"><img src="assets/loops.webp" srcset="assets/loops-small.webp 480w, assets/loops.webp 1400w" sizes="(max-width: 760px) 40vw, (max-width: 1000px) 27vw, 560px" fetchpriority="low" width="1400" height="700" alt=""><canvas data-loops></canvas></div>
     <div class="intro">
       <p>I turn my UI/UX, web and motion design work into free skills for Codex and Claude Code.</p>
       <div class="search-stack js">
@@ -254,4 +251,4 @@ function skillPage(s, scope, end, extras=[]) {
 }
 const notFound = ()=>common({root:'/skills/',end:'',page:'missing',metadata:meta({title:'Page not found · loouis / skills',description:'Find the full collection of web, motion and Blender skills.',unlisted:true}),
  body:'<h1>Page not found</h1><p>The skill may have moved. <a href="/skills/">Browse the library</a>.</p>'});
-module.exports={listing,skillPage,notFound,symbol,common,ext,icon,picture,card,searchRecord};
+module.exports={listing,skillPage,notFound,common,ext,icon,picture,card,searchRecord};

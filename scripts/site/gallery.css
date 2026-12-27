@@ -55,8 +55,7 @@ svg{flex:none}img{aspect-ratio:16/9;object-fit:cover}
 .out:hover svg,.maker h2 a:hover svg{transform:translate(2px,-2px)}
 .out:hover,.back:hover,.crumbs a:hover,.full:hover,#full:hover{color:var(--link)}
 .foot{border-top:1px solid var(--line);padding:19px 0 32px;gap:16px}
-.credit{gap:9px;letter-spacing:-.06em;font-weight:500;font-size:23px}
-.credit svg{width:27px;height:auto}
+.credit{letter-spacing:-.06em;font-weight:500;font-size:23px}
 
 .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;padding:clamp(36px,5vw,95px) 0 clamp(31px,4vw,68px)}
 .mast h1,.missing h1{font-size:clamp(54px,8vw,158px);line-height:.96;letter-spacing:-.057em;margin-left:-.045em}
@@ -65,13 +64,10 @@ svg{flex:none}img{aspect-ratio:16/9;object-fit:cover}
 .mast p{margin-top:20px;max-width:54ch;text-wrap:pretty;font-size:clamp(18px,1.52vw,26px);line-height:1.24;letter-spacing:-.035em}
 .opening{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:var(--gap);align-items:center;
   padding:clamp(27px,3.1vw,62px) 0 clamp(28px,3.4vw,70px)}
-.opening h1{grid-column:1/7;letter-spacing:-.056em;line-height:.85;font-size:min(15.75vw,330px);margin-left:-.027em;position:relative;white-space:nowrap;display:flex;align-items:flex-start}
+.opening h1{grid-column:1/9;letter-spacing:-.056em;line-height:.85;font-size:min(17vw,348px);margin-left:-.027em;position:relative;white-space:nowrap;display:flex;align-items:flex-start}
 .kern{padding-right:.032em}
 .opening sup{font:500 min(1.48vw,31px)/1 var(--mono);letter-spacing:-.045em;margin:.78em 0 0 .78em}
-.loops{position:relative;aspect-ratio:2;grid-column:7/11;left:-10%;align-self:center;pointer-events:auto}
-.loops img,.loops canvas{width:100%;height:100%;aspect-ratio:2;object-fit:contain;position:absolute;inset:0;display:block}
-.loops:has(canvas[data-ready=true]) img{visibility:hidden}
-.intro{grid-column:11/-1;padding:0 0 0 min(1.2vw,25px);align-self:center}
+.intro{grid-column:9/-1;align-self:center}
 .intro p{font:400 clamp(19px,1.67vw,35px)/1.14 var(--sans);letter-spacing:-.032em;text-wrap:pretty}
 .search-stack{margin-top:clamp(16px,1.95vw,41px);position:relative;z-index:3}
 .finder{display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--ink);min-height:44px}
@@ -413,10 +409,9 @@ figcaption .full{display:inline-flex}
   .header-side{gap:12px}
   .header{grid-template-columns:auto 1fr auto;justify-items:center;font-size:14px;min-height:60px}
   .brand{font-size:25px}
-  .intro{grid-column:10/-1;padding:0 0 0 3vw}
-  .opening h1{font-size:15.3vw;grid-column:1/6}
+  .intro{grid-column:8/-1}
+  .opening h1{font-size:16.5vw;grid-column:1/8}
   .opening sup{font-size:1.8vw}
-  .loops{grid-column:6/10;left:11%;width:92%}
   .intro p{font-size:clamp(18px,2.15vw,22px)}
   .search-stack{margin-top:14px}
   .layout span{display:none}
@@ -455,11 +450,10 @@ figcaption .full{display:inline-flex}
   .mast h1{font-size:clamp(46px,10.5vw,80px)}
   .mast p{margin-top:13px}
   .opening{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px var(--gap);padding:26px 0}
-  .opening h1{grid-column:1/4;font-size:19.9vw}
+  .opening h1{grid-column:1/-1;font-size:clamp(76px,24vw,142px)}
   .opening sup{font-size:clamp(12px,2.6vw,19px);margin:.6em 0 0 .61em}
   .intro{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;padding:0}
   .intro p{max-width:34ch}
-  .loops{grid-column:4/-1;width:81%;left:auto;justify-self:end}
   .search-stack{margin:0}
   .tools,.tools:has(#extra){gap:0 12px;padding:3px 0 7px}
   .tools .topics,.tools:has(#extra) .topics{flex-basis:100%;gap:clamp(15px,4vw,30px)}

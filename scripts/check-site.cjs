@@ -140,9 +140,12 @@ function checkSite(out, cards, more=require('./site/features.cjs').features(card
   }
   for(const p of more)check(p,false,true);
   const html=read('index.html');
-  assert.deepEqual(webpSize(file('assets/loops.webp')),{w:1400,h:700},'double o poster');
-  assert.deepEqual(webpSize(file('assets/loops-small.webp')),{w:480,h:240},'mobile poster');
-  assert.ok(html.includes('data-loops') && html.includes('assets/loops.js'),'interactive double o');
+  const opening=html.match(/<div class="opening">([\s\S]*?)<div class="tools js">/)?.[1];
+  assert.ok(opening && opening.includes('<h1>') && opening.includes('role="search"'),'title and search');
+  assert.doesNotMatch(opening,/<(?:img|picture|canvas|video)\b/i,"keep the gallery header free of artwork");
+  assert.doesNotMatch(html,/data-loops|assets\/(?:loops(?:-small)?\.|mark\.svg)|class="credit"><svg/i,"no ring assets or footer badge");
+  for(const name of ["loops.js","loops.webp","loops-small.webp","mark.svg"])
+    assert.ok(!fs.existsSync(file("assets/"+name)), "retired artwork in output: "+name);
   for(const layout of ['gallery','index'])assert.ok(html.includes('data-layout="'+layout+'"'),layout+' option');
   const codes=Array.from(html.matchAll(/class="tile-id">\[([SB]\d+)\]/g),m=>m[1]);
   assert.equal(codes.length,cards.length,'skill labels');
