@@ -6,7 +6,7 @@
     "lesson": "Watch the buoy on the way up. The boundary should cross the lens before the drops start to clear. Compare the same frame without the wet lens to separate surface distortion from water left on the glass.",
     "alt": "A red buoy straddling a rippled waterline above a turquoise seabed",
     "tip": "Play the crossing, then compare the dry lens.",
-    "search": "wet lens water on transition camera dip dive waterline crossing transitions over under submerged half entering drops spray rise wipe split screen splash underwater surf film ocean wave surfing scene clip inside footage",
+    "search": "wet lens water on transition camera dip dive waterline crossing transitions over under submerged half entering drops spray rise wipe split screen splash underwater surf film ocean wave surfing scene clip inside footage droplets trickle drip running drain runs roll splashes going above emerge diving pov",
     "related": ["blender-underwater-barrel", "blender-ocean-water"],
     "branch": "3d/ocean-waves",
     "folder": "skills/3d/fluids/blender-waterline-camera"
@@ -18,7 +18,7 @@
     "lesson": "Choose a fixed point on the water and follow the landing of the lip. A travelling break should advance along the wave. From the side, the lower sheet should still carry some forward motion as it falls.",
     "alt": "An open turquoise wave folding over into a hollow tube",
     "tip": "Switch between the view down the line and inside the tube.",
-    "search": "surf barrel wave tube spinning spin spot travelling traveling slow stationary one same place shape lip curling falling breaking steep peel crest crashing film ocean surfing scene clip inside footage",
+    "search": "surf barrel wave tube spinning spin spot travelling traveling slow stationary one same place shape lip curling falling breaking steep peel crest crashing film ocean surfing scene clip inside footage roll shoreward pitch angle realistic motion advancing simulation speed hollow arch beach crash",
     "related": ["blender-ocean-water", "blender-wave-spray"],
     "branch": "3d/ocean-waves",
     "folder": "skills/3d/fluids/blender-barrel-wave"
@@ -30,7 +30,7 @@
     "lesson": "Look for a clear opening to the sky under the curling lip. Compare it with the roll of bubbles after impact. The cloud should break up the light locally and leave the water beyond it readable.",
     "alt": "A bright strip of sky beneath a curling wave beside a rolling underwater plume",
     "tip": "Compare clear water with the aerated roll.",
-    "search": "underwater barrel light through lip refraction tube breaking surf below wave foam film ocean surfing scene clip inside footage",
+    "search": "underwater barrel light through lip refraction tube breaking surf below wave foam film ocean surfing scene clip inside footage sunlight transmitted roof wall submerged underneath",
     "related": ["blender-waterline-camera", "blender-wave-spray"],
     "branch": "3d/ocean-waves",
     "folder": "skills/3d/fluids/blender-underwater-barrel"
@@ -42,7 +42,7 @@
     "lesson": "Find the back fins first. The tightest lines of air should start there and spread along the path the board has already travelled. Compare the fine bubbles with the wider disturbance at the rail.",
     "alt": "Fine white bubbles streaming out behind the fins of a surfboard seen from below",
     "tip": "Check the fin trails against the quiet water.",
-    "search": "fin bubbles wake air big tiny small detached behind board surfboard water trail spray tail rails surfing coming out back of surf film ocean wave scene clip inside footage",
+    "search": "fin bubbles wake air big tiny small detached behind board surfboard water trail spray tail rails surfing coming out back of surf film ocean wave scene clip inside footage trailing microbubbles rear size marks watermarks churn",
     "related": ["blender-surf-riding", "blender-wave-spray"],
     "branch": "3d/ocean-waves",
     "folder": "skills/3d/fluids/blender-surfboard-wake"
@@ -54,7 +54,7 @@
     "lesson": "Compare two patches of water at similar brightness. Change the angle to separate the reflected sky from the colour carried through the water. Check the horizon before judging the little ripples.",
     "alt": "Fine foam and sunlight on an open blue sea beneath a pale sky",
     "tip": "Compare the above-water and underwater views.",
-    "search": "sea ocean water surf material shading colour color match continuity across shots film wave surfing scene clip inside footage",
+    "search": "sea ocean water surf material shading colour color match continuity across shots film wave surfing scene clip inside footage realistic look tint hue blue turquoise shader",
     "related": ["blender-barrel-wave", "blender-waterline-camera"],
     "branch": "3d/ocean-waves",
     "folder": "skills/3d/fluids/blender-ocean-water"
@@ -66,7 +66,7 @@
     "lesson": "Start at the point where the lip hits. Follow a short burst up and back down, then compare it with the finer mist at the crest. The impact should move with the break.",
     "alt": "White spray thrown up where the turquoise lip of a wave strikes the water",
     "tip": "Play the impact and compare it with crest spray.",
-    "search": "wave spray mist sea surf lip foam crest whitewater droplets splashes spit film ocean surfing scene clip inside footage",
+    "search": "wave spray mist sea surf lip foam crest whitewater droplets splashes spit film ocean surfing scene clip inside footage particles crashing wind offshore launch",
     "related": ["blender-underwater-barrel", "blender-barrel-wave"],
     "branch": "3d/ocean-waves",
     "folder": "skills/3d/fluids/blender-wave-spray"
@@ -78,7 +78,7 @@
     "lesson": "Compare the load, turn and release. Keep track of the back foot as the rear knee drops. Watch the board carry the rider out of the turn before the body stands up again.",
     "alt": "A jointed rider leaning into a turn on a white surfboard over blue water",
     "tip": "Step through the three poses, then play the turn.",
-    "search": "surf riding surfer exit tube spat out surfing movement goes away feet stance turn board character motion animation film ocean wave scene clip inside footage",
+    "search": "surf riding surfer exit tube spat out surfing movement goes away feet stance turn board character motion animation film ocean wave scene clip inside footage speed burst release weight spit balance exiting",
     "related": ["blender-surfboard-wake", "blender-barrel-wave"],
     "branch": "3d/ocean-waves",
     "folder": "skills/3d/fluids/blender-surf-riding"
@@ -90,7 +90,7 @@
     "lesson": "Compare a forecast with the actual first contact on a slope. Check the tick before and after touchdown and measure how much time the extra simulation adds to a frame.",
     "alt": "A dotted arc ending at a marked point on an inclined landing surface",
     "tip": "Follow the guide alongside a recorded jump.",
-    "search": "jump physics game landing prediction arc time flight simulation games",
+    "search": "jump physics game landing prediction arc time flight simulation games predict land timing distance",
     "related": ["bmx-trick-analysis", "motion-director-film"],
     "branch": "gaming/landing-prediction",
     "folder": "skills/gaming/physics/landing-prediction"

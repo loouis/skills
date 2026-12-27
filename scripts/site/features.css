@@ -1,0 +1,69 @@
+.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,70px) var(--gap)}
+.shelf>div,.route-art,.step-image{display:block;position:relative;overflow:hidden;border-radius:15px;isolation:isolate}
+.shelf img,.route-art img,.step-image img{transition:transform .35s cubic-bezier(.18,.67,.24,1)}
+.shelf:hover img,.route-art:hover img,.step-image:hover img{transform:scale(1.025)}
+.shelf h2,.route-step h2,.route-prompt h2,.manual h2{font-size:clamp(24px,2.1vw,34px);line-height:1.15;letter-spacing:-.044em}
+.shelf h2,.route-art span,.step-links,.step-links a,.route-actions{display:flex;align-items:center}
+.shelf h2{margin-top:19px;gap:10px;justify-content:space-between}
+.shelf:hover h2,.step-links a:hover,.route-prompt a:hover,.manual a,.install .mast>a,.install noscript a{color:var(--blue)}
+.shelf p,.route-step p,.manual p{margin-top:10px;color:var(--dim);font-size:clamp(16px,1.25vw,19px);max-width:58ch;text-wrap:pretty}
+.shelf>span{display:flex;align-items:center;gap:14px;margin-top:14px;font:13px/1.55 var(--mono);letter-spacing:0;color:var(--dim)}
+.route-hero,.guide-layout{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,100px)}
+.route-hero{margin:clamp(22px,2.4vw,42px) 0 clamp(42px,5vw,95px)}
+.route-hero .mast{padding:0}
+.route-hero .mast h1{font-size:clamp(44px,4.8vw,78px)}
+.route-hero .mast em{display:block}
+.route-hero .mast p{margin-top:20px;max-width:55ch}
+.route-art span{position:absolute;left:16px;bottom:16px;gap:9px;background:var(--base);color:var(--ink);font-size:14px;line-height:1.25;letter-spacing:-.01em;border-radius:35px;padding:9px 15px;font-weight:500}
+.route-art:hover span{color:var(--blue)}
+.route-actions{margin-top:24px;gap:10px 13px;flex-wrap:wrap}
+.guide-layout{align-items:start;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+.route-step{display:grid;align-items:start;grid-template-columns:auto 1fr 25%;gap:20px;border-top:1px solid var(--line);padding:28px 0 29px}
+.route-step>span{font:14px/1 var(--mono);color:var(--dim);margin-top:7px}
+.route-step h2,.route-prompt h2{font-size:clamp(23px,1.84vw,32px)}
+.step-image{border-radius:9px}
+.step-links{flex-wrap:wrap;gap:0 21px;color:var(--blue);font-weight:500;font-size:15px;margin-top:10px}
+.step-links a{gap:6px;min-height:35px}
+.step-links a:hover,.manual a:hover,.install .mast>a:hover{text-decoration:underline;text-underline-offset:3px}
+.route-prompt{position:sticky;top:24px;border-top:1px solid var(--line);padding:28px 0 0}
+.route-prompt>p{margin:16px 0;color:var(--dim);font-size:15px}
+.install .mast p{max-width:73ch}
+.install .mast>a{gap:6px;min-height:38px}
+.manual{display:grid;align-items:start;grid-template-columns:1fr 2fr;gap:var(--gap);border-top:1px solid var(--line);margin-top:56px;padding-top:34px}
+.manual p:first-child{margin-top:0}
+.manual p{max-width:62ch}
+.manual p+p{margin-top:15px}
+@media(max-width:1100px){
+ .route-hero{gap:24px}
+ .guide-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px}
+ .route-step{gap:13px}
+ .route-actions .btn{font-size:14px;padding-inline:14px;min-height:44px}
+}
+@media(max-width:920px){
+ .route-hero,.guide-layout{grid-template-columns:1fr}
+ .route-prompt{position:static}
+ .route-hero .mast h1,.route-hero .mast p{max-width:none}
+ .route-hero .mast em{display:inline;white-space:normal}
+ .route-hero .mast p{margin-top:12px}.route-actions{margin-top:18px}
+ .guide-layout{gap:8px}.manual{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .shelves{grid-template-columns:1fr}
+ .shelf h2{margin-top:13px}.shelf p{margin-top:7px}
+ .shelf>span{margin-top:10px}
+ .route-hero .mast h1{font-size:clamp(37px,10vw,52px)}
+ .route-actions{gap:8px}
+ .route-step{grid-template-columns:auto 1fr;gap:11px;padding:23px 0 21px}
+ .step-image{grid-column:2;width:66%}
+ .route-hero{margin-top:18px}
+ .step-links{gap:1px 13px;font-size:14px}
+ .route-step>span{font-size:12px}
+ .route-art span{left:10px;bottom:10px}
+ .route-prompt{padding-top:21px}
+ .manual{margin-top:36px;padding-top:25px}
+}
+@media(prefers-reduced-motion:reduce){
+ .shelf:hover img,.route-art:hover img,.step-image:hover img{transform:none}
+}
+.manual a,.install noscript a{text-decoration:underline;text-underline-offset:3px}
+.ip-filters button{transition:none}

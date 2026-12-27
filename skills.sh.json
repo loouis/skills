@@ -1,0 +1,76 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "UI/UX and web design",
+      "description": "Build responsive layouts, navigation, hover effects and SVG masks.",
+      "skills": [
+        "ice-shard-menu",
+        "fabric-hover",
+        "editorial-web-design",
+        "button-underline",
+        "vector-masking"
+      ]
+    },
+    {
+      "title": "Motion design",
+      "description": "Time your scroll effects, logos, films and character movement.",
+      "skills": [
+        "scroll-card-stack",
+        "logo-mask-motion",
+        "scroll-section-reveal",
+        "motion-director-film",
+        "bmx-trick-analysis"
+      ]
+    },
+    {
+      "title": "Liquid scroll dividers",
+      "description": "Choose how a section edge pulls, wobbles and settles.",
+      "skills": [
+        "gooey-section-taffy",
+        "gooey-section-drift",
+        "gooey-section-elastic",
+        "gooey-section-goo",
+        "gooey-section-honey",
+        "gooey-section-peel",
+        "gooey-section-slosh",
+        "gooey-section-twin",
+        "gooey-section-wave"
+      ]
+    },
+    {
+      "title": "GSAP page transitions",
+      "description": "Compare hand-drawn SVG wipes at the exact frame of a page change.",
+      "skills": [
+        "gsap-transition-wide-tide",
+        "gsap-transition-diagonal-tide",
+        "gsap-transition-double-swell",
+        "gsap-transition-figure-eight",
+        "gsap-transition-signature-loop",
+        "gsap-transition-suite"
+      ]
+    },
+    {
+      "title": "Blender water",
+      "description": "Study liquid, optics, bubbles, product splashes and underwater lighting.",
+      "skills": [
+        "water-pool-sunlight",
+        "water-pouring",
+        "blender-screen-water",
+        "water-product-splash",
+        "water-optics-clear-studio"
+      ]
+    },
+    {
+      "title": "3D and Blender",
+      "description": "Light chrome and interiors, rig a face or build a branching form.",
+      "skills": [
+        "blender-face-rigging",
+        "blender-polished-chrome",
+        "coastal-interior-render",
+        "branching-rosette"
+      ]
+    }
+  ]
+}

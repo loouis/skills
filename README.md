@@ -1,275 +1,53 @@
-# Skills
+# Design skills for AI agents
 
-Agent skills for web designers and 3D builders using [Claude Code](https://claude.com/claude-code), Codex and other AI coding agents.
+Free UI/UX, web design and motion design skills for Codex and Claude Code, from glass menus and GSAP transitions to water in Blender.
 
-**Browse the skills and live demos at [loouis.github.io/skills](https://loouis.github.io/skills/).**
+**[Browse the gallery](https://loouis.github.io/skills/)** · [Compare effects](https://loouis.github.io/skills/compare/) · [How I made it](https://loouis.github.io/skills/made/) · [Install skills](https://loouis.github.io/skills/install/)
 
-[![Glass navigation, underwater light, a dragon face rig, type posters, chrome, scroll cards, water splashes and transition curves](assets/skills-preview.jpg)](https://loouis.github.io/skills/)
+<table>
+<tr>
+<td width="33%"><a href="https://loouis.github.io/skills/ice-shard-menu/"><img src="assets/covers/ice-shard-menu.jpg" alt="A glass chapter menu with light along the ice"><br><strong>Ice Shard Menu</strong></a><br>UI/UX design</td>
+<td width="33%"><a href="https://loouis.github.io/skills/scroll-card-stack/"><img src="assets/covers/scroll-card-stack.jpg" alt="Five numbered cards overlap in a fan"><br><strong>Scroll Card Stack</strong></a><br>Motion design</td>
+<td width="33%"><a href="https://loouis.github.io/skills/water-pool-sunlight/"><img src="assets/covers/water-pool-sunlight.jpg" alt="Shafts of sunlight meet bright ripples on a tiled pool floor"><br><strong>Pool Sunlight</strong></a><br>Blender lighting</td>
+</tr>
+</table>
 
-Try [a glass menu](https://loouis.github.io/skills/ice-shard-menu/), [sunlight through pool water](https://loouis.github.io/skills/water-pool-sunlight/) or [a stack of cards that follows the scroll](https://loouis.github.io/skills/scroll-card-stack/). Search the gallery by task, skill name or a linked X post.
-
-[Louis Smith](https://loouis.co) · [Work on X](https://x.com/loouis___) · [Skills with an original post](https://loouis.github.io/skills/#posts=1)
-
-The section and page-transition skills rebuild effects from Louis's motion labs, with the original engine, a working demo and parity checks. Vector masking skills package geometry and masking methods with original studies. The 3D skills package material and lighting workflows, tested helpers and original Blender-rendered studies.
-
-Start with the section edges:
-
-1. **[Gooey section: Goo](skills/ui/sections/gooey-section-goo)**
-   The default feel. The boundary between two sections acts like a liquid surface pulled by scroll speed.
-2. **[Gooey section: Taffy](skills/ui/sections/gooey-section-taffy)**
-   Stretches while you scroll, then drops, overshoots and wobbles once when you let go.
-3. **[Gooey section: Wave](skills/ui/sections/gooey-section-wave)**
-   A broad, flowing crest with a soft shoulder. The calm one.
-
-Browse [the live site](https://loouis.github.io/skills/), [all demos and their prompts](DEMOS.md), or the [screenshot gallery](SCREENSHOTS.md).
-
-For logos and illustrations, explore [Masking](skills/ui/masking/README.md), starting with [Vector Masking](skills/ui/masking/vector-masking): whole vector pieces, accurate silhouettes, clean joins and controlled gaps.
-
-For page transitions, [Page Transitions](skills/ui/page-transitions/README.md) has six hand-drawn GSAP transitions that swell to cover a route change and reveal the next page, such as [Wide Tide](skills/ui/page-transitions/gsap-transition-wide-tide).
-
-For motion, [Logo Mask Motion](skills/motion/logo/logo-mask-motion) animates a line-drawn logo piece by piece and lands on the exact artwork, and [Motion Director Film](skills/motion/film/motion-director-film) makes finished product films and showreels in code with Remotion or GSAP. [Scroll Card Stack](skills/motion/scroll/scroll-card-stack) builds a pinned section of stacking cards whose words move and fade with the scroll.
-
-For character animation, [Blender Face Rigging](skills/3d/rigging/blender-face-rigging) shows how the eyes lead a turn, how a lid follows the eyeball and how a smile moves around fixed teeth. [Scrub the dragon study](https://loouis.github.io/skills/blender-face-rigging/demo/) to compare the controls.
-
-For rendering, explore [3D](skills/3d/README.md), starting with [Blender polished chrome](skills/3d/materials/blender-polished-chrome): mirror-polished metals, reflection control and preservation checks.
-
-For interiors, [Coastal Interior Render](skills/3d/interiors/coastal-interior-render) builds photoreal Blender kitchens and living rooms in natural daylight, with annotated realism reviews.
-
-For Blender water and fluid effects, [Blender Screen Water](skills/3d/fluids/blender-screen-water) packages a clear FLIP sheet, clustered bubbles, dark reflections and partial-loop playback, with portable job preparation and an original material study.
-
-For clear studio water, [Water Optics · Clear Studio](skills/3d/fluids/water-optics-clear-studio) includes droplet, air-cavity and folded-surface benches, curved product contact, small local ripples, reflected-lettering diagnosis and scored reference review.
-
-For suspended product splashes, [Water · Product Splash](skills/3d/fluids/water-product-splash) covers folded sheets, torn rims, droplets, reflection control and a workflow for adding tested lessons as the work develops.
-
-For sunlit pools, [Water Pool · Sunlight](skills/3d/fluids/water-pool-sunlight) puts caustics (the net of sunlight) on the pool floor and underwater sun rays through the water, both read from one light map so every ray stands on a bright patch of floor.
-
----
-
-## Agent support
-
-Each skill is a plain folder: a `SKILL.md` playbook plus the files it needs.
-
-- **Claude Code**: run `python3 install.py` to link every skill into `~/.claude/skills/`. Ask in your own words ("add the taffy goo between these sections") or call a skill directly with `/gooey-section-taffy`.
-- **Codex**: copy a skill folder into your Codex skills directory. `agents/openai.yaml` gives Codex its display name, short description and default prompt. Invoke it with `$gooey-section-taffy`.
-- **Cursor and other agents**: point the agent at the skill's `SKILL.md` and let it follow the steps and linked references.
-
----
-
-## How these skills work
-
-### Ship the engine, not a description
-A feel lives in tuned numbers. A skill carries the original code as an asset, so the agent copies it instead of approximating it.
-
-### Every feel has a demo
-Each visual skill has a standalone `demo/index.html`, a rendered `preview.jpg` and the prompt that recreates it.
-
-### Verified against the original
-Skills built from a lab are checked frame by frame against that lab before they are published.
-
----
-
-## Repo structure
-
-```txt
-skills/
-  ui/
-    README.md
-    sections/           # gooey section edges
-    page-transitions/   # hand-drawn GSAP page transitions
-    masking/            # vector masking
-  motion/
-    README.md
-    logo/               # logo mask motion
-    film/               # short films made in code
-    scroll/             # section reveal and scroll card stack
-  3d/
-    README.md
-    fluids/             # Blender water: screen water, clear studio, splash, pool sunlight
-    interiors/          # coastal interior render
-    materials/          # polished chrome
-    rigging/            # facial controls, expression shapes and rig tests
-scripts/                # landing pages, previews, gallery, validation
-install.py              # link skills into Claude Code
-```
-
-Folder contract:
-
-```txt
-skills/<group>/<category>/<skill-name>/
-  SKILL.md            # required: frontmatter (name, description) + workflow
-  README.md           # generated landing page: search title, preview, tags (edit scripts/skill-pages.json)
-  REFERENCES.md       # optional: links only
-  agents/openai.yaml  # interface metadata: display name, short description, default prompt
-  assets/             # optional: code and files the skill hands to the agent
-  references/         # optional: longer docs the skill points to
-  scripts/            # optional: helper scripts
-  demo/               # optional: visual proof
-    index.html        # standalone HTML, CSS and JavaScript
-    PROMPT.md         # minimal, recreation and remix prompts
-    preview.jpg       # 1280 x 720 browser render
-```
-
-Conventions:
-- `SKILL.md` is what the agent loads and follows. Keep it under about 500 lines and procedural: steps, defaults, guardrails.
-- The `description` says what the skill does and when to use it. That is what an agent reads to decide.
-- `REFERENCES.md` is links only.
-- Each skill folder has a generated `README.md`, the page GitHub shows when you open the folder. The gallery and GitHub page share the copy in `scripts/skill-pages.json` and the images in `assets/covers/`. Run `node scripts/build-gallery.cjs` after changing a skill.
-- Skill names are unique across categories, because Claude Code installs them side by side.
-
----
+I’m [Louis](https://loouis.co). When I work out how to make something, I share the tricky bits here. Try a demo, open the prompt or see [the original work on X](https://loouis.github.io/skills/#posts=1).
 
 ## Current library
 
 <!-- library:start -->
-This snapshot contains **34 skills** across 15 categories. `find skills -name SKILL.md | sort` is the source of truth.
+**34 skills** · [Browse by image](https://loouis.github.io/skills/) · [Explore collections](https://loouis.github.io/skills/collections/) · [All demos and prompts](DEMOS.md)
 
-### 3D Fluids (5)
+**[UI/UX and web design](https://loouis.github.io/skills/collections/ui-ux-web-design/)**<br>
+[Ice Shard Menu](skills/ui/navigation/ice-shard-menu/) · [Fabric Hover](skills/ui/interactions/fabric-hover/) · [Editorial Web Design](skills/ui/layout/editorial-web-design/) · [Button Underline](skills/ui/navigation/button-underline/) · [Vector Masking](skills/ui/masking/vector-masking/)
 
-[Category guide](skills/3d/fluids/README.md)
+**[Motion design](https://loouis.github.io/skills/collections/motion-design/)**<br>
+[Scroll Card Stack](skills/motion/scroll/scroll-card-stack/) · [Logo Mask Motion](skills/motion/logo/logo-mask-motion/) · [Scroll Section Reveal](skills/motion/scroll/scroll-section-reveal/) · [Motion Director Film](skills/motion/film/motion-director-film/) · [BMX Trick Analysis](skills/motion/sports/bmx-trick-analysis/)
 
-- [`blender-screen-water`](skills/3d/fluids/blender-screen-water) - Clear FLIP water sheets, clustered bubbles and loops
-- [`water-optics-clear-studio`](skills/3d/fluids/water-optics-clear-studio) - Clear water, curved contact and controlled reflections
-- [`water-pool-sunlight`](skills/3d/fluids/water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
-- [`water-pouring`](skills/3d/fluids/water-pouring) - Animate a clear pour, rising bubbles and surface pops
-- [`water-product-splash`](skills/3d/fluids/water-product-splash) - Folded water sheets, torn rims and product splashes
+**[Liquid scroll dividers](https://loouis.github.io/skills/compare/#liquid)**<br>
+[Taffy](skills/ui/sections/gooey-section-taffy/) · [Drift](skills/ui/sections/gooey-section-drift/) · [Elastic](skills/ui/sections/gooey-section-elastic/) · [Goo](skills/ui/sections/gooey-section-goo/) · [Honey](skills/ui/sections/gooey-section-honey/) · [Peel](skills/ui/sections/gooey-section-peel/) · [Slosh](skills/ui/sections/gooey-section-slosh/) · [Twin](skills/ui/sections/gooey-section-twin/) · [Wave](skills/ui/sections/gooey-section-wave/)
 
-### 3D Interiors (1)
+**[GSAP page transitions](https://loouis.github.io/skills/compare/#gsap)**<br>
+[Wide Tide](skills/ui/page-transitions/gsap-transition-wide-tide/) · [Diagonal Tide](skills/ui/page-transitions/gsap-transition-diagonal-tide/) · [Double Swell](skills/ui/page-transitions/gsap-transition-double-swell/) · [Figure Eight](skills/ui/page-transitions/gsap-transition-figure-eight/) · [Signature Loop](skills/ui/page-transitions/gsap-transition-signature-loop/) · [Suite](skills/ui/page-transitions/gsap-transition-suite/)
 
-[Category guide](skills/3d/interiors/README.md)
+**[Blender water](https://loouis.github.io/skills/collections/blender-water-simulation/)**<br>
+[Pool Sunlight](skills/3d/fluids/water-pool-sunlight/) · [Water Pouring](skills/3d/fluids/water-pouring/) · [Screen Water](skills/3d/fluids/blender-screen-water/) · [Product Splash](skills/3d/fluids/water-product-splash/) · [Clear Water Optics](skills/3d/fluids/water-optics-clear-studio/)
 
-- [`coastal-interior-render`](skills/3d/interiors/coastal-interior-render) - Warm coastal interiors with rigorous realism review
-
-### 3D Materials (1)
-
-[Category guide](skills/3d/materials/README.md)
-
-- [`blender-polished-chrome`](skills/3d/materials/blender-polished-chrome) - Mirror-polished metal materials and studio reflections
-
-### 3D Organic Forms (1)
-
-[Category guide](skills/3d/organic-forms/README.md)
-
-- [`branching-rosette`](skills/3d/organic-forms/branching-rosette) - Model and light coral-like branching forms in Blender
-
-### 3D Rigging (1)
-
-[Category guide](skills/3d/rigging/README.md)
-
-- [`blender-face-rigging`](skills/3d/rigging/blender-face-rigging) - Fit facial controls and animate coordinated expressions
-
-### Film Skills (1)
-
-[Category guide](skills/motion/film/README.md)
-
-- [`motion-director-film`](skills/motion/film/motion-director-film) - Direct, animate, score and QA a finished short film in code
-
-### Logo Skills (1)
-
-[Category guide](skills/motion/logo/README.md)
-
-- [`logo-mask-motion`](skills/motion/logo/logo-mask-motion) - Move the pieces of a line-drawn mark with masks and land on the artwork
-
-### Scroll Skills (2)
-
-[Category guide](skills/motion/scroll/README.md)
-
-- [`scroll-card-stack`](skills/motion/scroll/scroll-card-stack) - Pinned stack of cards with words that move and fade with the scroll
-- [`scroll-section-reveal`](skills/motion/scroll/scroll-section-reveal) - Reveal the next section under a moving edge as you scroll
-
-### Sports Motion Skills (1)
-
-[Category guide](skills/motion/sports/README.md)
-
-- [`bmx-trick-analysis`](skills/motion/sports/bmx-trick-analysis) - Study rider footage and refine BMX game animation
-
-### Interaction Skills (1)
-
-[Category guide](skills/ui/interactions/README.md)
-
-- [`fabric-hover`](skills/ui/interactions/fabric-hover) - Ripple images and video together across a WebGL gallery
-
-### Layout Skills (1)
-
-[Category guide](skills/ui/layout/README.md)
-
-- [`editorial-web-design`](skills/ui/layout/editorial-web-design) - Compare page layouts, typography, spacing and motion
-
-### Masking Skills (1)
-
-[Category guide](skills/ui/masking/README.md)
-
-- [`vector-masking`](skills/ui/masking/vector-masking) - Accurate vector masks, clean joins and controlled gaps
-
-### Navigation Skills (2)
-
-[Category guide](skills/ui/navigation/README.md)
-
-- [`button-underline`](skills/ui/navigation/button-underline) - Animate link and button underlines with optional icons
-- [`ice-shard-menu`](skills/ui/navigation/ice-shard-menu) - Faceted ice buttons and blue-lit glass dropdowns
-
-### Page Transition Skills (6)
-
-[Category guide](skills/ui/page-transitions/README.md)
-
-- [`gsap-transition-diagonal-tide`](skills/ui/page-transitions/gsap-transition-diagonal-tide) - Diagonal Tide draw, swell and reveal transition
-- [`gsap-transition-double-swell`](skills/ui/page-transitions/gsap-transition-double-swell) - Double Swell draw, swell and reveal transition
-- [`gsap-transition-figure-eight`](skills/ui/page-transitions/gsap-transition-figure-eight) - Figure Eight draw, swell and reveal transition
-- [`gsap-transition-signature-loop`](skills/ui/page-transitions/gsap-transition-signature-loop) - Signature Loop draw, swell and reveal transition
-- [`gsap-transition-suite`](skills/ui/page-transitions/gsap-transition-suite) - Suite draw, swell and reveal transition
-- [`gsap-transition-wide-tide`](skills/ui/page-transitions/gsap-transition-wide-tide) - Wide Tide draw, swell and reveal transition
-
-### Section Skills (9)
-
-[Category guide](skills/ui/sections/README.md)
-
-- [`gooey-section-drift`](skills/ui/sections/gooey-section-drift) - Crest that surfs sideways as you scroll
-- [`gooey-section-elastic`](skills/ui/sections/gooey-section-elastic) - Springy edge that overshoots and twangs back
-- [`gooey-section-goo`](skills/ui/sections/gooey-section-goo) - Tight sticky bulge with sinking flanks
-- [`gooey-section-honey`](skills/ui/sections/gooey-section-honey) - Heavy blob: slow rise, very slow droop
-- [`gooey-section-peel`](skills/ui/sections/gooey-section-peel) - Fast drain from full stretch, slow peeling tail
-- [`gooey-section-slosh`](skills/ui/sections/gooey-section-slosh) - Liquid lean: rises one side, dips the other
-- [`gooey-section-taffy`](skills/ui/sections/gooey-section-taffy) - Stretches on scroll, snaps back with one wobble
-- [`gooey-section-twin`](skills/ui/sections/gooey-section-twin) - Main bulge plus a smaller blob beside it
-- [`gooey-section-wave`](skills/ui/sections/gooey-section-wave) - Broad flowing crest pulled by scroll speed
+**[3D and Blender](https://loouis.github.io/skills/#area=3d)**<br>
+[Face Rigging](skills/3d/rigging/blender-face-rigging/) · [Polished Chrome](skills/3d/materials/blender-polished-chrome/) · [Coastal Interiors](skills/3d/interiors/coastal-interior-render/) · [Branching Rosette](skills/3d/organic-forms/branching-rosette/)
 <!-- library:end -->
-
----
 
 ## Install
 
-```bash
-git clone https://github.com/loouis/skills.git
-cd skills
-python3 install.py
+[Pick your skills and agent](https://loouis.github.io/skills/install/) or try one in a project folder with Node.js and npx.
+
+```sh
+npx skills add loouis/skills --skill ice-shard-menu
 ```
 
-This links every skill into `~/.claude/skills/`. Because they are links, `git pull` updates them in place. Rerun `install.py` after adding a skill; it only replaces links that are broken or already point into this repo.
+Open your project in Codex and try `Use $ice-shard-menu to build a glass navigation menu.` In Claude Code, try `/ice-shard-menu`. Other agents can follow the instructions in [SKILL.md](skills/ui/navigation/ice-shard-menu/SKILL.md).
 
-To install a single skill instead:
+[Manual setup](https://loouis.github.io/skills/install/#manual) · [Link the full library](CONTRIBUTING.md#local-installation) · [Screenshots](SCREENSHOTS.md) · [Contributing](CONTRIBUTING.md) · [MIT licence](LICENSE)
 
-```bash
-ln -s "$PWD/skills/ui/sections/gooey-section-taffy" ~/.claude/skills/
-```
-
----
-
-## Adding a skill
-
-1. Pick a group and category under `skills/`, such as `skills/ui/sections/`, or create one with a `README.md` (copy `skills/ui/sections/README.md`).
-2. Create `skills/<group>/<category>/<skill-name>/SKILL.md`, then add `agents/openai.yaml` and, if it has sources, `REFERENCES.md`.
-3. Give the skill a name, search title, summary, lesson, image description, demo tip, tags, search terms and two related skills in `scripts/skill-pages.json`. For an original X post, add its status ID to `scripts/site/posts.json`.
-4. For a visual skill, add `demo/index.html` and `demo/PROMPT.md`. Capture the demo with `node scripts/build-previews.cjs <skill-name>` using Puppeteer. A demo may define `window.__demoPose()` to set the frame.
-5. Compose a cover in `scripts/site/render-covers.cjs`. Render it with `playwright-core` and Chrome, then rebuild the library.
-   ```bash
-   node scripts/site/render-covers.cjs <skill-name>
-   node scripts/build-gallery.cjs
-   node scripts/validate-skills.cjs
-   node scripts/build-site.cjs
-   ```
-6. Review the gallery with `node scripts/serve-site.cjs`. Keep each skill in its own commit, named `Add <skill-name> skill` or `Update <skill-name> skill`. Run `python3 install.py` only for a local Claude Code installation.
-
----
-
-## License
-
-MIT. Use, adapt and ship these skills in your own work; keep the copyright notice. See [LICENSE](LICENSE).
+**[Follow me on GitHub](https://github.com/loouis)** for new skills and breakdowns. [Portfolio](https://loouis.co) · [X](https://x.com/loouis___)

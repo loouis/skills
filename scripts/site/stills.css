@@ -1,0 +1,54 @@
+/* A small layers control matches the play control's 44px hit area. */
+.tile[data-stills] .tile-link:is(:hover,:focus-visible) img{transform:none}
+.still-toggle{
+  position:absolute;z-index:1;left:6px;top:6px;width:44px;height:44px;
+  display:grid;place-items:center;isolation:isolate;color:white;
+  background:transparent;border-radius:50%
+}
+.still-toggle::before{
+  content:"";position:absolute;inset:5px;z-index:-1;
+  border-radius:50%;background:#111317cf;box-shadow:0 0 0 1px #fff4
+}
+.still-toggle:is(:hover,:focus-visible)::before{background:#111317}
+.still-toggle:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 3px #111317}
+.still-toggle[aria-busy=true]{cursor:progress}
+.still-label{
+  position:absolute;right:11px;top:12px;pointer-events:none;
+  display:flex;align-items:center;gap:8px;max-width:calc(100% - 68px);
+  min-height:29px;padding:6px 10px;border-radius:18px;
+  font:500 12px/1.2 var(--sans);background:#111317e0;color:white;
+  box-shadow:0 0 0 1px #fff4
+}
+.still-label:empty{display:none}
+.tile-art:has(.still-label:not(:empty)) .more{display:none}
+:is([data-id=branching-rosette],[data-id=coastal-interior-render],
+    [data-id=blender-screen-water],[data-id=water-optics-clear-studio]) .still-label{
+  inset:auto auto 11px 11px
+}
+.still-label span{font:11px/1 var(--mono);white-space:nowrap;color:#ebecef}
+.still-image{position:absolute;inset:0;overflow:hidden;display:block;pointer-events:none}
+.still-image img{display:block;width:100%;height:100%;object-fit:cover}
+[data-id=blender-polished-chrome] .still-image img{object-position:center 27%}
+[data-id=branching-rosette] .still-image img{object-fit:contain;background:#162425}
+/* Same stationary centre detail as the optical fixture's Detail control. */
+[data-id=water-product-splash] .still-image img{
+  position:absolute;width:200%;height:200%;left:-50%;top:-50%;max-width:none
+}
+/* A 480 × 1800 sheet fills 15% of the 16:9 tile. The white rectangle
+   marks exactly the slice enlarged beside it. Both share the same file. */
+[data-id=blender-screen-water] .still-image{display:grid;grid-template-columns:85% 15%;grid-template-rows:100%;background:black}
+[data-id=blender-screen-water] .still-image img{min-width:0;min-height:0}
+[data-id=blender-screen-water] .still-image::after{
+  content:"";position:absolute;right:0;width:15%;top:41.176%;height:17.648%;
+  box-sizing:border-box;border:1px solid #fff9
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .tile:not(:hover,:focus-within) .still-toggle{opacity:0;pointer-events:none}
+}
+@media (any-pointer:coarse){
+  .tile:not(:hover,:focus-within) .still-toggle{opacity:1;pointer-events:auto}
+}
+@media (forced-colors:active){
+  .still-toggle::before{border:1px solid ButtonText;background:ButtonFace}
+  .still-label{border:1px solid CanvasText}
+}

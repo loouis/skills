@@ -7,7 +7,7 @@
     "lesson": "Open Chapters, then move the pointer along the edge of the ice. The light follows the cut surface while the lettering holds still. Try the same menu with Tab, Enter and Escape.",
     "alt": "A blue glass chapter menu suspended over fine underwater contour lines",
     "tip": "Open Chapters and follow the light along the edge.",
-    "search": "glass menu frosted dropdown nav navigation navbar ice transparent header buttons frozen glassmorphism liquid glassy button shard glassmorphic iceberg cave shell skull ship papers",
+    "search": "glass menu frosted dropdown nav navigation navbar ice transparent header buttons frozen glassmorphism liquid glassy button shard glassmorphic iceberg cave shell skull ship papers crystal ui refraction translucent floating drawer hamburger opening control",
     "related": ["fabric-hover", "button-underline"]
   },
   "scroll-card-stack": {
@@ -18,7 +18,7 @@
     "lesson": "Stop halfway through a change. The incoming card and its label should be halfway in together. Reverse the scroll before the next card lands to catch any text that runs on its own timer.",
     "alt": "Five overlapping coloured cards with a different geometric symbol on each",
     "tip": "Scroll slowly and reverse halfway through a card.",
-    "search": "stack cards on scroll sticky scrolling move moving pinned swipe deck stacked overlap card stacking",
+    "search": "stack cards on scroll sticky scrolling move moving pinned swipe deck stacked overlap card stacking portfolio pile stickers panels",
     "related": ["scroll-section-reveal", "gsap-transition-wide-tide"]
   },
   "water-pool-sunlight": {
@@ -29,7 +29,7 @@
     "lesson": "Switch between the floor and ray views. Follow one bright patch up through the water, then bring both passes back. They should point to the same opening in the moving surface.",
     "alt": "Aqua pool tiles patterned with sunlight beneath pale diagonal rays",
     "tip": "Compare the floor, the rays and both passes together.",
-    "search": "pool caustics light underwater rays sunlight through water swimming floor net of shadows volumetric ripples ray caustic learns float floats floating swimmer donut floatie",
+    "search": "pool caustics light underwater rays sunlight through water swimming floor net of shadows volumetric ripples ray caustic learns float floats floating swimmer donut floatie dancing bright reflection tiled tiles bottom beam beams tropical",
     "related": ["water-optics-clear-studio", "water-pouring"]
   },
   "fabric-hover": {
@@ -40,7 +40,7 @@
     "lesson": "Move across the space between two posters. The wave should carry into the next panel, but the gap should stay clear. Change the fabric, then let the gallery settle.",
     "alt": "A cobalt record sleeve with white rings beside a red print of twisting black discs",
     "tip": "Sweep across the prints and change the fabric.",
-    "search": "cloth hover ripple image photo textile distortion fabric gallery cursor waving flag material mouse effect wobble",
+    "search": "cloth hover ripple image photo textile distortion fabric gallery cursor waving flag material mouse effect wobble bend bends wind poster",
     "related": ["ice-shard-menu", "scroll-section-reveal"]
   },
   "blender-face-rigging": {
@@ -51,7 +51,7 @@
     "lesson": "Watch frames 7 to 13. The eyes reach their target before the head finishes turning. Then look at the blink from the side to check that the eyelid stays on the eye.",
     "alt": "A green dragon glancing aside, blinking and grinning in three frames",
     "tip": "Scrub the glance, blink and smile one at a time.",
-    "search": "face rig eyelid facial controls blink lips mouth jaw eye eyes expression eyebrows shape keys dragon character rigging animation smile",
+    "search": "face rig eyelid facial controls blink lips mouth jaw eye eyes expression eyebrows shape keys dragon character rigging animation smile cartoon blinks eyebrow movements",
     "related": ["bmx-trick-analysis", "motion-director-film"]
   },
   "gooey-section-taffy": {
@@ -62,7 +62,7 @@
     "lesson": "Pull steadily, then stop. The edge follows your scroll smoothly until release, when a spring takes over. Watch it pass the resting line once on the way down.",
     "alt": "A long rounded pull and the shallow return of a soft liquid divider",
     "tip": "Pull steadily, let go and watch it bounce.",
-    "search": "wobble stretchy snap spring rebound goo divider liquid scroll gooey edge section wave transition wavy blob separator",
+    "search": "wobble stretchy snap spring rebound goo divider liquid scroll gooey edge section wave transition wavy blob separator page bend stretch sticky",
     "related": ["gooey-section-elastic", "gooey-section-wave"]
   },
   "logo-mask-motion": {
@@ -73,7 +73,7 @@
     "lesson": "Pause as the petals fan out. Hidden strokes should stay behind the front petal until the gap opens. Compare the final frame with the source, especially at the tips.",
     "alt": "Five outlined petals spreading from a closed bud into a finished logo",
     "tip": "Play the reveal, then inspect the mask for one petal.",
-    "search": "logo reveal animate draw line drawing stroke on motion write tracing animation svg path mark linework",
+    "search": "logo reveal animate draw line drawing stroke on motion write tracing animation svg path mark linework draws itself handwriting mask trim paths",
     "related": ["vector-masking", "gsap-transition-signature-loop"]
   },
   "water-pouring": {
@@ -84,7 +84,7 @@
     "lesson": "Watch the start and finish at low speed. The glass begins dry, the surface rises during the pour and the last bubble breaks after the stream has gone. Check the side view against the close-up.",
     "alt": "A narrow stream enters a clear glass and sends air bubbles down through the water",
     "tip": "Compare the full pour with the slow surface detail.",
-    "search": "drip drop dripping liquid pouring pour fill glass rising bubbles air pop flowing water splashing stream fizz",
+    "search": "drip drop dripping liquid pouring pour fill glass rising bubbles air pop flowing water splashing stream fizz bottle thin",
     "related": ["water-product-splash", "blender-screen-water"]
   },
   "gsap-transition-wide-tide": {
@@ -106,7 +106,7 @@
     "lesson": "Move the boundary across the big type and stop. The text in the lower panel should slip into view without moving the top panel. Reverse direction to see how the thin rule tracks the edge.",
     "alt": "Acid yellow and blue panels meet across the oversized type of a radio schedule",
     "tip": "Scroll through the divider, then switch its style.",
-    "search": "reveal next section on scroll pinned content overlay overlap parallax typography wipe",
+    "search": "reveal next section on scroll pinned content overlay overlap parallax typography wipe fade fading opacity edge page",
     "related": ["scroll-card-stack", "gooey-section-wave"]
   },
   "blender-polished-chrome": {
@@ -129,7 +129,7 @@
     "lesson": "Compare how much of the arch is visible in each composition. Shrink the window until the heading breaks across two lines. Look for a clear path from the image to the opening sentence.",
     "alt": "A serif headline over a sunlit terracotta arch and a long courtyard shadow",
     "tip": "Switch the composition without changing the copy.",
-    "search": "magazine type layout editorial website design landing page responsive spacing grid hierarchy font web",
+    "search": "magazine type layout editorial website design landing page responsive spacing grid hierarchy font web typography minimalist portfolio hero ui ux",
     "related": ["fabric-hover", "button-underline"]
   },
   "blender-screen-water": {
@@ -140,7 +140,7 @@
     "lesson": "Compare the two lighting setups at the narrowest folds. The centre of the water should stay dark enough to separate the rim from the bubbles. This is a material study on a shaped surface. The full FLIP bake runs separately.",
     "alt": "Two narrow curtains of water with silver edges on a black background",
     "tip": "Compare the two lighting setups on a folded water sheet.",
-    "search": "glass clear flip sheet screen water bubbles clustered transparent seamless looping tall display falling waterfall",
+    "search": "glass clear flip sheet screen water bubbles clustered transparent seamless looping tall display falling waterfall simulation bake surface solver",
     "related": ["water-pouring", "water-optics-clear-studio"]
   },
   "button-underline": {
@@ -151,7 +151,7 @@
     "lesson": "Hold the pointer over the arrow, then move it back across the text. The line should stay active across both. Tab to the next link and compare the resting and hover-only versions.",
     "alt": "A large underlined View work link with a diagonal arrow on a dark background",
     "tip": "Hover the links, then use Tab to compare keyboard focus.",
-    "search": "line hover link underline anchor text button arrow icon focus pointer css",
+    "search": "line hover link underline anchor text button arrow icon focus pointer css microinteraction animated links navigation",
     "related": ["ice-shard-menu", "editorial-web-design"]
   },
   "water-product-splash": {
@@ -162,7 +162,7 @@
     "lesson": "Hide the labels and trace the outline of the product through the water. Restore them to see how the sheet changes direction at contact. This is an optical study of a single pose.",
     "alt": "A folded ribbon of clear water wraps around a red cylinder on deep blue",
     "tip": "Toggle the annotations to see the water on its own.",
-    "search": "water splash product frozen liquid drink can bottle rim droplets splashing advertising branding packshot",
+    "search": "water splash product frozen liquid drink can bottle rim droplets splashing advertising branding packshot drinks splashes droplet",
     "related": ["water-pouring", "water-optics-clear-studio"]
   },
   "vector-masking": {
@@ -184,7 +184,7 @@
     "lesson": "Start with three frames that establish the product, reveal a detail and return to the full shape. Mark the cuts on one timeline. Watch the transitions at normal speed before refining individual frames.",
     "alt": "A film timeline with three framed views of a green ring, edit points and a waveform",
     "tip": "Start with the brief and the timing plan.",
-    "search": "product video film movie trailer show reel animation edit storyboard demo remotion explainer motion direction",
+    "search": "product video film movie trailer show reel animation edit storyboard demo remotion explainer motion direction portfolio showreel editing cut launch",
     "related": ["logo-mask-motion", "bmx-trick-analysis"]
   },
   "coastal-interior-render": {
@@ -195,7 +195,7 @@
     "lesson": "Compare the grain direction on adjacent panels. Check the narrow shadow below the stone top and how the tap meets the work surface. The sample isolates the joinery and light in one corner.",
     "alt": "A brass tap over pale stone with oak cabinets in soft natural light",
     "tip": "Compare the wide view with the material detail.",
-    "search": "room lighting house kitchen furniture home apartment architectural render warm beach interior design natural light living daylight",
+    "search": "room lighting house kitchen furniture home apartment architectural render warm beach interior design natural light living daylight photoreal archviz realistic sun airy",
     "related": ["blender-polished-chrome", "water-pool-sunlight"]
   },
   "water-optics-clear-studio": {

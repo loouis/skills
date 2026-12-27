@@ -20,7 +20,7 @@ const author = { name: 'Louis Smith', profile: 'https://github.com/loouis', port
 const xURL = post => 'https://x.com/' + author.handle + '/status/' + post;
 const json = obj => JSON.stringify(obj).replace(/</g, '\\u003c');
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
-const groups = { ui: 'Web UI', '3d': '3D', motion: 'Motion', gaming: 'Games' };
+const groups = { ui: 'UI/UX', motion: 'Motion', '3d': '3D', gaming: 'Games' };
 const order = Object.keys(notes);
 
 // A regular Pages build only sees skills in the checked-out tree. A local

@@ -19,14 +19,15 @@ A push to `main` deploys [the gallery](https://loouis.github.io/skills/) through
 - Commits here use GitHub's no-reply address for `loouis`, set automatically by `~/.gitconfig` for any `github.com/loouis/...` remote, so Louis's email stays out of the public history. Don't add a per-repo `user.email`.
 
 ## Folder contract
-See README.md → "Repo structure". In short: `skills/<group>/<category>/<skill-name>/` with `SKILL.md` (frontmatter `name` = folder name, a `description` that says what and when), `agents/openai.yaml` (`display_name`, `short_description`, `default_prompt` invoking `$<skill-name>`), `REFERENCES.md` (links only), and optional `assets/`, `references/`, `scripts/`, `demo/` (`index.html`, `PROMPT.md`, `preview.jpg` at 1280×720). Every group and category has a `README.md`; the category skills tables, the group category lists and the root README's library list are generated between `<!-- skills:… -->`, `<!-- categories:… -->` and `<!-- library:… -->` markers. Each skill also has a generated GitHub landing page. Edit the record in `scripts/skill-pages.json` and the cover source, then regenerate. Never hand-edit a skill's `README.md`.
+See [Repo structure](CONTRIBUTING.md#repo-structure). In short: `skills/<group>/<category>/<skill-name>/` with `SKILL.md` (frontmatter `name` = folder name, a `description` that says what and when), `agents/openai.yaml` (`display_name`, `short_description`, `default_prompt` invoking `$<skill-name>`), `REFERENCES.md` (links only), and optional `assets/`, `references/`, `scripts/`, `demo/` (`index.html`, `PROMPT.md`, `preview.jpg` at 1280×720). Every group and category has a `README.md`; the category skills tables, the group category lists and the root README's library list are generated between `<!-- skills:… -->`, `<!-- categories:… -->` and `<!-- library:… -->` markers. Each skill also has a generated GitHub landing page. Edit the record in `scripts/skill-pages.json` and the cover source, then regenerate. Never hand-edit a skill's `README.md`.
 
 ## Commands
 - `python3 install.py` — link every skill into `~/.claude/skills/` (`--dry-run` to preview).
 - `node scripts/build-previews.cjs [skill-name…]` renders the actual demo screenshot using Puppeteer.
 - `node scripts/site/render-covers.cjs [skill-name…]` renders gallery and social images using Chrome and `playwright-core`.
-- `node scripts/build-gallery.cjs` — regenerate DEMOS.md, SCREENSHOTS.md/.html, the generated README lists and every skill's landing page.
+- `node scripts/build-gallery.cjs` — regenerate DEMOS.md, SCREENSHOTS.md/.html, the README lists, `skills.sh.json` and every skill’s landing page. Keep reader groups in `scripts/site/library.cjs`.
 - `node scripts/validate-skills.cjs` — check every skill against the contract. Run before committing.
+- `node scripts/site/test-site.cjs` checks task searches, collection membership, directory groups, branch separation and motion engines. See the gallery guide for preview media and sample checks.
 - `node scripts/build-site.cjs [out-dir]` builds and checks the website, including internal links and the image sitemap. Preview with `node scripts/serve-site.cjs` at http://localhost:4317/skills/.
 
 ## Prototypes

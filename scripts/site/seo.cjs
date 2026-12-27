@@ -7,7 +7,7 @@ const person = { '@type': 'Person', name:author.name, url:author.portfolio, same
 const website = { '@type':'WebSite', '@id':site+'#website', name, url:site, author:person };
 const graph = (...items) => `<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':items})}</script>`;
 
-function meta({title, description, url, image, alt, schema, unlisted=false}) {
+function meta({title, description, url, image, alt, schema, unlisted=false, type='website'}) {
   const social = !unlisted && image;
   return [
     `<title>${esc(title)}</title>`,
@@ -15,7 +15,7 @@ function meta({title, description, url, image, alt, schema, unlisted=false}) {
     `<meta name="robots" content="${unlisted?'noindex, follow':'max-image-preview:large'}">`,
     !unlisted && `<link rel="canonical" href="${esc(url)}">`,
     !unlisted && `<link rel="sitemap" type="application/xml" href="${site}sitemap.xml">`,
-    `<meta property="og:type" content="website">`,
+    `<meta property="og:type" content="${type}">`,
     `<meta property="og:site_name" content="${name}">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
@@ -36,8 +36,8 @@ function meta({title, description, url, image, alt, schema, unlisted=false}) {
 }
 function libraryMeta(skills) {
   const listed=skills.filter(s=>!s.branch);
-  const title='Creative skills for AI agents · Blender, motion and web design';
-  const description='Explore design skills for Codex and Claude Code. Try interactive web effects, study Blender renders and copy a prompt for your next project.';
+  const title='UI/UX, web and motion design skills for Codex and Claude Code';
+  const description='Explore free design skills by Louis Smith. Try interactive UI demos, compare motion effects and follow Blender projects from the finished work to the prompt.';
   const image=site+'assets/skills-preview.jpg';
   const list = { '@type':'ItemList', numberOfItems:listed.length,
     itemListElement:listed.map((s,i)=>({ '@type':'ListItem',position:i+1,name:s.info.name,url:s.url })) };
@@ -69,8 +69,15 @@ function demoLinks(s, end) {
   const bar = `<div id="skill-links" role="navigation" aria-label="Skill links">
   <a href="../${end}"><span aria-hidden="true">←</span> ${esc(s.info.name)} skill</a>
   <a href="../../${end}">All skills</a>
+  <a href="${author.profile}" target="_blank" rel="noopener noreferrer">Follow Louis <span aria-hidden="true">↗</span></a>
 </div>`;
+  const readability=s.topic==='sections'?'.cream .eyebrow{opacity:.68}#topBtn{background:var(--dark);border-radius:100px}':({
+    'blender-polished-chrome':'button[data-version] span{opacity:.75}',
+    'blender-screen-water':':root{--dim:#596760}',
+    'vector-masking':':root{--muted:#576560}'
+  })[s.id]||'';
   const css = `<style id="skill-navigation">
+${readability}
 #skill-links{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
   box-sizing:border-box;width:100%;background:#fafaf7;border-bottom:1px solid #d9dbd8;
   padding:0 clamp(14px,4vw,56px);color:#17191a;font:500 14px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -79,6 +86,9 @@ function demoLinks(s, end) {
   text-decoration:none;color:inherit;background:transparent}
 #skill-links a:first-child{color:#1946e8}
 #skill-links a:last-child{flex:none}
+#skill-links a:nth-child(2){margin-left:auto;margin-right:16px}
+@media(max-width:540px){#skill-links a:nth-child(2){display:none}}
+@media(max-width:390px){#skill-links{font-size:12px}}
 #skill-links a:hover,#skill-links a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 #skill-links a:focus-visible{outline:2px solid #1946e8;outline-offset:-2px}
 html.skill-embedded #skill-links{display:none}
@@ -111,6 +121,15 @@ function demoHTML(s,html,end='') {
   if (s.id==='scroll-card-stack' && !/<h1\b/i.test(html)) {
     html=html.replace('class="before"><b>Scroll card stack</b>','class="before"><h1 style="margin:0;font:inherit"><b>Scroll card stack</b></h1>');
   }
+  // Keep original package sources intact. Scope the accessibility changes
+  // to the published copy and leave the click and scroll engines untouched.
+  if ((s.id==='scroll-card-stack'||s.topic==='sections')&&!/<main\b/i.test(html)) {
+    html=html.replace(/<body\b[^>]*>/i,tag=>tag+'\n<main>').replace(/<\/body>/i,'</main>\n</body>');
+  }
+  if(s.id==='blender-waterline-camera'){
+    html=html.replace('aria-label="Play at quarter speed"', 'aria-label="1×, play at quarter speed"')
+      .replace("slow?'Play at normal speed':'Play at quarter speed'", "slow?'¼×, play at normal speed':'1×, play at quarter speed'");
+  }
   const {bar,css} = demoLinks(s,end);
   html=html.replace(/<\/head>/i,()=>css+'\n</head>')
     .replace(/<body\b[^>]*>/i,tag=>tag+'\n'+bar);
@@ -119,7 +138,27 @@ function demoHTML(s,html,end='') {
   if(s.id==='fabric-hover')html=html.replace('<button id="close" autofocus>','<button id="close">');
   return html;
 }
-function sitemap(skills) {
+function featureMeta(p,cards) {
+  const url=site+p.slug+'/', image=site+p.cover;
+  const trail=[['Skills',site]];
+  if(p.slug.includes('/')) {
+    const parent=p.slug.split('/')[0];
+    trail.push([parent==='made'?'How I made it':'Collections',site+parent+'/']);
+  }
+  trail.push([p.title,url]);
+  const breadcrumb={'@type':'BreadcrumbList','@id':url+'#path',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))};
+  const items=p.children?p.children.filter(c=>!c.branch).map(c=>[c.label||c.title,site+c.slug+'/']):
+    (p.ids||[]).map(id=>cards.find(s=>s.id===id)).filter(c=>c&&!c.branch).map(s=>[s.info.name,s.url]);
+  const project=p.type==='Article'?cards.find(s=>s.id===p.ids[0])?.post:null;
+  const record={'@type':p.type,name:p.title,headline:p.title,description:p.description,url,image,author:person,inLanguage:'en',isPartOf:website,
+    breadcrumb:{'@id':breadcrumb['@id']},
+    ...(project?{citation:xURL(project.post),mainEntityOfPage:url}:{}),
+    ...(p.type==='CollectionPage'?{mainEntity:{'@type':'ItemList',numberOfItems:items.length,
+       itemListElement:items.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,url}))}}:{})};
+  return meta({title:p.metaTitle||p.title,description:p.description,url,image,alt:p.alt,schema:graph(record,breadcrumb),
+    unlisted:!!p.branch,type:p.type==='Article'?'article':'website'});
+}
+function sitemap(skills,features=[]) {
   const row=(url,image)=>'  <url><loc>'+esc(url)+'</loc>'+
     (image?'<image:image><image:loc>'+esc(site+image)+'</image:loc></image:image>':'')+'</url>';
   const rows=[row(site)];
@@ -127,10 +166,11 @@ function sitemap(skills) {
     rows.push(row(s.url,s.cover));
     if(s.demo)rows.push(row(s.url+'demo/'));
   }
+  for(const p of features.filter(p=>!p.branch))rows.push(row(site+p.slug+'/'));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${rows.join('\n')}
 </urlset>\n`;
 }
-module.exports={ libraryMeta, skillMeta, demoHTML, meta, sitemap };
+module.exports={ libraryMeta, skillMeta, demoHTML, meta, featureMeta, sitemap };

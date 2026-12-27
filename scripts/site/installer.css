@@ -1,0 +1,210 @@
+/* The installer shares the gallery's colour, type and focus styles. */
+[data-installer] {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);
+  align-items:start;
+  gap:clamp(28px,4vw,74px);
+  --ip-pad:clamp(20px,2vw,34px);
+  --ip-edge:color-mix(in srgb,var(--ink) 24%,var(--paper));
+}
+[data-installer] :is(button,label){touch-action:manipulation}
+.ip-picker,.ip-side,.ip-options,.ip-caption{min-width:0}
+.ip-tools,.ip-side{position:sticky}
+.ip-side{top:18px}
+.ip-tools{top:0;z-index:2;background:var(--paper);padding:8px 0 12px;margin-top:-8px;border-bottom:1px solid var(--line)}
+.ip-search,.ip-actions,.ip-filters,.ip-filters button,.ip-row,.ip-head,.ip-selected,.ip-tags,.ip-tags button,.ip-copy,.ip-bar button{
+  display:flex;
+  align-items:center;
+}
+.ip-search{
+  height:54px;
+  padding-inline:16px 11px;
+  gap:12px;
+  border:1px solid var(--ip-edge);
+  border-radius:13px;
+  color:var(--dim);
+  background:var(--base);
+  transition:border-color .2s,box-shadow .2s;
+}
+.ip-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--wash)}
+.ip-search input{flex:1;min-width:0;height:100%;outline:none;color:var(--ink);font-size:17px}
+.ip-search input::placeholder{color:var(--dim);opacity:1}
+.ip-search>svg{width:21px;height:21px}
+.ip-search kbd{font:14px/1.6 var(--mono);width:24px;text-align:center;border:1px solid var(--line);border-radius:5px;margin-right:4px}
+.ip-search button,.ip-close{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;margin-right:-5px}
+.ip-actions,.ip-head,.ip-selected{justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.ip-actions{margin-top:14px}
+.ip-filters{flex-wrap:wrap;gap:6px}
+.ip-filters button{font-size:15px;gap:8px;min-height:40px;border:1px solid var(--line);border-radius:40px;padding:6px 15px}
+.ip-filters button span{font:12px/1 var(--mono);color:var(--dim)}
+.ip-filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ip-filters button[aria-pressed=true] span{color:inherit}
+.ip-bulk,.ip-selected button,.ip-empty button{min-height:36px;font-size:14px;font-weight:500;color:var(--blue);text-underline-offset:4px}
+.ip-skip{position:absolute;top:10px;right:5px;background:var(--ink);color:var(--paper);padding:10px 14px}
+.ip-skip:not(:focus-visible){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+
+/* A checkbox keeps its full name and description in the accessibility tree. */
+.ip-item{display:block;position:relative;cursor:pointer;border-bottom:1px solid var(--line);scroll-margin-block:140px 90px}
+.ip-item input,.ip-modes input{position:absolute;opacity:0;width:1px;height:1px}
+.ip-item input:focus-visible + .ip-row,.ip-modes input:focus-visible + span{
+  outline:3px solid var(--blue);
+  outline-offset:2px;
+}
+.ip-row{
+  min-height:94px;
+  gap:clamp(14px,1.5vw,25px);
+  margin:6px -10px;
+  border-radius:12px;
+  padding:10px;
+  transition:background-color .15s;
+}
+.ip-row img{width:21%;flex-shrink:0;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--soft)}
+.ip-caption{flex:1;overflow-wrap:anywhere}
+.ip-caption strong{font-size:clamp(18px,1.45vw,23px);line-height:1.2;letter-spacing:-.038em;display:block}
+.ip-caption .ip-kind{display:none}
+.ip-caption span{display:block;margin-top:5px;font-size:clamp(14px,1.06vw,16px);line-height:1.43;color:var(--dim);text-wrap:pretty}
+.ip-tick{display:grid;place-items:center;width:23px;height:23px;border:1.5px solid var(--quiet);border-radius:7px;flex:none;transition:border-color .15s,background-color .15s}
+.ip-tick svg{opacity:0;stroke-width:2.6;transition:opacity .12s}
+.ip-item input:checked + .ip-row{background:var(--wash)}
+.ip-item input:checked + .ip-row .ip-tick{border-color:var(--blue);background:var(--blue);color:var(--paper)}
+.ip-item input:checked + .ip-row svg{opacity:1}
+.ip-empty{padding-block:42px}
+.ip-empty h2,.ip-head h2{font-size:clamp(24px,1.94vw,32px);line-height:1.15;letter-spacing:-.047em}
+
+/* The options fit in view, even with every skill selected. */
+.ip-options{
+  background:var(--base);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:var(--ip-pad);
+  max-height:calc(100dvh - 36px);
+  overflow:auto;
+  scrollbar-width:thin;
+}
+.ip-close,.ip-bar{display:none}
+.ip-options fieldset{border:0;padding:0;min-inline-size:0;margin:18px 0 0}
+.ip-options legend,.ip-selected strong{padding:0;font-size:15px;letter-spacing:-.022em;font-weight:500}
+.ip-modes{display:flex;border-radius:11px;padding:4px;gap:3px;background:var(--soft);margin-top:7px}
+.ip-modes label{flex:1;position:relative;cursor:pointer;min-width:0}
+.ip-modes:has(label:nth-child(3)) label:nth-child(2){flex-grow:1.16}
+.ip-modes label span{
+  text-align:center;
+  display:grid;
+  place-items:center;
+  padding:8px;
+  min-height:37px;
+  font-weight:500;
+  font-size:14px;
+  color:var(--dim);
+  border-radius:8px;
+  transition:background-color .17s,color .17s;
+}
+.ip-modes input:checked + span{background:var(--base);color:var(--ink);box-shadow:0 1px 3px #171f2224}
+.ip-selected{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);min-height:49px}
+.ip-selected .ip-toggle{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.ip-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.ip-tags{gap:6px;flex-wrap:wrap;max-height:88px;overflow:auto;margin:2px -5px 5px;padding:5px;scrollbar-width:thin}
+.ip-tags button{gap:7px;min-height:34px;font-size:14px;line-height:1.2;padding:5px 10px 5px 12px;color:var(--blue);background:var(--wash);border-radius:30px}
+.ip-tags svg{width:13px;height:13px}
+.ip-command{background:var(--paper);border:1px solid var(--line);padding:15px;margin-top:8px;border-radius:12px}
+.ip-command code{font:14px/1.55 var(--mono);display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:9.3em;overflow:auto;scrollbar-width:thin;user-select:all}
+.ip-command code span{display:inline-block;max-width:100%}
+.ip-command .ip-flag{color:var(--blue)}
+.ip-command p,.ip-tip,.ip-notice{color:var(--dim);font-size:14px;letter-spacing:-.012em;line-height:1.45;text-wrap:pretty}
+.ip-command p{min-height:44px;display:flex;align-items:center}
+.ip-copy,.ip-bar button{justify-content:center;gap:9px;width:100%;min-height:48px;font-size:16px;font-weight:500;color:var(--paper);border-radius:40px;background:var(--blue);padding:10px}
+.ip-copy{margin-top:12px}
+.ip-copy:disabled{background:var(--soft);color:var(--dim);cursor:default}
+.ip-tip{margin-top:14px}
+.ip-notice{display:block;color:var(--blue);margin-top:8px}
+.ip-notice:empty,.ip-copy.is-copied + .ip-notice{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+
+@media(hover:hover){
+  .ip-search button:hover,.ip-close:hover,.ip-filters button[aria-pressed=false]:hover,.ip-item:hover input:not(:checked) + .ip-row{background:var(--soft)}
+  .ip-bulk:hover,.ip-selected button:hover,.ip-empty button:hover{text-decoration:underline}
+  .ip-modes label:hover span{color:var(--ink)}
+  .ip-item:hover .ip-tick{border-color:var(--blue)}
+  .ip-copy:enabled:hover,.ip-tags button:hover,.ip-bar button:hover{color:var(--paper);background:var(--ink)}
+}
+@media(max-width:1150px){
+  .ip-filters button{font-size:14px;padding-inline:12px;gap:6px}
+  .ip-row img{width:24%}
+}
+@media(max-width:1000px){
+  .ip-actions{column-gap:7px}
+  .ip-filters button span{display:none}
+  .ip-filters button{padding-inline:10px}
+}
+@media(max-width:840px),(max-height:550px){
+  [data-installer]{display:block}
+  .ip-side{display:none}
+  .ip-bar:not([hidden]){
+    position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;
+    width:min(100%,460px);margin:12px auto 0;display:block;
+  }
+  .ip-bar button{padding:13px 20px;min-height:54px;box-shadow:0 5px 16px #10193425,0 1px 4px #10193421}
+  .ip-bar span{margin-right:auto;font-size:14px}
+  .ip-dialog[open]{
+    display:block;background:transparent;width:min(100%,500px);height:fit-content;
+    max-height:96dvh;border-radius:20px 20px 0 0;margin:auto auto 0;
+  }
+  .ip-dialog .ip-options{max-height:96dvh;padding-bottom:calc(var(--ip-pad) + env(safe-area-inset-bottom));border:0;border-radius:20px 20px 0 0}
+  .ip-close{display:grid}
+  [data-installer]:has(.ip-bar[hidden]) .ip-skip{display:none}
+  .ip-modes label span{min-height:40px}
+  .ip-search kbd{display:none}
+  .ip-tags button{min-height:36px}
+  .ip-filters button{padding-inline:14px}
+}
+@media(max-width:620px){
+  .ip-actions{margin-top:10px}
+  .ip-search{height:49px;padding-inline:13px 9px;gap:10px}
+  .ip-search input{font-size:16px}
+  .ip-filters{gap:5px}
+  .ip-filters button{min-height:38px;font-size:14px;padding-inline:11px}
+  .ip-bulk{font-size:13px}
+  .ip-row{margin:5px -8px;padding:8px;gap:12px;min-height:78px}
+  .ip-row img{width:26%}
+  .ip-caption strong{font-size:17px}
+  .ip-caption .ip-kind{display:block;font-size:13px;line-height:1.38}
+  .ip-caption .ip-summary{display:none}
+  .ip-tick{width:21px;height:21px}
+  .ip-tags button{padding-inline:11px;font-size:13px}
+  .ip-command code{font-size:13px}
+}
+@media(max-width:410px){
+  .ip-search input::placeholder{font-size:14px}
+  .ip-filters{gap:4px}
+  .ip-filters button{font-size:13px;padding-inline:8px}
+  .ip-filters + .ip-bulk{font-size:12px}
+  .ip-bar button{font-size:15px;padding-inline:16px;gap:5px}
+  .ip-bar span{font-size:13px}
+  .ip-modes label span{font-size:13px;padding-inline:5px}
+}
+@media(max-width:360px){
+  [data-installer]{--ip-pad:15px}
+  .ip-row{gap:9px}
+  .ip-caption strong{font-size:16px}
+  .ip-filters button{padding-inline:7px}
+}
+@media(min-width:841px) and (max-height:830px){
+  [data-installer]{--ip-pad:20px}
+  .ip-options fieldset{margin-top:12px}
+  .ip-modes{margin-top:4px}
+  .ip-selected{margin-top:13px;padding-top:5px;min-height:38px}
+  .ip-tags{margin-top:0;padding-block:3px;max-height:80px}
+  .ip-command{padding:12px}
+  .ip-command code{max-height:6.2em}
+  .ip-copy,.ip-tip{margin-top:10px}
+}
+@media(max-height:550px){
+  .ip-tools{position:static}
+  .ip-item{scroll-margin-top:12px}
+}
+@media(prefers-color-scheme:dark){
+  .ip-modes input:checked + span{background:#494e50}
+}
+@media(forced-colors:active){
+  .ip-modes input:checked + span,.ip-filters button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+  [data-installer] button,.ip-search,.ip-tick{border:1px solid ButtonText}
+}

@@ -28,6 +28,9 @@ for (const s of skills) {
 // GitHub and the website use the same descriptions, artwork and post links.
 const { collection, xURL } = require('./site/collection.cjs');
 const cards = collection();
+const {library}=require('./site/library.cjs');
+const {stories}=require('./site/stories.cjs');
+const projects=stories(cards,'');
 for (const s of cards) {
   const page = s.info;
   const up = path.relative(s.dir, ROOT).split(path.sep).join('/');
@@ -39,6 +42,9 @@ for (const s of cards) {
   const links = [
     s.demo && `[${page.localLinksOnly ? 'Demo source' : 'Open demo'}](${example})`,
     !page.localLinksOnly && `[Skill page](${s.url})`,
+    !page.localLinksOnly && `[Install this skill](${SITE}/install/#${s.id})`,
+    ...projects.filter(p=>p.ids.includes(s.id)).map(p=>`[How I made it](${SITE}/made/${p.slug}/)`),
+    ['sections','page-transitions'].includes(s.topic) && `[Compare effects](${SITE}/compare/#${s.id})`,
     '[SKILL.md](SKILL.md)',
     s.prompt && '[Demo prompt](demo/PROMPT.md)',
     s.post && `[Original on X](${xURL(s.post.post)})`,
@@ -57,19 +63,21 @@ for (const s of cards) {
     links.join(' · '), '',
     '## What to look for', '', page.lesson, '',
     '## Try it', '',
-    'Copy the full skill folder into your project. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.', '',
+    'Run this in a project folder and choose your agent when prompted.', '',
+    '```sh', `npx skills add loouis/skills --skill ${s.id}`, '```', '',
+    'To install by hand, copy the full folder to `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.', '',
     `In Codex, try this prompt. In Claude Code, start with \`/${s.id}\`. Other agents can follow [the guide](SKILL.md).`, '',
     '```text', s.ui.default_prompt, '```', '',
     '## Try next', '', ...more, '',
-    '---', '', docs.join(' · '), ''
+    '---', '', docs.join(' · '), '',
+    '[Follow Louis on GitHub](https://github.com/loouis) for more UI/UX, web and motion design breakdowns.', ''
   ].join('\n'));
 }
 
 // ---------- README library ----------
 const readme = path.join(ROOT, 'README.md');
-const lib = [`This snapshot contains **${skills.length} skills** across ${cats.length} ${cats.length === 1 ? 'category' : 'categories'}. \`find skills -name SKILL.md | sort\` is the source of truth.`, '']
-  .concat(...cats.map(c => [`### ${c.title} (${c.skills.length})`, '', `[Category guide](skills/${c.id}/README.md)`, '',
-    ...c.skills.map(s => `- [\`${s.name}\`](${s.rel}) - ${s.short || s.fm.description.split('. ')[0]}`), ''])).join('\n');
+const {index:lib,config}=library(cards);
+w('skills.sh.json',JSON.stringify(config,null,2)+'\n');
 const r = replaceBetween(fs.readFileSync(readme, 'utf8'), 'library', lib);
 if (r) w('README.md', r); else console.log('README.md: no library markers, left alone');
 

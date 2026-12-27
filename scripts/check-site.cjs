@@ -8,7 +8,7 @@ const { ROOT, SITE } = require('./lib.cjs');
 const { collection, esc, xURL } = require('./site/collection.cjs');
 const { jpegSize, webpSize } = require('./site/image-size.cjs');
 
-function checkSite(out, cards) {
+function checkSite(out, cards, more=require('./site/features.cjs').features(cards,cards.some(s=>s.branch)?'index.html':'')) {
   const base = SITE + '/';
   const file = rel => path.join(out, rel);
   const read = rel => fs.readFileSync(file(rel),'utf8');
@@ -46,8 +46,8 @@ function checkSite(out, cards) {
       }
     }
   }
-  function check(s, demo=false) {
-    const rel = (s?s.id+'/':'')+(demo?'demo/':'');
+  function check(s, demo=false, feature=false) {
+    const rel = feature?s.slug+'/':(s?s.id+'/':'')+(demo?'demo/':'');
     const url = base+rel;
     const html = read(rel+'index.html');
     const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
@@ -66,7 +66,20 @@ function checkSite(out, cards) {
     const robots = one(/<meta name="robots" content="([^"]+)">/gi,'robots');
     links(html,url);
     pages++;
-    if(s && !demo) {
+    if(feature) {
+      assert.equal(title,esc(s.metaTitle||s.title),url+' page title');
+      assert.equal(description,esc(s.description),url+' description');
+      if (s.type==='Article') {
+        const member=cards.find(c=>c.id===s.ids[0]);
+        assert.ok(html.includes('href="'+xURL(member.post.post)+'"'),url+' original post');
+        for(const id of s.ids)assert.ok(html.includes('../../'+id+'/'),url+' missing skill link '+id);
+      }
+      if(s.slug==='install') {
+        const ids=JSON.parse(one(/<script id="install-data" type="application\/json">([^<]*)<\/script>/gi,'install records',html)).map(s=>s.id);
+        exact(new Set(members.map(c=>c.id)),ids,'installable skills');
+      }
+    } else if(s && !demo) {
+      assert.equal(html.includes('../install/'+(cards.some(c=>c.branch)?'index.html':'')+'#'+s.id+'"'),!s.branch,url+' install link');
       assert.ok(html.includes('alt="'+esc(s.info.alt)+'"') && html.includes(esc(s.info.summary)),url+' missing cover description');
       assert.equal(title,esc(s.info.title),url+' heading');
       assert.ok(html.includes('href="'+s.source+'"'),url+' GitHub source');
@@ -86,7 +99,7 @@ function checkSite(out, cards) {
     assert.ok(!robots.includes('noindex'),url+' accidentally excluded');
     const image=base+(s?s.cover:'assets/skills-preview.jpg');
     unique(urls,url,'public URL');
-    if(s && !demo)unique(images,image,'cover');
+    if(s && !demo && !feature)unique(images,image,'cover');
     assert.equal(one(/<link rel="canonical" href="([^"]+)">/gi,'canonical'),url);
     for(const [field,content] of Object.entries({'og:title':title,'og:description':description,
       'og:url':url,'og:image':image,'twitter:image':image,'twitter:title':title,
@@ -99,12 +112,12 @@ function checkSite(out, cards) {
     const data=JSON.parse(one(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi,'structured data'));
     assert.equal(data['@context'],'https://schema.org');
     const nodes=data['@graph'];
-    const type=demo?'WebPage':s?'LearningResource':'CollectionPage';
+    const type=feature?s.type:demo?'WebPage':s?'LearningResource':'CollectionPage';
     const main=nodes.find(item=>item['@type']===type);
     assert.ok(main?.url===url && main.image===image && esc(main.description)===description,url+' schema');
     if(s) {
       const path=nodes.find(n=>n['@type']==='BreadcrumbList')?.itemListElement;
-      assert.equal(path?.length,demo?3:2,url+' breadcrumbs');
+      assert.equal(path?.length,feature?s.slug.split('/').length+1:demo?3:2,url+' breadcrumbs');
       assert.equal(path.at(-1).item,url);
     } else {
       assert.equal(main.mainEntity.numberOfItems,members.length);
@@ -117,6 +130,29 @@ function checkSite(out, cards) {
   for(const s of cards) {
     check(s);
     if(s.demo)check(s,true);
+  }
+  for(const p of more)check(p,false,true);
+  const html=read('index.html');
+  for(const s of cards) {
+    const asset='assets/motion/'+s.id+'.mp4';
+    const tag=html.match(new RegExp('<article class="tile" data-id="'+s.id+'"[^>]*>'))?.[0];
+    assert.ok(tag,s.id+' gallery card');
+    const motion=tag.match(/data-motion="([^"]+)"/)?.[1];
+    const slides=tag.match(/data-stills="([^"]+)"/)?.[1];
+    assert.equal(motion,fs.existsSync(file(asset))?asset:undefined,s.id+' preview link');
+    assert.ok(!(slides && motion),s.id+' conflicting card previews');
+    assert.equal(!!(slides || motion),!!s.demo,s.id+' missing or unexpected card preview');
+    if (slides) {
+      const rows=JSON.parse(slides.replaceAll('&quot;','"').replaceAll('&amp;','&'));
+      assert.ok(rows.length>=2, s.id+' comparison requires two views');
+      for (const [caption,url,alt] of rows) {
+        assert.ok(caption, s.id+' missing caption');
+        if (!url) continue;
+        assert.ok(alt?.trim(),s.id+' missing comparison description');
+        assert.ok(url.startsWith(s.id+'/demo/')&&path.dirname(file(url))===file(s.id+'/demo')&&fs.statSync(file(url)).isFile(),s.id+' invalid still');
+        references++;
+      }
+    }
   }
   const xml=read('sitemap.xml');
   exact(urls,[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),'public sitemap');

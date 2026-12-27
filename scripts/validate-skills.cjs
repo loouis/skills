@@ -1,5 +1,5 @@
 // node scripts/validate-skills.cjs
-// Checks every skill against the folder contract in README.md. Exits 1 on any failure.
+// Checks every skill against the folder contract in CONTRIBUTING.md. Exits 1 on any failure.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { ROOT, SKILLS, listSkills, categories, skillPages, needsQuotes } = require('./lib.cjs');
 const skills = listSkills(), pages = skillPages(), failures = [];
@@ -59,12 +59,16 @@ for (const s of skills) {
   const landing = path.join(s.dir, 'README.md');
   const md = fs.existsSync(landing) ? fs.readFileSync(landing, 'utf8') : '';
   if (!page || [`# ${page.title}\n`, page.summary, page.lesson, `![${page.alt}]`,
-      `/assets/covers/${s.name}.jpg`, s.ui.default_prompt].some(part => !md.includes(part))) {
+      `/assets/covers/${s.name}.jpg`, `npx skills add loouis/skills --skill ${s.name}`, s.ui.default_prompt].some(part => !md.includes(part))) {
     fail(at, 'README.md landing page is missing or out of date (run node scripts/build-gallery.cjs)');
   }
   // public hygiene
   for (const f of fs.readdirSync(s.dir, { recursive: true })) {
     const full = path.join(s.dir, f);
+    if (fs.statSync(full).isFile() && /\.(jpe?g|png|webp|mp4)$/i.test(f)) {
+      const bytes=fs.readFileSync(full);
+      if (['/Users/','/Volumes/','/private/tmp/','\\Users\\'].some(m=>bytes.includes(m)) || (bytes.includes('Blender:File:') && /Blender:File:(?!<untitled>)[^\0\r\n\xff]+/.test(bytes.toString('latin1')))) fail(at+'/'+f,'remove local source paths from exported media');
+    }
     if (fs.statSync(full).isFile() && /\.(md|[cm]?js|[cm]?ts|py|css|astro|html|yaml|json)$/.test(f) && /\/Users\/|[A-Z]:\\\\Users\\\\/.test(fs.readFileSync(full, 'utf8'))) fail(`${at}/${f}`, 'contains a private file path');
   }
 }
@@ -89,6 +93,18 @@ if (drawn.length) {
     const target = path.join(core(s), file);
     if (!fs.existsSync(target) || !fs.readFileSync(target).equals(expected)) fail(s.rel, `shared transition core differs: ${file}`);
   }
+}
+
+if(!failures.length) {
+  const {library}=require('./site/library.cjs');
+  const {collection}=require('./site/collection.cjs');
+  const {index,config}=library(collection());
+  const root=fs.readFileSync(path.join(ROOT,'README.md'),'utf8');
+  if(!root.includes('<!-- library:start -->\n'+index.trim()+'\n<!-- library:end -->'))fail('README.md','refresh the library index');
+  const cfg=path.join(ROOT,'skills.sh.json');
+  if(!fs.existsSync(cfg)||fs.readFileSync(cfg,'utf8')!==JSON.stringify(config,null,2)+'\n')fail('skills.sh.json','run node scripts/build-gallery.cjs');
+  if(config.groupings.length>50||Buffer.byteLength(JSON.stringify(config,null,2))>=100000||
+      config.groupings.some(g=>!g.title||g.title.length>120||g.description.length>500||g.skills.length>500||g.skills.some(k=>k.length>120)))fail('skills.sh.json','group or file size limit');
 }
 
 if (failures.length) { console.error(failures.join('\n')); console.error(`\n${failures.length} problem(s) in ${skills.length} skills`); process.exit(1); }

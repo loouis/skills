@@ -8,7 +8,8 @@ The gallery, GitHub skill pages and shared links use the same cover and the same
 2. Describe what is visible in `alt`. Supply accurate tags, everyday terms in `search` and two distinct `related` skill IDs. Check a broad search and an exact name. The current format is illustrated by `ice-shard-menu`.
 3. When a skill has an original public example, add the verified X status ID as a string in [posts.json](posts.json). One post can credit several skills. Use `breakdown` for the follow-up. Check both links while signed out.
 4. Choose a 16:9 composition in [render-covers.cjs](render-covers.cjs). Use an existing render, an isolated view of the demo or an illustration in [artwork.cjs](artwork.cjs). Keep the subject readable on a phone. Preserve the real demo screenshot for the **Demo frame** control.
-5. Rebuild and inspect the results. Keep active skill content, covers and their generated pages together when adding a skill.
+5. Add a motion clip or labelled still comparison for each demo. Keep a static cover for text guides. Check both the gallery card and the full demo.
+6. Rebuild and inspect the results. Keep active skill content, covers and their generated pages together when adding a skill.
 
 ## Rebuild
 
@@ -24,6 +25,7 @@ node scripts/site/render-covers.cjs ice-shard-menu
 # After any skill or page change
 node scripts/build-gallery.cjs
 node scripts/validate-skills.cjs
+node scripts/site/test-site.cjs
 node scripts/build-site.cjs
 node scripts/serve-site.cjs
 ```
@@ -32,19 +34,47 @@ The cover renderer writes one 1280 × 720 JPEG for GitHub and shared links and o
 
 Visit [the local build](http://localhost:4317/skills/). Check a phone width and a desktop width, keyboard navigation, reduced motion, the prompt for each agent and opening and closing a demo. The catalog and ordinary links work with JavaScript disabled. Full GSAP playback needs the pinned CDN. Frame inspection works offline.
 
+## Gallery cards
+
+Use only media that is already public or original demonstration material. Every demo gets one type of card preview. A visitor can hover, focus or use the button. Save Data and reduced motion require a deliberate press. Keep the full demo link and static cover functional without JavaScript.
+
+For motion, register an actual source or capture in [render-motion.cjs](render-motion.cjs). Use Chrome, `playwright-core` and FFmpeg with libx264. Set `CAPTURE` to a fresh folder outside the repository. For example, to regenerate one clip, run the following command.
+
+```sh
+node scripts/site/render-motion.cjs "$CAPTURE" scroll-card-stack
+```
+
+Check the silent excerpt against its source, including the first and final frames, the aspect ratio and playback speed. Put only the approved MP4 in `assets/motion/<skill-id>.mp4`. The normal build copies it. No video encoding runs on Pages.
+
+For paired stills, list the views in [stills.cjs](stills.cjs). Each view has a short label, a local demo file and an accessible description. Omit the file and description to reuse the cover. Check small screens for cropped subjects and overlapping labels. The build validates these paths.
+
+## Navigation and installations
+
+- [library.cjs](library.cjs) generates the root README groups and `skills.sh.json` together. Every main skill belongs to exactly one group. The package paths and identifiers stay stable.
+- [guides.cjs](guides.cjs) describes project collections. [stories.cjs](stories.cjs) pairs original work with demonstrations. Check links, measurements, captions and image descriptions against the underlying study. Keep the distinction between an original project and an illustrative example clear.
+- [compare.cjs](compare.cjs) and [compare.js](compare.js) use the actual divider and SVG engines with the same clock for each side. Test `compare/#liquid` and `compare/#gsap`, first play, seeking, replay and the two-skill command.
+- [installer.js](installer.js) limits selection to current main skill identifiers. Test project and global scope for each agent and both. Check that copying only places text on the clipboard. A local `npx skills add . --list` check can confirm package discovery without installing the skills.
+
 ## Search and sharing
 
 The generator writes a static title, description, canonical URL, social image and structured data for each published page. Demos link back to their skill. The build checks the HTML, internal links, cover sizes, breadcrumbs and the URL and image entries in `sitemap.xml`. To check an existing build again, run `node scripts/check-site.cjs _site`. Use a new output folder or one previously built by this generator.
+
+Keep task language and spelling variants in [search.js](search.js). Add representative phrases to [test-site.cjs](test-site.cjs), then try a real skill ID, a display name and a verified post URL in the gallery. Check that a matching collection is helpful and that no matches can be reset.
 
 Public links use the URLs in [lib.cjs](../lib.cjs). Change the portfolio address in [collection.cjs](collection.cjs) and the root README if it moves. Share a skill’s Pages URL for its dedicated artwork. Example URLs can also carry search state, such as `#q=pool+caustics` and `#posts=1`.
 
 ## Review separate branches locally
 
-[branch-notes.json](branch-notes.json) lists extra examples from public branches. With the matching remote-tracking refs available, set `SAMPLES` and `REVIEW` to fresh directory paths outside the checkout.
+[branch-notes.json](branch-notes.json) lists extra examples from public branches. With the matching remote-tracking refs available, set `SAMPLES`, `CAPTURE` and `REVIEW` to fresh directory paths outside the checkout.
 
 ```sh
 node scripts/site/branch-samples.cjs "$SAMPLES"
 node scripts/site/render-covers.cjs --review "$SAMPLES"
+node scripts/site/render-motion.cjs "$CAPTURE" --review "$SAMPLES" blender-surf-riding blender-wave-spray blender-waterline-camera
+# Inspect the three clips first
+mkdir -p "$SAMPLES/assets/motion"
+mv "$CAPTURE/extra/assets/motion/"*.mp4 "$SAMPLES/assets/motion/"
+node scripts/site/test-site.cjs --review "$SAMPLES"
 node scripts/build-site.cjs "$REVIEW" --review "$SAMPLES"
 ```
 

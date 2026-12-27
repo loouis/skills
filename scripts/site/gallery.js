@@ -118,51 +118,26 @@
     const collections=all('.collection');
     const toggles={demo:one('#demos'),posts:one('#onx'),branch:one('#extra')};
     const groups=all('[data-group]');
-    const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
-      .replace(/\bgoey\b/g,'gooey').replace(/\bcaustiks\b/g,'caustics').replace(/[^a-z0-9]+/g,' ').trim();
-    const ignore=new Set('the to a for and or with in as of an i it my at what this should like from is how can when on by do me make want you we an effect effects build give would add feel use create animate agent skill skills please show out into are let has more need its goes does coming think your'.split(' '));
-    const stem=w=>w.length>3&&!/(ss|us|is|es|lens|gsap|js)$/.test(w)&&w.endsWith('s')?w.slice(0,-1):w;
-    const words=s=>s.split(' ').filter(w=>w&&!ignore.has(w)).map(stem);
-    const postID=q=>q.match(/^(?:(?:https?:\/\/)?(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)\/(?:loouis___|i(?:\/web)?)\/status\/)?(\d{19})(?:\/(?:photo|video)\/\d+)?\/?(?:[?#].*)?$/i)?.[1];
-    data.forEach(s=>{
-      s.fields=[s.id,s.title,s.display,s.headline,s.tags.join(' '),s.keys+(s.post?' x post':''),s.summary,
-        s.section+' '+s.group+' '+(s.group==='3d'?'Blender':s.group==='ui'?'web design':s.group==='gaming'?'games':'')].map(norm);
-      s.tokens=s.fields.map(field=>field.split(' ').map(stem));
-    });
-    function score(s,query,id) {
-      if (id) return s.post===id||s.thread===id ? 1 : 0;
-      if (!query) return 1;
-      if (s.fields.slice(0,3).includes(query)) return 10000;
-      // Preserve the editorial sequence for an entire section.
-      if(words(norm(s.section)).join(' ')===words(query).join(' '))return 9000;
-      const tokens=[...new Set(words(query))];
-      if(!tokens.length)return s.fields.some(f=>(' '+f+' ').includes(' '+query+' '))?1:0;
-      let total=0;
-      for(const w of tokens) {
-        let best=0;
-        s.tokens.forEach((field,i)=>{
-          const weight=[18,16,15,11,10,9,6,5][i];
-          if(field.includes(w))best=Math.max(best,weight);
-          else if (w.length>1&&field.some(v=>v.startsWith(w)))best=Math.max(best,weight*.46);
-        });
-        if(!best)return 0;
-        total+=best;
-      }
-      return total+Math.max(...s.fields.map((v,i)=>(' '+v+' ').includes(' '+query+' ')?[110,99,90,66,61,58,33,20][i]:0));
-    }
+    const find=window.SkillFinder(data);
+    const paths=JSON.parse(one('#paths').textContent);
+    const collectionLink=one('.match-collection');
     let group='all',category='';
     function clean() {
       group='all'; category=''; input.value='';
       Object.values(toggles).forEach(button=>press(button,false));
     }
     function render(update=true) {
-      const raw=input.value.trim(), query=norm(raw), id=postID(raw);
+      const raw=input.value.trim(), {items,post:id}=find(raw);
       const filtering=!!(raw||group!=='all'||category||Object.values(toggles).some(active));
       groups.forEach(button=>press(button,group===button.dataset.group&&!category));
-      const found=data.filter(s=>(group==='all'||s.group===group)&&(!category||s.category===category)
-        &&(!active(toggles.demo)||s.demo)&&(!active(toggles.branch)||s.branch)&&(!active(toggles.posts)||s.post))
-        .map(s=>[s,score(s,query,id)]).filter(pair=>pair[1]>0).sort((a,b)=>b[1]-a[1]).map(p=>p[0]);
+      const found=items.filter(s=>(group==='all'||s.group===group)&&(!category||s.category===category)
+        &&(!active(toggles.demo)||s.demo)&&(!active(toggles.branch)||s.branch)&&(!active(toggles.posts)||s.post));
       const visible=new Set(found.map(s=>s.id));
+      // A branch study can be the most relevant result in a local review.
+      if (collections.length>1) {
+        const first=found[0]?.branch?collections[1]:collections[0];
+        if (one('section.collection')!==first) one('section.collection').before(first);
+      }
       for(const [id,node] of nodes)node.hidden=!visible.has(id);
       for(const container of collections){
         const grid=container.querySelector('.grid');
@@ -179,7 +154,13 @@
       one('.feedback').hidden=!filtering;
       const first=found[0];
       const n=found.length;
-      one('#result').textContent=n+(n===1?' skill':' skills')+(category&&first?' in '+first.section:'');
+      one('#result').textContent=n+(n===1?' skill':' skills')+(category&&first?' in '+first.section:'')+(raw&&first?' · Best match is '+first.title:'');
+      one('.hint').style.visibility=raw?'hidden':'visible';
+      one('.hint').inert=!!raw;
+      const phrase=raw.toLowerCase().replace(/-/g,' ');
+      const topic=paths.find(p=>phrase.includes(p.name.toLowerCase())||phrase.includes(p.query));
+      collectionLink.hidden=!(topic&&first);
+      if(topic&&first){collectionLink.href=topic.url;collectionLink.textContent='Open collection →'}
       if(!update)return;
       const params=new URLSearchParams();
       if(raw)params.set('q',id||raw);
@@ -209,7 +190,7 @@
     one('#reset').onclick=()=>search();
     input.oninput=()=>render();
     input.addEventListener('keydown',e=>{
-      if(e.key==='Enter') {e.preventDefault();one('.tile:not([hidden]) .tile-link')?.click()}
+      if(e.key==='Enter'&&!e.isComposing) {e.preventDefault();one('.tile:not([hidden]) .tile-link')?.click()}
       if(e.key==='Escape'){e.preventDefault();input.value='';render()}
     });
     window.addEventListener('hashchange',read);

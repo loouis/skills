@@ -1,4 +1,6 @@
 const {REPO}=require('../lib.cjs');
+const {guides}=require('./guides.cjs');
+const {stills}=require('./stills.cjs');
 const {esc, json, author, xURL, groups}=require('./collection.cjs');
 const {libraryMeta, skillMeta, meta}=require('./seo.cjs');
 
@@ -15,7 +17,17 @@ const symbol = `<svg viewBox="0 0 40 40" aria-hidden="true" width="36" height="3
 const ext = (url,text,css='') => `<a class="out ${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text} ${icon('up',14)}</a>`;
 const footer = (root, end) => `<footer class="frame foot"><a href="${root}${end}" class="credit">${symbol} loouis / skills</a>
   <div>${ext(author.portfolio,'Portfolio')} ${ext('https://x.com/'+author.handle,'X')} ${ext(author.profile,'Follow on GitHub')}</div></footer>`;
-const common = ({root, end, metadata, body, page})=>`<!doctype html>
+const nav = (root,end,page) => [
+  ['', 'Skills', ['index','detail']], ['made/', 'How I made it', ['made','article-page']],
+  ['compare/', 'Compare', ['compare']], ['collections/', 'Collections', ['collections','guide-page']],
+  ['install/', 'Install', ['install']]
+].map(([path,label,pages])=>`<a href="${root}${path}${end}"${pages.includes(page)?' aria-current="'+(page==='index'||page==='install'?'page':'location')+'"':''}>${label}</a>`).join('');
+const maker = () => `<aside class="maker" aria-label="About the designer">
+  <div><h2>Hi, I’m Louis.</h2>
+  <p>I do UI/UX, web design and motion design. When something takes me a while to figure out, I turn it into a skill you can use.</p></div>
+  <div>${ext(author.profile,'Follow me on GitHub','btn primary')} ${ext(author.portfolio,'My portfolio','btn source')}</div>
+</aside>`;
+const common = ({root, end, metadata, body, page, styles=[], scripts=[]})=>`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -23,17 +35,22 @@ const common = ({root, end, metadata, body, page})=>`<!doctype html>
 ${metadata}
 <link rel="icon" type="image/svg+xml" href="${root}assets/mark.svg">
 <link rel="stylesheet" href="${root}assets/gallery.css">
+${styles.map(css=>`<link rel="stylesheet" href="${root}assets/${css}.css">`).join('\n')}
+${page==='index'?`<script src="${root}assets/search.js" defer></script>`:''}
 <script src="${root}assets/gallery.js" defer></script>
+${scripts.map(js=>`<script src="${root}assets/${js}.js" defer></script>`).join('\n')}
 </head>
 <body class="${page}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="frame header"><a class="brand" href="${root}${end}" aria-label="loouis skills home">${symbol} <span>loouis <span class="slash">/</span> skills</span></a>
-<nav aria-label="Main">${ext(author.portfolio,'Portfolio','folio')} ${ext(author.profile,'By Louis','by')} ${ext(REPO,'GitHub','github')}</nav></header>
-<main class="frame" id="main">${body}</main>
+<nav aria-label="Main" class="main-links">${nav(root,end,page)}</nav>
+<div class="header-side">${ext(author.portfolio,'Portfolio','folio')} ${ext(REPO,'GitHub','github')}</div></header>
+<main class="frame" id="main">${body}${page==='missing'?'':maker()}</main>
 ${footer(root,end)}
 <dialog id="viewer" aria-labelledby="demo-title">
  <div class="demo-top"><strong id="demo-title"></strong><a id="full" target="_blank" rel="noopener" aria-label="Open full demo in a new tab">Full demo ${icon('up')}</a><button type="button" id="close" aria-label="Close preview" autofocus>${icon('close',20)}</button></div>
  <div id="stage"></div>
+ <div class="byline"><span>Made by <a href="${author.portfolio}" target="_blank" rel="noopener">Louis Smith</a></span>${ext(author.profile,'Follow on GitHub')}</div>
 </dialog>
 </body>
 </html>\n`;
@@ -49,7 +66,7 @@ const demo = (s,url,label,css='')=>`<a class="demo ${css}" href="${url}" data-de
 function card(s,root,end,eager=false,anchor=false) {
   const link=root+s.id+'/', detail=link+end;
   const action=s.demo ? demo(s,link+'demo/'+end,'Demo') : `<a href="${s.guide}" class="read" aria-label="Guide for ${esc(s.info.name)}">${icon('book',14)} Guide</a>`;
-  return `<article class="tile" data-id="${s.id}" ${anchor?'id="'+s.slug+'"':''}>
+  return `<article class="tile" data-id="${s.id}"${root?'':s.motion?` data-motion="${s.motion}"`:stills(s)} ${anchor?'id="'+s.slug+'"':''}>
    <a class="tile-link" href="${detail}" aria-label="${esc(s.info.name)} · ${esc(shortCategory(s))}">
     <div class="tile-art">${picture(s,root,false,eager)}<span class="more" aria-hidden="true">${icon('right',21)}</span></div>
     <h3>${esc(s.info.name)}</h3>
@@ -57,6 +74,8 @@ function card(s,root,end,eager=false,anchor=false) {
    <div class="tile-line"><span>${esc(shortCategory(s))}</span>${example(s)}${action}</div>
   </article>`;
 }
+const searchRecord = s=>({collections:guides.filter(g=>g.steps.some(([id])=>id===s.id)).map(g=>g.label),id:s.id,title:s.info.name,display:s.display,group:s.group,category:s.slug,section:shortCategory(s),headline:s.info.title,
+    summary:s.info.summary,keys:s.info.search,tags:s.tags,branch:s.branch,demo:!!s.demo,post:s.post?.post,thread:s.post?.breakdown});
 function listing(cards, end) {
   const first=new Set();
   const rows=(array)=>array.map((s,i)=>{
@@ -64,15 +83,15 @@ function listing(cards, end) {
     return card(s,'',end,!s.branch && (i===0?'first':i<3),anchor);
   }).join('\n');
   const live=cards.filter(s=>!s.branch), extra=cards.filter(s=>s.branch);
-  const data=cards.map(s=>({id:s.id,title:s.info.name,display:s.display,group:s.group,category:s.slug,section:shortCategory(s),headline:s.info.title,
-    summary:s.info.summary,keys:s.info.search,tags:s.tags,branch:s.branch,demo:!!s.demo,post:s.post?.post,thread:s.post?.breakdown}));
+  const data=cards.map(searchRecord);
   const filter=(k,name,n)=>`<button type="button" data-group="${k}" aria-pressed="${k==='all'}">${name}<span>${n}</span></button>`;
   const toggler=(id,txt)=>`<button type="button" id="${id}" aria-pressed="false"><i aria-hidden="true">${icon('done',12)}</i>${txt}</button>`;
-  return common({root:'./',end,page:'index',metadata:libraryMeta(cards),body:`
+  return common({root:'./',end,page:'index',styles:['motion','stills'],scripts:['motion','stills'],metadata:libraryMeta(cards),body:`
   <div class="mast">
-    <div><h1>Creative skills <em>for AI agents.</em></h1>
-    <p>Web design, motion and Blender. Try the demos, then use the skills in Codex or Claude Code.</p></div>
-    <div class="finder js" role="search">${icon('search',22)}<input id="q" type="search" name="q" spellcheck="false" autocomplete="off" placeholder="Search skills or paste an X link" aria-keyshortcuts="/" aria-label="Search by task, skill, tool or X post link"><kbd>/</kbd><button type="button" id="clear" aria-label="Clear search" hidden>${icon('close',18)}</button></div>
+    <div><h1>Design skills <em>for AI agents.</em></h1>
+    <p>UI/UX, web design and motion design. Free for Codex and Claude Code.</p></div>
+    <div class="search-stack js"><div class="finder" role="search">${icon('search',22)}<input id="q" type="search" name="q" spellcheck="false" autocomplete="off" placeholder="What are you trying to make?" maxlength="220" aria-keyshortcuts="/" aria-label="Search by task, skill, tool or X post link"><kbd>/</kbd><button type="button" id="clear" aria-label="Clear search" hidden>${icon('close',18)}</button></div>
+    <div class="hint">Try <button type="button" data-query="I want a glass menu">a glass menu</button><button type="button" data-query="Stack cards as I scroll">stacking cards</button><button type="button" data-query="Sunlight through a pool">pool light</button></div></div>
   </div>
   <div class="tools js">
     <div class="topics" role="group" aria-label="Filter by type">
@@ -82,7 +101,7 @@ function listing(cards, end) {
       ${toggler('demos','Demos')}${toggler('onx','On X')}${extra.length?toggler('extra','Branch previews'):''}
     </div>
   </div>
-  <div class="feedback" hidden><span id="result" role="status" aria-live="polite"></span><button id="reset" type="button">Reset filters</button></div>
+  <div class="feedback" hidden><div><span id="result" role="status" aria-live="polite"></span><a class="match-collection" hidden></a></div><button id="reset" type="button">Reset filters</button></div>
   <section id="main-grid" class="collection">
     <h2 class="sr">Skills on main</h2>
     <div class="grid">${rows(live)}</div>
@@ -91,13 +110,15 @@ function listing(cards, end) {
     <div class="divider"><h2>Branch previews</h2><p>These studies are on separate GitHub branches and aren’t part of the live gallery.</p></div>
     <div class="grid">${rows(extra)}</div>
   </section>`:''}
-  <section class="empty" hidden><h2>No matching skills</h2><p>Try a shorter search or remove a filter.</p>
+  <section class="empty" hidden><h2>No matching skills</h2><p>Try a shorter search, paste an original X link or remove a filter.</p>
    <div><button data-query="glass menu">Glass menu</button><button data-query="pool caustics">Pool caustics</button><button data-query="page transition">Page transition</button></div>
   </section>
+  <div class="discover"><a href="made/${end}">How I made it ${icon('right',20)}<span>See a finished project and the skills behind it.</span></a><a href="compare/${end}">Compare effects ${icon('right',20)}<span>Test two dividers or page transitions together.</span></a><a href="collections/${end}">Browse collections ${icon('right',20)}<span>Pick a project and work through it step by step.</span></a></div>
+  <script id="paths" type="application/json">${json(guides.filter(g=>g.steps.every(([id])=>cards.some(c=>c.id===id))).map(g=>({name:g.label,query:g.id.replaceAll('-',' '),url:'collections/'+g.id+'/'+end})))}</script>
   <script id="catalog" type="application/json">${json(data)}</script>`});
 }
 
-function skillPage(s, scope, end) {
+function skillPage(s, scope, end, extras=[]) {
   const {info,source,guide}=s;
   const i=scope.indexOf(s);
   const neighbor = step=>{
@@ -121,6 +142,13 @@ function skillPage(s, scope, end) {
      <button type="button" data-view="art" aria-pressed="true">Cover</button>
      <button type="button" data-view="frame" data-frame="demo/preview.jpg" data-alt="${title} demo screenshot" aria-pressed="false">Demo frame</button>
    </div>`:'';
+  const projects = extras.filter(p=>p.type==='Article' && p.ids.includes(s.id));
+  const connections = [
+    ...projects.map(p=>[p.slug+'/', 'How I made it']),
+    ...(['page-transitions','sections'].includes(s.topic)?[['compare/','Compare this effect']]:[]),
+    ...extras.filter(p=>p.slug.startsWith('collections/')&&p.ids.includes(s.id)).slice(0,1).map(p=>[p.slug+'/',p.label]),
+  ];
+  const installLink = s.branch?'':`<a class="btn source install-link" href="../install/${end}#${s.id}">Install skill ${icon('right')}</a>`;
   const install = s.branch
     ? `Open the ${ext(source,'skill folder')} on <code>${s.branch}</code>. Copy the entire <code>${s.id}</code> directory from that branch into the project’s skills folder.`
     : `Copy the complete ${ext(source,'skill folder')} into the project’s skills directory. Include the references, scripts and assets.`;
@@ -128,7 +156,7 @@ function skillPage(s, scope, end) {
           <div class="agent-row"><h2>Use this skill</h2><div class="switch js" role="group" aria-label="Prompt format"><button type="button" data-agent="codex" aria-pressed="true">Codex</button><button type="button" data-agent="claude" aria-pressed="false">Claude Code</button></div></div>
           <div class="prompt-text"><p id="codex">${esc(plainPrompt)}</p><p id="claude" hidden>${esc(claude)}</p>
           <button type="button" id="copy" class="js">${icon('copy',16)}<span aria-live="polite">Copy prompt</span></button></div>
-          <details><summary>Installation</summary><p>${install} Use <code>.agents/skills/</code> for Codex or <code>.claude/skills/</code> for Claude Code. Open the project and try the prompt above.</p>
+          <details><summary>Manual installation</summary><p>${install} Use <code>.agents/skills/</code> for Codex or <code>.claude/skills/</code> for Claude Code. Open the project and try the prompt above.</p>
           ${s.demo?ext(guide,'Read SKILL.md')+' '+ext(REPO+'/blob/'+(s.branch||'main')+'/'+s.rel+'/demo/PROMPT.md','Demo notes'):''}
           </details>
         </div>`;
@@ -145,7 +173,7 @@ function skillPage(s, scope, end) {
        <div class="category">${esc(s.groupLabel)}<span></span>${esc(shortCategory(s))}${s.branch?' <mark>Branch preview</mark>':''}</div>
        <h1>${title}</h1>
        <p class="summary">${esc(info.summary)}</p>
-       <div class="actions">${action} ${ext(source,'GitHub','btn source')} ${example(s,'View on X')}</div>
+       <div class="actions">${action} ${installLink} ${ext(source,'GitHub','btn source')} ${example(s,'View on X')}</div>
        ${step}
      </div>
      <div class="notes">
@@ -153,6 +181,7 @@ function skillPage(s, scope, end) {
         <p>${esc(info.lesson)}</p>
         ${s.post?.breakdown?`<div class="post">${ext(xURL(s.post.breakdown),'Seven surf skills explained on X')}</div>`:''}
         <ul aria-label="Topics">${s.tags.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+        ${connections.length?`<div class="related-guides">${connections.map(([go,label])=>`<a href="../${go}${end}${go.startsWith('compare/')?'#'+s.id:''}">${esc(label)} ${icon('right',15)}</a>`).join('')}</div>`:''}
      </div>
     </article>
     <section class="related"><div class="divider"><h2>Try next</h2><a class="back" href="../${end}">All skills ${icon('right')}</a></div>
@@ -161,4 +190,4 @@ function skillPage(s, scope, end) {
 }
 const notFound = ()=>common({root:'/skills/',end:'',page:'missing',metadata:meta({title:'Page not found · loouis / skills',description:'Find the full collection of web, motion and Blender skills.',unlisted:true}),
  body:'<h1>Page not found</h1><p>The skill may have moved. <a href="/skills/">Browse the library</a>.</p>'});
-module.exports={listing,skillPage,notFound,symbol};
+module.exports={listing,skillPage,notFound,symbol,common,ext,icon,picture,card,searchRecord};
