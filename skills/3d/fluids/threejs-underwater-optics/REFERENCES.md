@@ -1,0 +1,4 @@
+- [Three.js CubeCamera](https://threejs.org/docs/#api/en/cameras/CubeCamera)
+- [Three.js Data3DTexture](https://threejs.org/docs/#api/en/textures/Data3DTexture)
+- [GLSL refract](https://registry.khronos.org/OpenGL-Refpages/gl4/html/refract.xhtml)
+- [Total internal reflection and the critical angle](https://hyperphysics.gsu.edu/hbase/phyopt/totint.html)

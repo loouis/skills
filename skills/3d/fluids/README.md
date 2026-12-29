@@ -1,6 +1,10 @@
 # 3D Fluids
 
-Blender skills for surf shots, clear water, pouring, product splashes and pools. Each skill has its own instructions, examples and checks.
+Three.js and Blender skills for surf shots, clear water, pouring, product splashes and pools. Each skill has its own instructions, examples and checks.
+
+## Underwater in Three.js
+
+[Three.js Underwater Optics](threejs-underwater-optics/) builds the view from below a moving wave. Follow the [local demo instructions](threejs-underwater-optics/demo/PROMPT.md) to compare sky and a striped mast, then isolate the roll, bubbles, sunbeams and caustics. The [renderer](threejs-underwater-optics/assets/ocean.mjs) and [shader](threejs-underwater-optics/assets/water.frag) work together without a simulation cache.
 
 ## Surf shots
 
@@ -39,6 +43,7 @@ The barrel package includes a small liquid solver. The other studies isolate ind
 | [Blender Underwater Barrel](blender-underwater-barrel) | Refracted light and rolling foam below a breaking wave |
 | [Blender Waterline Camera](blender-waterline-camera) | Animate water crossing the lens on a dive and rise |
 | [Blender Wave Spray](blender-wave-spray) | Shape crest spray, landing splashes and barrel mist |
+| [Three.js Underwater Optics](threejs-underwater-optics) | Distort the sky and light rolling foam below a wave |
 | [Water Optics · Clear Studio](water-optics-clear-studio) | Clear water, curved contact and controlled reflections |
 | [Water Pool · Sunlight](water-pool-sunlight) | Floor sunlight and sun rays for pool water, from one light map |
 | [Water Pouring](water-pouring) | Animate a clear pour, rising bubbles and surface pops |

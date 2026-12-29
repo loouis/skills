@@ -360,6 +360,11 @@
     "title": "Blender Ocean Water: sea, foam, spray, underwater light and wet glass",
     "tags": ["Blender", "Cycles", "ocean water", "foam and spray", "underwater", "subsurface scattering", "drops on the lens"]
   },
+  "threejs-underwater-optics": {
+    "localLinksOnly": true,
+    "title": "Three.js Underwater Optics · Refracted light, rolling foam and bubbles",
+    "tags": ["Three.js", "WebGL 2", "GLSL", "underwater refraction", "foam", "caustics", "bubbles"]
+  },
   "blender-underwater-barrel": {
     "localLinksOnly": true,
     "title": "Blender Underwater Barrel: refracted light, rolling foam and trapped air",

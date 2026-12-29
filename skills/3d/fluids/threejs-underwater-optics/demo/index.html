@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwater optics · Three.js</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07181e;color:#e9fbff;font:15px/1.4 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(1200px,94vw,calc((100svh - 214px)*1.7778));min-width:min(94vw,520px);padding:22px 0}
+header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}
+h1{margin:0;font-size:clamp(22px,3.5vw,32px);letter-spacing:-.05em;font-weight:530}
+small{color:#85b5be;font:500 11px ui-monospace,monospace;letter-spacing:.12em}
+figure{position:relative;margin:0;overflow:hidden;border-radius:13px;background:#10323c}
+canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+nav{margin-top:16px;gap:7px}
+button,select{border:1px solid #36545b;background:#0c232b;color:inherit;font:500 13px system-ui;border-radius:20px;min-height:38px;padding:0 15px;cursor:pointer}
+button[aria-pressed=true]{background:#bdede4;color:#092e31;border-color:transparent}
+button:hover,select:hover{border-color:#bdede4}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#motion{min-width:74px}
+label{margin-left:auto;color:#98bec6;font-size:13px}
+p{font-size:13px;margin:12px 0 0;color:#9abcd0}
+@media(max-width:790px){label{margin-left:0}button,select{padding:0 11px}small{display:none}}
+</style>
+<main>
+<header><h1>Underwater optics</h1><small>THREE.JS &nbsp; / &nbsp; WEBGL 2</small></header>
+<figure><canvas width="1280" height="720" tabindex="0" aria-label="Underwater surface. Drag or use the arrows to look around."></canvas></figure>
+<nav aria-label="Study controls">
+<button id="motion">Play</button>
+<button data-effect="ripples" aria-pressed="true">Ripples</button>
+<button data-effect="foam" aria-pressed="true">Foam</button>
+<button data-effect="shafts" aria-pressed="true">Sunbeams</button>
+<button data-effect="caustics" aria-pressed="true">Caustics</button>
+<button data-effect="grains" aria-pressed="true">Bubbles</button>
+<label>Above water<select><option>Sky</option><option>Striped mast</option></select></label>
+<button id="reset">Reset</button>
+</nav>
+<p role="status">Building the water…</p>
+</main>
+<script type="module" src="./study.mjs"></script>
+</html>

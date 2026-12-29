@@ -29,6 +29,7 @@ Build and render a top-fed Blender FLIP water sheet for tall displays, with clea
 - [Blender Underwater Barrel](../blender-underwater-barrel) - Refracted light and rolling foam below a breaking wave
 - [Blender Waterline Camera](../blender-waterline-camera) - Animate water crossing the lens on a dive and rise
 - [Blender Wave Spray](../blender-wave-spray) - Shape crest spray, landing splashes and barrel mist
+- [Three.js Underwater Optics](../threejs-underwater-optics) - Distort the sky and light rolling foam below a wave
 - [Water Optics · Clear Studio](../water-optics-clear-studio) - Clear water, curved contact and controlled reflections
 - [Water Pool · Sunlight](../water-pool-sunlight) - Floor sunlight and sun rays for pool water, from one light map
 - [Water Pouring](../water-pouring) - Animate a clear pour, rising bubbles and surface pops

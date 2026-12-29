@@ -2,10 +2,10 @@
 
 Every demo, rendered in a real browser at 1280 x 720. See [DEMOS.md](DEMOS.md) for how to run and rebuild them, or open the [visual gallery](SCREENSHOTS.html) locally.
 
-- Captured demos: 39
+- Captured demos: 40
 - Format: JPEG
 
-## 3d/fluids (12)
+## 3d/fluids (13)
 
 ### blender-barrel-wave
 
@@ -70,6 +70,14 @@ Build or repair ocean spray in Blender Cycles. Use for spindrift torn off a cres
 [Local demo source](skills/3d/fluids/blender-wave-spray/demo/index.html) · [Skill](skills/3d/fluids/blender-wave-spray) · [Prompt](skills/3d/fluids/blender-wave-spray/demo/PROMPT.md)
 
 ![Blender Wave Spray: Shape crest spray, landing splashes and barrel mist](skills/3d/fluids/blender-wave-spray/demo/preview.jpg)
+
+### threejs-underwater-optics
+
+Use for real-time underwater views in Three.js and WebGL 2. Bend a scene above a moving wave, tune the reflective underside and bright sky window, build a rolling foam volume and rising bubbles, or light shallow sand with shafts and caustics. Includes a procedural water renderer and an interactive study for a submerged perspective camera.
+
+[Local demo source](skills/3d/fluids/threejs-underwater-optics/demo/index.html) · [Skill](skills/3d/fluids/threejs-underwater-optics) · [Prompt](skills/3d/fluids/threejs-underwater-optics/demo/PROMPT.md)
+
+![Three.js Underwater Optics: Distort the sky and light rolling foam below a wave](skills/3d/fluids/threejs-underwater-optics/demo/preview.jpg)
 
 ### water-optics-clear-studio
 

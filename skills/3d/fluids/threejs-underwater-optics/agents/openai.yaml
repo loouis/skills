@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js Underwater Optics"
+  short_description: "Distort the sky and light rolling foam below a wave"
+  default_prompt: "Use $threejs-underwater-optics to build a submerged camera, refract a scene through the moving surface and inspect foam, bubbles and caustics separately."
