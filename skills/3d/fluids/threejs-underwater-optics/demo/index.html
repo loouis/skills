@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#07181e;color:#e9fbff;font:15px/1.4 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
-main{width:min(1200px,94vw,calc((100svh - 214px)*1.7778));min-width:min(94vw,520px);padding:22px 0}
+main{width:min(1200px,94vw,calc((100svh - 255px)*1.7778));min-width:min(94vw,520px);padding:22px 0}
 header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header{justify-content:space-between;margin-bottom:16px}
 h1{margin:0;font-size:clamp(22px,3.5vw,32px);letter-spacing:-.05em;font-weight:530}
@@ -18,9 +18,16 @@ canvas:active{cursor:grabbing}
 nav{margin-top:16px;gap:7px}
 button,select{border:1px solid #36545b;background:#0c232b;color:inherit;font:500 13px system-ui;border-radius:20px;min-height:38px;padding:0 15px;cursor:pointer}
 button[aria-pressed=true]{background:#bdede4;color:#092e31;border-color:transparent}
-button:hover,select:hover{border-color:#bdede4}
+button:disabled,select:disabled{opacity:.4;cursor:default}
+button:enabled:hover,select:enabled:hover{border-color:#bdede4}
 button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#motion{min-width:74px}
+#motion{min-width:78px}
+.transport{display:flex;align-items:center;gap:16px;margin-top:14px}
+#motion{color:#092e31;background:#bdede4}
+#moment{min-width:50px;flex:1;accent-color:#92ded5;cursor:pointer}
+output{font:12px ui-monospace,monospace;color:#acd7d9;text-align:right}
+nav{margin-top:11px}
+@media(max-width:590px){.transport{gap:6px}output{font-size:11px}}
 label{margin-left:auto;color:#98bec6;font-size:13px}
 p{font-size:13px;margin:12px 0 0;color:#9abcd0}
 @media(max-width:790px){label{margin-left:0}button,select{padding:0 11px}small{display:none}}
@@ -28,8 +35,13 @@ p{font-size:13px;margin:12px 0 0;color:#9abcd0}
 <main>
 <header><h1>Underwater optics</h1><small>THREE.JS &nbsp; / &nbsp; WEBGL 2</small></header>
 <figure><canvas width="1280" height="720" tabindex="0" aria-label="Underwater surface. Drag or use the arrows to look around."></canvas></figure>
-<nav aria-label="Study controls">
+<div class="transport">
 <button id="motion">Play</button>
+<input type="range" id="moment" aria-label="Time from impact" min="-650" max="780" step="5" value="0">
+<output for="moment"></output>
+</div>
+<nav aria-label="Study controls">
+<button id="cut" aria-pressed="false">Side view</button>
 <button data-effect="ripples" aria-pressed="true">Ripples</button>
 <button data-effect="foam" aria-pressed="true">Foam</button>
 <button data-effect="shafts" aria-pressed="true">Sunbeams</button>

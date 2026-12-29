@@ -1,16 +1,17 @@
-// Scalar reference for the still trough and a flat local interface.
-// Use this to check scene scale and media order before adding detail.
-export function crossing(origin,direction){
-  const [x,y,z]=origin;
-  const length=Math.hypot(...direction);
-  if(!length) throw RangeError('Expected a nonzero direction');
-  const [dx,dy,dz]=direction.map(v=>v/length);
-  const a=.055*dy*dy,b=dz-.11*(y-2)*dy,c=.055*(y-2)**2-.22-z;
-  if(c<=0) throw RangeError('Start below the surface');
-  const disc=b*b-4*a*c;
-  if(b<=0||disc<0)return null;
-  const distance=2*c/(b+Math.sqrt(disc));
-  return {distance,point:[x+distance*dx,y+distance*dy,z+distance*dz]};
+// Scalar reference for the geometry in the section viewer. A column may
+// cross the water surface more than once. Return hits from reef to sky.
+export function column(sim,x,seconds){
+  const {values,width,height,depth,first,fps,h,xmin,zmin}=sim;
+  const i=Math.floor((x-xmin)/h),f=Math.round((seconds-first)*fps);
+  if(!Number.isFinite(i+f)||i<0||i>=width||f<0||f>=depth)throw RangeError('Outside the simulated section');
+  let k=(f*height*width+i)*4;
+  const hits=[];
+  for(let j=1;j<height;j++){
+    const a=values[k];k+=width*4;
+    const b=values[k];
+    if((a<0)!==(b<0))hits.push(zmin+(j-.5+a/(a-b))*h);
+  }
+  return hits;
 }
 export function split(degrees,index=1.333){
   if(!(degrees>=0 && degrees<=90 && index>1)) throw RangeError('Expected 0–90 degrees and a water index above 1');

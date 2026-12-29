@@ -4,7 +4,7 @@ Three.js and Blender skills for surf shots, clear water, pouring, product splash
 
 ## Underwater in Three.js
 
-[Three.js Underwater Optics](threejs-underwater-optics/) builds the view from below a moving wave. Follow the [local demo instructions](threejs-underwater-optics/demo/PROMPT.md) to compare sky and a striped mast, then isolate the roll, bubbles, sunbeams and caustics. The [renderer](threejs-underwater-optics/assets/ocean.mjs) and [shader](threejs-underwater-optics/assets/water.frag) work together without a simulation cache.
+[Three.js Underwater Optics](threejs-underwater-optics/) builds the view from below a moving wave. Follow the [local demo instructions](threejs-underwater-optics/demo/PROMPT.md) to compare sky and a striped mast, then isolate the roll, bubbles, sunbeams and caustics. The [solver](threejs-underwater-optics/assets/breaker.mjs) generates a plunging section in the browser. The [renderer](threejs-underwater-optics/assets/ocean.mjs) and [shader](threejs-underwater-optics/assets/water.frag) use it for both the side view and underwater playback.
 
 ## Surf shots
 

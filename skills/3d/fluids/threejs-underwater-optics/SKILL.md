@@ -7,38 +7,50 @@ description: Use for real-time underwater views in Three.js and WebGL 2. Bend a 
 
 Start by isolating the part of the view the user wants to change. Open [the study](demo/PROMPT.md) to inspect each effect with the camera still. The engine generates the water in code. Keep reference images outside the live render path.
 
-## Choose a layer
+## Start with the break
 
-| Symptom | Work here | Test |
-| --- | --- | --- |
-| Objects above water look pasted on | `trough`, `surfaceNormal`, `interfaceLight` | Select Striped mast. Toggle Ripples and change view. Stripes should bend near the edge of the window, then disappear into reflection. |
-| The entire ceiling turns white | `airLight`, `interfaceLight` | Turn off Foam. Preserve a blue opening, a narrow bright boundary and a darker mirrored underside. |
-| Water looks like a flat pane | `surfaceNormal` | Carry long and short ripples at different scales. Move the eye sideways. The pattern should stay on the water. |
-| Foam reads as a solid wall | `barrel` | Inspect the profile with Bubbles disabled. Separate the turbulent core from the lower, returning roll. Preserve pockets of clear water. |
-| Air looks like dust on the lens | `bubbleField` in the JS module | Scrub one physical second and move the camera. Check clustered releases, drift, rise and quiet retirement. |
-| The bottom floats with the viewer | `openWater`, `causticNet` | Use a downward view. Toggle Caustics and Sunbeams separately. The sand pattern should stay in world space. |
+1. Open **Side view** in the study, pause and scrub through zero. The lower surface, underside of the falling lip and top of the lip can all cross one vertical line. A height map loses two of these intersections. Use [the section probe](scripts/probe.mjs) to count them at different positions and times.
+2. Keep the eye still in the underwater view. Follow the crest, the arrival of bubbles at the contact point, the downward jet and its return around the cavity. Disable Foam to check that the surface itself keeps changing. Use camera movement only after this works.
+3. Match the scale of the break, direction of travel and speed at which the lip lands along the crest. Change the position and timing of the actual section before tuning detail. When proportions change, check the eye remains in the water and above the bed throughout.
+4. Track a cluster in the returning roll with Bubbles on and off. Preserve visible gaps between its strands. Then tune the upper light, sky opening, surface ripples and caustics separately.
 
 ## Integrate
 
-Keep [ocean.mjs](assets/ocean.mjs) and [water.frag](assets/water.frag) together. Use the host's Three.js and a WebGL 2 renderer. Pass the shader text as a string. Fetch it over HTTP or import it as text through the host bundler.
+Keep [breaker.mjs](assets/breaker.mjs), [ocean.mjs](assets/ocean.mjs) and [water.frag](assets/water.frag) together on the same origin. Serve modules over HTTP. The host supplies Three.js, a WebGL 2 renderer and a perspective camera. Run the solver once in its module worker. The progress callback receives a fraction from 0 to 1. Allow a few seconds on desktop.
 
 ```js
-import { makeWater } from './assets/ocean.mjs';
-const response = await fetch('./assets/water.frag');
+import { buildBreaker, makeWater } from './assets/ocean.mjs';
+const [simulation, response] = await Promise.all([
+  buildBreaker(), fetch('./assets/water.frag')
+]);
 if (!response.ok) throw Error('Missing water shader');
-const water = makeWater(THREE, renderer, await response.text());
+const water = makeWater(THREE, renderer, await response.text(), { simulation });
 const camera = new THREE.PerspectiveCamera(58.72, 16/9, .04, 50);
 camera.up.set(0, 0, 1);
 camera.position.set(.978, -3.451, -1.219);
 camera.lookAt(.978, -2.451, -.894);
-water.draw(camera, 0);
+const start = performance.now();
+renderer.setAnimationLoop(now => {
+  const seconds = -.65 + ((now - start) * .0003) % 1.43;
+  water.draw(camera, seconds);
+});
 ```
 
-- Use metres and Z up. The breaker grows along positive X. The optical surface is a trough across Y, with height `0.055 * (y - 2)² - 0.22`. Keep the camera below it. For another coordinate system, transform camera, lights and scene in the same basis.
-- Call `water.draw(camera, seconds, { outside, foreground })` each frame. Use elapsed seconds or an explicit simulation clock. Keep renderer viewport and camera aspect matched to the full output. For a slow shot at 24 fps with 80 samples per simulated second, pass `frame / 80`. Call `water.dispose()` at teardown.
-- Use an optional cube texture for `outside`. Capture the aerial scene with a Three.js CubeCamera while the water is excluded. The [demo](demo/study.mjs) shows the setup. Refresh the cube for moving scenery. A cube gives angular distortion and assumes distant scenery. For nearby objects, intersect the transmitted ray with the actual object or a depth representation so parallax survives.
-- Use an optional transparent render target texture for `foreground`. This simple display-RGB pass takes premultiplied colour. It places a subject in front of the volume and lets bubble points cross it. For a submerged subject inside the foam, integrate to the subject depth first and depth-test particles. The supplied grade is tuned for direct display. In a linear HDR host, convert the palette and inputs consistently and apply the output transform once.
-- Adjust `water.uniforms` through the `.value` property of `ripples`, `foam`, `grains`, `shafts` and `caustics` from 0 to 1. The demo calls grains “Bubbles”. Foam controls the roll and its bubbles together. The extra long-wave slope is controlled by `swell` (default 0.185). Use the same value with and without the cube. Keep the seed fixed for comparisons. Pass `{ seed, steps }` as the fourth argument to `makeWater` to change the noise seed or the 12–128 sample integration budget. Start at 56. Check playback before increasing resolution.
+Use metres and Z up. Match the viewport and camera aspect. Stop the animation loop and call `water.dispose()` at teardown. Omitting `simulation` runs the same solve synchronously, which can block the UI.
+
+- `seconds` measures physical time relative to the first impact at the reference station. The demo spans −0.65 to +0.78 seconds at 0.30×. For 24 fps playback with 80 pictures per simulated second, use `(frame - contactFrame) / 80`. The shot has a deliberate cut on replay. Outside the simulated region the shader fades to open water.
+- `water.draw(camera, seconds, { section: true })` shows a vertical cut at that station. Disable this option for the perspective view. Use the optional `follow` fraction from 0 for an anchored observer to 1 for a frame translating with the landing point. Retain a fixed-camera test for motion checks.
+- `water.uniforms.shore.value` is a unit vector in the XY plane. The crest direction is its clockwise quarter turn. The four components of `wave.value` set the impact offsets on those axes, uniform scale and peel speed in metres per second. `breakerSpeed.value` is the estimated shoreward speed in solver metres per second.
+- The switches `ripples`, `foam`, `grains`, `shafts` and `caustics` use a uniform `.value` of 0 or 1. Grains controls individual bubble points. Foam gates both the roll and those particles. Pass `seed` and `steps` alongside `simulation` to set detail variation and the ray budget. Start with 88 steps. Check playback and edge stability when lowering the budget.
+- The optional `foreground` texture expects display RGB with premultiplied alpha. The example estimates foreground range from the world origin. For a subject spanning multiple depths, integrate to a depth texture and depth-test the points too. Convert all colours consistently before compositing in an HDR host.
+
+## How the water moves
+
+The JavaScript solver launches a swell at a rising reef. It transfers velocity and local velocity gradients from particles to a staggered grid, applies gravity, solves pressure and moves the particles. A mix of PIC and FLIP carries the projected velocity back. The sheet can overturn and reconnect. A collision at the lip injects air, then velocity, buoyancy and dispersion transport it. Keep the air source off before contact.
+
+The worker reconstructs a signed liquid boundary, carried material coordinates and entrained air at 40 Hz. A flood fill excludes sky-connected air and measures the enclosed cavity. Two overlapping sets of departure coordinates renew out of phase to limit stretching. Three.js uploads these results to half-float textures. The shader marches through the moving volume, refines the first interface and traces a second ray through the hollow. Fine folds follow the pocket and material coordinates. Point sprites use persistent particle IDs.
+
+This is a vertical fluid solve extended in 3D using a time delay along the crest. It assumes neighbouring sections share a profile. A crossing swell, a local obstacle or exchange of momentum along the crest needs a coupled 3D solve. The foam density, fine filaments, caustics and light scattering are artistic approximations. No external simulation files are needed.
 
 ## Connect an aerial scene
 
@@ -48,7 +60,7 @@ Capture near the surface. Pass the texture on each draw. Omitting `outside` rest
 const sky = new THREE.WebGLCubeRenderTarget(512);
 const capture = new THREE.CubeCamera(.05, 100, sky);
 capture.update(renderer, airScene);
-water.draw(camera, elapsedSeconds, { outside: sky.texture });
+water.draw(camera, seconds, { outside: sky.texture });
 ```
 
 Aim upward with `foam` and `ripples` set to zero to check an obscured landmark. Verify that the cube contains it. Restore the effects individually. Update the camera aspect and projection after resizing. Dispose of `sky` when finished.
@@ -57,6 +69,6 @@ Aim upward with `foam` and `ripples` set to zero to check an obscured landmark. 
 
 Trace from water to air. Point the incident normal into the water and use an index ratio of 1.333. At a flat interface the critical incidence is about 48.6 degrees from the local normal. Beyond it, reflected light takes over. A zero transmitted vector must never supply visible sky. Use a moving reflection direction on the underside and anchor the refraction to the hit point. A single full-screen distortion of the finished picture would also bend objects on the camera side.
 
-Match large shapes and exposure with specks disabled. Then restore the shorter ripples, bubbles, floor and beams one at a time. Check a fixed time, motion, camera movement and the first and last frames. The included trough, turbulence, scattered light and seabed are procedural approximations. For an air crossing, supply a separate surface intersection and lens treatment. This submerged study does not simulate a dry housing, a full breaker fluid solve or a wet lens.
+Match large shapes and exposure with specks disabled. Then restore the shorter ripples, bubbles, floor and beams one at a time. Check a fixed time, motion, camera movement and the first and last frames. For an air crossing, supply a separate surface intersection and lens treatment. This submerged study does not simulate a dry housing or a wet lens.
 
 Run `node --test scripts/test.mjs` for the reference checks and follow [the browser checks](demo/PROMPT.md) to validate the actual shader.

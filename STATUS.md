@@ -4,7 +4,7 @@ _Updated 2026-12-29._
 
 ## Completed
 
-- [Three.js Underwater Optics](skills/3d/fluids/threejs-underwater-optics/) adds a procedural WebGL 2 study alongside the seven Blender surf skills. Tested the sky and striped mast, camera, playback, layer switches and reset. Six tests passed with a local Three.js module. The demo uses far-field refraction and a prescribed roll. Keep its trial local and the public example generic.
+- [Three.js Underwater Optics](skills/3d/fluids/threejs-underwater-optics/) now solves a vertical breaker in a module worker and delays the sections along the crest. Its demo includes a scrubber and a side view of the same liquid. Nine tests passed with a local Three.js module. Checked playback, refraction and the 1280 × 720 water-only preview. This is a sectional model with artistic scattering. Keep the example generic.
 
 - The [surf guide](skills/3d/fluids/README.md#surf-shots) links seven skills. Demos use original studies with local assets. The new comparisons and playback controls passed desktop, mobile and keyboard checks. Keep links local until these skills are on the live site.
 
